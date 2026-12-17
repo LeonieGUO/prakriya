@@ -1,7 +1,11 @@
-# Exclude large copyrighted raw textbook PDFs & unpacked archives from git
+# Exclude large raw textbook PDFs, dependencies, build artifacts, and local user state
 raw_materials/
-app/node_modules/
-app/dist/
+client/node_modules/
+client/dist/
+server/node_modules/
+server/dist/
+data/prakriya_server.log
+data/prakriya_state.json
 .DS_Store
 *.log
 __pycache__/

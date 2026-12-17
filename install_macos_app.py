@@ -1,17 +1,20 @@
 #!/usr/bin/env python3
 """
-Creates a native macOS Desktop application bundle `~/Desktop/Prakriyā.app`
-with the custom Prakriyā endless-knot stūpa icon (`AppIcon.icns`).
+Builds a genuine Apple-compiled macOS Desktop application (`~/Desktop/Prakriyā.app`)
+using macOS built-in `osacompile` + `sips` + `iconutil` (identical to Vyutpatti.app).
 
-Double-clicking `Prakriyā.app` silently runs `start_prakriya.py` (no Terminal window)
-and opens Prakriyā in the default browser. You can also drag `Prakriyā.app` to the Dock.
+- Uses AppleScript `osacompile` to produce a real native Mach-O applet binary
+  (never blocked silently like raw bash shell wrappers).
+- Embeds Prakriyā's custom golden endless-knot stūpa icon (`applet.icns`).
+- Double-clicking `Prakriyā.app` silently invokes `start_prakriya.py` and opens
+  http://127.0.0.1:3199 in the browser without opening a Terminal window.
 """
 
 from __future__ import annotations
 
 import os
+import plistlib
 import shutil
-import stat
 import subprocess
 import sys
 import tempfile
@@ -20,15 +23,14 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parent
 APP_NAME = "Prakriyā"
 DESKTOP_APP = Path.home() / "Desktop" / f"{APP_NAME}.app"
-SOURCE_ICON = PROJECT_ROOT / "app" / "public" / "icon-512.png"
-FALLBACK_ICON = PROJECT_ROOT / "app" / "public" / "prakriya-icon.jpeg"
+SOURCE_ICON = PROJECT_ROOT / "client" / "public" / "icon-512.png"
+FALLBACK_ICON = PROJECT_ROOT / "client" / "public" / "prakriya-icon.jpeg"
 
 
-def build_icns(src_png: Path, out_icns: Path) -> None:
+def build_icns(src_img: Path, out_icns: Path) -> None:
     with tempfile.TemporaryDirectory() as tmp:
-        iconset = Path(tmp) / "AppIcon.iconset"
+        iconset = Path(tmp) / "applet.iconset"
         iconset.mkdir()
-        # Generate all required macOS iconset sizes using built-in `sips`
         sizes = [
             (16, "icon_16x16.png"),
             (32, "icon_16x16@2x.png"),
@@ -43,7 +45,7 @@ def build_icns(src_png: Path, out_icns: Path) -> None:
         ]
         for px, fname in sizes:
             subprocess.run(
-                ["sips", "-z", str(px), str(px), "-s", "format", "png", str(src_png), "--out", str(iconset / fname)],
+                ["sips", "-z", str(px), str(px), "-s", "format", "png", str(src_img), "--out", str(iconset / fname)],
                 stdout=subprocess.DEVNULL,
                 stderr=subprocess.DEVNULL,
                 check=True,
@@ -56,63 +58,47 @@ def build_icns(src_png: Path, out_icns: Path) -> None:
 
 def main() -> None:
     if sys.platform != "darwin":
-        print("此腳本專為 macOS 建立桌面 .app 圖標使用。")
+        print("此腳本專用於 macOS 建立原生 Prakriyā.app。")
         sys.exit(1)
 
     icon_src = SOURCE_ICON if SOURCE_ICON.exists() else FALLBACK_ICON
     if not icon_src.exists():
-        raise FileNotFoundError(f"找不到圖標來源檔：{icon_src}")
+        raise FileNotFoundError(f"找不到圖標檔：{icon_src}")
 
     if DESKTOP_APP.exists():
         shutil.rmtree(DESKTOP_APP)
 
-    macos_dir = DESKTOP_APP / "Contents" / "MacOS"
-    res_dir = DESKTOP_APP / "Contents" / "Resources"
-    macos_dir.mkdir(parents=True, exist_ok=True)
-    res_dir.mkdir(parents=True, exist_ok=True)
-
-    # 1. Build native macOS .icns icon
-    build_icns(icon_src, res_dir / "AppIcon.icns")
-
-    # 2. Write Info.plist
-    info_plist = f"""<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-<dict>
-  <key>CFBundleName</key>
-  <string>{APP_NAME}</string>
-  <key>CFBundleDisplayName</key>
-  <string>{APP_NAME}</string>
-  <key>CFBundleIdentifier</key>
-  <string>org.leonieguo.prakriya</string>
-  <key>CFBundleVersion</key>
-  <string>1.0.0</string>
-  <key>CFBundleShortVersionString</key>
-  <string>1.0.0</string>
-  <key>CFBundleExecutable</key>
-  <string>PrakriyaLauncher</string>
-  <key>CFBundleIconFile</key>
-  <string>AppIcon</string>
-  <key>CFBundlePackageType</key>
-  <string>APPL</string>
-  <key>LSUIElement</key>
-  <true/>
-</dict>
-</plist>
-"""
-    (DESKTOP_APP / "Contents" / "Info.plist").write_text(info_plist, encoding="utf-8")
-
-    # 3. Write silent launcher executable
-    launcher = macos_dir / "PrakriyaLauncher"
     py_exec = sys.executable or "/usr/bin/python3"
-    launcher_script = f"""#!/bin/bash
-export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
-exec "{py_exec}" "{PROJECT_ROOT / 'start_prakriya.py'}"
-"""
-    launcher.write_text(launcher_script, encoding="utf-8")
-    launcher.chmod(launcher.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
+    starter = str(PROJECT_ROOT / "start_prakriya.py")
 
-    # 4. Touch bundle & nudge Finder to show the new icon immediately
+    # 1. Compile genuine native macOS Mach-O applet via `osacompile`
+    applescript = (
+        f'do shell script "export PATH=\\"/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:$PATH\\"; '
+        f'\\"{py_exec}\\" \\"{starter}\\" >/dev/null 2>&1 &"'
+    )
+    subprocess.run(
+        ["osacompile", "-o", str(DESKTOP_APP), "-e", applescript],
+        check=True,
+    )
+
+    # 2. Replace applet.icns with Prakriyā custom high-res emblem
+    res_dir = DESKTOP_APP / "Contents" / "Resources"
+    build_icns(icon_src, res_dir / "applet.icns")
+
+    # 3. Update Info.plist cleanly
+    plist_path = DESKTOP_APP / "Contents" / "Info.plist"
+    with open(plist_path, "rb") as f:
+        plist = plistlib.load(f)
+    plist["CFBundleName"] = APP_NAME
+    plist["CFBundleDisplayName"] = APP_NAME
+    plist["CFBundleIdentifier"] = "org.leonieguo.prakriya"
+    plist["CFBundleIconFile"] = "applet"
+    plist["LSUIElement"] = True
+    with open(plist_path, "wb") as f:
+        plistlib.dump(plist, f)
+
+    # 4. Clear any quarantine flags & refresh LaunchServices / Finder icon cache
+    subprocess.run(["xattr", "-cr", str(DESKTOP_APP)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=False)
     subprocess.run(["touch", str(DESKTOP_APP)], check=False)
     subprocess.run(
         [
@@ -125,8 +111,8 @@ exec "{py_exec}" "{PROJECT_ROOT / 'start_prakriya.py'}"
         check=False,
     )
 
-    print(f"✓ 已在桌面建立原生 App 圖標：{DESKTOP_APP}")
-    print("  現在可以直接雙擊桌面的「Prakriyā」圖標開啟，也可拖進底部 Dock！")
+    print(f"✓ 已透過 macOS 原生 osacompile 建立：{DESKTOP_APP}")
+    print(f"  專案本體位置：{PROJECT_ROOT}（桌面只保留這一個乾淨的 Prakriyā App 圖標）")
 
 
 if __name__ == "__main__":

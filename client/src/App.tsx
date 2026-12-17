@@ -16,6 +16,7 @@ import { LessonWorkbenchView } from './components/LessonWorkbenchView';
 import { MasterLexiconView } from './components/MasterLexiconView';
 import { RoadmapAndChartsView } from './components/RoadmapAndChartsView';
 import { TibetanScriptStudioView } from './components/TibetanScriptStudioView';
+import { fetchLocalState, saveLocalState } from './utils/stateApi';
 
 type ThemeId = 'obsidian' | 'ivory' | 'sepia';
 type ScriptMode = 'both' | 'devanagari' | 'iast';
@@ -38,6 +39,20 @@ export default function App() {
   const [scriptMode, setScriptMode] = useState<ScriptMode>('both');
   const [lessonUnitId, setLessonUnitId] = useState<string>('sa-u03');
   const [lexiconUnitFilter, setLexiconUnitFilter] = useState<string>('all');
+  const [localServerSynced, setLocalServerSynced] = useState(false);
+
+  useEffect(() => {
+    void fetchLocalState().then((st) => {
+      if (!st) return;
+      setLocalServerSynced(true);
+      if (st.theme === 'obsidian' || st.theme === 'ivory' || st.theme === 'sepia') {
+        setTheme(st.theme);
+      }
+      if (st.scriptMode === 'both' || st.scriptMode === 'devanagari' || st.scriptMode === 'iast') {
+        setScriptMode(st.scriptMode);
+      }
+    });
+  }, []);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -46,7 +61,10 @@ export default function App() {
     } catch {
       // ignore
     }
-  }, [theme]);
+    if (localServerSynced) {
+      void saveLocalState({ theme, scriptMode });
+    }
+  }, [theme, scriptMode, localServerSynced]);
 
   const navigate = (nextView: AppView, unitId?: string) => {
     if (nextView === 'lessons' && unitId) setLessonUnitId(unitId);

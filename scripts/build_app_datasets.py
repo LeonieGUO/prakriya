@@ -17,7 +17,7 @@ BANDENG_PATH = "/home/antigravity/prakriya/data/extracted/bandeng_l1_24_lexicon_
 AUDIO_MAP_PATH = "/home/antigravity/prakriya/data/extracted/bandeng_audio_url_map.json"
 VRDDHI_PATH = "/home/antigravity/prakriya/data/extracted/vrddhi_devanagari_cards.json"
 ROADMAP_PATH = "/home/antigravity/prakriya/data/curriculum_roadmap.json"
-APP_DATA_DIR = "/home/antigravity/prakriya/app/src/data"
+APP_DATA_DIR = "/home/antigravity/prakriya/client/src/data"
 
 # High-frequency Sanskrit -> Classical Tibetan Mahāvyutpatti cross-links
 SA_BO_BRIDGE = {
