@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { BookMarked, Layers, RotateCw, Search, Sparkles, Volume2 } from 'lucide-react';
 import lexiconData from '../data/sanskrit_lexicon.json';
+import { fetchLocalState, saveLocalState } from '../utils/stateApi';
 import { AcademicShadowPlayer, InlineAudioButton } from './AudioShadowPlayer';
 
 export interface LexiconItem {
@@ -68,6 +69,22 @@ export function MasterLexiconView({
     setUnitFilter(initialUnitFilter);
   }, [initialUnitFilter]);
 
+  useEffect(() => {
+    void fetchLocalState().then((st) => {
+      if (st?.srsSanskrit && Object.keys(st.srsSanskrit).length > 0) {
+        setSrsMap((prev) => {
+          const merged = { ...prev, ...st.srsSanskrit };
+          try {
+            localStorage.setItem(SRS_KEY, JSON.stringify(merged));
+          } catch {
+            // ignore
+          }
+          return merged;
+        });
+      }
+    });
+  }, []);
+
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
     return ALL_SANSKRIT_LEXICON.filter((item) => {
@@ -112,14 +129,15 @@ export function MasterLexiconView({
       else intervalDays = Math.round(intervalDays * ease);
       ease = Math.max(1.3, ease + (0.1 - (5 - quality) * (0.08 + (5 - quality) * 0.02)));
     }
+    const updatedRec = {
+      ease,
+      intervalDays,
+      reps,
+      nextDue: Date.now() + intervalDays * 86400_000,
+    };
     const nextMap = {
       ...srsMap,
-      [currentSrsCard.id]: {
-        ease,
-        intervalDays,
-        reps,
-        nextDue: Date.now() + intervalDays * 86400_000,
-      },
+      [currentSrsCard.id]: updatedRec,
     };
     setSrsMap(nextMap);
     try {
@@ -127,6 +145,7 @@ export function MasterLexiconView({
     } catch {
       // ignore
     }
+    void saveLocalState({ srsSanskrit: { [currentSrsCard.id]: updatedRec } });
     setSrsFlipped(false);
     setSrsCursor((c) => c + 1);
   };
