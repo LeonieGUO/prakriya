@@ -1,0 +1,2126 @@
+{
+  "folder_id": "1rD1b95kTwhZOlWS5JaNwG-PAhMSTNHOq",
+  "total_files": 11,
+  "total_mb": 259.66,
+  "files": [
+    {
+      "id": "13X4glQMrfwezNBqtT6zoM9pBxmH8mR7t",
+      "name": "(Colloquial Series) Jonathan Samuels - Colloquial Tibetan_ The Complete Course for Beginners-Routledge (2014).pdf",
+      "rel_path": "(Colloquial Series) Jonathan Samuels - Colloquial Tibetan_ The Complete Course for Beginners-Routledge (2014).pdf",
+      "size": 100323097,
+      "mime": "application/pdf",
+      "abs_path": "/home/antigravity/prakriya/raw_materials/tib_2026/(Colloquial Series) Jonathan Samuels - Colloquial Tibetan_ The Complete Course for Beginners-Routledge (2014).pdf",
+      "size_mb": 95.68,
+      "pdf_audit": {
+        "pages": 170,
+        "avg_chars_sampled": 0.0,
+        "text_page_ratio": 0.0,
+        "needs_ocr": true,
+        "toc_count": 0,
+        "toc": [],
+        "early_previews": []
+      }
+    },
+    {
+      "id": "1bdn5OLGOvckMEG_bMYneu-V1_v05Zmux",
+      "name": "Bialek 2026 Old Literary Tibetan.pdf",
+      "rel_path": "Bialek 2026 Old Literary Tibetan.pdf",
+      "size": 8970032,
+      "mime": "application/pdf",
+      "abs_path": "/home/antigravity/prakriya/raw_materials/tib_2026/Bialek 2026 Old Literary Tibetan.pdf",
+      "size_mb": 8.55,
+      "pdf_audit": {
+        "pages": 1100,
+        "avg_chars_sampled": 986.1,
+        "text_page_ratio": 0.73,
+        "needs_ocr": false,
+        "toc_count": 154,
+        "toc": [
+          {
+            "level": 1,
+            "title": "Front Cover",
+            "page": 1
+          },
+          {
+            "level": 1,
+            "title": "‎Half-Title Page",
+            "page": 2
+          },
+          {
+            "level": 1,
+            "title": "‎Series Title Page",
+            "page": 3
+          },
+          {
+            "level": 1,
+            "title": "‎Title Page",
+            "page": 4
+          },
+          {
+            "level": 1,
+            "title": "‎Copyright Page",
+            "page": 5
+          },
+          {
+            "level": 1,
+            "title": "‎Contents",
+            "page": 8
+          },
+          {
+            "level": 1,
+            "title": "‎Preface",
+            "page": 14
+          },
+          {
+            "level": 1,
+            "title": "‎Acknowledgements",
+            "page": 16
+          },
+          {
+            "level": 1,
+            "title": "‎Figures and Maps",
+            "page": 18
+          },
+          {
+            "level": 1,
+            "title": "‎Tables",
+            "page": 21
+          },
+          {
+            "level": 1,
+            "title": "‎Symbols and Abbreviations",
+            "page": 27
+          },
+          {
+            "level": 1,
+            "title": "‎Note on Conventions",
+            "page": 36
+          },
+          {
+            "level": 1,
+            "title": "‎Introduction",
+            "page": 38
+          },
+          {
+            "level": 2,
+            "title": "‎1. Tibetic Languages",
+            "page": 39
+          },
+          {
+            "level": 2,
+            "title": "‎2. Corpus of Old Literary Tibetan",
+            "page": 52
+          },
+          {
+            "level": 2,
+            "title": "‎3. Previous Research",
+            "page": 56
+          },
+          {
+            "level": 1,
+            "title": "‎Part 1",
+            "page": 60
+          },
+          {
+            "level": 2,
+            "title": "‎Part 1: Motto",
+            "page": 61
+          },
+          {
+            "level": 2,
+            "title": "‎Chapter 1. Textual Study",
+            "page": 62
+          },
+          {
+            "level": 3,
+            "title": "‎1.1. Manuscripts",
+            "page": 62
+          },
+          {
+            "level": 3,
+            "title": "‎1.2. Macrostructure of the Old Tibetan Annals",
+            "page": 74
+          },
+          {
+            "level": 3,
+            "title": "‎1.3. Microstructure of the Old Tibetan Annals",
+            "page": 87
+          },
+          {
+            "level": 3,
+            "title": "‎1.4. Dating the Annals",
+            "page": 93
+          },
+          {
+            "level": 3,
+            "title": "‎1.5. Authorship",
+            "page": 96
+          },
+          {
+            "level": 2,
+            "title": "‎Chapter 2. Morphological Annotation and Translation",
+            "page": 97
+          },
+          {
+            "level": 3,
+            "title": "‎2.1. Critical Apparatus",
+            "page": 97
+          },
+          {
+            "level": 3,
+            "title": "‎2.2. PT 1288—Old Tibetan Annals-I",
+            "page": 98
+          },
+          {
+            "level": 3,
+            "title": "‎2.3. IOL Tib J 750—Old Tibetan Annals-I",
+            "page": 112
+          },
+          {
+            "level": 3,
+            "title": "‎2.4. Or.8212/187—Old Tibetan Annals-II",
+            "page": 172
+          },
+          {
+            "level": 3,
+            "title": "‎2.5. Dx 12851v—Old Tibetan Annals-III",
+            "page": 190
+          },
+          {
+            "level": 1,
+            "title": "‎Part 2",
+            "page": 192
+          },
+          {
+            "level": 2,
+            "title": "‎Part 2 Motto",
+            "page": 193
+          },
+          {
+            "level": 2,
+            "title": "‎Chapter 3. Text Grammar: An Introduction",
+            "page": 194
+          },
+          {
+            "level": 3,
+            "title": "‎3.1. What Is a ‘Text Grammar’?",
+            "page": 194
+          },
+          {
+            "level": 3,
+            "title": "‎3.2. Methodological Approach",
+            "page": 195
+          },
+          {
+            "level": 3,
+            "title": "‎3.3. Structure of the Grammar",
+            "page": 199
+          },
+          {
+            "level": 2,
+            "title": "‎Chapter 4. Script and Phonetics",
+            "page": 201
+          },
+          {
+            "level": 3,
+            "title": "‎4.1. OLT Alphabet(s)",
+            "page": 201
+          },
+          {
+            "level": 3,
+            "title": "‎4.2. Consonantal Letters",
+            "page": 217
+          },
+          {
+            "level": 3,
+            "title": "‎4.3. Vowel Signs",
+            "page": 273
+          },
+          {
+            "level": 3,
+            "title": "‎4.4. Summary",
+            "page": 279
+          },
+          {
+            "level": 2,
+            "title": "‎Chapter 5. Orthography",
+            "page": 291
+          },
+          {
+            "level": 3,
+            "title": "‎5.1. Spelling",
+            "page": 292
+          },
+          {
+            "level": 3,
+            "title": "‎5.2. Punctuation",
+            "page": 308
+          },
+          {
+            "level": 3,
+            "title": "‎5.3. Summary",
+            "page": 316
+          },
+          {
+            "level": 2,
+            "title": "‎Chapter 6. Phonology",
+            "page": 320
+          },
+          {
+            "level": 3,
+            "title": "‎6.1. Phoneme Inventory",
+            "page": 321
+          },
+          {
+            "level": 3,
+            "title": "‎6.2. Phonotactics and the Syllable Structure",
+            "page": 331
+          },
+          {
+            "level": 3,
+            "title": "‎6.3. Supra-syllabic Level",
+            "page": 343
+          },
+          {
+            "level": 3,
+            "title": "‎6.4. Foreign Words",
+            "page": 347
+          },
+          {
+            "level": 2,
+            "title": "‎Chapter 7. Word Classes",
+            "page": 349
+          },
+          {
+            "level": 3,
+            "title": "‎7.1. Verbs",
+            "page": 349
+          },
+          {
+            "level": 3,
+            "title": "‎7.2. Nouns",
+            "page": 349
+          },
+          {
+            "level": 3,
+            "title": "‎7.3. Pronouns",
+            "page": 353
+          },
+          {
+            "level": 3,
+            "title": "‎7.4. Adjectives",
+            "page": 367
+          },
+          {
+            "level": 3,
+            "title": "‎7.5. Adverbs",
+            "page": 372
+          },
+          {
+            "level": 3,
+            "title": "‎7.6. Numerals & Quantifiers",
+            "page": 374
+          },
+          {
+            "level": 3,
+            "title": "‎7.7. Postpositions",
+            "page": 378
+          },
+          {
+            "level": 3,
+            "title": "‎7.8. Honorific Classifiers",
+            "page": 379
+          },
+          {
+            "level": 3,
+            "title": "‎7.9. Interjection",
+            "page": 380
+          },
+          {
+            "level": 3,
+            "title": "‎7.10. Clitics",
+            "page": 382
+          },
+          {
+            "level": 2,
+            "title": "‎Chapter 8. Morphonology",
+            "page": 384
+          },
+          {
+            "level": 3,
+            "title": "‎8.1. Lexemes",
+            "page": 384
+          },
+          {
+            "level": 3,
+            "title": "‎8.2. Clitics",
+            "page": 385
+          },
+          {
+            "level": 3,
+            "title": "‎8.3. Morphonological Processes. A Summary",
+            "page": 405
+          },
+          {
+            "level": 2,
+            "title": "‎Chapter 9. Non-syllabic Derivation",
+            "page": 408
+          },
+          {
+            "level": 3,
+            "title": "‎9.1. Prefixes",
+            "page": 411
+          },
+          {
+            "level": 3,
+            "title": "‎9.2. Suffixes",
+            "page": 447
+          },
+          {
+            "level": 3,
+            "title": "‎9.3. Circumfixes",
+            "page": 467
+          },
+          {
+            "level": 2,
+            "title": "‎Chapter 10. Other Derivations",
+            "page": 474
+          },
+          {
+            "level": 3,
+            "title": "‎10.1. Syllabic Derivation",
+            "page": 474
+          },
+          {
+            "level": 3,
+            "title": "‎10.2. Conversion",
+            "page": 481
+          },
+          {
+            "level": 3,
+            "title": "‎10.3. Compounding",
+            "page": 485
+          },
+          {
+            "level": 3,
+            "title": "‎10.4. Reduplication",
+            "page": 495
+          },
+          {
+            "level": 3,
+            "title": "‎10.5. Clipping",
+            "page": 501
+          },
+          {
+            "level": 3,
+            "title": "‎10.6. Incorporation",
+            "page": 502
+          },
+          {
+            "level": 3,
+            "title": "‎10.7. Complex Honorifics",
+            "page": 504
+          },
+          {
+            "level": 3,
+            "title": "‎10.8. Borrowings",
+            "page": 506
+          },
+          {
+            "level": 2,
+            "title": "‎Chapter 11. Inflexion",
+            "page": 508
+          },
+          {
+            "level": 3,
+            "title": "‎11.1. Literary Tibetan Verbs According to the Rtags kyi ɣǰug pa",
+            "page": 508
+          },
+          {
+            "level": 3,
+            "title": "‎11.2. Previous Approaches",
+            "page": 516
+          },
+          {
+            "level": 3,
+            "title": "‎11.3. Verb Inflexion",
+            "page": 535
+          },
+          {
+            "level": 2,
+            "title": "‎Chapter 12. Noun and Noun Phrase",
+            "page": 556
+          },
+          {
+            "level": 3,
+            "title": "‎12.1. Nominal Grammatical Categories",
+            "page": 557
+          },
+          {
+            "level": 3,
+            "title": "‎12.2. Determiners",
+            "page": 605
+          },
+          {
+            "level": 3,
+            "title": "‎12.3. Group Inflexion",
+            "page": 608
+          },
+          {
+            "level": 3,
+            "title": "‎12.4. Attributive Phrase",
+            "page": 609
+          },
+          {
+            "level": 3,
+            "title": "‎12.5. Coordinative Phrase",
+            "page": 613
+          },
+          {
+            "level": 3,
+            "title": "‎12.6. Determinative Phrase",
+            "page": 615
+          },
+          {
+            "level": 3,
+            "title": "‎12.7. Appositional Phrase",
+            "page": 622
+          },
+          {
+            "level": 3,
+            "title": "‎12.8. Postpositional Phrase",
+            "page": 627
+          },
+          {
+            "level": 3,
+            "title": "‎12.9. Comparative Phrases",
+            "page": 628
+          },
+          {
+            "level": 3,
+            "title": "‎12.10. Nominalisation",
+            "page": 631
+          },
+          {
+            "level": 2,
+            "title": "‎Chapter 13. Verb and Verb Phrase",
+            "page": 641
+          },
+          {
+            "level": 3,
+            "title": "‎13.1. Verb Family",
+            "page": 641
+          },
+          {
+            "level": 3,
+            "title": "‎13.2. Verb Types",
+            "page": 643
+          },
+          {
+            "level": 3,
+            "title": "‎13.3. Verb Phrase",
+            "page": 668
+          },
+          {
+            "level": 3,
+            "title": "‎13.4. Conjugation Paradigms",
+            "page": 669
+          },
+          {
+            "level": 3,
+            "title": "‎13.5. Grammatical Categories",
+            "page": 675
+          },
+          {
+            "level": 3,
+            "title": "‎13.6. Semantic Roles, Argument Structure, and Agency",
+            "page": 684
+          },
+          {
+            "level": 3,
+            "title": "‎13.7. Light Verbs",
+            "page": 702
+          },
+          {
+            "level": 3,
+            "title": "‎13.8. Incorporation",
+            "page": 704
+          },
+          {
+            "level": 3,
+            "title": "‎13.9. Denominal Verbs",
+            "page": 710
+          },
+          {
+            "level": 3,
+            "title": "‎13.10. Compound Verbs",
+            "page": 716
+          },
+          {
+            "level": 2,
+            "title": "‎Chapter 14. Simple Clause",
+            "page": 717
+          },
+          {
+            "level": 3,
+            "title": "‎14.1. Nominal Clause",
+            "page": 718
+          },
+          {
+            "level": 3,
+            "title": "‎14.2. Impersonal Clause",
+            "page": 721
+          },
+          {
+            "level": 3,
+            "title": "‎14.3. Copula Clause",
+            "page": 725
+          },
+          {
+            "level": 3,
+            "title": "‎14.4. Existential Clause",
+            "page": 726
+          },
+          {
+            "level": 3,
+            "title": "‎14.5. Intransitive Clause",
+            "page": 731
+          },
+          {
+            "level": 3,
+            "title": "‎14.6. Transitive Clause",
+            "page": 734
+          },
+          {
+            "level": 3,
+            "title": "‎14.7. Ditransitive Clause",
+            "page": 739
+          },
+          {
+            "level": 3,
+            "title": "‎14.8. Negation",
+            "page": 747
+          },
+          {
+            "level": 3,
+            "title": "‎14.9. Interrogative Clause",
+            "page": 761
+          },
+          {
+            "level": 3,
+            "title": "‎14.10. Imperative Clause",
+            "page": 770
+          },
+          {
+            "level": 2,
+            "title": "‎Chapter 15. Valency-Changing Constructions",
+            "page": 783
+          },
+          {
+            "level": 3,
+            "title": "‎15.1. Passive",
+            "page": 784
+          },
+          {
+            "level": 3,
+            "title": "‎15.2. Antipassive",
+            "page": 789
+          },
+          {
+            "level": 3,
+            "title": "‎15.3. Causative",
+            "page": 790
+          },
+          {
+            "level": 3,
+            "title": "‎15.4. Applicative",
+            "page": 798
+          }
+        ],
+        "early_previews": [
+          {
+            "page": 2,
+            "snippet": "Old Literary Tibetan"
+          },
+          {
+            "page": 3,
+            "snippet": "The Languages of Asia | Series | Founding Editor | Alexander Vovin (1961–2022) (ehess/crlao, Paris, France) | Editor-in-Chief | José Andrés Alonso de la Fuente ( Jagiellonian University, Kraków, Poland) | Associate Editors | Aleksandra Jarosz (Adam Mickiewicz "
+          },
+          {
+            "page": 4,
+            "snippet": "Old Literary Tibetan | A Comprehensive Text Grammar Based on the | Old Tibetan Annals | By | Joanna Bialek | leiden | boston"
+          },
+          {
+            "page": 5,
+            "snippet": "Cover illustration: Bookshelves in a Tibetan monastery (© Mareike Wulff) | The Library of Congress Cataloging-in-Publication Data is available online at https://catalog.loc.gov | lc record available at https://lccn.loc.gov/2025051187 | Typeface for the Latin, "
+          }
+        ]
+      }
+    },
+    {
+      "id": "1z2pE1s6oLVNTPQxc4D9LFYTs5o85n6-V",
+      "name": "Gawne:Hill 2017 Evidential Systems of Tibetan Languages.pdf",
+      "rel_path": "Gawne:Hill 2017 Evidential Systems of Tibetan Languages.pdf",
+      "size": 7229991,
+      "mime": "application/pdf",
+      "abs_path": "/home/antigravity/prakriya/raw_materials/tib_2026/Gawne:Hill 2017 Evidential Systems of Tibetan Languages.pdf",
+      "size_mb": 6.9,
+      "pdf_audit": {
+        "pages": 479,
+        "avg_chars_sampled": 1851.6,
+        "text_page_ratio": 0.93,
+        "needs_ocr": false,
+        "toc_count": 19,
+        "toc": [
+          {
+            "level": 1,
+            "title": "Contents",
+            "page": 6
+          },
+          {
+            "level": 1,
+            "title": "1 The contribution of Tibetan languages to the study of evidentiality\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+            "page": 8
+          },
+          {
+            "level": 1,
+            "title": "Typology and history\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+            "page": 46
+          },
+          {
+            "level": 2,
+            "title": "2 Evidentiality of the Tibetan verb snang\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+            "page": 48
+          },
+          {
+            "level": 2,
+            "title": "3 Egophoric evidentiality in Bodish languages\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+            "page": 68
+          },
+          {
+            "level": 2,
+            "title": "4 A typological sketch of evidential/epistemic categories in the Tibetic languages\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+            "page": 102
+          },
+          {
+            "level": 2,
+            "title": "5 Perfect experiential constructions: the inferential semantics of direct evidence\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+            "page": 138
+          },
+          {
+            "level": 2,
+            "title": "6 On the origin of the Lhasa Tibetan evidentials song and byung\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+            "page": 168
+          },
+          {
+            "level": 1,
+            "title": "Lhasa and Diasporic Tibetan\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+            "page": 192
+          },
+          {
+            "level": 2,
+            "title": "7 Lhasa Tibetan predicates\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+            "page": 194
+          },
+          {
+            "level": 2,
+            "title": "8 Inference and deferred evidence in Tibetan\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+            "page": 232
+          },
+          {
+            "level": 1,
+            "title": "Other Tibetan languages\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+            "page": 266
+          },
+          {
+            "level": 2,
+            "title": "9 Evidentiality in Purik Tibetan\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+            "page": 268
+          },
+          {
+            "level": 2,
+            "title": "10 Copulas in Denjongke or Sikkimese Bhutia\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+            "page": 304
+          },
+          {
+            "level": 2,
+            "title": "11 An overview of some epistemic categories in Dzongkha\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+            "page": 358
+          },
+          {
+            "level": 2,
+            "title": "12 Observations on factors affecting the distributional properties of evidential markers in Amdo Tibetan\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+            "page": 374
+          },
+          {
+            "level": 2,
+            "title": "13 The evidential system of Zhollam Tibetan\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+            "page": 430
+          },
+          {
+            "level": 2,
+            "title": "14 Evidentials in Pingwu Baima\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+            "page": 452
+          },
+          {
+            "level": 1,
+            "title": "Index\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000",
+            "page": 468
+          }
+        ],
+        "early_previews": [
+          {
+            "page": 2,
+            "snippet": "Lauren Gawne, Nathan W. Hill (Eds.) | Evidential Systems of Tibetan Languages"
+          },
+          {
+            "page": 3,
+            "snippet": "Trends in Linguistics | Studies and Monographs | Editor | Volker Gast | Editorial Board | Walter Bisang | Jan Terje Faarlund | Hans Henrich Hock | Natalia Levshina | Heiko Narrog | Matthias Schlesewsky | Amir Zeldes | Niina Ning Zhang | Editor responsible for "
+          },
+          {
+            "page": 4,
+            "snippet": "Evidential | Systems of Tibetan | Languages | Edited by | Lauren Gawne | Nathan W. Hill"
+          },
+          {
+            "page": 5,
+            "snippet": "ISBN 978-3-11-046018-6 | e-ISBN (PDF) 978-3-11-047374-2 | e-ISBN (EPUB) 978-3-11-047187-8 | ISSN 1861-4302 | Library of Congress Cataloging-in-Publication Data | A CIP catalog record for this book has been applied for at the Library of Congress. | Bibliografis"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1YCp07P8WLdcOWVvMWwvgADGqB-XGrca5",
+      "name": "Hahn Michael - Lehrbuch der klassischen tibetischen Schriftsprache. Siebte, korrigierte Auflage. Band 10-Indica et Tibe.pdf",
+      "rel_path": "Hahn Michael - Lehrbuch der klassischen tibetischen Schriftsprache. Siebte, korrigierte Auflage. Band 10-Indica et Tibe.pdf",
+      "size": 8621363,
+      "mime": "application/pdf",
+      "abs_path": "/home/antigravity/prakriya/raw_materials/tib_2026/Hahn Michael - Lehrbuch der klassischen tibetischen Schriftsprache. Siebte, korrigierte Auflage. Band 10-Indica et Tibe.pdf",
+      "size_mb": 8.22,
+      "pdf_audit": {
+        "pages": 396,
+        "avg_chars_sampled": 1242.7,
+        "text_page_ratio": 0.87,
+        "needs_ocr": false,
+        "toc_count": 0,
+        "toc": [],
+        "early_previews": [
+          {
+            "page": 2,
+            "snippet": "INDICA ET TIBETICA | Monographien zu den Sprachen und Literaturen | des indo-tibetischen Kulturraumes | Herausgegeben von Michael Hahn | unter Mitwirkung von Jens-Uwe Hartmann und Konrad Klaus | Band 10 | Lehrbuch | der klassischen tibetischen | Schriftsprache"
+          },
+          {
+            "page": 3,
+            "snippet": "Lehrbuch | der klassischen tibetischen | Schriftsprache | Siebte, korrigierte Auflage | von | MICHAEL HAHN | mmmzmmmmm'trm | Indica et Tibetica Verlag • Swisttal-Odendoif • 1996"
+          },
+          {
+            "page": 4,
+            "snippet": "Signet: | Der weiße MafijusrT (tibetisch 'Jam-dpal dkar-po, mongolisch läyan ManjusrT) | aus Band 13 des mongolischen Kanjur | Die Deutsche Bibliothek - GP-Einheitsaufnahme | Hahn, Michael: | Lehrbuch der klassischen tibetischen Schriftsprache | 7., korrig. Au"
+          },
+          {
+            "page": 5,
+            "snippet": "Inhaltsverzeichnis | Vorwort zur sechsten Auflage | xi | Hinweise für das Studium | xiii | 1.1 | Das tibetische Alphabet. Die 30 Grundbuchstaben | 1 | 2 | Die Aussprache der Grundbuchstaben | 2 | 2.1 | Die Erweiterung der Grundbuchstaben im Anlaut | 7 | 2 | Su"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1CzLW9-967i18u7AqC2gbwHMvsQwKqJVb",
+      "name": "Hahn Michael - Textbook of Classical Literary Tibetan. 1-SOAS (2002).pdf",
+      "rel_path": "Hahn Michael - Textbook of Classical Literary Tibetan. 1-SOAS (2002).pdf",
+      "size": 11062142,
+      "mime": "application/pdf",
+      "abs_path": "/home/antigravity/prakriya/raw_materials/tib_2026/Hahn Michael - Textbook of Classical Literary Tibetan. 1-SOAS (2002).pdf",
+      "size_mb": 10.55,
+      "pdf_audit": {
+        "pages": 194,
+        "avg_chars_sampled": 1902.7,
+        "text_page_ratio": 1.0,
+        "needs_ocr": false,
+        "toc_count": 0,
+        "toc": [],
+        "early_previews": [
+          {
+            "page": 1,
+            "snippet": "I | t | I | I | 0 | ' ~ London | 2002 | , | ; , 0 | 0 , | . | •"
+          },
+          {
+            "page": 2,
+            "snippet": "Table of Contents | l.l | Introductory Observations | -. ... 1 | 1.2 | The Tibetan Alphabet | 3 | 1.3 | Systems of Transliteration | 3 | l.4 | Pronunciation of the Radicals: General Observations | 3 | 1.5 | Pronunciation of the Individual Radicals | 4 | 2.1 | "
+          },
+          {
+            "page": 3,
+            "snippet": "6.1 | Indefinite Particles | 6.2 | Demonstrative Pronouns | 6.3 | Position of the Attribute | 6.4 | Final Particle: Ge~eral Observations | 6.5 | Final Particle of the Declarative Sentence | 6.6 | Final Particle of the Interrogative Sentence. | 6. 7 | Final Par"
+          },
+          {
+            "page": 4,
+            "snippet": "11.1 | The Inessive Particle (na) and Allative Particle (la): General Observations | 11.2 | The Inessive Particle | 11.3 | The Allative Particle | 11.4 | 'Dative' Functions of the Allative Particle | 11.5 | 'Accusative' Functions of the Allative Particle | 11."
+          }
+        ]
+      }
+    },
+    {
+      "id": "1Y2uj4TrD2ScxaN0XbDk92UjIo7T1B9l0",
+      "name": "Hill 2000_Tibetan Verb Dictionary (Verbinator 2000) by Hill Nathan.pdf",
+      "rel_path": "Hill 2000_Tibetan Verb Dictionary (Verbinator 2000) by Hill Nathan.pdf",
+      "size": 1127615,
+      "mime": "application/pdf",
+      "abs_path": "/home/antigravity/prakriya/raw_materials/tib_2026/Hill 2000_Tibetan Verb Dictionary (Verbinator 2000) by Hill Nathan.pdf",
+      "size_mb": 1.08,
+      "pdf_audit": {
+        "pages": 289,
+        "avg_chars_sampled": 2347.3,
+        "text_page_ratio": 1.0,
+        "needs_ocr": false,
+        "toc_count": 0,
+        "toc": [],
+        "early_previews": [
+          {
+            "page": 1,
+            "snippet": "Tibetan Verb Dictionary | Verbinator 2000 | ka | kud | kudND.gives as the present of bku. | kum | Present:kumDS. Past:kum[DS].Future:kum[DS].Intransitive: DS.Meaning: (archaic) To die DS.Note: | Compare 'gum | ker | Present:kerCD, DK, DS, TC.Past:kerdDK, ker[D"
+          },
+          {
+            "page": 2,
+            "snippet": "than (Li & Coblin 1987). 1. To forget. 2. To arrive at the depths, meet the limit. 3. To understand (ngag | dbang tshul khrim 1997).Note:CD, DS, TC prefer to see this as an adjective. | klub1 | Present:klubCD, DK.Past:klubsCD, DK.Future:klubDK.Imperative:klubs"
+          },
+          {
+            "page": 3,
+            "snippet": "sogs suLZ.Meaning: To appear (ngag dbang tshul khrims 1997). | dkyu | Present:dkyuLZ, CD (archaic), DK, DS, TC.'khyusND.Past:dkyusLZ, ND, DK, DS, | TC.Future:dkyuLZ, ND, DK, DS, TC.Imperative:dkyusLZ, ND, DK, DS, TC.Transitive:DS, | TC.Syntax: [Erg. Abs.] (Hac"
+          },
+          {
+            "page": 4,
+            "snippet": "dkrog | Present:dkrog LZ, CD, ND, DK, DS, TC. dkrogsCD.Past:dkrogsLZ, ND, DK, DS, TC. | Future:dkrogLZ, ND, DK, DS, TC.Imperative:dkrogsLZ, ND, DK, DS, TC. - ND.Voluntary:ND, DS, | TC, (Hoshi 2003). Involuntary:ND.Transitive:DS, TC.Syntax: [Erg. Abs.] (Hackett"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1mg0CEFW8WyfqvxR8NKQYl7Tk7z_k5l3V",
+      "name": "Joanna Bialek - A Textbook in Classical Tibetan-Routledge (2022).pdf",
+      "rel_path": "Joanna Bialek - A Textbook in Classical Tibetan-Routledge (2022).pdf",
+      "size": 6081082,
+      "mime": "application/pdf",
+      "abs_path": "/home/antigravity/prakriya/raw_materials/tib_2026/Joanna Bialek - A Textbook in Classical Tibetan-Routledge (2022).pdf",
+      "size_mb": 5.8,
+      "pdf_audit": {
+        "pages": 389,
+        "avg_chars_sampled": 1295.9,
+        "text_page_ratio": 0.87,
+        "needs_ocr": false,
+        "toc_count": 188,
+        "toc": [
+          {
+            "level": 1,
+            "title": "Title",
+            "page": 4
+          },
+          {
+            "level": 2,
+            "title": "Half Title",
+            "page": 2
+          },
+          {
+            "level": 1,
+            "title": "Contents",
+            "page": 6
+          },
+          {
+            "level": 2,
+            "title": "Cover",
+            "page": 1
+          },
+          {
+            "level": 2,
+            "title": "Copyright",
+            "page": 5
+          },
+          {
+            "level": 2,
+            "title": "Acknowledgements",
+            "page": 13
+          },
+          {
+            "level": 2,
+            "title": "I. Introduction",
+            "page": 14
+          },
+          {
+            "level": 3,
+            "title": "Structure of the textbook",
+            "page": 16
+          },
+          {
+            "level": 2,
+            "title": "II. Language history",
+            "page": 20
+          },
+          {
+            "level": 3,
+            "title": "Tibetic languages and their genetic affiliation",
+            "page": 20
+          },
+          {
+            "level": 3,
+            "title": "Geographic distribution of Tibetic languages",
+            "page": 21
+          },
+          {
+            "level": 3,
+            "title": "Characterisation of Tibetic languages",
+            "page": 21
+          },
+          {
+            "level": 3,
+            "title": "Tibetic languages in diachrony",
+            "page": 22
+          },
+          {
+            "level": 3,
+            "title": "Written vs spoken Tibetic languages",
+            "page": 23
+          },
+          {
+            "level": 3,
+            "title": "Classical Tibetan",
+            "page": 24
+          },
+          {
+            "level": 2,
+            "title": "III. Tibetan script",
+            "page": 27
+          },
+          {
+            "level": 3,
+            "title": "History",
+            "page": 27
+          },
+          {
+            "level": 3,
+            "title": "The script",
+            "page": 27
+          },
+          {
+            "level": 3,
+            "title": "Syllable",
+            "page": 33
+          },
+          {
+            "level": 3,
+            "title": "Numbers",
+            "page": 42
+          },
+          {
+            "level": 3,
+            "title": "Punctuation marks",
+            "page": 43
+          },
+          {
+            "level": 3,
+            "title": "Word order in dictionaries",
+            "page": 45
+          },
+          {
+            "level": 3,
+            "title": "Tibetan transliteration of Indian scripts",
+            "page": 46
+          },
+          {
+            "level": 2,
+            "title": "Lessons",
+            "page": 50
+          },
+          {
+            "level": 3,
+            "title": "Lesson 1",
+            "page": 50
+          },
+          {
+            "level": 4,
+            "title": "Word",
+            "page": 50
+          },
+          {
+            "level": 4,
+            "title": "Tibetan as an agglutinative language",
+            "page": 52
+          },
+          {
+            "level": 4,
+            "title": "Particles: An overview",
+            "page": 53
+          },
+          {
+            "level": 4,
+            "title": "Noun",
+            "page": 54
+          },
+          {
+            "level": 4,
+            "title": "Adjective",
+            "page": 55
+          },
+          {
+            "level": 4,
+            "title": "Demonstrative",
+            "page": 55
+          },
+          {
+            "level": 4,
+            "title": "Indefinite particle",
+            "page": 56
+          },
+          {
+            "level": 4,
+            "title": "Noun phrase",
+            "page": 57
+          },
+          {
+            "level": 4,
+            "title": "Grammatical case",
+            "page": 58
+          },
+          {
+            "level": 4,
+            "title": "Exercise",
+            "page": 59
+          },
+          {
+            "level": 4,
+            "title": "Word list",
+            "page": 60
+          },
+          {
+            "level": 3,
+            "title": "Lesson 2",
+            "page": 62
+          },
+          {
+            "level": 4,
+            "title": "Word order in a clause",
+            "page": 62
+          },
+          {
+            "level": 4,
+            "title": "Absolutive",
+            "page": 63
+          },
+          {
+            "level": 4,
+            "title": "Copula ཡིན་ and its negation མིན་",
+            "page": 64
+          },
+          {
+            "level": 4,
+            "title": "Number",
+            "page": 64
+          },
+          {
+            "level": 4,
+            "title": "Personal pronouns",
+            "page": 67
+          },
+          {
+            "level": 4,
+            "title": "Exercise",
+            "page": 68
+          },
+          {
+            "level": 4,
+            "title": "Word list",
+            "page": 69
+          },
+          {
+            "level": 3,
+            "title": "Lesson 3",
+            "page": 71
+          },
+          {
+            "level": 4,
+            "title": "Locative",
+            "page": 71
+          },
+          {
+            "level": 4,
+            "title": "Dative",
+            "page": 71
+          },
+          {
+            "level": 4,
+            "title": "Copula ཡོད་ and its negation མེད་",
+            "page": 73
+          },
+          {
+            "level": 4,
+            "title": "Genitive",
+            "page": 74
+          },
+          {
+            "level": 4,
+            "title": "Possessive pronouns",
+            "page": 77
+          },
+          {
+            "level": 4,
+            "title": "Final particle འོ་",
+            "page": 78
+          },
+          {
+            "level": 4,
+            "title": "Exercise",
+            "page": 79
+          },
+          {
+            "level": 4,
+            "title": "Word list",
+            "page": 79
+          },
+          {
+            "level": 3,
+            "title": "Lesson 4",
+            "page": 81
+          },
+          {
+            "level": 4,
+            "title": "Tibetan verbs: An overview",
+            "page": 81
+          },
+          {
+            "level": 4,
+            "title": "Intransitive verbs",
+            "page": 86
+          },
+          {
+            "level": 4,
+            "title": "Terminative",
+            "page": 87
+          },
+          {
+            "level": 4,
+            "title": "Exercise",
+            "page": 89
+          },
+          {
+            "level": 4,
+            "title": "Word list",
+            "page": 89
+          },
+          {
+            "level": 3,
+            "title": "Lesson 5",
+            "page": 92
+          },
+          {
+            "level": 4,
+            "title": "Transitive verbs",
+            "page": 92
+          },
+          {
+            "level": 4,
+            "title": "Tibetan as an ergative language",
+            "page": 93
+          },
+          {
+            "level": 4,
+            "title": "Ergative",
+            "page": 94
+          },
+          {
+            "level": 4,
+            "title": "Comitative",
+            "page": 96
+          },
+          {
+            "level": 4,
+            "title": "Translation of clauses",
+            "page": 98
+          },
+          {
+            "level": 4,
+            "title": "Exercise",
+            "page": 99
+          },
+          {
+            "level": 4,
+            "title": "Word list",
+            "page": 100
+          },
+          {
+            "level": 3,
+            "title": "Lesson 6",
+            "page": 103
+          },
+          {
+            "level": 4,
+            "title": "Elative",
+            "page": 103
+          },
+          {
+            "level": 4,
+            "title": "Delative",
+            "page": 104
+          },
+          {
+            "level": 4,
+            "title": "Negation",
+            "page": 105
+          },
+          {
+            "level": 4,
+            "title": "Imperative",
+            "page": 106
+          },
+          {
+            "level": 4,
+            "title": "Prohibitive",
+            "page": 106
+          },
+          {
+            "level": 4,
+            "title": "Exercise",
+            "page": 107
+          },
+          {
+            "level": 4,
+            "title": "Word list",
+            "page": 107
+          },
+          {
+            "level": 3,
+            "title": "Lesson 7",
+            "page": 110
+          },
+          {
+            "level": 4,
+            "title": "Nominal particles",
+            "page": 110
+          },
+          {
+            "level": 4,
+            "title": "པ་ ~ བ་ particle",
+            "page": 110
+          },
+          {
+            "level": 4,
+            "title": "པ་ particle",
+            "page": 112
+          },
+          {
+            "level": 4,
+            "title": "པ་~ བོ་ particle",
+            "page": 113
+          },
+          {
+            "level": 4,
+            "title": "པོ་ particle",
+            "page": 113
+          },
+          {
+            "level": 4,
+            "title": "མ་ particle",
+            "page": 114
+          },
+          {
+            "level": 4,
+            "title": "མོ་ particle",
+            "page": 114
+          },
+          {
+            "level": 4,
+            "title": "ཀ་ ~ ཁ་ ~ ག་ particle",
+            "page": 115
+          },
+          {
+            "level": 4,
+            "title": "ཀོ་ particle",
+            "page": 116
+          },
+          {
+            "level": 4,
+            "title": "General remarks",
+            "page": 116
+          },
+          {
+            "level": 4,
+            "title": "Exercise",
+            "page": 116
+          },
+          {
+            "level": 4,
+            "title": "Word list",
+            "page": 117
+          },
+          {
+            "level": 3,
+            "title": "Lesson 8",
+            "page": 119
+          },
+          {
+            "level": 4,
+            "title": "Converbs",
+            "page": 119
+          },
+          {
+            "level": 4,
+            "title": "Coordinative particle",
+            "page": 120
+          },
+          {
+            "level": 4,
+            "title": "Non-controllable transitive verbs",
+            "page": 121
+          },
+          {
+            "level": 4,
+            "title": "Speech register",
+            "page": 122
+          },
+          {
+            "level": 4,
+            "title": "Adverbs",
+            "page": 125
+          },
+          {
+            "level": 4,
+            "title": "Exercise",
+            "page": 127
+          },
+          {
+            "level": 4,
+            "title": "Word list",
+            "page": 127
+          },
+          {
+            "level": 3,
+            "title": "Lesson 9",
+            "page": 130
+          },
+          {
+            "level": 4,
+            "title": "Gerundial particle",
+            "page": 130
+          },
+          {
+            "level": 4,
+            "title": "Focus particle",
+            "page": 132
+          },
+          {
+            "level": 4,
+            "title": "Diminutive particle",
+            "page": 133
+          },
+          {
+            "level": 4,
+            "title": "Apposition",
+            "page": 135
+          },
+          {
+            "level": 4,
+            "title": "Exercise",
+            "page": 136
+          },
+          {
+            "level": 4,
+            "title": "Word list",
+            "page": 137
+          },
+          {
+            "level": 3,
+            "title": "Lesson 10",
+            "page": 139
+          },
+          {
+            "level": 4,
+            "title": "Concessive particle",
+            "page": 139
+          },
+          {
+            "level": 4,
+            "title": "Postpositions and postpositional phrases",
+            "page": 141
+          },
+          {
+            "level": 4,
+            "title": "Possessive particle ཅན་",
+            "page": 143
+          },
+          {
+            "level": 4,
+            "title": "Adjectives ལྡན་ and བཅས་",
+            "page": 144
+          },
+          {
+            "level": 4,
+            "title": "Exercise",
+            "page": 145
+          },
+          {
+            "level": 4,
+            "title": "Word list",
+            "page": 146
+          },
+          {
+            "level": 3,
+            "title": "Lesson 11",
+            "page": 148
+          },
+          {
+            "level": 4,
+            "title": "Questions",
+            "page": 148
+          },
+          {
+            "level": 4,
+            "title": "Nominalisation",
+            "page": 150
+          },
+          {
+            "level": 4,
+            "title": "Relative clauses",
+            "page": 152
+          },
+          {
+            "level": 4,
+            "title": "Exercise",
+            "page": 153
+          },
+          {
+            "level": 4,
+            "title": "Word list",
+            "page": 153
+          },
+          {
+            "level": 3,
+            "title": "Lesson 12",
+            "page": 156
+          },
+          {
+            "level": 4,
+            "title": "Case converbs",
+            "page": 156
+          },
+          {
+            "level": 4,
+            "title": "Verb + case particle",
+            "page": 156
+          },
+          {
+            "level": 4,
+            "title": "Verb + པ་/ བ་ + case particle",
+            "page": 162
+          }
+        ],
+        "early_previews": [
+          {
+            "page": 2,
+            "snippet": "A Textbook in Classical Tibetan | A Textbook in Classical Tibetan is the first comprehensive course book in the | Classical Tibetan language written in English. The textbook describes the grammar | of pre-16th-century Classical Tibetan works for beginners and "
+          },
+          {
+            "page": 4,
+            "snippet": "A Textbook in | Classical Tibetan | Joanna Bialek"
+          },
+          {
+            "page": 5,
+            "snippet": "Cover image: © Mareike Wulff | First published 2022 | by Routledge | 2 Park Square, Milton Park, Abingdon, Oxon OX14 4RN | and by Routledge | 605 Third Avenue, New York, NY 10158 | Routledge is an imprint of the Taylor & Francis Group, an informa business | © "
+          },
+          {
+            "page": 6,
+            "snippet": "Contents | List of figures & tables | xi | Acknowledgements | xii | I. | Introduction | 1 | Structure of the textbook 3 | II. Language history | 7 | Tibetic languages and their genetic affiliation 7 | Geographic distribution of Tibetic languages 8 | Characteri"
+          }
+        ]
+      }
+    },
+    {
+      "id": "15Hb-yg0fKj6fKjWHtBpOkypSSsb0h78-",
+      "name": "Nicholas Tournadre, Sangda Dorje - Manual of Standard Tibetan (2005, Snow Lion Publications).pdf",
+      "rel_path": "Nicholas Tournadre, Sangda Dorje - Manual of Standard Tibetan (2005, Snow Lion Publications).pdf",
+      "size": 57810024,
+      "mime": "application/pdf",
+      "abs_path": "/home/antigravity/prakriya/raw_materials/tib_2026/Nicholas Tournadre, Sangda Dorje - Manual of Standard Tibetan (2005, Snow Lion Publications).pdf",
+      "size_mb": 55.13,
+      "pdf_audit": {
+        "pages": 543,
+        "avg_chars_sampled": 1972.7,
+        "text_page_ratio": 0.93,
+        "needs_ocr": false,
+        "toc_count": 62,
+        "toc": [
+          {
+            "level": 1,
+            "title": "TOC",
+            "page": 4
+          },
+          {
+            "level": 1,
+            "title": "Foreword",
+            "page": 15
+          },
+          {
+            "level": 1,
+            "title": "Preface",
+            "page": 21
+          },
+          {
+            "level": 1,
+            "title": "Abbreviations",
+            "page": 23
+          },
+          {
+            "level": 1,
+            "title": "Tibetan Language",
+            "page": 24
+          },
+          {
+            "level": 1,
+            "title": "Pronounciation and transcription",
+            "page": 31
+          },
+          {
+            "level": 1,
+            "title": "Tibetan writing",
+            "page": 40
+          },
+          {
+            "level": 1,
+            "title": "L1",
+            "page": 76
+          },
+          {
+            "level": 1,
+            "title": "L2",
+            "page": 82
+          },
+          {
+            "level": 1,
+            "title": "L3",
+            "page": 88
+          },
+          {
+            "level": 1,
+            "title": "L4",
+            "page": 96
+          },
+          {
+            "level": 1,
+            "title": "L5",
+            "page": 104
+          },
+          {
+            "level": 1,
+            "title": "L6",
+            "page": 113
+          },
+          {
+            "level": 1,
+            "title": "L7",
+            "page": 122
+          },
+          {
+            "level": 1,
+            "title": "L8",
+            "page": 133
+          },
+          {
+            "level": 1,
+            "title": "L9",
+            "page": 145
+          },
+          {
+            "level": 1,
+            "title": "L10",
+            "page": 155
+          },
+          {
+            "level": 1,
+            "title": "L11",
+            "page": 168
+          },
+          {
+            "level": 1,
+            "title": "L12",
+            "page": 178
+          },
+          {
+            "level": 1,
+            "title": "L13",
+            "page": 186
+          },
+          {
+            "level": 1,
+            "title": "L14",
+            "page": 196
+          },
+          {
+            "level": 1,
+            "title": "L15",
+            "page": 205
+          },
+          {
+            "level": 1,
+            "title": "L16",
+            "page": 212
+          },
+          {
+            "level": 1,
+            "title": "L17",
+            "page": 218
+          },
+          {
+            "level": 1,
+            "title": "L18",
+            "page": 225
+          },
+          {
+            "level": 1,
+            "title": "L19",
+            "page": 232
+          },
+          {
+            "level": 1,
+            "title": "L20",
+            "page": 238
+          },
+          {
+            "level": 1,
+            "title": "L21",
+            "page": 243
+          },
+          {
+            "level": 1,
+            "title": "L22",
+            "page": 248
+          },
+          {
+            "level": 1,
+            "title": "L23",
+            "page": 255
+          },
+          {
+            "level": 1,
+            "title": "L24",
+            "page": 260
+          },
+          {
+            "level": 1,
+            "title": "L25",
+            "page": 266
+          },
+          {
+            "level": 1,
+            "title": "L26",
+            "page": 272
+          },
+          {
+            "level": 1,
+            "title": "L27",
+            "page": 281
+          },
+          {
+            "level": 1,
+            "title": "L28",
+            "page": 288
+          },
+          {
+            "level": 1,
+            "title": "L29",
+            "page": 295
+          },
+          {
+            "level": 1,
+            "title": "L30",
+            "page": 299
+          },
+          {
+            "level": 1,
+            "title": "L31",
+            "page": 305
+          },
+          {
+            "level": 1,
+            "title": "L32",
+            "page": 312
+          },
+          {
+            "level": 1,
+            "title": "L33",
+            "page": 317
+          },
+          {
+            "level": 1,
+            "title": "L34",
+            "page": 325
+          },
+          {
+            "level": 1,
+            "title": "L35",
+            "page": 330
+          },
+          {
+            "level": 1,
+            "title": "L36",
+            "page": 338
+          },
+          {
+            "level": 1,
+            "title": "L37",
+            "page": 344
+          },
+          {
+            "level": 1,
+            "title": "L38",
+            "page": 349
+          },
+          {
+            "level": 1,
+            "title": "L39",
+            "page": 353
+          },
+          {
+            "level": 1,
+            "title": "L40",
+            "page": 359
+          },
+          {
+            "level": 1,
+            "title": "Maps",
+            "page": 365
+          },
+          {
+            "level": 1,
+            "title": "L41",
+            "page": 367
+          },
+          {
+            "level": 1,
+            "title": "App. 1 - Literary and Spoken Tib.",
+            "page": 377
+          },
+          {
+            "level": 1,
+            "title": "App. 2 - Phonology",
+            "page": 412
+          },
+          {
+            "level": 1,
+            "title": "App. 3 - Honorific Registr",
+            "page": 428
+          },
+          {
+            "level": 1,
+            "title": "App. 4 - Loan from Other Lang.",
+            "page": 432
+          },
+          {
+            "level": 1,
+            "title": "App. 5 - Compound Words",
+            "page": 437
+          },
+          {
+            "level": 1,
+            "title": "App. 6 - Review Tables",
+            "page": 442
+          },
+          {
+            "level": 1,
+            "title": "App. 7 - Transcribing Tibetan",
+            "page": 457
+          },
+          {
+            "level": 1,
+            "title": "App. 8 - Prosody and Accentuation",
+            "page": 461
+          },
+          {
+            "level": 1,
+            "title": "App. 9 - Main Symbols",
+            "page": 463
+          },
+          {
+            "level": 1,
+            "title": "Glossary of Linguistic Terms",
+            "page": 471
+          },
+          {
+            "level": 1,
+            "title": "English-Tibetan Glossary",
+            "page": 476
+          },
+          {
+            "level": 1,
+            "title": "Tibetan-English Glossary",
+            "page": 506
+          },
+          {
+            "level": 1,
+            "title": "Bibliography",
+            "page": 539
+          }
+        ],
+        "early_previews": [
+          {
+            "page": 2,
+            "snippet": "Manual of | Standard Tibetan | Language and Civilization | Introduction to Standard Tibetan (Spoken and Written) | Followed by an Appendix on Classical Literary Tibetan | by | Nicolas Toumadre and Sangda Dorje | Translated by Charles Ramble | Foreword by Matth"
+          },
+          {
+            "page": 3,
+            "snippet": "Snow Lion Publications | P.O.Box 6483 | Ithaca, NY 14851 USA | (607) 273-8519 | www.snowlionpub.com | Copyright© 2003 Nicolas Toumadre and Sangda Dorje | All rights reserved. No portion of this book may be reproduced by any means without | prior written permis"
+          },
+          {
+            "page": 4,
+            "snippet": "Table of Contents | page | Foreword .............................................................................................................................................. 16 | Acknowledgments for the French edition ....................................."
+          },
+          {
+            "page": 5,
+            "snippet": "6 | MANUAL OF STANDARD TIBETAN | Notes on the alphabet .................................................................................................... 43 | Transliteration and phonological transcription ...................................................."
+          }
+        ]
+      }
+    },
+    {
+      "id": "1CtYrzLnNcoEZKmNFjQdNTPP3_0j8nzWP",
+      "name": "Yael Bentor - A Classical Tibetan Reader_ Selections from Renowned Works with Custom Glossaries-Wisdom Publications (2013).pdf",
+      "rel_path": "Yael Bentor - A Classical Tibetan Reader_ Selections from Renowned Works with Custom Glossaries-Wisdom Publications (2013).pdf",
+      "size": 7143072,
+      "mime": "application/pdf",
+      "abs_path": "/home/antigravity/prakriya/raw_materials/tib_2026/Yael Bentor - A Classical Tibetan Reader_ Selections from Renowned Works with Custom Glossaries-Wisdom Publications (2013).pdf",
+      "size_mb": 6.81,
+      "pdf_audit": {
+        "pages": 162,
+        "avg_chars_sampled": 591.5,
+        "text_page_ratio": 0.73,
+        "needs_ocr": false,
+        "toc_count": 23,
+        "toc": [
+          {
+            "level": 1,
+            "title": "Cover",
+            "page": 1
+          },
+          {
+            "level": 1,
+            "title": "Title",
+            "page": 4
+          },
+          {
+            "level": 1,
+            "title": "Copyright",
+            "page": 5
+          },
+          {
+            "level": 1,
+            "title": "Contents",
+            "page": 6
+          },
+          {
+            "level": 1,
+            "title": "Preface",
+            "page": 10
+          },
+          {
+            "level": 1,
+            "title": "Abbreviations",
+            "page": 13
+          },
+          {
+            "level": 1,
+            "title": "The Thirty Tibetan Letters",
+            "page": 14
+          },
+          {
+            "level": 1,
+            "title": "Identifying the Root Letter",
+            "page": 15
+          },
+          {
+            "level": 1,
+            "title": "Table of Connectors",
+            "page": 17
+          },
+          {
+            "level": 1,
+            "title": "1. How the Stūpa Was Constructed and Consecrated",
+            "page": 20
+          },
+          {
+            "level": 1,
+            "title": "2. Padmasaṃbhava Becomes the Son and Successor",
+            "page": 42
+          },
+          {
+            "level": 1,
+            "title": "3. The Birth of Milarepa",
+            "page": 60
+          },
+          {
+            "level": 1,
+            "title": "4. Milarepa Meets Marpa",
+            "page": 76
+          },
+          {
+            "level": 1,
+            "title": "5. Asaṅga Meets Maitreya",
+            "page": 94
+          },
+          {
+            "level": 1,
+            "title": "6. The Faith of the Old Woman",
+            "page": 104
+          },
+          {
+            "level": 1,
+            "title": "7. Tuning the Vina",
+            "page": 110
+          },
+          {
+            "level": 1,
+            "title": "8. Meditating on Impermanence",
+            "page": 114
+          },
+          {
+            "level": 1,
+            "title": "9. The Life Story of Guru Saraha",
+            "page": 118
+          },
+          {
+            "level": 1,
+            "title": "10. The Life Story of Guru Koṭālipa",
+            "page": 124
+          },
+          {
+            "level": 1,
+            "title": "11. The Life Story of Guru Śāntipa",
+            "page": 130
+          },
+          {
+            "level": 1,
+            "title": "12. How Atiśa Was Invited to Tibet",
+            "page": 140
+          },
+          {
+            "level": 1,
+            "title": "Translations",
+            "page": 159
+          },
+          {
+            "level": 1,
+            "title": "About the Author",
+            "page": 161
+          }
+        ],
+        "early_previews": [
+          {
+            "page": 1,
+            "snippet": "A Classical | Tibetan Reader |  | Selections from | Renowned Works | w i t h c u s t o m | g l o s s a r i e s |  | Yael Bentor"
+          },
+          {
+            "page": 2,
+            "snippet": "A Classical Tibetan Reader"
+          },
+          {
+            "page": 4,
+            "snippet": "A Classical Tibetan Reader | - | Selections  from Renowned Works | with custom glossaries | Yael Bentor"
+          },
+          {
+            "page": 5,
+            "snippet": "Wisdom Publications, Inc. | 199 Elm Street | Somerville, MA 02144  USA | www.wisdompubs.org | © 2013 Yael Bentor | All rights reserved. | No part of this book may be reproduced in any form or by any means, electronic or mechanical, including | ­photo­graphy, r"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1OWgUJvdEzu1fsuKMQ6PGLR7_TGzCE5HQ",
+      "name": "拉薩口語讀本（清晰本）.pdf",
+      "rel_path": "拉薩口語讀本（清晰本）.pdf",
+      "size": 21794918,
+      "mime": "application/pdf",
+      "abs_path": "/home/antigravity/prakriya/raw_materials/tib_2026/拉薩口語讀本（清晰本）.pdf",
+      "size_mb": 20.79,
+      "pdf_audit": {
+        "pages": 385,
+        "avg_chars_sampled": 5.9,
+        "text_page_ratio": 0.0,
+        "needs_ocr": true,
+        "toc_count": 0,
+        "toc": [],
+        "early_previews": [
+          {
+            "page": 1,
+            "snippet": "1/385"
+          },
+          {
+            "page": 2,
+            "snippet": "2/385"
+          },
+          {
+            "page": 3,
+            "snippet": "3/385"
+          },
+          {
+            "page": 4,
+            "snippet": "4/385"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1NV8lLVdN_jd9TLJKDv5FT-_KdsjDYomr",
+      "name": "藏文拼音教材·拉萨音 周季文（清晰版）.pdf",
+      "rel_path": "藏文拼音教材·拉萨音 周季文（清晰版）.pdf",
+      "size": 42105119,
+      "mime": "application/pdf",
+      "abs_path": "/home/antigravity/prakriya/raw_materials/tib_2026/藏文拼音教材·拉萨音 周季文（清晰版）.pdf",
+      "size_mb": 40.15,
+      "pdf_audit": {
+        "pages": 140,
+        "avg_chars_sampled": 3.3,
+        "text_page_ratio": 0.0,
+        "needs_ocr": true,
+        "toc_count": 5,
+        "toc": [
+          {
+            "level": 1,
+            "title": "封面",
+            "page": 1
+          },
+          {
+            "level": 1,
+            "title": "前言",
+            "page": 5
+          },
+          {
+            "level": 1,
+            "title": "目录",
+            "page": 9
+          },
+          {
+            "level": 1,
+            "title": "内容",
+            "page": 11
+          },
+          {
+            "level": 1,
+            "title": "封底",
+            "page": 139
+          }
+        ],
+        "early_previews": [
+          {
+            "page": 9,
+            "snippet": "—1—"
+          },
+          {
+            "page": 10,
+            "snippet": "—2—"
+          },
+          {
+            "page": 11,
+            "snippet": "———1———"
+          },
+          {
+            "page": 12,
+            "snippet": "———2———"
+          }
+        ]
+      }
+    }
+  ]
+}

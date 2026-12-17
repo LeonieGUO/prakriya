@@ -1,0 +1,487 @@
+import { useMemo, useState } from 'react';
+import { CheckCircle2, Download, Eye, EyeOff, RotateCcw, Shuffle, Sparkles } from 'lucide-react';
+import vrddhiData from '../data/devanagari_cards.json';
+import {
+  PHONOLOGY_COLUMNS,
+  PHONOLOGY_MATRIX,
+  VOWEL_GRADATION_TABLE,
+} from '../data/sanskrit_lessons_content';
+
+interface VrddhiCard {
+  id: string;
+  devanagari: string;
+  iso15919: string;
+  iast: string;
+  ipa: string;
+  tags: string[];
+}
+
+const ALL_CARDS = (vrddhiData.cards || []) as VrddhiCard[];
+
+const TAG_FILTERS = [
+  { key: 'all', label: '全部卡片 (471)' },
+  { key: 'independent-vowel', label: '獨立元音 (14)' },
+  { key: 'inherent-vowel', label: '單音節含 a (127)' },
+  { key: 'vowel-marker', label: '元音附標 Mātrā (330)' },
+  { key: 'complex-consonant::r-before', label: '前置 r · Repha (27)' },
+  { key: 'complex-consonant::r-after', label: '後置 r · Rakāra (24)' },
+  { key: 'complex-consonant::nasal-stop', label: '鼻音合字 (20)' },
+  { key: 'complex-consonant::double-consonant', label: '疊音合字 (23)' },
+];
+
+export function DevanagariLabView() {
+  const [subTab, setSubTab] = useState<'matrix' | 'cards' | 'quiz'>('matrix');
+  const [selectedTag, setSelectedTag] = useState<string>('independent-vowel');
+  const [showAnswers, setShowAnswers] = useState(true);
+  const [activePhoneme, setActivePhoneme] = useState<{ dev: string; iast: string; ipa: string; place: string; note?: string } | null>(null);
+
+  // Blind recognition quiz state
+  const [quizPoolTag, setQuizPoolTag] = useState<string>('independent-vowel');
+  const [quizIndex, setQuizIndex] = useState(0);
+  const [selectedChoice, setSelectedChoice] = useState<string | null>(null);
+  const [stats, setStats] = useState({ correct: 0, total: 0 });
+  const [shuffleSeed, setShuffleSeed] = useState(1);
+
+  const filteredCards = useMemo(() => {
+    if (selectedTag === 'all') return ALL_CARDS;
+    return ALL_CARDS.filter((c) => c.tags.includes(selectedTag));
+  }, [selectedTag]);
+
+  const quizDeck = useMemo(() => {
+    const base = quizPoolTag === 'all' ? ALL_CARDS : ALL_CARDS.filter((c) => c.tags.includes(quizPoolTag));
+    const arr = [...base];
+    // Deterministic seeded shuffle
+    let s = shuffleSeed * 9301 + 49297;
+    for (let i = arr.length - 1; i > 0; i--) {
+      s = (s * 9301 + 49297) % 233280;
+      const j = s % (i + 1);
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }, [quizPoolTag, shuffleSeed]);
+
+  const currentQuizCard = quizDeck[quizIndex % Math.max(1, quizDeck.length)];
+
+  const quizChoices = useMemo(() => {
+    if (!currentQuizCard) return [];
+    const distractors = quizDeck
+      .filter((c) => c.iast !== currentQuizCard.iast)
+      .slice(0, 12);
+    const picked: string[] = [currentQuizCard.iast];
+    for (const d of distractors) {
+      if (!picked.includes(d.iast)) picked.push(d.iast);
+      if (picked.length === 4) break;
+    }
+    return picked.sort((a, b) => a.localeCompare(b));
+  }, [currentQuizCard, quizDeck]);
+
+  const handleAnswer = (choice: string) => {
+    if (selectedChoice || !currentQuizCard) return;
+    setSelectedChoice(choice);
+    const isCorrect = choice === currentQuizCard.iast;
+    setStats((st) => ({ correct: st.correct + (isCorrect ? 1 : 0), total: st.total + 1 }));
+  };
+
+  const nextQuiz = () => {
+    setSelectedChoice(null);
+    setQuizIndex((i) => i + 1);
+  };
+
+  return (
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-6">
+      {/* Header */}
+      <div className="flex flex-wrap items-end justify-between gap-4 pb-4 border-b" style={{ borderColor: 'var(--border-hairline)' }}>
+        <div>
+          <div className="text-[11.5px] font-mono uppercase tracking-wider mb-1" style={{ color: 'var(--accent)' }}>
+            Varṇamālā &amp; Saṃyuktākṣara Lab · 471 Vr̥ddhi IPA Cards
+          </div>
+          <h1 className="text-2xl sm:text-3xl font-semibold m-0" style={{ fontFamily: 'var(--font-editorial)' }}>
+            天城體音韻矩陣與合字識讀實驗室
+          </h1>
+          <p className="text-[13px] mt-1 mb-0" style={{ color: 'var(--text-secondary)' }}>
+            整合 Vr̥ddhi-Dēvanāgarī 471 張 IPA 卡片、Arṇanidhi 五處發音矩陣、AVG 字母書與手寫描紅帖
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="apple-segmented inline-flex items-center text-[12px]">
+            <button
+              type="button"
+              onClick={() => setSubTab('matrix')}
+              data-active={subTab === 'matrix'}
+              className="apple-segmented-item px-3 py-1.5 font-medium cursor-pointer"
+            >
+              五處音韻矩陣
+            </button>
+            <button
+              type="button"
+              onClick={() => setSubTab('cards')}
+              data-active={subTab === 'cards'}
+              className="apple-segmented-item px-3 py-1.5 font-medium cursor-pointer"
+            >
+              471 卡片庫
+            </button>
+            <button
+              type="button"
+              onClick={() => setSubTab('quiz')}
+              data-active={subTab === 'quiz'}
+              className="apple-segmented-item px-3 py-1.5 font-medium cursor-pointer"
+            >
+              盲測識讀特訓
+            </button>
+          </div>
+
+          <a
+            href="./docs/devanagari_writing_practice.pdf"
+            target="_blank"
+            rel="noreferrer"
+            className="soft-cta inline-flex items-center gap-1.5 px-3 py-1.5 text-[12px] font-medium no-underline"
+          >
+            <Download className="w-3.5 h-3.5" />
+            <span>手寫描紅帖 PDF</span>
+          </a>
+        </div>
+      </div>
+
+      {/* SubTab 1: 5-Sthāna × Prayatna Phonology Matrix + Vowel Gradation */}
+      {subTab === 'matrix' && (
+        <div className="space-y-6">
+          <div
+            className="rounded-2xl p-4 sm:p-5 overflow-x-auto"
+            style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-hairline)' }}
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h2 className="text-[15.5px] font-semibold m-0">波你尼發音部位矩陣（Sthāna × Prayatna）</h2>
+                <p className="text-[12px] m-0 mt-0.5" style={{ color: 'var(--text-muted)' }}>
+                  點擊任意字母格查看發音器官、IAST 與 IPA 標音（據 Arṇanidhi p.1 &amp; 葉少勇《梵語寶典》p.1）
+                </p>
+              </div>
+              {activePhoneme && (
+                <div
+                  className="inline-flex items-center gap-3 px-3.5 py-1.5 rounded-xl text-[12.5px]"
+                  style={{ backgroundColor: 'var(--accent-soft)', border: '1px solid var(--border-accent)' }}
+                >
+                  <span className="devanagari-text text-xl" style={{ color: 'var(--accent)' }}>
+                    {activePhoneme.dev}
+                  </span>
+                  <span className="iast-text font-semibold">{activePhoneme.iast}</span>
+                  <span className="font-mono text-xs" style={{ color: 'var(--text-secondary)' }}>
+                    /{activePhoneme.ipa}/
+                  </span>
+                  <span className="text-xs" style={{ color: 'var(--text-secondary)' }}>
+                    {activePhoneme.place} {activePhoneme.note ? `· ${activePhoneme.note}` : ''}
+                  </span>
+                </div>
+              )}
+            </div>
+
+            <table className="w-full border-collapse min-w-[680px]">
+              <thead>
+                <tr>
+                  <th
+                    className="text-left text-[11.5px] font-medium p-2.5 border-b"
+                    style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-muted)' }}
+                  >
+                    發音部位 (Sthāna)
+                  </th>
+                  {PHONOLOGY_COLUMNS.map((col) => (
+                    <th
+                      key={col.skt}
+                      className="text-center text-[11px] font-medium p-2 border-b"
+                      style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}
+                    >
+                      <div>{col.zh}</div>
+                      <div className="font-mono text-[10px] opacity-70">{col.skt}</div>
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {PHONOLOGY_MATRIX.map((row) => (
+                  <tr key={row.placeSkt} className="border-b" style={{ borderColor: 'var(--border-hairline)' }}>
+                    <td className="p-2.5">
+                      <div className="text-[13px] font-medium">{row.placeZh}</div>
+                      <div className="iast-text text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                        {row.placeSkt} · {row.placeEn}
+                      </div>
+                    </td>
+                    {row.cells.map((cell, ci) => (
+                      <td key={ci} className="p-1.5 text-center">
+                        {cell ? (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              setActivePhoneme({
+                                dev: cell.devanagari,
+                                iast: cell.iast,
+                                ipa: cell.ipa,
+                                place: `${row.placeZh} (${row.placeSkt})`,
+                                note: cell.noteZh,
+                              })
+                            }
+                            className="w-full rounded-xl py-2 px-1 transition-all cursor-pointer flex flex-col items-center gap-0.5"
+                            style={{
+                              backgroundColor:
+                                activePhoneme?.dev === cell.devanagari ? 'var(--accent-soft)' : 'var(--bg-subtle)',
+                              border: `1px solid ${
+                                activePhoneme?.dev === cell.devanagari ? 'var(--border-accent)' : 'transparent'
+                              }`,
+                            }}
+                          >
+                            <span className="devanagari-text text-[22px] leading-tight" style={{ color: 'var(--text-primary)' }}>
+                              {cell.devanagari}
+                            </span>
+                            <span className="iast-text text-[12px]" style={{ color: 'var(--accent)' }}>
+                              {cell.iast}
+                            </span>
+                            <span className="font-mono text-[10px]" style={{ color: 'var(--text-muted)' }}>
+                              /{cell.ipa}/
+                            </span>
+                          </button>
+                        ) : (
+                          <span className="text-xs opacity-25">—</span>
+                        )}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          {/* Vowel Gradation Table */}
+          <div
+            className="rounded-2xl p-4 sm:p-5 overflow-x-auto"
+            style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-hairline)' }}
+          >
+            <h2 className="text-[15.5px] font-semibold m-0 mb-1">元音三階強化總表（Simple → Guṇa → Vṛddhi）</h2>
+            <p className="text-[12px] m-0 mb-3" style={{ color: 'var(--text-muted)' }}>
+              對應 Arṇanidhi p.2 與 SKT_GRAMMAR_COMPLETE：動詞變位、元音連音與二次派生的核心音變律
+            </p>
+            <table className="w-full border-collapse text-[13px] min-w-[600px]">
+              <thead>
+                <tr className="border-b" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-muted)' }}>
+                  <th className="text-left p-2.5">系列</th>
+                  <th className="text-left p-2.5">基本元音 (Simple)</th>
+                  <th className="text-left p-2.5">二合強化 (Guṇa)</th>
+                  <th className="text-left p-2.5">增合強化 (Vṛddhi)</th>
+                  <th className="text-left p-2.5">對應半元音</th>
+                  <th className="text-left p-2.5">構詞與變位範例</th>
+                </tr>
+              </thead>
+              <tbody>
+                {VOWEL_GRADATION_TABLE.map((r) => (
+                  <tr key={r.series} className="border-b" style={{ borderColor: 'var(--border-hairline)' }}>
+                    <td className="p-2.5 font-medium">{r.series}</td>
+                    <td className="p-2.5 script-safe">{r.simple}</td>
+                    <td className="p-2.5 script-safe font-semibold" style={{ color: 'var(--accent)' }}>
+                      {r.guna}
+                    </td>
+                    <td className="p-2.5 script-safe font-semibold" style={{ color: 'var(--vermilion)' }}>
+                      {r.vrddhi}
+                    </td>
+                    <td className="p-2.5 script-safe">{r.semivowel}</td>
+                    <td className="p-2.5 iast-text text-[12.5px]" style={{ color: 'var(--text-secondary)' }}>
+                      {r.example}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {/* SubTab 2: 471 Vrddhi Cards Explorer */}
+      {subTab === 'cards' && (
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap gap-1.5">
+              {TAG_FILTERS.map((tf) => (
+                <button
+                  key={tf.key}
+                  type="button"
+                  onClick={() => setSelectedTag(tf.key)}
+                  className="px-2.5 py-1.5 rounded-lg text-[12px] cursor-pointer transition-colors"
+                  style={{
+                    backgroundColor: selectedTag === tf.key ? 'var(--cta-bg)' : 'var(--bg-subtle)',
+                    color: selectedTag === tf.key ? 'var(--accent)' : 'var(--text-secondary)',
+                    border: `1px solid ${selectedTag === tf.key ? 'var(--border-accent)' : 'var(--border-hairline)'}`,
+                  }}
+                >
+                  {tf.label}
+                </button>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setShowAnswers((v) => !v)}
+              className="ghost-btn inline-flex items-center gap-1.5 px-3 py-1.5 text-[12px] cursor-pointer"
+            >
+              {showAnswers ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+              <span>{showAnswers ? '隱藏轉寫（自測模式）' : '顯示 IAST 與 IPA'}</span>
+            </button>
+          </div>
+
+          <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-8 gap-2.5">
+            {filteredCards.slice(0, 120).map((card) => (
+              <div
+                key={card.id}
+                className="group rounded-xl p-3 flex flex-col items-center justify-center text-center gap-1 transition-all"
+                style={{
+                  backgroundColor: 'var(--bg-card)',
+                  border: '1px solid var(--border-hairline)',
+                }}
+              >
+                <div className="devanagari-text text-[28px] leading-snug" style={{ color: 'var(--text-primary)' }}>
+                  {card.devanagari}
+                </div>
+                <div
+                  className={`iast-text text-[13px] font-medium transition-opacity ${
+                    showAnswers ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
+                  }`}
+                  style={{ color: 'var(--accent)' }}
+                >
+                  {card.iast}
+                </div>
+                <div
+                  className={`font-mono text-[10.5px] transition-opacity ${
+                    showAnswers ? 'opacity-80' : 'opacity-0 group-hover:opacity-80'
+                  }`}
+                  style={{ color: 'var(--text-muted)' }}
+                >
+                  /{card.ipa}/
+                </div>
+              </div>
+            ))}
+          </div>
+          {filteredCards.length > 120 && (
+            <p className="text-center text-xs" style={{ color: 'var(--text-muted)' }}>
+              已顯示前 120 張（本分類共 {filteredCards.length} 張，可切換細分標籤或進入「盲測識讀特訓」隨機抽考全部卡片）
+            </p>
+          )}
+        </div>
+      )}
+
+      {/* SubTab 3: Blind Recognition Quiz */}
+      {subTab === 'quiz' && currentQuizCard && (
+        <div className="max-w-2xl mx-auto space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <select
+              value={quizPoolTag}
+              onChange={(e) => {
+                setQuizPoolTag(e.target.value);
+                setQuizIndex(0);
+                setSelectedChoice(null);
+              }}
+              className="rounded-lg px-3 py-1.5 text-[12.5px] outline-none"
+              style={{
+                backgroundColor: 'var(--bg-elevated)',
+                color: 'var(--text-primary)',
+                border: '1px solid var(--border-subtle)',
+              }}
+            >
+              {TAG_FILTERS.map((tf) => (
+                <option key={tf.key} value={tf.key}>
+                  考題範圍：{tf.label}
+                </option>
+              ))}
+            </select>
+
+            <div className="flex items-center gap-3 text-[12.5px]">
+              <span className="inline-flex items-center gap-1 font-mono" style={{ color: 'var(--emerald)' }}>
+                <CheckCircle2 className="w-3.5 h-3.5" />
+                {stats.correct} / {stats.total}
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  setShuffleSeed((s) => s + 1);
+                  setQuizIndex(0);
+                  setSelectedChoice(null);
+                }}
+                className="ghost-btn inline-flex items-center gap-1 px-2.5 py-1 text-[12px] cursor-pointer"
+              >
+                <Shuffle className="w-3.5 h-3.5" />
+                <span>重洗題庫</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setStats({ correct: 0, total: 0 })}
+                className="ghost-btn p-1.5 cursor-pointer"
+                title="重設計分"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+
+          <div
+            className="rounded-2xl p-8 sm:p-10 text-center space-y-6"
+            style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-hairline)' }}
+          >
+            <div className="text-[11.5px] font-mono" style={{ color: 'var(--text-muted)' }}>
+              {currentQuizCard.tags.join(' · ')}
+            </div>
+            <div className="devanagari-text text-[76px] sm:text-[92px] leading-none py-2" style={{ color: 'var(--text-primary)' }}>
+              {currentQuizCard.devanagari}
+            </div>
+
+            <div className="grid grid-cols-2 gap-3 pt-2">
+              {quizChoices.map((opt) => {
+                const isRight = opt === currentQuizCard.iast;
+                const isPicked = selectedChoice === opt;
+                let bg = 'var(--bg-subtle)';
+                let border = 'var(--border-hairline)';
+                if (selectedChoice) {
+                  if (isRight) {
+                    bg = 'rgba(52, 211, 153, 0.14)';
+                    border = 'rgba(52, 211, 153, 0.5)';
+                  } else if (isPicked) {
+                    bg = 'var(--vermilion-soft)';
+                    border = 'var(--vermilion)';
+                  }
+                }
+                return (
+                  <button
+                    key={opt}
+                    type="button"
+                    onClick={() => handleAnswer(opt)}
+                    className="rounded-xl py-3.5 px-4 iast-text text-[18px] font-medium cursor-pointer transition-all"
+                    style={{ backgroundColor: bg, border: `1px solid ${border}`, color: 'var(--text-primary)' }}
+                  >
+                    {opt}
+                  </button>
+                );
+              })}
+            </div>
+
+            {selectedChoice && (
+              <div className="pt-3 flex flex-wrap items-center justify-between gap-3 border-t" style={{ borderColor: 'var(--border-hairline)' }}>
+                <div className="text-left text-[13px]">
+                  <span className="font-semibold" style={{ color: selectedChoice === currentQuizCard.iast ? 'var(--emerald)' : 'var(--vermilion)' }}>
+                    {selectedChoice === currentQuizCard.iast ? '正確！' : '正解：'}
+                  </span>{' '}
+                  <span className="iast-text font-semibold">{currentQuizCard.iast}</span>{' '}
+                  <span className="font-mono text-xs" style={{ color: 'var(--text-muted)' }}>
+                    IPA /{currentQuizCard.ipa}/ · ISO {currentQuizCard.iso15919}
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={nextQuiz}
+                  className="soft-cta inline-flex items-center gap-1.5 px-4 py-2 text-[13px] font-medium cursor-pointer"
+                >
+                  <Sparkles className="w-3.5 h-3.5" />
+                  <span>下一題</span>
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

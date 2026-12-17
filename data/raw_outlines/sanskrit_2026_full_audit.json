@@ -1,0 +1,1882 @@
+{
+  "folder_id": "1CDqPSzZ_nJs2utXNkvjvCO1A9W7ILLrF",
+  "total_files": 12,
+  "files": [
+    {
+      "id": "1qFmKqrDQJ5z5qzxMjycbeyR5KOMdX2oP",
+      "name": "SKT 2025.pdf",
+      "rel_path": "03/SKT 2025.pdf",
+      "abs_path": "/home/antigravity/prakriya/raw_materials/sanskrit_2026/03/SKT 2025.pdf",
+      "size_mb": 12.48,
+      "mime": "application/pdf",
+      "pdf_audit": {
+        "pages": 323,
+        "avg_chars_sampled": 1577.5,
+        "text_page_ratio": 1.0,
+        "needs_ocr": false,
+        "toc_count": 482,
+        "toc": [
+          {
+            "level": 1,
+            "title": "梵語入門",
+            "page": 1
+          },
+          {
+            "level": 1,
+            "title": "编者前言",
+            "page": 3
+          },
+          {
+            "level": 2,
+            "title": "2021年修订版说明",
+            "page": 4
+          },
+          {
+            "level": 2,
+            "title": "2025年修订版说明",
+            "page": 4
+          },
+          {
+            "level": 1,
+            "title": "目录",
+            "page": 5
+          },
+          {
+            "level": 1,
+            "title": "梵语拼读",
+            "page": 15
+          },
+          {
+            "level": 2,
+            "title": "一、字母",
+            "page": 15
+          },
+          {
+            "level": 2,
+            "title": "二、元音符号",
+            "page": 17
+          },
+          {
+            "level": 2,
+            "title": "三、辅助符号",
+            "page": 21
+          },
+          {
+            "level": 2,
+            "title": "四、叠加字",
+            "page": 21
+          },
+          {
+            "level": 2,
+            "title": "五、标点符号",
+            "page": 25
+          },
+          {
+            "level": 2,
+            "title": "六、数字符号",
+            "page": 25
+          },
+          {
+            "level": 2,
+            "title": "七、书写规则",
+            "page": 25
+          },
+          {
+            "level": 2,
+            "title": "八、练习",
+            "page": 27
+          },
+          {
+            "level": 3,
+            "title": "练习一",
+            "page": 27
+          },
+          {
+            "level": 3,
+            "title": "练习二",
+            "page": 27
+          },
+          {
+            "level": 3,
+            "title": "练习三",
+            "page": 28
+          },
+          {
+            "level": 3,
+            "title": "练习四",
+            "page": 29
+          },
+          {
+            "level": 2,
+            "title": "九、诵读文选",
+            "page": 29
+          },
+          {
+            "level": 3,
+            "title": "字母咒",
+            "page": 29
+          },
+          {
+            "level": 3,
+            "title": "缘起法颂",
+            "page": 30
+          },
+          {
+            "level": 3,
+            "title": "归依发心",
+            "page": 30
+          },
+          {
+            "level": 3,
+            "title": "四无量",
+            "page": 30
+          },
+          {
+            "level": 3,
+            "title": "中论归敬颂",
+            "page": 30
+          },
+          {
+            "level": 3,
+            "title": "本生鬘回向",
+            "page": 30
+          },
+          {
+            "level": 3,
+            "title": "宗喀巴大师真言",
+            "page": 30
+          },
+          {
+            "level": 3,
+            "title": "十一面观音真言",
+            "page": 31
+          },
+          {
+            "level": 3,
+            "title": "百字明",
+            "page": 31
+          },
+          {
+            "level": 3,
+            "title": "心经",
+            "page": 31
+          },
+          {
+            "level": 1,
+            "title": "梵语语法体系简介",
+            "page": 37
+          },
+          {
+            "level": 2,
+            "title": "1. 连声",
+            "page": 37
+          },
+          {
+            "level": 2,
+            "title": "练习一",
+            "page": 37
+          },
+          {
+            "level": 2,
+            "title": "2. 词形变化",
+            "page": 38
+          },
+          {
+            "level": 2,
+            "title": "练习二",
+            "page": 39
+          },
+          {
+            "level": 2,
+            "title": "练习三",
+            "page": 41
+          },
+          {
+            "level": 2,
+            "title": "3. 复合词",
+            "page": 48
+          },
+          {
+            "level": 1,
+            "title": "第一课",
+            "page": 49
+          },
+          {
+            "level": 2,
+            "title": "第一类动词现在时陈述语气主动语态变位",
+            "page": 49
+          },
+          {
+            "level": 2,
+            "title": "विसर्ग的连声",
+            "page": 49
+          },
+          {
+            "level": 2,
+            "title": "词汇",
+            "page": 49
+          },
+          {
+            "level": 2,
+            "title": "翻译练习",
+            "page": 51
+          },
+          {
+            "level": 1,
+            "title": "第二课",
+            "page": 52
+          },
+          {
+            "level": 2,
+            "title": "元音连声",
+            "page": 52
+          },
+          {
+            "level": 2,
+            "title": "第一类动词现在时陈述语气主动语态变位(续)",
+            "page": 52
+          },
+          {
+            "level": 2,
+            "title": "अ语干变格",
+            "page": 53
+          },
+          {
+            "level": 2,
+            "title": "格的用法",
+            "page": 53
+          },
+          {
+            "level": 2,
+            "title": "词汇",
+            "page": 54
+          },
+          {
+            "level": 2,
+            "title": "翻译练习",
+            "page": 55
+          },
+          {
+            "level": 1,
+            "title": "第三课",
+            "page": 56
+          },
+          {
+            "level": 2,
+            "title": "अ语干变格(续)",
+            "page": 56
+          },
+          {
+            "level": 2,
+            "title": "格的用法(续)",
+            "page": 56
+          },
+          {
+            "level": 2,
+            "title": "顶化规则",
+            "page": 58
+          },
+          {
+            "level": 2,
+            "title": "第六类动词现在时陈述语气主动语态变位",
+            "page": 59
+          },
+          {
+            "level": 2,
+            "title": "词汇",
+            "page": 60
+          },
+          {
+            "level": 2,
+            "title": "翻译练习",
+            "page": 61
+          },
+          {
+            "level": 1,
+            "title": "第四课",
+            "page": 62
+          },
+          {
+            "level": 2,
+            "title": "阳性इ语干变格",
+            "page": 62
+          },
+          {
+            "level": 2,
+            "title": "विसर्ग的连声(续)",
+            "page": 62
+          },
+          {
+            "level": 2,
+            "title": "词汇",
+            "page": 63
+          },
+          {
+            "level": 2,
+            "title": "翻译练习",
+            "page": 64
+          },
+          {
+            "level": 1,
+            "title": "第五课",
+            "page": 65
+          },
+          {
+            "level": 2,
+            "title": "第四类动词现在时陈述语气主动语态变位",
+            "page": 65
+          },
+          {
+            "level": 2,
+            "title": "阳性उ语干变格",
+            "page": 65
+          },
+          {
+            "level": 2,
+            "title": "介词आ",
+            "page": 65
+          },
+          {
+            "level": 2,
+            "title": "विसर्ग的连声(续)",
+            "page": 65
+          },
+          {
+            "level": 2,
+            "title": "词汇",
+            "page": 66
+          },
+          {
+            "level": 2,
+            "title": "翻译练习",
+            "page": 67
+          },
+          {
+            "level": 1,
+            "title": "第六课",
+            "page": 68
+          },
+          {
+            "level": 2,
+            "title": "第四类动词现在时陈述语气主动语态变位(续)",
+            "page": 68
+          },
+          {
+            "level": 2,
+            "title": "中性उ语干变格",
+            "page": 68
+          },
+          {
+            "level": 2,
+            "title": "न्的连声",
+            "page": 69
+          },
+          {
+            "level": 2,
+            "title": "词汇",
+            "page": 69
+          },
+          {
+            "level": 2,
+            "title": "翻译练习",
+            "page": 69
+          },
+          {
+            "level": 1,
+            "title": "第七课",
+            "page": 71
+          },
+          {
+            "level": 2,
+            "title": "动词致使式",
+            "page": 71
+          },
+          {
+            "level": 2,
+            "title": "第十类动词现在时陈述语气主动语态变位",
+            "page": 73
+          },
+          {
+            "level": 2,
+            "title": "名转动词",
+            "page": 73
+          },
+          {
+            "level": 2,
+            "title": "त्的连声",
+            "page": 73
+          },
+          {
+            "level": 2,
+            "title": "词汇",
+            "page": 74
+          },
+          {
+            "level": 2,
+            "title": "翻译练习",
+            "page": 74
+          },
+          {
+            "level": 1,
+            "title": "第八课",
+            "page": 76
+          },
+          {
+            "level": 2,
+            "title": "第一、四、六、十类动词现在时陈述语气中间语态",
+            "page": 76
+          },
+          {
+            "level": 2,
+            "title": "句内元音连声(续)",
+            "page": 76
+          },
+          {
+            "level": 2,
+            "title": "词汇",
+            "page": 77
+          },
+          {
+            "level": 2,
+            "title": "翻译练习",
+            "page": 78
+          },
+          {
+            "level": 1,
+            "title": "第九课",
+            "page": 79
+          },
+          {
+            "level": 2,
+            "title": "आ语干变格",
+            "page": 79
+          },
+          {
+            "level": 2,
+            "title": "形容词",
+            "page": 79
+          },
+          {
+            "level": 2,
+            "title": "句内元音连声(续)",
+            "page": 80
+          },
+          {
+            "level": 2,
+            "title": "词汇",
+            "page": 80
+          },
+          {
+            "level": 2,
+            "title": "翻译练习",
+            "page": 81
+          },
+          {
+            "level": 1,
+            "title": "第十课",
+            "page": 82
+          },
+          {
+            "level": 2,
+            "title": "被动语态",
+            "page": 82
+          },
+          {
+            "level": 2,
+            "title": "主动被动转换",
+            "page": 83
+          },
+          {
+            "level": 2,
+            "title": "词汇",
+            "page": 83
+          },
+          {
+            "level": 2,
+            "title": "翻译练习",
+            "page": 84
+          },
+          {
+            "level": 1,
+            "title": "第十一课",
+            "page": 85
+          },
+          {
+            "level": 2,
+            "title": "鼻音重复规则",
+            "page": 85
+          },
+          {
+            "level": 2,
+            "title": "第一、四、六、十类动词未完成时主动语态",
+            "page": 85
+          },
+          {
+            "level": 2,
+            "title": "多音节ई语干变格",
+            "page": 85
+          },
+          {
+            "level": 2,
+            "title": "词汇",
+            "page": 86
+          },
+          {
+            "level": 2,
+            "title": "翻译练习",
+            "page": 87
+          },
+          {
+            "level": 1,
+            "title": "第十二课",
+            "page": 88
+          },
+          {
+            "level": 2,
+            "title": "阴性इ उ语干变格",
+            "page": 88
+          },
+          {
+            "level": 2,
+            "title": "词汇",
+            "page": 88
+          },
+          {
+            "level": 2,
+            "title": "翻译练习",
+            "page": 89
+          },
+          {
+            "level": 1,
+            "title": "第十三课",
+            "page": 91
+          },
+          {
+            "level": 2,
+            "title": "第一、四、六、十类动词未完成时中间语态",
+            "page": 91
+          },
+          {
+            "level": 2,
+            "title": "单音节ई语干变格",
+            "page": 91
+          },
+          {
+            "level": 2,
+            "title": "顶化规则(续)",
+            "page": 92
+          },
+          {
+            "level": 2,
+            "title": "词汇",
+            "page": 92
+          },
+          {
+            "level": 2,
+            "title": "翻译练习",
+            "page": 93
+          },
+          {
+            "level": 1,
+            "title": "第十四课",
+            "page": 94
+          },
+          {
+            "level": 2,
+            "title": "第一、四、六、十类动词命令语气主动语态",
+            "page": 94
+          },
+          {
+            "level": 2,
+            "title": "ऊ语干变格",
+            "page": 94
+          },
+          {
+            "level": 2,
+            "title": "词汇",
+            "page": 95
+          },
+          {
+            "level": 2,
+            "title": "翻译练习",
+            "page": 96
+          },
+          {
+            "level": 1,
+            "title": "第十五课",
+            "page": 97
+          },
+          {
+            "level": 2,
+            "title": "第一、四、六、十类动词命令语气中间语态",
+            "page": 97
+          },
+          {
+            "level": 2,
+            "title": "ऋ语干行动名词变格",
+            "page": 97
+          }
+        ],
+        "early_previews": [
+          {
+            "page": 1,
+            "snippet": "Johann Georg Bü hler, Edward Perry 等 原著 | 北塔翻译室 编译 | 2025 年修订版"
+          },
+          {
+            "page": 2,
+            "snippet": "चतुर्ुुखर्ुखाम्भोजवनहंसवधूर्ुर्। | र्ानसे रर्तां ननत्यं सवुशुक्ला सरस्वती॥ | གདོང་བཞི་གདོང་གི་པད་ཚལ་གི། ། | ངང་པའི་བུ་མོ་ཐམས་ཅད་དཀར། ། | དབྱངས་ཅན་མ་ནི་ཁོ་བོ་ཡི། ། | ཡིད་ལ་རིང་དུ་གནས་པར་མཛོད། ། | 梵语入门 | —————————————————— | 原著 Johann Georg Bühler, Edward Perry等"
+          },
+          {
+            "page": 3,
+            "snippet": "前言 i | 编者前言 | 北塔藏文班自2009年成立以来，一直重视梵语学习。在初级梵语教学过 | 程中，我们曾使用过Edward Perry的A Sanskrit Primer、A.F.Stenlzer的《梵语基 | 础读本》、W.H.Maurer的The Sanskrit Language、法光法师的《阅读梵文佛典》 | 等教材。就语法条目覆盖面而言，A Sanskrit Primer有其特别的优势，因此一 | 直被作为主干教材使用。过去我们随讲随译，但为压缩课程时间，去掉了书 | 中的英译梵部分；为与传统语法"
+          },
+          {
+            "page": 4,
+            "snippet": "ii 梵语入门 | 2021年修订版说明 | 此次修订，承蒙梵明院明泽老师、水月老师等诸多师友详细指出了原版 | 的不少讹误，又由夏萌遥为新生重讲一遍，发现了一些问题，今均一一改正。 | 此外，原书用“词干”“语干”两个词对译英语中的stem，现统一为“语干”。 | 最后三课增加了词汇，以便随课查阅。个别语法条目表述做了调整。 | 诸多同学、师友在这本书的编写和校订过程中尽力甚多，无法一一列举， | 谨向大家致以衷心的感谢和祝福。 | 云丹 | 2021年3月21日 | 2025年修订版说明 | 自2021年以来，"
+          },
+          {
+            "page": 5,
+            "snippet": "目录 iii | 目录 | 梵语拼读 ............................................................................................................................. 1 | 一、字母 .........................................................................................................."
+          }
+        ]
+      }
+    },
+    {
+      "id": "1GAkQpN4rRt8u9UByUM0-Y3PSMlla07JK",
+      "name": "Cerebralisations-Gesetz.jpg",
+      "rel_path": "Cerebralisations-Gesetz.jpg",
+      "abs_path": "/home/antigravity/prakriya/raw_materials/sanskrit_2026/Cerebralisations-Gesetz.jpg",
+      "size_mb": 2.78,
+      "mime": "image/jpeg",
+      "image_audit": {
+        "width": 4032,
+        "height": 3024
+      }
+    },
+    {
+      "id": "1MWmoAAw46yIenff_-axwIWCrrc-0NWmT",
+      "name": "Devavāṇīpraveśikā An Introduction to the Sanskrit Language (Robert P. Goldman etc.) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+      "rel_path": "Devavāṇīpraveśikā An Introduction to the Sanskrit Language (Robert P. Goldman etc.) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+      "abs_path": "/home/antigravity/prakriya/raw_materials/sanskrit_2026/Devavāṇīpraveśikā An Introduction to the Sanskrit Language (Robert P. Goldman etc.) (z-library.sk, 1lib.sk, z-lib.sk).pdf",
+      "size_mb": 17.28,
+      "mime": "application/pdf",
+      "pdf_audit": {
+        "pages": 572,
+        "avg_chars_sampled": 1308.4,
+        "text_page_ratio": 0.93,
+        "needs_ocr": false,
+        "toc_count": 0,
+        "toc": [],
+        "early_previews": [
+          {
+            "page": 1,
+            "snippet": "Devaval}.ipravesika | AN INTRODUCTION TO THE SANSKRIT LANGUAGE | Third Edition | Robert P. Goldman | and | Sally J. Sutherland Goldman | 1999 | CENTER FOR SOUTH ASIA STUDIES | UNIVERSITY OF CALIFORNIA, BERKELEY"
+          },
+          {
+            "page": 2,
+            "snippet": "Distributed by: | IAS Publications Program | 2223 Fulton St., Third Floor | University of California, Berkeley | Berkeley, California 94720-2324 | Phone: (510) 642-4065 | Fax: (5 10) 643-7062 | Email: iaspub@socrates.berkeley.edu | Library of Congress Catalogi"
+          },
+          {
+            "page": 3,
+            "snippet": "To our students and our teachers | \"No matter how well-trained the tumbler's boy, | he will never be able to stand on his own shoulders.\""
+          },
+          {
+            "page": 5,
+            "snippet": "Preface to the Third Editio.n | With the need for a new printing of the Devava!Jipravdika, we de­ | cided that it would be desirable to produce a new edition, further refining | and modifying various grammatical explanations and exercises in the | text. Many o"
+          },
+          {
+            "page": 6,
+            "snippet": "Preface to the First Edition | No American Sanskritist, or for that matter no student of Sanskrit in | America who has suffered through the \"traditional,\" quasi-inductive | Whitney-Perry-Lanman method, would question the desirability of new | Sanskrit teaching"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1RhLaGuoxlDpgmbXo3M8VFI3Z-Slp3Vpd",
+      "name": "Maurer_Acrobat2opt.pdf",
+      "rel_path": "Maurer_Acrobat2opt.pdf",
+      "abs_path": "/home/antigravity/prakriya/raw_materials/sanskrit_2026/Maurer_Acrobat2opt.pdf",
+      "size_mb": 77.64,
+      "mime": "application/pdf",
+      "pdf_audit": {
+        "pages": 570,
+        "avg_chars_sampled": 0.0,
+        "text_page_ratio": 0.0,
+        "needs_ocr": true,
+        "toc_count": 570,
+        "toc": [
+          {
+            "level": 1,
+            "title": "00012947",
+            "page": 2
+          },
+          {
+            "level": 1,
+            "title": "00012949",
+            "page": 1
+          },
+          {
+            "level": 1,
+            "title": "00012950",
+            "page": 3
+          },
+          {
+            "level": 1,
+            "title": "00012951",
+            "page": 4
+          },
+          {
+            "level": 1,
+            "title": "00012952",
+            "page": 5
+          },
+          {
+            "level": 1,
+            "title": "00012953",
+            "page": 6
+          },
+          {
+            "level": 1,
+            "title": "00012956",
+            "page": 7
+          },
+          {
+            "level": 1,
+            "title": "00012957",
+            "page": 8
+          },
+          {
+            "level": 1,
+            "title": "00012958",
+            "page": 9
+          },
+          {
+            "level": 1,
+            "title": "00012959",
+            "page": 10
+          },
+          {
+            "level": 1,
+            "title": "00012962",
+            "page": 11
+          },
+          {
+            "level": 1,
+            "title": "00012963",
+            "page": 12
+          },
+          {
+            "level": 1,
+            "title": "00012964",
+            "page": 13
+          },
+          {
+            "level": 1,
+            "title": "00012965",
+            "page": 14
+          },
+          {
+            "level": 1,
+            "title": "00012966",
+            "page": 15
+          },
+          {
+            "level": 1,
+            "title": "00012967",
+            "page": 16
+          },
+          {
+            "level": 1,
+            "title": "00012968",
+            "page": 17
+          },
+          {
+            "level": 1,
+            "title": "00012969",
+            "page": 18
+          },
+          {
+            "level": 1,
+            "title": "00012970",
+            "page": 19
+          },
+          {
+            "level": 1,
+            "title": "00012971",
+            "page": 20
+          },
+          {
+            "level": 1,
+            "title": "00012972",
+            "page": 21
+          },
+          {
+            "level": 1,
+            "title": "00012973",
+            "page": 22
+          },
+          {
+            "level": 1,
+            "title": "00012974",
+            "page": 23
+          },
+          {
+            "level": 1,
+            "title": "00012975",
+            "page": 24
+          },
+          {
+            "level": 1,
+            "title": "00012976",
+            "page": 25
+          },
+          {
+            "level": 1,
+            "title": "00012977",
+            "page": 26
+          },
+          {
+            "level": 1,
+            "title": "00012978",
+            "page": 27
+          },
+          {
+            "level": 1,
+            "title": "00012979",
+            "page": 28
+          },
+          {
+            "level": 1,
+            "title": "00012982",
+            "page": 29
+          },
+          {
+            "level": 1,
+            "title": "00012983",
+            "page": 30
+          },
+          {
+            "level": 1,
+            "title": "00012984",
+            "page": 31
+          },
+          {
+            "level": 1,
+            "title": "00012985",
+            "page": 32
+          },
+          {
+            "level": 1,
+            "title": "00012986",
+            "page": 33
+          },
+          {
+            "level": 1,
+            "title": "00012987",
+            "page": 34
+          },
+          {
+            "level": 1,
+            "title": "00012988",
+            "page": 35
+          },
+          {
+            "level": 1,
+            "title": "00012989",
+            "page": 36
+          },
+          {
+            "level": 1,
+            "title": "00012990",
+            "page": 37
+          },
+          {
+            "level": 1,
+            "title": "00012991",
+            "page": 38
+          },
+          {
+            "level": 1,
+            "title": "00012992",
+            "page": 39
+          },
+          {
+            "level": 1,
+            "title": "00012993",
+            "page": 40
+          },
+          {
+            "level": 1,
+            "title": "00012994",
+            "page": 41
+          },
+          {
+            "level": 1,
+            "title": "00012995",
+            "page": 42
+          },
+          {
+            "level": 1,
+            "title": "00012996",
+            "page": 43
+          },
+          {
+            "level": 1,
+            "title": "00012997",
+            "page": 44
+          },
+          {
+            "level": 1,
+            "title": "00013000",
+            "page": 45
+          },
+          {
+            "level": 1,
+            "title": "00013001",
+            "page": 46
+          },
+          {
+            "level": 1,
+            "title": "00013002",
+            "page": 47
+          },
+          {
+            "level": 1,
+            "title": "00013003",
+            "page": 48
+          },
+          {
+            "level": 1,
+            "title": "00013004",
+            "page": 49
+          },
+          {
+            "level": 1,
+            "title": "00013005",
+            "page": 50
+          },
+          {
+            "level": 1,
+            "title": "00013006",
+            "page": 51
+          },
+          {
+            "level": 1,
+            "title": "00013007",
+            "page": 52
+          },
+          {
+            "level": 1,
+            "title": "00013008",
+            "page": 53
+          },
+          {
+            "level": 1,
+            "title": "00013009",
+            "page": 54
+          },
+          {
+            "level": 1,
+            "title": "00013010",
+            "page": 55
+          },
+          {
+            "level": 1,
+            "title": "00013011",
+            "page": 56
+          },
+          {
+            "level": 1,
+            "title": "00013012",
+            "page": 57
+          },
+          {
+            "level": 1,
+            "title": "00013013",
+            "page": 58
+          },
+          {
+            "level": 1,
+            "title": "00013014",
+            "page": 59
+          },
+          {
+            "level": 1,
+            "title": "00013015",
+            "page": 60
+          },
+          {
+            "level": 1,
+            "title": "00013016",
+            "page": 61
+          },
+          {
+            "level": 1,
+            "title": "00013017",
+            "page": 62
+          },
+          {
+            "level": 1,
+            "title": "00013018",
+            "page": 63
+          },
+          {
+            "level": 1,
+            "title": "00013019",
+            "page": 64
+          },
+          {
+            "level": 1,
+            "title": "00013020",
+            "page": 65
+          },
+          {
+            "level": 1,
+            "title": "00013021",
+            "page": 66
+          },
+          {
+            "level": 1,
+            "title": "00013022",
+            "page": 67
+          },
+          {
+            "level": 1,
+            "title": "00013023",
+            "page": 68
+          },
+          {
+            "level": 1,
+            "title": "00013024",
+            "page": 69
+          },
+          {
+            "level": 1,
+            "title": "00013025",
+            "page": 70
+          },
+          {
+            "level": 1,
+            "title": "00013026",
+            "page": 71
+          },
+          {
+            "level": 1,
+            "title": "00013027",
+            "page": 72
+          },
+          {
+            "level": 1,
+            "title": "00013028",
+            "page": 73
+          },
+          {
+            "level": 1,
+            "title": "00013029",
+            "page": 74
+          },
+          {
+            "level": 1,
+            "title": "00013030",
+            "page": 75
+          },
+          {
+            "level": 1,
+            "title": "00013031",
+            "page": 76
+          },
+          {
+            "level": 1,
+            "title": "00013032",
+            "page": 77
+          },
+          {
+            "level": 1,
+            "title": "00013033",
+            "page": 78
+          },
+          {
+            "level": 1,
+            "title": "00013034",
+            "page": 79
+          },
+          {
+            "level": 1,
+            "title": "00013035",
+            "page": 80
+          },
+          {
+            "level": 1,
+            "title": "00013036",
+            "page": 81
+          },
+          {
+            "level": 1,
+            "title": "00013037",
+            "page": 82
+          },
+          {
+            "level": 1,
+            "title": "00013040",
+            "page": 83
+          },
+          {
+            "level": 1,
+            "title": "00013041",
+            "page": 84
+          },
+          {
+            "level": 1,
+            "title": "00013044",
+            "page": 85
+          },
+          {
+            "level": 1,
+            "title": "00013045",
+            "page": 86
+          },
+          {
+            "level": 1,
+            "title": "00013046",
+            "page": 87
+          },
+          {
+            "level": 1,
+            "title": "00013047",
+            "page": 88
+          },
+          {
+            "level": 1,
+            "title": "00013048",
+            "page": 89
+          },
+          {
+            "level": 1,
+            "title": "00013049",
+            "page": 90
+          },
+          {
+            "level": 1,
+            "title": "00013050",
+            "page": 91
+          },
+          {
+            "level": 1,
+            "title": "00013051",
+            "page": 92
+          },
+          {
+            "level": 1,
+            "title": "00013052",
+            "page": 93
+          },
+          {
+            "level": 1,
+            "title": "00013053",
+            "page": 94
+          },
+          {
+            "level": 1,
+            "title": "00013054",
+            "page": 95
+          },
+          {
+            "level": 1,
+            "title": "00013055",
+            "page": 96
+          },
+          {
+            "level": 1,
+            "title": "00013056",
+            "page": 97
+          },
+          {
+            "level": 1,
+            "title": "00013057",
+            "page": 98
+          },
+          {
+            "level": 1,
+            "title": "00013058",
+            "page": 99
+          },
+          {
+            "level": 1,
+            "title": "00013059",
+            "page": 100
+          },
+          {
+            "level": 1,
+            "title": "00013062",
+            "page": 101
+          },
+          {
+            "level": 1,
+            "title": "00013063",
+            "page": 102
+          },
+          {
+            "level": 1,
+            "title": "00013064",
+            "page": 103
+          },
+          {
+            "level": 1,
+            "title": "00013065",
+            "page": 104
+          },
+          {
+            "level": 1,
+            "title": "00013066",
+            "page": 105
+          },
+          {
+            "level": 1,
+            "title": "00013067",
+            "page": 106
+          },
+          {
+            "level": 1,
+            "title": "00013068",
+            "page": 107
+          },
+          {
+            "level": 1,
+            "title": "00013069",
+            "page": 108
+          },
+          {
+            "level": 1,
+            "title": "00013070",
+            "page": 109
+          },
+          {
+            "level": 1,
+            "title": "00013071",
+            "page": 110
+          },
+          {
+            "level": 1,
+            "title": "00013072",
+            "page": 111
+          },
+          {
+            "level": 1,
+            "title": "00013073",
+            "page": 112
+          },
+          {
+            "level": 1,
+            "title": "00013074",
+            "page": 113
+          },
+          {
+            "level": 1,
+            "title": "00013075",
+            "page": 114
+          },
+          {
+            "level": 1,
+            "title": "00013076",
+            "page": 115
+          },
+          {
+            "level": 1,
+            "title": "00013077",
+            "page": 116
+          },
+          {
+            "level": 1,
+            "title": "00013078",
+            "page": 117
+          },
+          {
+            "level": 1,
+            "title": "00013079",
+            "page": 118
+          },
+          {
+            "level": 1,
+            "title": "00013080",
+            "page": 119
+          },
+          {
+            "level": 1,
+            "title": "00013081",
+            "page": 120
+          }
+        ],
+        "early_previews": []
+      }
+    },
+    {
+      "id": "1hKWF6REPvv2oTQVB465mDXRsFkZbkU2g",
+      "name": "SKT_GRAMMAR_COMPLETE.jpg",
+      "rel_path": "SKT_GRAMMAR_COMPLETE.jpg",
+      "abs_path": "/home/antigravity/prakriya/raw_materials/sanskrit_2026/SKT_GRAMMAR_COMPLETE.jpg",
+      "size_mb": 1.84,
+      "mime": "image/jpeg",
+      "image_audit": {
+        "width": 841,
+        "height": 592
+      }
+    },
+    {
+      "id": "1YvAT955iIMzavpqoTTI11X80PzAk9Ig_",
+      "name": "SanskritGrammar1BasicStructure.pdf",
+      "rel_path": "SanskritGrammar1BasicStructure.pdf",
+      "abs_path": "/home/antigravity/prakriya/raw_materials/sanskrit_2026/SanskritGrammar1BasicStructure.pdf",
+      "size_mb": 1.6,
+      "mime": "application/pdf",
+      "pdf_audit": {
+        "pages": 203,
+        "avg_chars_sampled": 1095.3,
+        "text_page_ratio": 0.93,
+        "needs_ocr": false,
+        "toc_count": 3,
+        "toc": [
+          {
+            "level": 1,
+            "title": "Vol1wrapper1",
+            "page": 1
+          },
+          {
+            "level": 1,
+            "title": "NewSanskrit_1",
+            "page": 2
+          },
+          {
+            "level": 1,
+            "title": "wrapper 2_large",
+            "page": 203
+          }
+        ],
+        "early_previews": [
+          {
+            "page": 1,
+            "snippet": "Enjoyable Sanskrit Grammar Series | Volume 1 Basic Structure of the Language | Editor : Medhā Michika, AVG, Anaikatti | E-Published by: | Arsha Avinash Foundation | 104 Third Street, Tatabad, Coimbatore 641012, India | Phone: + 91 9487373635 | E mail: arshaavi"
+          },
+          {
+            "page": 2,
+            "snippet": "Basic Stru | M | A | Vo | ctur | Medh | AVG A | \u0002\u0003\u0004 | olume | re of | hā M | Anaikka | e 1 | f the | ichik | atti, 201 | e Lan | ka | 6 | nguage"
+          },
+          {
+            "page": 3,
+            "snippet": "Copyright © 2016 by Medhā Michika | All rights reserved. | The contents of this work may not in any shape or form be reproduced | without permission from Medhā Michika. | All profit from the sales of this book goes towards the activities initiated by | Śrī Pūj"
+          },
+          {
+            "page": 4,
+            "snippet": "i | Books on Sanskrit Grammar | By Medhā Michika | 1. The Script | Devanāgarī (Sanskrit alphabet) | Study Book | Volume 1 Single letters | Volume 2 Conjunct consonants & Exercises on mantras | and ślokas | 2. Basic Sanskrit Grammar | (Sufficient to allow the s"
+          },
+          {
+            "page": 5,
+            "snippet": "ii | Grammatical Analysis Steps, and the Corresponding Books | The primary objective of studying Sanskrit Grammar is to understand the basic unit of | the language, the sentence. The basic steps required to do this, and the relevant books in this | series, are"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1JXcQCK_-xlMaZhMWLymts1irXZR032Tm",
+      "name": "litte_red_book.pdf",
+      "rel_path": "litte_red_book.pdf",
+      "abs_path": "/home/antigravity/prakriya/raw_materials/sanskrit_2026/litte_red_book.pdf",
+      "size_mb": 0.48,
+      "mime": "application/pdf",
+      "pdf_audit": {
+        "pages": 74,
+        "avg_chars_sampled": 619.8,
+        "text_page_ratio": 1.0,
+        "needs_ocr": false,
+        "toc_count": 0,
+        "toc": [],
+        "early_previews": [
+          {
+            "page": 1,
+            "snippet": "i | THE LITTLE RED BOOK OF | SANSKRIT PARADIGMS | Essential Grammatical Tables for Students | Sixth Edition | McComas Taylor | 2009"
+          },
+          {
+            "page": 2,
+            "snippet": "ii | Preface | The key to the successful study of Sanskrit lies in knowing where to look things | up, in dictionaries, grammars and tables of paradigms. First as a student, and lat- | er as a teacher, I used the grammatical tables in the texts written by Macdo"
+          },
+          {
+            "page": 3,
+            "snippet": "iii | 1. | gaja ‘elephant’.  Nominal stems in a – masculine | 1 | 2. | phala ‘fruit’. Nominal stems in a – neuter | 2 | 3. | senā ‘army’. Nominal stems in ā – feminine | 3 | 4. | muni ‘sage’. Nominal stems in i – masculine | 4 | 5. | śuci ‘pure’. Nominal stems"
+          },
+          {
+            "page": 4,
+            "snippet": "iv | 17. | nāman ‘name’. Nominal stems in an – neuter | 17 | 18. | kartṛ ‘maker’. Nominal stems in ṛ – masculine | 18 | 19. | pitṛ ‘father’. Nominal stems in ṛ – masculine | 19 | 20. | svasṛ ‘sister’. Nominal stems in ṛ – feminine | 20 | 21. | mātṛ ‘mother’. N"
+          },
+          {
+            "page": 5,
+            "snippet": "v | 34. | tad  ‘she’ – feminine (also yā, kā) | 34 | 35. | ayam  ‘this’ – masculine | 35 | 36. | ayam  ‘this’ – neuter | 36 | 37. | ayam  ‘this’ – feminine | 37 | 38. | asau  ‘that’ – masculine | 38 | 39. | asau  ‘that’ – neuter | 39 | 40. | asau  ‘that’ – fem"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1KG4Hbjw0SZL8sYXI2PlJROw4ayT5GnFb",
+      "name": "sanskrit-maurer-vol2-ocr-cs.pdf",
+      "rel_path": "sanskrit-maurer-vol2-ocr-cs.pdf",
+      "abs_path": "/home/antigravity/prakriya/raw_materials/sanskrit_2026/sanskrit-maurer-vol2-ocr-cs.pdf",
+      "size_mb": 10.39,
+      "mime": "application/pdf",
+      "pdf_audit": {
+        "pages": 310,
+        "avg_chars_sampled": 1086.8,
+        "text_page_ratio": 1.0,
+        "needs_ocr": false,
+        "toc_count": 58,
+        "toc": [
+          {
+            "level": 1,
+            "title": "Appendix I (Story ...)",
+            "page": 1
+          },
+          {
+            "level": 1,
+            "title": "Appendix II (Declensions & Conjugations)",
+            "page": 58
+          },
+          {
+            "level": 2,
+            "title": "A. Nouns & Adjectives",
+            "page": 58
+          },
+          {
+            "level": 2,
+            "title": "B. Pronouns",
+            "page": 83
+          },
+          {
+            "level": 2,
+            "title": "C. Numerals",
+            "page": 89
+          },
+          {
+            "level": 2,
+            "title": "D. Verbs",
+            "page": 95
+          },
+          {
+            "level": 1,
+            "title": "Appendix III (Survey Sandhi)",
+            "page": 114
+          },
+          {
+            "level": 1,
+            "title": "Appendix IV (Relationship to other I/E-Languages",
+            "page": 127
+          },
+          {
+            "level": 1,
+            "title": "English-Sanskrit Glossary",
+            "page": 143
+          },
+          {
+            "level": 2,
+            "title": "a",
+            "page": 144
+          },
+          {
+            "level": 2,
+            "title": "b",
+            "page": 146
+          },
+          {
+            "level": 2,
+            "title": "c",
+            "page": 148
+          },
+          {
+            "level": 2,
+            "title": "d",
+            "page": 149
+          },
+          {
+            "level": 2,
+            "title": "e",
+            "page": 151
+          },
+          {
+            "level": 2,
+            "title": "f",
+            "page": 153
+          },
+          {
+            "level": 2,
+            "title": "g",
+            "page": 154
+          },
+          {
+            "level": 2,
+            "title": "h",
+            "page": 156
+          },
+          {
+            "level": 2,
+            "title": "i",
+            "page": 157
+          },
+          {
+            "level": 2,
+            "title": "j / k",
+            "page": 158
+          },
+          {
+            "level": 2,
+            "title": "l",
+            "page": 159
+          },
+          {
+            "level": 2,
+            "title": "m",
+            "page": 160
+          },
+          {
+            "level": 2,
+            "title": "n",
+            "page": 161
+          },
+          {
+            "level": 2,
+            "title": "o / p",
+            "page": 162
+          },
+          {
+            "level": 2,
+            "title": "q / r",
+            "page": 164
+          },
+          {
+            "level": 2,
+            "title": "s",
+            "page": 166
+          },
+          {
+            "level": 2,
+            "title": "t",
+            "page": 169
+          },
+          {
+            "level": 2,
+            "title": "u",
+            "page": 171
+          },
+          {
+            "level": 2,
+            "title": "v / w",
+            "page": 172
+          },
+          {
+            "level": 2,
+            "title": "y",
+            "page": 174
+          },
+          {
+            "level": 1,
+            "title": "Sanskrit-English Lexicon",
+            "page": 175
+          },
+          {
+            "level": 2,
+            "title": "a",
+            "page": 176
+          },
+          {
+            "level": 2,
+            "title": "ā",
+            "page": 187
+          },
+          {
+            "level": 2,
+            "title": "i",
+            "page": 191
+          },
+          {
+            "level": 2,
+            "title": "ī / u",
+            "page": 192
+          },
+          {
+            "level": 2,
+            "title": "ū / ṛ",
+            "page": 195
+          },
+          {
+            "level": 2,
+            "title": "e / ai / o",
+            "page": 196
+          },
+          {
+            "level": 2,
+            "title": "ka",
+            "page": 196
+          },
+          {
+            "level": 2,
+            "title": "kha",
+            "page": 202
+          },
+          {
+            "level": 2,
+            "title": "ga",
+            "page": 203
+          },
+          {
+            "level": 2,
+            "title": "gha / ca",
+            "page": 205
+          },
+          {
+            "level": 2,
+            "title": "cha  / ja",
+            "page": 207
+          },
+          {
+            "level": 2,
+            "title": "jha / ta",
+            "page": 209
+          },
+          {
+            "level": 2,
+            "title": "da",
+            "page": 212
+          },
+          {
+            "level": 2,
+            "title": "dha",
+            "page": 217
+          },
+          {
+            "level": 2,
+            "title": "na",
+            "page": 218
+          },
+          {
+            "level": 2,
+            "title": "pa",
+            "page": 223
+          },
+          {
+            "level": 2,
+            "title": "pha",
+            "page": 234
+          },
+          {
+            "level": 2,
+            "title": "ba",
+            "page": 235
+          },
+          {
+            "level": 2,
+            "title": "bha",
+            "page": 236
+          },
+          {
+            "level": 2,
+            "title": "ma",
+            "page": 239
+          },
+          {
+            "level": 2,
+            "title": "ya",
+            "page": 245
+          },
+          {
+            "level": 2,
+            "title": "ra",
+            "page": 247
+          },
+          {
+            "level": 2,
+            "title": "la",
+            "page": 249
+          },
+          {
+            "level": 2,
+            "title": "va",
+            "page": 250
+          },
+          {
+            "level": 2,
+            "title": "śa",
+            "page": 260
+          },
+          {
+            "level": 2,
+            "title": "ṣ / sa",
+            "page": 264
+          },
+          {
+            "level": 2,
+            "title": "ha",
+            "page": 276
+          },
+          {
+            "level": 1,
+            "title": "Index",
+            "page": 279
+          }
+        ],
+        "early_previews": [
+          {
+            "page": 1,
+            "snippet": "Appendix I | The Story of NaJa and Damayanti. | The story of King NaJa and his queen Damayanti is one of the very | many tangential or digressive episodes that are incorporated in the | Mahabharata. Although these episodes, some of which, like the story of NaJ"
+          },
+          {
+            "page": 2,
+            "snippet": "554 | Appendix 1: The Story of Nala and Damayanti | text with Latin translation and notes more than 170 years ago.1 Since then | the 'Nala Story', as it is usually more briefly called, has become the | invariable fare of all beginning students of Sanskrit ever"
+          },
+          {
+            "page": 3,
+            "snippet": "Appendix 1: The Story of Nala and Damayanti | 555 | Canto/"
+          },
+          {
+            "page": 4,
+            "snippet": "556 | Appendix 1: The Story of Nala and Damayantl"
+          },
+          {
+            "page": 5,
+            "snippet": "Appendix 1: The Story of Nala and Damayanti | 557 | Cantoll"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1HzFvU-9Svo3iI419LF-c-7hH662JvOBH",
+      "name": "speijer的skt syntax.pdf",
+      "rel_path": "speijer的skt syntax.pdf",
+      "abs_path": "/home/antigravity/prakriya/raw_materials/sanskrit_2026/speijer的skt syntax.pdf",
+      "size_mb": 12.08,
+      "mime": "application/pdf",
+      "pdf_audit": {
+        "pages": 424,
+        "avg_chars_sampled": 714.1,
+        "text_page_ratio": 0.6,
+        "needs_ocr": false,
+        "toc_count": 0,
+        "toc": [],
+        "early_previews": [
+          {
+            "page": 2,
+            "snippet": "20) | $10"
+          },
+          {
+            "page": 3,
+            "snippet": "DATE DUE | MAY IB | 1968 MP | py.4-fr86»irg | Cornell | University | Library | PK | 801.S75 | Sanskrit syntax | / | 3 | 1924 023 | 201 | 183"
+          },
+          {
+            "page": 4,
+            "snippet": "B | Cornell University | Q | Library | The original of this book is in | the Cornell University Library. | There are no known copyright restrictions in | the United States on the use of the text. | http://www.archive.org/details/cu31924023201183"
+          },
+          {
+            "page": 7,
+            "snippet": "SANSKRIT SYNTAX."
+          },
+          {
+            "page": 9,
+            "snippet": "SANSKRIT SYNTAX | BY | Dr. | J. | S. SPELTER | WITH AN INTRODUCTION | Dr. H. KERN. | —=§>$<§>?<§-= | LEYDEN. — | E. | J. BRILL. | 1886. | ©"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1mt-EoOXUtTRh4jEF2QwQoOZKZmTHDDJA",
+      "name": "梵语入门1-24.apk(1).1g",
+      "rel_path": "梵语入门1-24.apk(1).1g",
+      "abs_path": "/home/antigravity/prakriya/raw_materials/sanskrit_2026/梵语入门1-24.apk(1).1g",
+      "size_mb": 33.35,
+      "mime": "application/x-zip",
+      "apk_audit": {
+        "magic_hex": "504b030414000000",
+        "is_valid_zip": true,
+        "total_entries": 734,
+        "ext_counts": {
+          "(no_ext)": 732,
+          ".anki21": 1,
+          ".anki2": 1
+        },
+        "audio_count": 0,
+        "audio_files": [],
+        "assets_data_files": [],
+        "other_data_files": []
+      }
+    },
+    {
+      "id": "1vhHL-4cS69F_Qq3IzAr1wSbukraMczTT",
+      "name": "梵语宝典2024.11.25(1).pdf",
+      "rel_path": "梵语宝典2024.11.25(1).pdf",
+      "abs_path": "/home/antigravity/prakriya/raw_materials/sanskrit_2026/梵语宝典2024.11.25(1).pdf",
+      "size_mb": 2.64,
+      "mime": "application/pdf",
+      "pdf_audit": {
+        "pages": 22,
+        "avg_chars_sampled": 3615.2,
+        "text_page_ratio": 1.0,
+        "needs_ocr": false,
+        "toc_count": 0,
+        "toc": [],
+        "early_previews": [
+          {
+            "page": 1,
+            "snippet": "梵 语 宝 典 | 语法背诵速查手册 | 北京大学南亚学系   叶少勇 | 2024 年11 月25 日修订，未完成 | 修正建议敬请发至：yedharma@qq.com | 凡  例 | 1 | 本手册所涵盖的语法范围仅限于古典梵语 | 2 | ［ ］表示语法属性。 | 3 | 以带圈数字①−⑦表示第一至第七格。 | 4 | ° 表示若干字符的省略 | 5 | .. 表示同上或同前。 | 6 | √ 表示词根。 | 7 | 红色粗体表示特别应注意之处。 | 8 | 蓝色斜体表示梵语传统语法术语，为了清晰起见，有时"
+          },
+          {
+            "page": 2,
+            "snippet": "目  录 | 一、字母表  ......................................................................................................................  1 | 二、连声  ...................................................................................................................."
+          },
+          {
+            "page": 3,
+            "snippet": "— 1 — | 一、 字 母 表（akṣara-samāmnāya） | 天城体（devanāgarī）与拉丁字母转写 | 元 音 (svara) 浊： | * 有多种写法时，推荐使用首个。 ** 字符上⏓表可长可短，例如：表a或ā, ṛ ̄̆ 表ṛ或ṝ。 *** ॡ ḹ 在实际行文中不会出现。 | 简单元音 (śuddha) | 复合元音 (saṃyukta) | 独立 | 形式 | अ | a | आ | ā | इ | i | ई | ī | उ | u | ऊ | ū | ऋ | ṛ / | ॠ | ṝ /"
+          },
+          {
+            "page": 4,
+            "snippet": "— 2 — | 二、连 声 （saṃdhi） | 1. 词尾辅音变化 | √as 现分sant+s（阳单①格尾） → san | r 可接一个辅音：ūrj 力量，阴单① ūrk | tad→tat; yudh+s（阳单①格尾）→yut | prāc→中单①prāk; vāc→阴单① vāk | asṛj→中单①asṛk; devarāj→阳单①devarāṭ | viś→单①viṭ; diś→单①dik; ṣaṣ→①ṣaṭ; | madhulih→单①madhuliṭ | punar→punaḥ; | buddha"
+          },
+          {
+            "page": 5,
+            "snippet": "— 3 — | 3. 词内连声 | 通 则   后音同化或影响前音；若无冲突，大部分词外连声规则也适用于词内 | 3.1 元音见元音 | √nī→现在时陈述单三ne+a-ti→nayati | √i→现在时未完成单一ai+am→āyam | √bhū→现在时陈述单三bho+a-ti→bhavati | dhī→单①dhī+am → dhiyam | gir → 复③ gīrbhiḥ | √div → 现在时陈述单三dīvyati | 3.2 辅音见元音和辅音 | manas+vin → manasvin | mar"
+          }
+        ]
+      }
+    },
+    {
+      "id": "1xMJEcR--ouldfg_irl5iQGSTAiqztr8j",
+      "name": "羅鴻：雅言拾级－L(180306)拷貝.pdf",
+      "rel_path": "羅鴻：雅言拾级－L(180306)拷貝.pdf",
+      "abs_path": "/home/antigravity/prakriya/raw_materials/sanskrit_2026/羅鴻：雅言拾级－L(180306)拷貝.pdf",
+      "size_mb": 2.77,
+      "mime": "application/pdf",
+      "pdf_audit": {
+        "pages": 231,
+        "avg_chars_sampled": 805.1,
+        "text_page_ratio": 0.93,
+        "needs_ocr": false,
+        "toc_count": 0,
+        "toc": [],
+        "early_previews": [
+          {
+            "page": 1,
+            "snippet": "雅⾔拾级 | 第⼀课 拼读与字母：基本符号 | 1 | ［Pronunciation and script: simple signs］ | §1.1 天城体（Devanāgarī），又名城体（Nāgarī），是现在普遍使用的书写梵语的字体，罗马 | 字母经过修改之后也可以用于转写梵语。为了便于转写，作了五种修改：字母上⽅的点、字母下 | ⽅的点、字母上⽅的三种线：ā（长音符号）、ñ（腭化符号）、ś（⾼音符号）。 | 下面是梵语的基本发音以及相对应的天城体字符和罗马字母转写，为了便于记忆，举出了发音 | 类似的英语"
+          },
+          {
+            "page": 2,
+            "snippet": "雅⾔拾级 | उ u 如push、put或pull中的u | ऊ ū 如rude或rule中的u | ऋ ṛ 如fibre中的re（结尾略带u音或i音）或rig中的ri | ॠ ṝ ṛ音的延长 | ऌ ḷ 如able或angle中的le，结尾略带u音或i音 | ए e 如法语thé中的é，或there中的第⼀个e，或they中的ey，不过没有英语词汇中的滑音。 | ऐ ai 如aisle中的ai | ओ o 如note中的o或soap中的oa | औ au如now中的ow | क् k 如sky中的k | ख् k"
+          },
+          {
+            "page": 3,
+            "snippet": "雅⾔拾级 | ज् j 如jam中的j | झ् jh 约等于有强烈送⽓的j音。 | ञ् ñ 舌前部置于腭顶起始处的前腭部位，同时从鼻和⼝呼出⽓息。 | ट् ṭ 如stop或curt中的t，不过舌头应更向后卷。 | ठ् ṭh 如连读的boathouse中的th，约等于有强烈送⽓的ṭ音。 | ड् ḍ 如bird中的d或odd中的dd，不过舌头应更向后卷。 | ढ् ḍh 如连读的madhouse或cardhouse中的dh，约等于有强烈送⽓的ḍ音。 | ण् ṇ 如land或tint中的n，不过舌头应更向后卷"
+          },
+          {
+            "page": 4,
+            "snippet": "雅⾔拾级 | म् m 如man中的m。 | य् y 如you或yes中的y。 | र् r 如rather或drama中的r。 | ल् l 如lion中的l。 | व् v 如we中的w，或法语oui中的ou。 | श् ś 如shall中的sh。 | ष् ṣ 舌尖置于腭穹窿顶部略如吹⼝哨般呼出⽓息。 | स् s 如lesson中的ss | ह् h 如him或hope中的h | §1.3 以上列举的音位（phoneme）即独立音之外，梵语中还有两个音须依附于元音⽽存在： | 随韵（anusvāra）和⽌"
+          },
+          {
+            "page": 5,
+            "snippet": "雅⾔拾级 | 随韵在y、l、v之前时，常常会受到它们的影响，例如，saṃyama、saṃlagna、saṃvid等词分 | 别读为：saṃyyama、saṃllagna、saṃvvid。 | 4 | §1.4 ⽌声（visarga或visarjanīya）在天城体中写为竖排的两点，转写为ḥ。⽌声是强烈的送⽓， | 它实际上是从前面元音的发声部位发出的h音，有如回声，例如：अः，ईः，以及§2.2中的Hवः，न | दीः。 | 完整的⽌声通常只出现在句末或者分别拼读的单词之后。在k、kh、p、ph之前的⽌声比较短 "
+          }
+        ]
+      }
+    }
+  ]
+}

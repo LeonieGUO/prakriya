@@ -1,0 +1,70 @@
+{
+  "sources": {
+    "columbia_introductory_sanskrit": {
+      "url": "https://www.introductory-sanskrit.com/",
+      "author": "Guy Leavitt (Columbia University)",
+      "base_textbook": "Madhav Deshpande, Saṃskṛtasubodhinī (plus handouts for Goldman)",
+      "lessons": [
+        {"id": "1", "title": "Sound / Script (Vowels, Semivowels, Sparśa, Spirants, Devanāgarī)"},
+        {"id": "2", "title": "The Sentence (Predication, Conjugation)"},
+        {"id": "3", "title": "Cases 1–2 (Nom./Acc.), Apposition, Basic Sandhi"},
+        {"id": "4", "title": "Thematic Verb Classes: Gaṇas 4, 6, 10"},
+        {"id": "5", "title": "Cases 3–7 & Vocative (-a stems)"},
+        {"id": "6", "title": "Parasmaipada Present System: Imperfect, Optative, Imperative"},
+        {"id": "7", "title": "1st, 2nd, 3rd Person Pronouns"},
+        {"id": "8", "title": "Relative Pronoun यत् (yat) & Feminine -ā / -ī / -ū Stems"},
+        {"id": "9", "title": "Masculine/Feminine -i / -u Stems & Sandhi"},
+        {"id": "10", "title": "Ātmanepada Present & Vowel Sandhi"},
+        {"id": "11", "title": "Ātmanepada Imperfect, Optative, Imperative"},
+        {"id": "12", "title": "Gerund (Absolutive) & Infinitive"},
+        {"id": "13", "title": "-ṛ Stems & Consonant Sandhi"},
+        {"id": "14", "title": "Neuter -i / -u / -ṛ Stems"},
+        {"id": "15", "title": "Upasargas (Verbal Prefixes)"},
+        {"id": "16", "title": "The Passive (Karmaṇi Prayoga)"},
+        {"id": "17", "title": "General Future (-sya / -iṣya)"},
+        {"id": "19", "title": "Consonant-Final Stems (-C Nouns)"},
+        {"id": "20", "title": "Parasmaipada Present Participle"},
+        {"id": "21", "title": "Ātmanepada Present Participle"},
+        {"id": "22", "title": "Past Participles (ktā / ktavat)"},
+        {"id": "23", "title": "Pronoun idam & -mat / -vat / -at Stems"},
+        {"id": "24", "title": "2-Stem & 3-Stem Consonant Nouns"},
+        {"id": "25-31", "title": "Athematic Verb Classes (2, 3, 5, 7, 8, 9)"},
+        {"id": "32", "title": "Compounds (Samāsa)"},
+        {"id": "33", "title": "Locative & Genitive Absolutes"},
+        {"id": "34", "title": "Numerals"},
+        {"id": "35", "title": "Gerundive (-ya/-tavya/-anīya), -āna, Periphrastic Future"},
+        {"id": "36", "title": "Perfect (Liṭ)"},
+        {"id": "37", "title": "Aorist (Luṅ)"},
+        {"id": "38", "title": "Conditional & Benedictive"},
+        {"id": "40", "title": "Desiderative"},
+        {"id": "42", "title": "Frequentative / Intensive"},
+        {"id": "43", "title": "Denominative"}
+      ]
+    },
+    "ubc_sanskrit": {
+      "url": "https://ubcsanskrit.ca/",
+      "authors": "Adheesh Sathaye & Tim Bellefleur (UBC)",
+      "base_textbook": "Robert P. Goldman & Sally J. Sutherland Goldman, Devavāṇīpraveśikā",
+      "lessons": [
+        {"id": "1", "title": "Phonology (Devanāgarī Phonology Chart)"},
+        {"id": "2", "title": "The Devanāgarī Script (Post-consonantal Vowels, Conjuncts)"},
+        {"id": "3", "title": "Sandhi (Guṇa / Vṛddhi, Sandhi Rules & Charts)"},
+        {"id": "4", "title": "Parts of Speech: Present Indicative (laṭ), √as, -a Stems, Case Meanings, Personal Pronouns"},
+        {"id": "5", "title": "Nouns in -ā, Demonstrative Pronouns (tat, etat), Pronominal Adjectives"},
+        {"id": "6", "title": "Nouns in -i/-u, K-Y-T Correlatives, Indefinite & Absolute Constructions"},
+        {"id": "7", "title": "Nouns in -ī, All 10 Gaṇas of the Present System"},
+        {"id": "8", "title": "Nouns in -an (Stem Strength), Imperfect (laṅ), Upasargas"},
+        {"id": "9", "title": "Nouns in -aḥ/-iḥ/-uḥ (-as/-is/-us), The Passive (karmaṇi prayoga)"},
+        {"id": "10", "title": "Nouns in -ṛ, Past Passive Participle (kta)"},
+        {"id": "11", "title": "Nouns & Adjectives in -ant, Past Active Participle (ktavatu), Imperative (loṭ), Gerund (tvā / lyap)"},
+        {"id": "12", "title": "Nouns & Adjectives in -in, Samāsa Part 1 (Karmadhāraya, Tatpuruṣa, Upapada)"},
+        {"id": "13", "title": "Infinitive (tumun), Samāsa Part 2 (Bahuvrīhi, Dvigu)"},
+        {"id": "14", "title": "Samāsa Part 3 (Dvandva, Avyayībhāva), Optative (vidhi liṅ)"},
+        {"id": "15", "title": "Present Participle (vartamāne kṛdanta)"},
+        {"id": "16", "title": "Simple Future (lṛṭ), Conditional (lṛṅ), Gerundive (kṛtya)"},
+        {"id": "17", "title": "Perfect (liṭ) & Perfect Participle"},
+        {"id": "18", "title": "Present Participle review & synthesis"}
+      ]
+    }
+  }
+}

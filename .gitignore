@@ -1,0 +1,7 @@
+# Exclude large copyrighted raw textbook PDFs & unpacked archives from git
+raw_materials/
+app/node_modules/
+app/dist/
+.DS_Store
+*.log
+__pycache__/

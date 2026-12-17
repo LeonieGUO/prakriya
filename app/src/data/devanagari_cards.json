@@ -1,0 +1,5183 @@
+{
+  "source": "Vr̥ddhi-Dēvanāgarī Anki Deck",
+  "total": 471,
+  "tag_counts": {
+    "independent-vowel": 14,
+    "inherent-vowel": 127,
+    "simple-consonant": 363,
+    "vowel-marker": 330,
+    "complex-consonant::r-before": 27,
+    "complex-consonant::r-after": 24,
+    "complex-consonant::nasal-stop": 20,
+    "complex-consonant::double-consonant": 23
+  },
+  "cards": [
+    {
+      "id": "vrddhi-1632432483699",
+      "devanagari": "अ",
+      "iso15919": "a",
+      "iast": "a",
+      "ipa": "ə",
+      "tags": [
+        "independent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483700",
+      "devanagari": "आ",
+      "iso15919": "ā",
+      "iast": "ā",
+      "ipa": "aː",
+      "tags": [
+        "independent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483701",
+      "devanagari": "इ",
+      "iso15919": "i",
+      "iast": "i",
+      "ipa": "i",
+      "tags": [
+        "independent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483702",
+      "devanagari": "ई",
+      "iso15919": "ī",
+      "iast": "ī",
+      "ipa": "iː",
+      "tags": [
+        "independent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483703",
+      "devanagari": "उ",
+      "iso15919": "u",
+      "iast": "u",
+      "ipa": "u",
+      "tags": [
+        "independent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483704",
+      "devanagari": "ऊ",
+      "iso15919": "ū",
+      "iast": "ū",
+      "ipa": "uː",
+      "tags": [
+        "independent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483705",
+      "devanagari": "ऋ",
+      "iso15919": "r̥",
+      "iast": "r̥",
+      "ipa": "r̩",
+      "tags": [
+        "independent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483706",
+      "devanagari": "ॠ",
+      "iso15919": "r̥̄",
+      "iast": "r̥̄",
+      "ipa": "r̩ː",
+      "tags": [
+        "independent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483707",
+      "devanagari": "ऌ",
+      "iso15919": "l̥",
+      "iast": "l̥",
+      "ipa": "l̩",
+      "tags": [
+        "independent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483708",
+      "devanagari": "ॡ",
+      "iso15919": "l̥̄",
+      "iast": "l̥̄",
+      "ipa": "l̩ː",
+      "tags": [
+        "independent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483709",
+      "devanagari": "ए",
+      "iso15919": "ē",
+      "iast": "ē",
+      "ipa": "eː",
+      "tags": [
+        "independent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483710",
+      "devanagari": "ओ",
+      "iso15919": "ō",
+      "iast": "ō",
+      "ipa": "oː",
+      "tags": [
+        "independent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483711",
+      "devanagari": "ऐ",
+      "iso15919": "ai",
+      "iast": "ai",
+      "ipa": "aiː",
+      "tags": [
+        "independent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483712",
+      "devanagari": "औ",
+      "iso15919": "au",
+      "iast": "au",
+      "ipa": "auː",
+      "tags": [
+        "independent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483713",
+      "devanagari": "क",
+      "iso15919": "ka",
+      "iast": "ka",
+      "ipa": "kə",
+      "tags": [
+        "inherent-vowel",
+        "simple-consonant"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483714",
+      "devanagari": "ख",
+      "iso15919": "kha",
+      "iast": "kha",
+      "ipa": "kʰə",
+      "tags": [
+        "inherent-vowel",
+        "simple-consonant"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483715",
+      "devanagari": "ग",
+      "iso15919": "ga",
+      "iast": "ga",
+      "ipa": "gə",
+      "tags": [
+        "inherent-vowel",
+        "simple-consonant"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483716",
+      "devanagari": "घ",
+      "iso15919": "gha",
+      "iast": "gha",
+      "ipa": "gʱə",
+      "tags": [
+        "inherent-vowel",
+        "simple-consonant"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483717",
+      "devanagari": "ङ",
+      "iso15919": "ṅa",
+      "iast": "ṅa",
+      "ipa": "ŋə",
+      "tags": [
+        "inherent-vowel",
+        "simple-consonant"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483718",
+      "devanagari": "च",
+      "iso15919": "ca",
+      "iast": "ca",
+      "ipa": "tɕə",
+      "tags": [
+        "inherent-vowel",
+        "simple-consonant"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483719",
+      "devanagari": "छ",
+      "iso15919": "cha",
+      "iast": "cha",
+      "ipa": "tɕʰə",
+      "tags": [
+        "inherent-vowel",
+        "simple-consonant"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483720",
+      "devanagari": "ज",
+      "iso15919": "ja",
+      "iast": "ja",
+      "ipa": "dʑə",
+      "tags": [
+        "inherent-vowel",
+        "simple-consonant"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483721",
+      "devanagari": "झ",
+      "iso15919": "jha",
+      "iast": "jha",
+      "ipa": "dʑʱə",
+      "tags": [
+        "inherent-vowel",
+        "simple-consonant"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483722",
+      "devanagari": "ञ",
+      "iso15919": "ña",
+      "iast": "ña",
+      "ipa": "ɲə",
+      "tags": [
+        "inherent-vowel",
+        "simple-consonant"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483723",
+      "devanagari": "ट",
+      "iso15919": "ṭa",
+      "iast": "ṭa",
+      "ipa": "ʈə",
+      "tags": [
+        "inherent-vowel",
+        "simple-consonant"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483724",
+      "devanagari": "ठ",
+      "iso15919": "ṭha",
+      "iast": "ṭha",
+      "ipa": "ʈʰə",
+      "tags": [
+        "inherent-vowel",
+        "simple-consonant"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483725",
+      "devanagari": "ड",
+      "iso15919": "ḍa",
+      "iast": "ḍa",
+      "ipa": "ɖə",
+      "tags": [
+        "inherent-vowel",
+        "simple-consonant"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483726",
+      "devanagari": "ढ",
+      "iso15919": "ḍha",
+      "iast": "ḍha",
+      "ipa": "ɖʱə",
+      "tags": [
+        "inherent-vowel",
+        "simple-consonant"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483727",
+      "devanagari": "ण",
+      "iso15919": "ṇa",
+      "iast": "ṇa",
+      "ipa": "ɳə",
+      "tags": [
+        "inherent-vowel",
+        "simple-consonant"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483728",
+      "devanagari": "त",
+      "iso15919": "ta",
+      "iast": "ta",
+      "ipa": "tə",
+      "tags": [
+        "inherent-vowel",
+        "simple-consonant"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483729",
+      "devanagari": "थ",
+      "iso15919": "tha",
+      "iast": "tha",
+      "ipa": "tʰə",
+      "tags": [
+        "inherent-vowel",
+        "simple-consonant"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483730",
+      "devanagari": "द",
+      "iso15919": "da",
+      "iast": "da",
+      "ipa": "də",
+      "tags": [
+        "inherent-vowel",
+        "simple-consonant"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483731",
+      "devanagari": "ध",
+      "iso15919": "dha",
+      "iast": "dha",
+      "ipa": "dʱə",
+      "tags": [
+        "inherent-vowel",
+        "simple-consonant"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483732",
+      "devanagari": "न",
+      "iso15919": "na",
+      "iast": "na",
+      "ipa": "nə",
+      "tags": [
+        "inherent-vowel",
+        "simple-consonant"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483733",
+      "devanagari": "प",
+      "iso15919": "pa",
+      "iast": "pa",
+      "ipa": "pə",
+      "tags": [
+        "inherent-vowel",
+        "simple-consonant"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483734",
+      "devanagari": "फ",
+      "iso15919": "pha",
+      "iast": "pha",
+      "ipa": "pʰə",
+      "tags": [
+        "inherent-vowel",
+        "simple-consonant"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483735",
+      "devanagari": "ब",
+      "iso15919": "ba",
+      "iast": "ba",
+      "ipa": "bə",
+      "tags": [
+        "inherent-vowel",
+        "simple-consonant"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483736",
+      "devanagari": "भ",
+      "iso15919": "bha",
+      "iast": "bha",
+      "ipa": "bʱə",
+      "tags": [
+        "inherent-vowel",
+        "simple-consonant"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483737",
+      "devanagari": "म",
+      "iso15919": "ma",
+      "iast": "ma",
+      "ipa": "mə",
+      "tags": [
+        "inherent-vowel",
+        "simple-consonant"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483738",
+      "devanagari": "य",
+      "iso15919": "ya",
+      "iast": "ya",
+      "ipa": "jə",
+      "tags": [
+        "inherent-vowel",
+        "simple-consonant"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483739",
+      "devanagari": "व",
+      "iso15919": "va",
+      "iast": "va",
+      "ipa": "ʋə",
+      "tags": [
+        "inherent-vowel",
+        "simple-consonant"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483740",
+      "devanagari": "र",
+      "iso15919": "ra",
+      "iast": "ra",
+      "ipa": "rə",
+      "tags": [
+        "inherent-vowel",
+        "simple-consonant"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483741",
+      "devanagari": "ल",
+      "iso15919": "la",
+      "iast": "la",
+      "ipa": "lə",
+      "tags": [
+        "inherent-vowel",
+        "simple-consonant"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483742",
+      "devanagari": "श",
+      "iso15919": "śa",
+      "iast": "śa",
+      "ipa": "ʃə",
+      "tags": [
+        "inherent-vowel",
+        "simple-consonant"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483743",
+      "devanagari": "ष",
+      "iso15919": "ṣa",
+      "iast": "ṣa",
+      "ipa": "ʂə",
+      "tags": [
+        "inherent-vowel",
+        "simple-consonant"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483744",
+      "devanagari": "स",
+      "iso15919": "sa",
+      "iast": "sa",
+      "ipa": "sə",
+      "tags": [
+        "inherent-vowel",
+        "simple-consonant"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483745",
+      "devanagari": "ह",
+      "iso15919": "ha",
+      "iast": "ha",
+      "ipa": "ɦə",
+      "tags": [
+        "inherent-vowel",
+        "simple-consonant"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483746",
+      "devanagari": "का",
+      "iso15919": "kā",
+      "iast": "kā",
+      "ipa": "kaː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483747",
+      "devanagari": "खा",
+      "iso15919": "khā",
+      "iast": "khā",
+      "ipa": "kʰaː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483748",
+      "devanagari": "गा",
+      "iso15919": "gā",
+      "iast": "gā",
+      "ipa": "gaː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483749",
+      "devanagari": "घा",
+      "iso15919": "ghā",
+      "iast": "ghā",
+      "ipa": "gʱaː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483750",
+      "devanagari": "ङा",
+      "iso15919": "ṅā",
+      "iast": "ṅā",
+      "ipa": "ŋaː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483751",
+      "devanagari": "चा",
+      "iso15919": "cā",
+      "iast": "cā",
+      "ipa": "tɕaː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483752",
+      "devanagari": "छा",
+      "iso15919": "chā",
+      "iast": "chā",
+      "ipa": "tɕʰaː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483753",
+      "devanagari": "जा",
+      "iso15919": "jā",
+      "iast": "jā",
+      "ipa": "dʑaː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483754",
+      "devanagari": "झा",
+      "iso15919": "jhā",
+      "iast": "jhā",
+      "ipa": "dʑʱaː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483755",
+      "devanagari": "ञा",
+      "iso15919": "ñā",
+      "iast": "ñā",
+      "ipa": "ɲaː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483756",
+      "devanagari": "टा",
+      "iso15919": "ṭā",
+      "iast": "ṭā",
+      "ipa": "ʈaː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483757",
+      "devanagari": "ठा",
+      "iso15919": "ṭhā",
+      "iast": "ṭhā",
+      "ipa": "ʈʰaː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483758",
+      "devanagari": "डा",
+      "iso15919": "ḍā",
+      "iast": "ḍā",
+      "ipa": "ɖaː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483759",
+      "devanagari": "ढा",
+      "iso15919": "ḍhā",
+      "iast": "ḍhā",
+      "ipa": "ɖʱaː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483760",
+      "devanagari": "णा",
+      "iso15919": "ṇā",
+      "iast": "ṇā",
+      "ipa": "ɳaː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483761",
+      "devanagari": "ता",
+      "iso15919": "tā",
+      "iast": "tā",
+      "ipa": "taː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483762",
+      "devanagari": "था",
+      "iso15919": "thā",
+      "iast": "thā",
+      "ipa": "tʰaː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483763",
+      "devanagari": "दा",
+      "iso15919": "dā",
+      "iast": "dā",
+      "ipa": "daː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483764",
+      "devanagari": "धा",
+      "iso15919": "dhā",
+      "iast": "dhā",
+      "ipa": "dʱaː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483765",
+      "devanagari": "ना",
+      "iso15919": "nā",
+      "iast": "nā",
+      "ipa": "naː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483766",
+      "devanagari": "पा",
+      "iso15919": "pā",
+      "iast": "pā",
+      "ipa": "paː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483767",
+      "devanagari": "फा",
+      "iso15919": "phā",
+      "iast": "phā",
+      "ipa": "pʰaː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483768",
+      "devanagari": "बा",
+      "iso15919": "bā",
+      "iast": "bā",
+      "ipa": "baː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483769",
+      "devanagari": "भा",
+      "iso15919": "bhā",
+      "iast": "bhā",
+      "ipa": "bʱaː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483770",
+      "devanagari": "मा",
+      "iso15919": "mā",
+      "iast": "mā",
+      "ipa": "maː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483771",
+      "devanagari": "या",
+      "iso15919": "yā",
+      "iast": "yā",
+      "ipa": "jaː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483772",
+      "devanagari": "वा",
+      "iso15919": "vā",
+      "iast": "vā",
+      "ipa": "ʋaː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483773",
+      "devanagari": "रा",
+      "iso15919": "rā",
+      "iast": "rā",
+      "ipa": "raː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483774",
+      "devanagari": "ला",
+      "iso15919": "lā",
+      "iast": "lā",
+      "ipa": "laː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483775",
+      "devanagari": "शा",
+      "iso15919": "śā",
+      "iast": "śā",
+      "ipa": "ʃaː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483776",
+      "devanagari": "षा",
+      "iso15919": "ṣā",
+      "iast": "ṣā",
+      "ipa": "ʂaː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483777",
+      "devanagari": "सा",
+      "iso15919": "sā",
+      "iast": "sā",
+      "ipa": "saː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483778",
+      "devanagari": "हा",
+      "iso15919": "hā",
+      "iast": "hā",
+      "ipa": "ɦaː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483779",
+      "devanagari": "कि",
+      "iso15919": "ki",
+      "iast": "ki",
+      "ipa": "ki",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483780",
+      "devanagari": "खि",
+      "iso15919": "khi",
+      "iast": "khi",
+      "ipa": "kʰi",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483781",
+      "devanagari": "गि",
+      "iso15919": "gi",
+      "iast": "gi",
+      "ipa": "gi",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483782",
+      "devanagari": "घि",
+      "iso15919": "ghi",
+      "iast": "ghi",
+      "ipa": "gʱi",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483783",
+      "devanagari": "ङि",
+      "iso15919": "ṅi",
+      "iast": "ṅi",
+      "ipa": "ŋi",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483784",
+      "devanagari": "चि",
+      "iso15919": "ci",
+      "iast": "ci",
+      "ipa": "tɕi",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483785",
+      "devanagari": "छि",
+      "iso15919": "chi",
+      "iast": "chi",
+      "ipa": "tɕʰi",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483786",
+      "devanagari": "जि",
+      "iso15919": "ji",
+      "iast": "ji",
+      "ipa": "dʑi",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483787",
+      "devanagari": "झि",
+      "iso15919": "jhi",
+      "iast": "jhi",
+      "ipa": "dʑʱi",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483788",
+      "devanagari": "ञि",
+      "iso15919": "ñi",
+      "iast": "ñi",
+      "ipa": "ɲi",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483789",
+      "devanagari": "टि",
+      "iso15919": "ṭi",
+      "iast": "ṭi",
+      "ipa": "ʈi",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483790",
+      "devanagari": "ठि",
+      "iso15919": "ṭhi",
+      "iast": "ṭhi",
+      "ipa": "ʈʰi",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483791",
+      "devanagari": "डि",
+      "iso15919": "ḍi",
+      "iast": "ḍi",
+      "ipa": "ɖi",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483792",
+      "devanagari": "ढि",
+      "iso15919": "ḍhi",
+      "iast": "ḍhi",
+      "ipa": "ɖʱi",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483793",
+      "devanagari": "णि",
+      "iso15919": "ṇi",
+      "iast": "ṇi",
+      "ipa": "ɳi",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483794",
+      "devanagari": "ति",
+      "iso15919": "ti",
+      "iast": "ti",
+      "ipa": "ti",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483795",
+      "devanagari": "थि",
+      "iso15919": "thi",
+      "iast": "thi",
+      "ipa": "tʰi",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483796",
+      "devanagari": "दि",
+      "iso15919": "di",
+      "iast": "di",
+      "ipa": "di",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483797",
+      "devanagari": "धि",
+      "iso15919": "dhi",
+      "iast": "dhi",
+      "ipa": "dʱi",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483798",
+      "devanagari": "नि",
+      "iso15919": "ni",
+      "iast": "ni",
+      "ipa": "ni",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483799",
+      "devanagari": "पि",
+      "iso15919": "pi",
+      "iast": "pi",
+      "ipa": "pi",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483800",
+      "devanagari": "फि",
+      "iso15919": "phi",
+      "iast": "phi",
+      "ipa": "pʰi",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483801",
+      "devanagari": "बि",
+      "iso15919": "bi",
+      "iast": "bi",
+      "ipa": "bi",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483802",
+      "devanagari": "भि",
+      "iso15919": "bhi",
+      "iast": "bhi",
+      "ipa": "bʱi",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483803",
+      "devanagari": "मि",
+      "iso15919": "mi",
+      "iast": "mi",
+      "ipa": "mi",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483804",
+      "devanagari": "यि",
+      "iso15919": "yi",
+      "iast": "yi",
+      "ipa": "ji",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483805",
+      "devanagari": "वि",
+      "iso15919": "vi",
+      "iast": "vi",
+      "ipa": "ʋi",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483806",
+      "devanagari": "रि",
+      "iso15919": "ri",
+      "iast": "ri",
+      "ipa": "ri",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483807",
+      "devanagari": "लि",
+      "iso15919": "li",
+      "iast": "li",
+      "ipa": "li",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483808",
+      "devanagari": "शि",
+      "iso15919": "śi",
+      "iast": "śi",
+      "ipa": "ʃi",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483809",
+      "devanagari": "षि",
+      "iso15919": "ṣi",
+      "iast": "ṣi",
+      "ipa": "ʂi",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483810",
+      "devanagari": "सि",
+      "iso15919": "si",
+      "iast": "si",
+      "ipa": "si",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483811",
+      "devanagari": "हि",
+      "iso15919": "hi",
+      "iast": "hi",
+      "ipa": "ɦi",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483812",
+      "devanagari": "की",
+      "iso15919": "kī",
+      "iast": "kī",
+      "ipa": "kiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483813",
+      "devanagari": "खी",
+      "iso15919": "khī",
+      "iast": "khī",
+      "ipa": "kʰiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483814",
+      "devanagari": "गी",
+      "iso15919": "gī",
+      "iast": "gī",
+      "ipa": "giː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483815",
+      "devanagari": "घी",
+      "iso15919": "ghī",
+      "iast": "ghī",
+      "ipa": "gʱiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483816",
+      "devanagari": "ङी",
+      "iso15919": "ṅī",
+      "iast": "ṅī",
+      "ipa": "ŋiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483817",
+      "devanagari": "ची",
+      "iso15919": "cī",
+      "iast": "cī",
+      "ipa": "tɕiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483818",
+      "devanagari": "छी",
+      "iso15919": "chī",
+      "iast": "chī",
+      "ipa": "tɕʰiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483819",
+      "devanagari": "जी",
+      "iso15919": "jī",
+      "iast": "jī",
+      "ipa": "dʑiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483820",
+      "devanagari": "झी",
+      "iso15919": "jhī",
+      "iast": "jhī",
+      "ipa": "dʑʱiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483821",
+      "devanagari": "ञी",
+      "iso15919": "ñī",
+      "iast": "ñī",
+      "ipa": "ɲiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483822",
+      "devanagari": "टी",
+      "iso15919": "ṭī",
+      "iast": "ṭī",
+      "ipa": "ʈiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483823",
+      "devanagari": "ठी",
+      "iso15919": "ṭhī",
+      "iast": "ṭhī",
+      "ipa": "ʈʰiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483824",
+      "devanagari": "डी",
+      "iso15919": "ḍī",
+      "iast": "ḍī",
+      "ipa": "ɖiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483825",
+      "devanagari": "ढी",
+      "iso15919": "ḍhī",
+      "iast": "ḍhī",
+      "ipa": "ɖʱiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483826",
+      "devanagari": "णी",
+      "iso15919": "ṇī",
+      "iast": "ṇī",
+      "ipa": "ɳiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483827",
+      "devanagari": "ती",
+      "iso15919": "tī",
+      "iast": "tī",
+      "ipa": "tiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483828",
+      "devanagari": "थी",
+      "iso15919": "thī",
+      "iast": "thī",
+      "ipa": "tʰiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483829",
+      "devanagari": "दी",
+      "iso15919": "dī",
+      "iast": "dī",
+      "ipa": "diː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483830",
+      "devanagari": "धी",
+      "iso15919": "dhī",
+      "iast": "dhī",
+      "ipa": "dʱiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483831",
+      "devanagari": "नी",
+      "iso15919": "nī",
+      "iast": "nī",
+      "ipa": "niː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483832",
+      "devanagari": "पी",
+      "iso15919": "pī",
+      "iast": "pī",
+      "ipa": "piː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483833",
+      "devanagari": "फी",
+      "iso15919": "phī",
+      "iast": "phī",
+      "ipa": "pʰiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483834",
+      "devanagari": "बी",
+      "iso15919": "bī",
+      "iast": "bī",
+      "ipa": "biː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483835",
+      "devanagari": "भी",
+      "iso15919": "bhī",
+      "iast": "bhī",
+      "ipa": "bʱiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483836",
+      "devanagari": "मी",
+      "iso15919": "mī",
+      "iast": "mī",
+      "ipa": "miː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483837",
+      "devanagari": "यी",
+      "iso15919": "yī",
+      "iast": "yī",
+      "ipa": "jiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483838",
+      "devanagari": "वी",
+      "iso15919": "vī",
+      "iast": "vī",
+      "ipa": "ʋiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483839",
+      "devanagari": "री",
+      "iso15919": "rī",
+      "iast": "rī",
+      "ipa": "riː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483840",
+      "devanagari": "ली",
+      "iso15919": "lī",
+      "iast": "lī",
+      "ipa": "liː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483841",
+      "devanagari": "शी",
+      "iso15919": "śī",
+      "iast": "śī",
+      "ipa": "ʃiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483842",
+      "devanagari": "षी",
+      "iso15919": "ṣī",
+      "iast": "ṣī",
+      "ipa": "ʂiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483843",
+      "devanagari": "सी",
+      "iso15919": "sī",
+      "iast": "sī",
+      "ipa": "siː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483844",
+      "devanagari": "ही",
+      "iso15919": "hī",
+      "iast": "hī",
+      "ipa": "ɦiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483845",
+      "devanagari": "कु",
+      "iso15919": "ku",
+      "iast": "ku",
+      "ipa": "ku",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483846",
+      "devanagari": "खु",
+      "iso15919": "khu",
+      "iast": "khu",
+      "ipa": "kʰu",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483847",
+      "devanagari": "गु",
+      "iso15919": "gu",
+      "iast": "gu",
+      "ipa": "gu",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483848",
+      "devanagari": "घु",
+      "iso15919": "ghu",
+      "iast": "ghu",
+      "ipa": "gʱu",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483849",
+      "devanagari": "ङु",
+      "iso15919": "ṅu",
+      "iast": "ṅu",
+      "ipa": "ŋu",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483850",
+      "devanagari": "चु",
+      "iso15919": "cu",
+      "iast": "cu",
+      "ipa": "tɕu",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483851",
+      "devanagari": "छु",
+      "iso15919": "chu",
+      "iast": "chu",
+      "ipa": "tɕʰu",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483852",
+      "devanagari": "जु",
+      "iso15919": "ju",
+      "iast": "ju",
+      "ipa": "dʑu",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483853",
+      "devanagari": "झु",
+      "iso15919": "jhu",
+      "iast": "jhu",
+      "ipa": "dʑʱu",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483854",
+      "devanagari": "ञु",
+      "iso15919": "ñu",
+      "iast": "ñu",
+      "ipa": "ɲu",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483855",
+      "devanagari": "टु",
+      "iso15919": "ṭu",
+      "iast": "ṭu",
+      "ipa": "ʈu",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483856",
+      "devanagari": "ठु",
+      "iso15919": "ṭhu",
+      "iast": "ṭhu",
+      "ipa": "ʈʰu",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483857",
+      "devanagari": "डु",
+      "iso15919": "ḍu",
+      "iast": "ḍu",
+      "ipa": "ɖu",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483858",
+      "devanagari": "ढु",
+      "iso15919": "ḍhu",
+      "iast": "ḍhu",
+      "ipa": "ɖʱu",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483859",
+      "devanagari": "णु",
+      "iso15919": "ṇu",
+      "iast": "ṇu",
+      "ipa": "ɳu",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483860",
+      "devanagari": "तु",
+      "iso15919": "tu",
+      "iast": "tu",
+      "ipa": "tu",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483861",
+      "devanagari": "थु",
+      "iso15919": "thu",
+      "iast": "thu",
+      "ipa": "tʰu",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483862",
+      "devanagari": "दु",
+      "iso15919": "du",
+      "iast": "du",
+      "ipa": "du",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483863",
+      "devanagari": "धु",
+      "iso15919": "dhu",
+      "iast": "dhu",
+      "ipa": "dʱu",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483864",
+      "devanagari": "नु",
+      "iso15919": "nu",
+      "iast": "nu",
+      "ipa": "nu",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483865",
+      "devanagari": "पु",
+      "iso15919": "pu",
+      "iast": "pu",
+      "ipa": "pu",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483866",
+      "devanagari": "फु",
+      "iso15919": "phu",
+      "iast": "phu",
+      "ipa": "pʰu",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483867",
+      "devanagari": "बु",
+      "iso15919": "bu",
+      "iast": "bu",
+      "ipa": "bu",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483868",
+      "devanagari": "भु",
+      "iso15919": "bhu",
+      "iast": "bhu",
+      "ipa": "bʱu",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483869",
+      "devanagari": "मु",
+      "iso15919": "mu",
+      "iast": "mu",
+      "ipa": "mu",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483870",
+      "devanagari": "यु",
+      "iso15919": "yu",
+      "iast": "yu",
+      "ipa": "ju",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483871",
+      "devanagari": "वु",
+      "iso15919": "vu",
+      "iast": "vu",
+      "ipa": "ʋu",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483872",
+      "devanagari": "रु",
+      "iso15919": "ru",
+      "iast": "ru",
+      "ipa": "ru",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483873",
+      "devanagari": "लु",
+      "iso15919": "lu",
+      "iast": "lu",
+      "ipa": "lu",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483874",
+      "devanagari": "शु",
+      "iso15919": "śu",
+      "iast": "śu",
+      "ipa": "ʃu",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483875",
+      "devanagari": "षु",
+      "iso15919": "ṣu",
+      "iast": "ṣu",
+      "ipa": "ʂu",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483876",
+      "devanagari": "सु",
+      "iso15919": "su",
+      "iast": "su",
+      "ipa": "su",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483877",
+      "devanagari": "हु",
+      "iso15919": "hu",
+      "iast": "hu",
+      "ipa": "ɦu",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483878",
+      "devanagari": "कू",
+      "iso15919": "kū",
+      "iast": "kū",
+      "ipa": "kuː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483879",
+      "devanagari": "खू",
+      "iso15919": "khū",
+      "iast": "khū",
+      "ipa": "kʰuː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483880",
+      "devanagari": "गू",
+      "iso15919": "gū",
+      "iast": "gū",
+      "ipa": "guː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483881",
+      "devanagari": "घू",
+      "iso15919": "ghū",
+      "iast": "ghū",
+      "ipa": "gʱuː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483882",
+      "devanagari": "ङू",
+      "iso15919": "ṅū",
+      "iast": "ṅū",
+      "ipa": "ŋuː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483883",
+      "devanagari": "चू",
+      "iso15919": "cū",
+      "iast": "cū",
+      "ipa": "tɕuː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483884",
+      "devanagari": "छू",
+      "iso15919": "chū",
+      "iast": "chū",
+      "ipa": "tɕʰuː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483885",
+      "devanagari": "जू",
+      "iso15919": "jū",
+      "iast": "jū",
+      "ipa": "dʑuː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483886",
+      "devanagari": "झू",
+      "iso15919": "jhū",
+      "iast": "jhū",
+      "ipa": "dʑʱuː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483887",
+      "devanagari": "ञू",
+      "iso15919": "ñū",
+      "iast": "ñū",
+      "ipa": "ɲuː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483888",
+      "devanagari": "टू",
+      "iso15919": "ṭū",
+      "iast": "ṭū",
+      "ipa": "ʈuː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483889",
+      "devanagari": "ठू",
+      "iso15919": "ṭhū",
+      "iast": "ṭhū",
+      "ipa": "ʈʰuː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483890",
+      "devanagari": "डू",
+      "iso15919": "ḍū",
+      "iast": "ḍū",
+      "ipa": "ɖuː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483891",
+      "devanagari": "ढू",
+      "iso15919": "ḍhū",
+      "iast": "ḍhū",
+      "ipa": "ɖʱuː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483892",
+      "devanagari": "णू",
+      "iso15919": "ṇū",
+      "iast": "ṇū",
+      "ipa": "ɳuː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483893",
+      "devanagari": "तू",
+      "iso15919": "tū",
+      "iast": "tū",
+      "ipa": "tuː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483894",
+      "devanagari": "थू",
+      "iso15919": "thū",
+      "iast": "thū",
+      "ipa": "tʰuː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483895",
+      "devanagari": "दू",
+      "iso15919": "dū",
+      "iast": "dū",
+      "ipa": "duː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483896",
+      "devanagari": "धू",
+      "iso15919": "dhū",
+      "iast": "dhū",
+      "ipa": "dʱuː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483897",
+      "devanagari": "नू",
+      "iso15919": "nū",
+      "iast": "nū",
+      "ipa": "nuː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483898",
+      "devanagari": "पू",
+      "iso15919": "pū",
+      "iast": "pū",
+      "ipa": "puː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483899",
+      "devanagari": "फू",
+      "iso15919": "phū",
+      "iast": "phū",
+      "ipa": "pʰuː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483900",
+      "devanagari": "बू",
+      "iso15919": "bū",
+      "iast": "bū",
+      "ipa": "buː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483901",
+      "devanagari": "भू",
+      "iso15919": "bhū",
+      "iast": "bhū",
+      "ipa": "bʱuː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483902",
+      "devanagari": "मू",
+      "iso15919": "mū",
+      "iast": "mū",
+      "ipa": "muː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483903",
+      "devanagari": "यू",
+      "iso15919": "yū",
+      "iast": "yū",
+      "ipa": "juː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483904",
+      "devanagari": "वू",
+      "iso15919": "vū",
+      "iast": "vū",
+      "ipa": "ʋuː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483905",
+      "devanagari": "रू",
+      "iso15919": "rū",
+      "iast": "rū",
+      "ipa": "ruː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483906",
+      "devanagari": "लू",
+      "iso15919": "lū",
+      "iast": "lū",
+      "ipa": "luː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483907",
+      "devanagari": "शू",
+      "iso15919": "śū",
+      "iast": "śū",
+      "ipa": "ʃuː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483908",
+      "devanagari": "षू",
+      "iso15919": "ṣū",
+      "iast": "ṣū",
+      "ipa": "ʂuː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483909",
+      "devanagari": "सू",
+      "iso15919": "sū",
+      "iast": "sū",
+      "ipa": "suː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483910",
+      "devanagari": "हू",
+      "iso15919": "hū",
+      "iast": "hū",
+      "ipa": "ɦuː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483911",
+      "devanagari": "कृ",
+      "iso15919": "kr̥",
+      "iast": "kṛ",
+      "ipa": "kr̩",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483912",
+      "devanagari": "खृ",
+      "iso15919": "khr̥",
+      "iast": "khṛ",
+      "ipa": "kʰr̩",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483913",
+      "devanagari": "गृ",
+      "iso15919": "gr̥",
+      "iast": "gṛ",
+      "ipa": "gr̩",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483914",
+      "devanagari": "घृ",
+      "iso15919": "ghr̥",
+      "iast": "ghṛ",
+      "ipa": "gʱr̩",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483915",
+      "devanagari": "ङृ",
+      "iso15919": "ṅr̥",
+      "iast": "ṅṛ",
+      "ipa": "ŋr̩",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483916",
+      "devanagari": "चृ",
+      "iso15919": "cr̥",
+      "iast": "cṛ",
+      "ipa": "tɕr̩",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483917",
+      "devanagari": "छृ",
+      "iso15919": "chr̥",
+      "iast": "chṛ",
+      "ipa": "tɕʰr̩",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483918",
+      "devanagari": "जृ",
+      "iso15919": "jr̥",
+      "iast": "jṛ",
+      "ipa": "dʑr̩",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483919",
+      "devanagari": "झृ",
+      "iso15919": "jhr̥",
+      "iast": "jhṛ",
+      "ipa": "dʑʱr̩",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483920",
+      "devanagari": "ञृ",
+      "iso15919": "ñr̥",
+      "iast": "ñṛ",
+      "ipa": "ɲr̩",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483921",
+      "devanagari": "टृ",
+      "iso15919": "ṭr̥",
+      "iast": "ṭṛ",
+      "ipa": "ʈr̩",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483922",
+      "devanagari": "ठृ",
+      "iso15919": "ṭhr̥",
+      "iast": "ṭhṛ",
+      "ipa": "ʈʰr̩",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483923",
+      "devanagari": "डृ",
+      "iso15919": "ḍr̥",
+      "iast": "ḍṛ",
+      "ipa": "ɖr̩",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483924",
+      "devanagari": "ढृ",
+      "iso15919": "ḍhr̥",
+      "iast": "ḍhṛ",
+      "ipa": "ɖʱr̩",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483925",
+      "devanagari": "णृ",
+      "iso15919": "ṇr̥",
+      "iast": "ṇṛ",
+      "ipa": "ɳr̩",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483926",
+      "devanagari": "तृ",
+      "iso15919": "tr̥",
+      "iast": "tṛ",
+      "ipa": "tr̩",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483927",
+      "devanagari": "थृ",
+      "iso15919": "thr̥",
+      "iast": "thṛ",
+      "ipa": "tʰr̩",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483928",
+      "devanagari": "दृ",
+      "iso15919": "dr̥",
+      "iast": "dṛ",
+      "ipa": "dr̩",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483929",
+      "devanagari": "धृ",
+      "iso15919": "dhr̥",
+      "iast": "dhṛ",
+      "ipa": "dʱr̩",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483930",
+      "devanagari": "नृ",
+      "iso15919": "nr̥",
+      "iast": "nṛ",
+      "ipa": "nr̩",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483931",
+      "devanagari": "पृ",
+      "iso15919": "pr̥",
+      "iast": "pṛ",
+      "ipa": "pr̩",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483932",
+      "devanagari": "फृ",
+      "iso15919": "phr̥",
+      "iast": "phṛ",
+      "ipa": "pʰr̩",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483933",
+      "devanagari": "बृ",
+      "iso15919": "br̥",
+      "iast": "bṛ",
+      "ipa": "br̩",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483934",
+      "devanagari": "भृ",
+      "iso15919": "bhr̥",
+      "iast": "bhṛ",
+      "ipa": "bʱr̩",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483935",
+      "devanagari": "मृ",
+      "iso15919": "mr̥",
+      "iast": "mṛ",
+      "ipa": "mr̩",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483936",
+      "devanagari": "यृ",
+      "iso15919": "yr̥",
+      "iast": "yṛ",
+      "ipa": "jr̩",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483937",
+      "devanagari": "वृ",
+      "iso15919": "vr̥",
+      "iast": "vṛ",
+      "ipa": "ʋr̩",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483938",
+      "devanagari": "रृ",
+      "iso15919": "rr̥",
+      "iast": "rṛ",
+      "ipa": "rr̩",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483939",
+      "devanagari": "लृ",
+      "iso15919": "lr̥",
+      "iast": "lṛ",
+      "ipa": "lr̩",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483940",
+      "devanagari": "शृ",
+      "iso15919": "śr̥",
+      "iast": "śṛ",
+      "ipa": "ʃr̩",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483941",
+      "devanagari": "षृ",
+      "iso15919": "ṣr̥",
+      "iast": "ṣṛ",
+      "ipa": "ʂr̩",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483942",
+      "devanagari": "सृ",
+      "iso15919": "sr̥",
+      "iast": "sṛ",
+      "ipa": "sr̩",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483943",
+      "devanagari": "हृ",
+      "iso15919": "hr̥",
+      "iast": "hṛ",
+      "ipa": "ɦr̩",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483944",
+      "devanagari": "के",
+      "iso15919": "kē",
+      "iast": "ke",
+      "ipa": "keː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483945",
+      "devanagari": "खे",
+      "iso15919": "khē",
+      "iast": "khe",
+      "ipa": "kʰeː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483946",
+      "devanagari": "गे",
+      "iso15919": "gē",
+      "iast": "ge",
+      "ipa": "geː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483947",
+      "devanagari": "घे",
+      "iso15919": "ghē",
+      "iast": "ghe",
+      "ipa": "gʱeː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483948",
+      "devanagari": "ङे",
+      "iso15919": "ṅē",
+      "iast": "ṅe",
+      "ipa": "ŋeː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483949",
+      "devanagari": "चे",
+      "iso15919": "cē",
+      "iast": "ce",
+      "ipa": "tɕeː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483950",
+      "devanagari": "छे",
+      "iso15919": "chē",
+      "iast": "che",
+      "ipa": "tɕʰeː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483951",
+      "devanagari": "जे",
+      "iso15919": "jē",
+      "iast": "je",
+      "ipa": "dʑeː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483952",
+      "devanagari": "झे",
+      "iso15919": "jhē",
+      "iast": "jhe",
+      "ipa": "dʑʱeː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483953",
+      "devanagari": "ञे",
+      "iso15919": "ñē",
+      "iast": "ñe",
+      "ipa": "ɲeː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483954",
+      "devanagari": "टे",
+      "iso15919": "ṭē",
+      "iast": "ṭe",
+      "ipa": "ʈeː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483955",
+      "devanagari": "ठे",
+      "iso15919": "ṭhē",
+      "iast": "ṭhe",
+      "ipa": "ʈʰeː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483956",
+      "devanagari": "डे",
+      "iso15919": "ḍē",
+      "iast": "ḍe",
+      "ipa": "ɖeː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483957",
+      "devanagari": "ढे",
+      "iso15919": "ḍhē",
+      "iast": "ḍhe",
+      "ipa": "ɖʱeː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483958",
+      "devanagari": "णे",
+      "iso15919": "ṇē",
+      "iast": "ṇe",
+      "ipa": "ɳeː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483959",
+      "devanagari": "ते",
+      "iso15919": "tē",
+      "iast": "te",
+      "ipa": "teː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483960",
+      "devanagari": "थे",
+      "iso15919": "thē",
+      "iast": "the",
+      "ipa": "tʰeː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483961",
+      "devanagari": "दे",
+      "iso15919": "dē",
+      "iast": "de",
+      "ipa": "deː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483962",
+      "devanagari": "धे",
+      "iso15919": "dhē",
+      "iast": "dhe",
+      "ipa": "dʱeː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483963",
+      "devanagari": "ने",
+      "iso15919": "nē",
+      "iast": "ne",
+      "ipa": "neː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483964",
+      "devanagari": "पे",
+      "iso15919": "pē",
+      "iast": "pe",
+      "ipa": "peː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483965",
+      "devanagari": "फे",
+      "iso15919": "phē",
+      "iast": "phe",
+      "ipa": "pʰeː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483966",
+      "devanagari": "बे",
+      "iso15919": "bē",
+      "iast": "be",
+      "ipa": "beː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483967",
+      "devanagari": "भे",
+      "iso15919": "bhē",
+      "iast": "bhe",
+      "ipa": "bʱeː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483968",
+      "devanagari": "मे",
+      "iso15919": "mē",
+      "iast": "me",
+      "ipa": "meː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483969",
+      "devanagari": "ये",
+      "iso15919": "yē",
+      "iast": "ye",
+      "ipa": "jeː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483970",
+      "devanagari": "वे",
+      "iso15919": "vē",
+      "iast": "ve",
+      "ipa": "ʋeː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483971",
+      "devanagari": "रे",
+      "iso15919": "rē",
+      "iast": "re",
+      "ipa": "reː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483972",
+      "devanagari": "ले",
+      "iso15919": "lē",
+      "iast": "le",
+      "ipa": "leː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483973",
+      "devanagari": "शे",
+      "iso15919": "śē",
+      "iast": "śe",
+      "ipa": "ʃeː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483974",
+      "devanagari": "षे",
+      "iso15919": "ṣē",
+      "iast": "ṣe",
+      "ipa": "ʂeː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483975",
+      "devanagari": "से",
+      "iso15919": "sē",
+      "iast": "se",
+      "ipa": "seː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483976",
+      "devanagari": "हे",
+      "iso15919": "hē",
+      "iast": "he",
+      "ipa": "ɦeː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483977",
+      "devanagari": "कै",
+      "iso15919": "kai",
+      "iast": "kai",
+      "ipa": "kaiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483978",
+      "devanagari": "खै",
+      "iso15919": "khai",
+      "iast": "khai",
+      "ipa": "kʰaiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483979",
+      "devanagari": "गै",
+      "iso15919": "gai",
+      "iast": "gai",
+      "ipa": "gaiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483980",
+      "devanagari": "घै",
+      "iso15919": "ghai",
+      "iast": "ghai",
+      "ipa": "gʱaiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483981",
+      "devanagari": "ङै",
+      "iso15919": "ṅai",
+      "iast": "ṅai",
+      "ipa": "ŋaiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483982",
+      "devanagari": "चै",
+      "iso15919": "cai",
+      "iast": "cai",
+      "ipa": "tɕaiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483983",
+      "devanagari": "छै",
+      "iso15919": "chai",
+      "iast": "chai",
+      "ipa": "tɕʰaiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483984",
+      "devanagari": "जै",
+      "iso15919": "jai",
+      "iast": "jai",
+      "ipa": "dʑaiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483985",
+      "devanagari": "झै",
+      "iso15919": "jhai",
+      "iast": "jhai",
+      "ipa": "dʑʱaiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483986",
+      "devanagari": "ञै",
+      "iso15919": "ñai",
+      "iast": "ñai",
+      "ipa": "ɲaiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483987",
+      "devanagari": "टै",
+      "iso15919": "ṭai",
+      "iast": "ṭai",
+      "ipa": "ʈaiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483988",
+      "devanagari": "ठै",
+      "iso15919": "ṭhai",
+      "iast": "ṭhai",
+      "ipa": "ʈʰaiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483989",
+      "devanagari": "डै",
+      "iso15919": "ḍai",
+      "iast": "ḍai",
+      "ipa": "ɖaiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483990",
+      "devanagari": "ढै",
+      "iso15919": "ḍhai",
+      "iast": "ḍhai",
+      "ipa": "ɖʱaiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483991",
+      "devanagari": "णै",
+      "iso15919": "ṇai",
+      "iast": "ṇai",
+      "ipa": "ɳaiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483992",
+      "devanagari": "तै",
+      "iso15919": "tai",
+      "iast": "tai",
+      "ipa": "taiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483993",
+      "devanagari": "थै",
+      "iso15919": "thai",
+      "iast": "thai",
+      "ipa": "tʰaiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483994",
+      "devanagari": "दै",
+      "iso15919": "dai",
+      "iast": "dai",
+      "ipa": "daiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483995",
+      "devanagari": "धै",
+      "iso15919": "dhai",
+      "iast": "dhai",
+      "ipa": "dʱaiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483996",
+      "devanagari": "नै",
+      "iso15919": "nai",
+      "iast": "nai",
+      "ipa": "naiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483997",
+      "devanagari": "पै",
+      "iso15919": "pai",
+      "iast": "pai",
+      "ipa": "paiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483998",
+      "devanagari": "फै",
+      "iso15919": "phai",
+      "iast": "phai",
+      "ipa": "pʰaiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432483999",
+      "devanagari": "बै",
+      "iso15919": "bai",
+      "iast": "bai",
+      "ipa": "baiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484000",
+      "devanagari": "भै",
+      "iso15919": "bhai",
+      "iast": "bhai",
+      "ipa": "bʱaiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484001",
+      "devanagari": "मै",
+      "iso15919": "mai",
+      "iast": "mai",
+      "ipa": "maiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484002",
+      "devanagari": "यै",
+      "iso15919": "yai",
+      "iast": "yai",
+      "ipa": "jaiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484003",
+      "devanagari": "वै",
+      "iso15919": "vai",
+      "iast": "vai",
+      "ipa": "ʋaiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484004",
+      "devanagari": "रै",
+      "iso15919": "rai",
+      "iast": "rai",
+      "ipa": "raiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484005",
+      "devanagari": "लै",
+      "iso15919": "lai",
+      "iast": "lai",
+      "ipa": "laiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484006",
+      "devanagari": "शै",
+      "iso15919": "śai",
+      "iast": "śai",
+      "ipa": "ʃaiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484007",
+      "devanagari": "षै",
+      "iso15919": "ṣai",
+      "iast": "ṣai",
+      "ipa": "ʂaiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484008",
+      "devanagari": "सै",
+      "iso15919": "sai",
+      "iast": "sai",
+      "ipa": "saiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484009",
+      "devanagari": "है",
+      "iso15919": "hai",
+      "iast": "hai",
+      "ipa": "ɦaiː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484010",
+      "devanagari": "को",
+      "iso15919": "kō",
+      "iast": "ko",
+      "ipa": "koː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484011",
+      "devanagari": "खो",
+      "iso15919": "khō",
+      "iast": "kho",
+      "ipa": "kʰoː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484012",
+      "devanagari": "गो",
+      "iso15919": "gō",
+      "iast": "go",
+      "ipa": "goː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484013",
+      "devanagari": "घो",
+      "iso15919": "ghō",
+      "iast": "gho",
+      "ipa": "gʱoː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484014",
+      "devanagari": "ङो",
+      "iso15919": "ṅō",
+      "iast": "ṅo",
+      "ipa": "ŋoː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484015",
+      "devanagari": "चो",
+      "iso15919": "cō",
+      "iast": "co",
+      "ipa": "tɕoː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484016",
+      "devanagari": "छो",
+      "iso15919": "chō",
+      "iast": "cho",
+      "ipa": "tɕʰoː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484017",
+      "devanagari": "जो",
+      "iso15919": "jō",
+      "iast": "jo",
+      "ipa": "dʑoː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484018",
+      "devanagari": "झो",
+      "iso15919": "jhō",
+      "iast": "jho",
+      "ipa": "dʑʱoː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484019",
+      "devanagari": "ञो",
+      "iso15919": "ñō",
+      "iast": "ño",
+      "ipa": "ɲoː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484020",
+      "devanagari": "टो",
+      "iso15919": "ṭō",
+      "iast": "ṭo",
+      "ipa": "ʈoː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484021",
+      "devanagari": "ठो",
+      "iso15919": "ṭhō",
+      "iast": "ṭho",
+      "ipa": "ʈʰoː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484022",
+      "devanagari": "डो",
+      "iso15919": "ḍō",
+      "iast": "ḍo",
+      "ipa": "ɖoː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484023",
+      "devanagari": "ढो",
+      "iso15919": "ḍhō",
+      "iast": "ḍho",
+      "ipa": "ɖʱoː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484024",
+      "devanagari": "णो",
+      "iso15919": "ṇō",
+      "iast": "ṇo",
+      "ipa": "ɳoː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484025",
+      "devanagari": "तो",
+      "iso15919": "tō",
+      "iast": "to",
+      "ipa": "toː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484026",
+      "devanagari": "थो",
+      "iso15919": "thō",
+      "iast": "tho",
+      "ipa": "tʰoː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484027",
+      "devanagari": "दो",
+      "iso15919": "dō",
+      "iast": "do",
+      "ipa": "doː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484028",
+      "devanagari": "धो",
+      "iso15919": "dhō",
+      "iast": "dho",
+      "ipa": "dʱoː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484029",
+      "devanagari": "नो",
+      "iso15919": "nō",
+      "iast": "no",
+      "ipa": "noː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484030",
+      "devanagari": "पो",
+      "iso15919": "pō",
+      "iast": "po",
+      "ipa": "poː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484031",
+      "devanagari": "फो",
+      "iso15919": "phō",
+      "iast": "pho",
+      "ipa": "pʰoː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484032",
+      "devanagari": "बो",
+      "iso15919": "bō",
+      "iast": "bo",
+      "ipa": "boː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484033",
+      "devanagari": "भो",
+      "iso15919": "bhō",
+      "iast": "bho",
+      "ipa": "bʱoː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484034",
+      "devanagari": "मो",
+      "iso15919": "mō",
+      "iast": "mo",
+      "ipa": "moː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484035",
+      "devanagari": "यो",
+      "iso15919": "yō",
+      "iast": "yo",
+      "ipa": "joː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484036",
+      "devanagari": "वो",
+      "iso15919": "vō",
+      "iast": "vo",
+      "ipa": "ʋoː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484037",
+      "devanagari": "रो",
+      "iso15919": "rō",
+      "iast": "ro",
+      "ipa": "roː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484038",
+      "devanagari": "लो",
+      "iso15919": "lō",
+      "iast": "lo",
+      "ipa": "loː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484039",
+      "devanagari": "शो",
+      "iso15919": "śō",
+      "iast": "śo",
+      "ipa": "ʃoː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484040",
+      "devanagari": "षो",
+      "iso15919": "ṣō",
+      "iast": "ṣo",
+      "ipa": "ʂoː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484041",
+      "devanagari": "सो",
+      "iso15919": "sō",
+      "iast": "so",
+      "ipa": "soː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484042",
+      "devanagari": "हो",
+      "iso15919": "hō",
+      "iast": "ho",
+      "ipa": "ɦoː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484043",
+      "devanagari": "कौ",
+      "iso15919": "kau",
+      "iast": "kau",
+      "ipa": "kauː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484044",
+      "devanagari": "खौ",
+      "iso15919": "khau",
+      "iast": "khau",
+      "ipa": "kʰauː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484045",
+      "devanagari": "गौ",
+      "iso15919": "gau",
+      "iast": "gau",
+      "ipa": "gauː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484046",
+      "devanagari": "घौ",
+      "iso15919": "ghau",
+      "iast": "ghau",
+      "ipa": "gʱauː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484047",
+      "devanagari": "ङौ",
+      "iso15919": "ṅau",
+      "iast": "ṅau",
+      "ipa": "ŋauː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484048",
+      "devanagari": "चौ",
+      "iso15919": "cau",
+      "iast": "cau",
+      "ipa": "tɕauː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484049",
+      "devanagari": "छौ",
+      "iso15919": "chau",
+      "iast": "chau",
+      "ipa": "tɕʰauː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484050",
+      "devanagari": "जौ",
+      "iso15919": "jau",
+      "iast": "jau",
+      "ipa": "dʑauː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484051",
+      "devanagari": "झौ",
+      "iso15919": "jhau",
+      "iast": "jhau",
+      "ipa": "dʑʱauː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484052",
+      "devanagari": "ञौ",
+      "iso15919": "ñau",
+      "iast": "ñau",
+      "ipa": "ɲauː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484053",
+      "devanagari": "टौ",
+      "iso15919": "ṭau",
+      "iast": "ṭau",
+      "ipa": "ʈauː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484054",
+      "devanagari": "ठौ",
+      "iso15919": "ṭhau",
+      "iast": "ṭhau",
+      "ipa": "ʈʰauː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484055",
+      "devanagari": "डौ",
+      "iso15919": "ḍau",
+      "iast": "ḍau",
+      "ipa": "ɖauː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484056",
+      "devanagari": "ढौ",
+      "iso15919": "ḍhau",
+      "iast": "ḍhau",
+      "ipa": "ɖʱauː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484057",
+      "devanagari": "णौ",
+      "iso15919": "ṇau",
+      "iast": "ṇau",
+      "ipa": "ɳauː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484058",
+      "devanagari": "तौ",
+      "iso15919": "tau",
+      "iast": "tau",
+      "ipa": "tauː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484059",
+      "devanagari": "थौ",
+      "iso15919": "thau",
+      "iast": "thau",
+      "ipa": "tʰauː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484060",
+      "devanagari": "दौ",
+      "iso15919": "dau",
+      "iast": "dau",
+      "ipa": "dauː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484061",
+      "devanagari": "धौ",
+      "iso15919": "dhau",
+      "iast": "dhau",
+      "ipa": "dʱauː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484062",
+      "devanagari": "नौ",
+      "iso15919": "nau",
+      "iast": "nau",
+      "ipa": "nauː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484063",
+      "devanagari": "पौ",
+      "iso15919": "pau",
+      "iast": "pau",
+      "ipa": "pauː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484064",
+      "devanagari": "फौ",
+      "iso15919": "phau",
+      "iast": "phau",
+      "ipa": "pʰauː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484065",
+      "devanagari": "बौ",
+      "iso15919": "bau",
+      "iast": "bau",
+      "ipa": "bauː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484066",
+      "devanagari": "भौ",
+      "iso15919": "bhau",
+      "iast": "bhau",
+      "ipa": "bʱauː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484067",
+      "devanagari": "मौ",
+      "iso15919": "mau",
+      "iast": "mau",
+      "ipa": "mauː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484068",
+      "devanagari": "यौ",
+      "iso15919": "yau",
+      "iast": "yau",
+      "ipa": "jauː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484069",
+      "devanagari": "वौ",
+      "iso15919": "vau",
+      "iast": "vau",
+      "ipa": "ʋauː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484070",
+      "devanagari": "रौ",
+      "iso15919": "rau",
+      "iast": "rau",
+      "ipa": "rauː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484071",
+      "devanagari": "लौ",
+      "iso15919": "lau",
+      "iast": "lau",
+      "ipa": "lauː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484072",
+      "devanagari": "शौ",
+      "iso15919": "śau",
+      "iast": "śau",
+      "ipa": "ʃauː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484073",
+      "devanagari": "षौ",
+      "iso15919": "ṣau",
+      "iast": "ṣau",
+      "ipa": "ʂauː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484074",
+      "devanagari": "सौ",
+      "iso15919": "sau",
+      "iast": "sau",
+      "ipa": "sauː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484075",
+      "devanagari": "हौ",
+      "iso15919": "hau",
+      "iast": "hau",
+      "ipa": "ɦauː",
+      "tags": [
+        "simple-consonant",
+        "vowel-marker"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484076",
+      "devanagari": "र्क",
+      "iso15919": "rka",
+      "iast": "rka",
+      "ipa": "rka",
+      "tags": [
+        "complex-consonant::r-before",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484077",
+      "devanagari": "र्ख",
+      "iso15919": "rkha",
+      "iast": "rkha",
+      "ipa": "rkʰə",
+      "tags": [
+        "complex-consonant::r-before",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484078",
+      "devanagari": "र्ग",
+      "iso15919": "rga",
+      "iast": "rga",
+      "ipa": "rgə",
+      "tags": [
+        "complex-consonant::r-before",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484079",
+      "devanagari": "र्घ",
+      "iso15919": "rgha",
+      "iast": "rgha",
+      "ipa": "rgʱə",
+      "tags": [
+        "complex-consonant::r-before",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484080",
+      "devanagari": "र्च",
+      "iso15919": "rca",
+      "iast": "rca",
+      "ipa": "rtɕə",
+      "tags": [
+        "complex-consonant::r-before",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484081",
+      "devanagari": "र्छ",
+      "iso15919": "rcha",
+      "iast": "rcha",
+      "ipa": "rtɕʰə",
+      "tags": [
+        "complex-consonant::r-before",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484082",
+      "devanagari": "र्ज",
+      "iso15919": "rja",
+      "iast": "rja",
+      "ipa": "rdʑə",
+      "tags": [
+        "complex-consonant::r-before",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484083",
+      "devanagari": "र्झ",
+      "iso15919": "rjha",
+      "iast": "rjha",
+      "ipa": "rdʑʱə",
+      "tags": [
+        "complex-consonant::r-before",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484084",
+      "devanagari": "र्ट",
+      "iso15919": "rṭa",
+      "iast": "rṭa",
+      "ipa": "rʈə",
+      "tags": [
+        "complex-consonant::r-before",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484085",
+      "devanagari": "र्ठ",
+      "iso15919": "rṭha",
+      "iast": "rṭha",
+      "ipa": "rʈʰə",
+      "tags": [
+        "complex-consonant::r-before",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484086",
+      "devanagari": "र्ड",
+      "iso15919": "rḍa",
+      "iast": "rḍa",
+      "ipa": "rɖə",
+      "tags": [
+        "complex-consonant::r-before",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484087",
+      "devanagari": "र्ढ",
+      "iso15919": "rḍha",
+      "iast": "rḍha",
+      "ipa": "rɖʱə",
+      "tags": [
+        "complex-consonant::r-before",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484088",
+      "devanagari": "र्ण",
+      "iso15919": "rṇa",
+      "iast": "rṇa",
+      "ipa": "rɳə",
+      "tags": [
+        "complex-consonant::r-before",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484089",
+      "devanagari": "र्त",
+      "iso15919": "rta",
+      "iast": "rta",
+      "ipa": "rtə",
+      "tags": [
+        "complex-consonant::r-before",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484090",
+      "devanagari": "र्थ",
+      "iso15919": "rtha",
+      "iast": "rtha",
+      "ipa": "rtʰə",
+      "tags": [
+        "complex-consonant::r-before",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484091",
+      "devanagari": "र्द",
+      "iso15919": "rda",
+      "iast": "rda",
+      "ipa": "rdə",
+      "tags": [
+        "complex-consonant::r-before",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484092",
+      "devanagari": "र्ध",
+      "iso15919": "rdha",
+      "iast": "rdha",
+      "ipa": "rdʱə",
+      "tags": [
+        "complex-consonant::r-before",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484093",
+      "devanagari": "र्प",
+      "iso15919": "rpa",
+      "iast": "rpa",
+      "ipa": "rpə",
+      "tags": [
+        "complex-consonant::r-before",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484094",
+      "devanagari": "र्फ",
+      "iso15919": "rpha",
+      "iast": "rpha",
+      "ipa": "rpʰə",
+      "tags": [
+        "complex-consonant::r-before",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484095",
+      "devanagari": "र्ब",
+      "iso15919": "rba",
+      "iast": "rba",
+      "ipa": "rbə",
+      "tags": [
+        "complex-consonant::r-before",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484096",
+      "devanagari": "र्भ",
+      "iso15919": "rbha",
+      "iast": "rbha",
+      "ipa": "rbʱə",
+      "tags": [
+        "complex-consonant::r-before",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484097",
+      "devanagari": "र्म",
+      "iso15919": "rma",
+      "iast": "rma",
+      "ipa": "rmə",
+      "tags": [
+        "complex-consonant::r-before",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484098",
+      "devanagari": "र्य",
+      "iso15919": "rya",
+      "iast": "rya",
+      "ipa": "rjə",
+      "tags": [
+        "complex-consonant::r-before",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484099",
+      "devanagari": "र्व",
+      "iso15919": "rva",
+      "iast": "rva",
+      "ipa": "rʋə",
+      "tags": [
+        "complex-consonant::r-before",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484100",
+      "devanagari": "र्श",
+      "iso15919": "rśa",
+      "iast": "rśa",
+      "ipa": "rʃə",
+      "tags": [
+        "complex-consonant::r-before",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484101",
+      "devanagari": "र्ष",
+      "iso15919": "rṣa",
+      "iast": "rṣa",
+      "ipa": "rʂə",
+      "tags": [
+        "complex-consonant::r-before",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484102",
+      "devanagari": "र्ह",
+      "iso15919": "rha",
+      "iast": "rha",
+      "ipa": "rɦə",
+      "tags": [
+        "complex-consonant::r-before",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484103",
+      "devanagari": "क्र",
+      "iso15919": "kra",
+      "iast": "kra",
+      "ipa": "krə",
+      "tags": [
+        "complex-consonant::r-after",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484104",
+      "devanagari": "ख्र",
+      "iso15919": "khra",
+      "iast": "khra",
+      "ipa": "kʰrə",
+      "tags": [
+        "complex-consonant::r-after",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484105",
+      "devanagari": "ग्र",
+      "iso15919": "gra",
+      "iast": "gra",
+      "ipa": "grə",
+      "tags": [
+        "complex-consonant::r-after",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484106",
+      "devanagari": "घ्र",
+      "iso15919": "ghra",
+      "iast": "ghra",
+      "ipa": "gʱrə",
+      "tags": [
+        "complex-consonant::r-after",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484107",
+      "devanagari": "च्र",
+      "iso15919": "cra",
+      "iast": "cra",
+      "ipa": "tɕrə",
+      "tags": [
+        "complex-consonant::r-after",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484108",
+      "devanagari": "छ्र",
+      "iso15919": "chra",
+      "iast": "chra",
+      "ipa": "tɕʰrə",
+      "tags": [
+        "complex-consonant::r-after",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484109",
+      "devanagari": "ज्र",
+      "iso15919": "jra",
+      "iast": "jra",
+      "ipa": "dʑrə",
+      "tags": [
+        "complex-consonant::r-after",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484110",
+      "devanagari": "झ्र",
+      "iso15919": "jhra",
+      "iast": "jhra",
+      "ipa": "dʑʱrə",
+      "tags": [
+        "complex-consonant::r-after",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484111",
+      "devanagari": "ट्र",
+      "iso15919": "ṭra",
+      "iast": "ṭra",
+      "ipa": "ʈrə",
+      "tags": [
+        "complex-consonant::r-after",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484112",
+      "devanagari": "ठ्र",
+      "iso15919": "ṭhra",
+      "iast": "ṭhra",
+      "ipa": "ʈʰrə",
+      "tags": [
+        "complex-consonant::r-after",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484113",
+      "devanagari": "ड्र",
+      "iso15919": "ḍra",
+      "iast": "ḍra",
+      "ipa": "ɖrə",
+      "tags": [
+        "complex-consonant::r-after",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484114",
+      "devanagari": "ढ्र",
+      "iso15919": "ḍhra",
+      "iast": "ḍhra",
+      "ipa": "ɖʱrə",
+      "tags": [
+        "complex-consonant::r-after",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484115",
+      "devanagari": "त्र",
+      "iso15919": "tra",
+      "iast": "tra",
+      "ipa": "trə",
+      "tags": [
+        "complex-consonant::r-after",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484116",
+      "devanagari": "थ्र",
+      "iso15919": "thra",
+      "iast": "thra",
+      "ipa": "tʰrə",
+      "tags": [
+        "complex-consonant::r-after",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484117",
+      "devanagari": "द्र",
+      "iso15919": "dra",
+      "iast": "dra",
+      "ipa": "drə",
+      "tags": [
+        "complex-consonant::r-after",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484118",
+      "devanagari": "ध्र",
+      "iso15919": "dhra",
+      "iast": "dhra",
+      "ipa": "dʱrə",
+      "tags": [
+        "complex-consonant::r-after",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484119",
+      "devanagari": "प्र",
+      "iso15919": "pra",
+      "iast": "pra",
+      "ipa": "prə",
+      "tags": [
+        "complex-consonant::r-after",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484120",
+      "devanagari": "फ्र",
+      "iso15919": "phra",
+      "iast": "phra",
+      "ipa": "pʰrə",
+      "tags": [
+        "complex-consonant::r-after",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484121",
+      "devanagari": "ब्र",
+      "iso15919": "bra",
+      "iast": "bra",
+      "ipa": "brə",
+      "tags": [
+        "complex-consonant::r-after",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484122",
+      "devanagari": "भ्र",
+      "iso15919": "bhra",
+      "iast": "bhra",
+      "ipa": "bʱrə",
+      "tags": [
+        "complex-consonant::r-after",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484123",
+      "devanagari": "म्र",
+      "iso15919": "mra",
+      "iast": "mra",
+      "ipa": "mrə",
+      "tags": [
+        "complex-consonant::r-after",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484124",
+      "devanagari": "श्र",
+      "iso15919": "śra",
+      "iast": "śra",
+      "ipa": "ʃrə",
+      "tags": [
+        "complex-consonant::r-after",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484125",
+      "devanagari": "स्र",
+      "iso15919": "sra",
+      "iast": "sra",
+      "ipa": "srə",
+      "tags": [
+        "complex-consonant::r-after",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484126",
+      "devanagari": "ह्र",
+      "iso15919": "hra",
+      "iast": "hra",
+      "ipa": "ɦrə",
+      "tags": [
+        "complex-consonant::r-after",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484127",
+      "devanagari": "ङ्क",
+      "iso15919": "ṅka",
+      "iast": "ṅka",
+      "ipa": "ŋkə",
+      "tags": [
+        "complex-consonant::nasal-stop",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484128",
+      "devanagari": "ङ्ख",
+      "iso15919": "ṅkha",
+      "iast": "ṅkha",
+      "ipa": "ŋkʰə",
+      "tags": [
+        "complex-consonant::nasal-stop",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484129",
+      "devanagari": "ङ्ग",
+      "iso15919": "ṅga",
+      "iast": "ṅga",
+      "ipa": "ŋgə",
+      "tags": [
+        "complex-consonant::nasal-stop",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484130",
+      "devanagari": "ङ्घ",
+      "iso15919": "ṅgha",
+      "iast": "ṅgha",
+      "ipa": "ŋgʱə",
+      "tags": [
+        "complex-consonant::nasal-stop",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484131",
+      "devanagari": "ञ्च",
+      "iso15919": "ñca",
+      "iast": "ñca",
+      "ipa": "ɲtɕə",
+      "tags": [
+        "complex-consonant::nasal-stop",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484132",
+      "devanagari": "ञ्छ",
+      "iso15919": "ñcha",
+      "iast": "ñcha",
+      "ipa": "ɲtɕʰə",
+      "tags": [
+        "complex-consonant::nasal-stop",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484133",
+      "devanagari": "ञ्ज",
+      "iso15919": "ñja",
+      "iast": "ñja",
+      "ipa": "ɲdʑə",
+      "tags": [
+        "complex-consonant::nasal-stop",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484134",
+      "devanagari": "ञ्झ",
+      "iso15919": "ñjha",
+      "iast": "ñjha",
+      "ipa": "ɲdʑʱə",
+      "tags": [
+        "complex-consonant::nasal-stop",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484135",
+      "devanagari": "ण्ट",
+      "iso15919": "ṇṭa",
+      "iast": "ṇṭa",
+      "ipa": "ɳʈə",
+      "tags": [
+        "complex-consonant::nasal-stop",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484136",
+      "devanagari": "ण्ठ",
+      "iso15919": "ṇṭha",
+      "iast": "ṇṭha",
+      "ipa": "ɳʈʰə",
+      "tags": [
+        "complex-consonant::nasal-stop",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484137",
+      "devanagari": "ण्ड",
+      "iso15919": "ṇḍa",
+      "iast": "ṇḍa",
+      "ipa": "ɳɖə",
+      "tags": [
+        "complex-consonant::nasal-stop",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484138",
+      "devanagari": "ण्ढ",
+      "iso15919": "ṇḍha",
+      "iast": "ṇḍha",
+      "ipa": "ɳɖʱə",
+      "tags": [
+        "complex-consonant::nasal-stop",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484139",
+      "devanagari": "न्त",
+      "iso15919": "nta",
+      "iast": "nta",
+      "ipa": "ntə",
+      "tags": [
+        "complex-consonant::nasal-stop",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484140",
+      "devanagari": "न्थ",
+      "iso15919": "ntha",
+      "iast": "ntha",
+      "ipa": "ntʰə",
+      "tags": [
+        "complex-consonant::nasal-stop",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484141",
+      "devanagari": "न्द",
+      "iso15919": "nda",
+      "iast": "nda",
+      "ipa": "ndə",
+      "tags": [
+        "complex-consonant::nasal-stop",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484142",
+      "devanagari": "न्ध",
+      "iso15919": "ndha",
+      "iast": "ndha",
+      "ipa": "ndʱə",
+      "tags": [
+        "complex-consonant::nasal-stop",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484143",
+      "devanagari": "म्प",
+      "iso15919": "mpa",
+      "iast": "mpa",
+      "ipa": "mpə",
+      "tags": [
+        "complex-consonant::nasal-stop",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484144",
+      "devanagari": "म्फ",
+      "iso15919": "mpha",
+      "iast": "mpha",
+      "ipa": "mpʰə",
+      "tags": [
+        "complex-consonant::nasal-stop",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484145",
+      "devanagari": "म्ब",
+      "iso15919": "mba",
+      "iast": "mba",
+      "ipa": "mbə",
+      "tags": [
+        "complex-consonant::nasal-stop",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484146",
+      "devanagari": "म्भ",
+      "iso15919": "mbha",
+      "iast": "mbha",
+      "ipa": "mbʱə",
+      "tags": [
+        "complex-consonant::nasal-stop",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484147",
+      "devanagari": "क्क",
+      "iso15919": "kka",
+      "iast": "kka",
+      "ipa": "kkə",
+      "tags": [
+        "complex-consonant::double-consonant",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484148",
+      "devanagari": "क्ख",
+      "iso15919": "kkha",
+      "iast": "kkha",
+      "ipa": "kkʰə",
+      "tags": [
+        "complex-consonant::double-consonant",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484149",
+      "devanagari": "ग्ग",
+      "iso15919": "gga",
+      "iast": "gga",
+      "ipa": "ggə",
+      "tags": [
+        "complex-consonant::double-consonant",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484150",
+      "devanagari": "ग्घ",
+      "iso15919": "ggha",
+      "iast": "ggha",
+      "ipa": "ggʱə",
+      "tags": [
+        "complex-consonant::double-consonant",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484151",
+      "devanagari": "च्च",
+      "iso15919": "cca",
+      "iast": "cca",
+      "ipa": "ttɕə",
+      "tags": [
+        "complex-consonant::double-consonant",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484152",
+      "devanagari": "च्छ",
+      "iso15919": "ccha",
+      "iast": "ccha",
+      "ipa": "ttɕʰə",
+      "tags": [
+        "complex-consonant::double-consonant",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484153",
+      "devanagari": "ज्ज",
+      "iso15919": "jja",
+      "iast": "jja",
+      "ipa": "ddʑə",
+      "tags": [
+        "complex-consonant::double-consonant",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484154",
+      "devanagari": "ज्झ",
+      "iso15919": "jjha",
+      "iast": "jjha",
+      "ipa": "ddʑʱə",
+      "tags": [
+        "complex-consonant::double-consonant",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484155",
+      "devanagari": "ट्ट",
+      "iso15919": "ṭṭa",
+      "iast": "ṭṭa",
+      "ipa": "ʈʈə",
+      "tags": [
+        "complex-consonant::double-consonant",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484156",
+      "devanagari": "ट्ठ",
+      "iso15919": "ṭṭha",
+      "iast": "ṭṭha",
+      "ipa": "ʈʈʰə",
+      "tags": [
+        "complex-consonant::double-consonant",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484157",
+      "devanagari": "ड्ड",
+      "iso15919": "ḍḍa",
+      "iast": "ḍḍa",
+      "ipa": "ɖɖə",
+      "tags": [
+        "complex-consonant::double-consonant",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484158",
+      "devanagari": "ड्ढ",
+      "iso15919": "ḍḍha",
+      "iast": "ḍḍha",
+      "ipa": "ɖɖʱə",
+      "tags": [
+        "complex-consonant::double-consonant",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484159",
+      "devanagari": "ण्ण",
+      "iso15919": "ṇṇa",
+      "iast": "ṇṇa",
+      "ipa": "ɳɳə",
+      "tags": [
+        "complex-consonant::double-consonant",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484160",
+      "devanagari": "त्त",
+      "iso15919": "tta",
+      "iast": "tta",
+      "ipa": "ttə",
+      "tags": [
+        "complex-consonant::double-consonant",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484161",
+      "devanagari": "त्थ",
+      "iso15919": "ttha",
+      "iast": "ttha",
+      "ipa": "ttʰə",
+      "tags": [
+        "complex-consonant::double-consonant",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484162",
+      "devanagari": "द्द",
+      "iso15919": "dda",
+      "iast": "dda",
+      "ipa": "ddə",
+      "tags": [
+        "complex-consonant::double-consonant",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484163",
+      "devanagari": "द्ध",
+      "iso15919": "ddha",
+      "iast": "ddha",
+      "ipa": "ddʱə",
+      "tags": [
+        "complex-consonant::double-consonant",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484164",
+      "devanagari": "न्न",
+      "iso15919": "nna",
+      "iast": "nna",
+      "ipa": "nnə",
+      "tags": [
+        "complex-consonant::double-consonant",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484165",
+      "devanagari": "प्प",
+      "iso15919": "ppa",
+      "iast": "ppa",
+      "ipa": "ppə",
+      "tags": [
+        "complex-consonant::double-consonant",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484166",
+      "devanagari": "प्फ",
+      "iso15919": "ppha",
+      "iast": "ppha",
+      "ipa": "ppʰə",
+      "tags": [
+        "complex-consonant::double-consonant",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484167",
+      "devanagari": "ब्ब",
+      "iso15919": "bba",
+      "iast": "bba",
+      "ipa": "bbə",
+      "tags": [
+        "complex-consonant::double-consonant",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484168",
+      "devanagari": "ब्भ",
+      "iso15919": "bbha",
+      "iast": "bbha",
+      "ipa": "bbʱə",
+      "tags": [
+        "complex-consonant::double-consonant",
+        "inherent-vowel"
+      ]
+    },
+    {
+      "id": "vrddhi-1632432484169",
+      "devanagari": "म्म",
+      "iso15919": "mma",
+      "iast": "mma",
+      "ipa": "mmə",
+      "tags": [
+        "complex-consonant::double-consonant",
+        "inherent-vowel"
+      ]
+    }
+  ]
+}

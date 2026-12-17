@@ -1,0 +1,1062 @@
+{
+  "project": "Prakriyā",
+  "version": "1.0.0-phase2",
+  "generatedAt": "2026-12-17T16:43:00Z",
+  "tracks": [
+    {
+      "id": "sanskrit_core",
+      "titleZh": "梵語核心主線（螺旋讀寫＋波你尼結構）",
+      "titleEn": "Sanskrit Core Track (Spiral Reading-Driven + Pāṇinian Architecture)",
+      "descriptionZh": "以 Maurer / UBC / Columbia 的讀寫推進為骨幹，融合北塔般燈《梵語入門》、羅鴻《雅言拾級》、Goldman、葉少勇《梵語寶典》與 AVG 視覺語法；每課內建北塔真人發音、互動變化表與 Speijer 進階句法折疊專欄。",
+      "accentColor": "#e7c98a",
+      "units": [
+        {
+          "id": "sa-u01",
+          "track": "sanskrit_core",
+          "unitNumber": 1,
+          "stage": "foundation",
+          "titleZh": "音韻矩陣、天城體單字母與元音附標",
+          "titleEn": "Phonology Matrix, Devanāgarī Single Letters & Mātrās",
+          "subtitleZh": "五處發音器官（sthāna）× 清濁送氣（prayatna）、471張 Vr̥ddhi IPA 卡片、天城體筆順",
+          "estimatedHours": 4,
+          "objectivesZh": [
+            "掌握梵語五處發音部位與清濁／送氣矩陣，區分捲舌音（ṭ/ḍ/ṇ/ṣ）與齒音（t/d/n/s）",
+            "熟練辨識獨立元音、33 個單輔音與元音附標（mātrā），建立 IAST ↔ Devanāgarī 反射",
+            "能跟讀北塔般燈發音示範並使用描紅帖書寫基本音節"
+          ],
+          "objectivesEn": [
+            "Master the 5 points of articulation (sthāna) and voicing/aspiration matrix (prayatna)",
+            "Recognize independent vowels, 33 consonants, and vowel signs (mātrā) via IAST ↔ Devanāgarī",
+            "Shadow Master Bandeng's pronunciation and trace core akṣaras"
+          ],
+          "sourceMappings": [
+            {"source": "Bandeng_SKT2025", "label": "梵語拼讀 一～三 (p.15–21)"},
+            {"source": "LuoHong", "label": "第1–2課 (p.1–17)"},
+            {"source": "AVG", "label": "Alphabet Study Book Vol.1 · Basic Structure Topic I"},
+            {"source": "YeShaoyong", "label": "一、字母表 (p.1)"},
+            {"source": "UBC", "label": "L1–L2"},
+            {"source": "Columbia", "label": "L1 Sound/Script"}
+          ],
+          "status": "planned"
+        },
+        {
+          "id": "sa-u02",
+          "track": "sanskrit_core",
+          "unitNumber": 2,
+          "stage": "foundation",
+          "titleZh": "天城體合字（Saṃyuktākṣara）、元音三階與基礎元音連音",
+          "titleEn": "Devanāgarī Conjuncts, Vowel Gradation (Guṇa/Vṛddhi) & Core Vowel Sandhi",
+          "subtitleZh": "Arṇanidhi 合字系統、repha/rakāra 拆解、Guṇa/Vṛddhi 與外連音入門",
+          "estimatedHours": 4,
+          "objectivesZh": [
+            "解構爆破音、鼻音、前後 r（repha / rakāra）與特殊合字（kṣa, jña, tta, dya 等）",
+            "理解單純元音 → Guṇa → Vṛddhi 三階強化機制，為後續動詞變位與構詞鋪路",
+            "掌握最常用元音外連音（同音合併、a+i→e、a+u→o、半元音化 i→y / u→v）"
+          ],
+          "objectivesEn": [
+            "Decode plosive, nasal, repha/rakāra, and irregular conjuncts (kṣa, jña, etc.)",
+            "Understand Simple → Guṇa → Vṛddhi vowel gradation",
+            "Apply core external vowel sandhi rules in join/split drills"
+          ],
+          "sourceMappings": [
+            {"source": "Bandeng_SKT2025", "label": "梵語拼讀 四～八 (p.21–36)"},
+            {"source": "LuoHong", "label": "第3–4課 (p.18–29)"},
+            {"source": "AVG", "label": "Alphabet Study Book Vol.2 · Arṇanidhi p.2–7"},
+            {"source": "YeShaoyong", "label": "二、連聲·元音連聲 (p.2)"},
+            {"source": "UBC", "label": "L2–L3"},
+            {"source": "Goldman", "label": "L2–L3"}
+          ],
+          "status": "planned"
+        },
+        {
+          "id": "sa-u03",
+          "track": "sanskrit_core",
+          "unitNumber": 3,
+          "stage": "elementary",
+          "titleZh": "第一個梵語句子：第 1 類動詞現在式與 -a 詞幹主／賓格",
+          "titleEn": "First Sentences: Class 1 Present Active (√bhū) & -a Stems (Nom./Acc.)",
+          "subtitleZh": "讀寫驅動核心起點：Dhātu + Vikaraṇa + Tiṅ、主語與賓語、基礎語序（SOV）",
+          "estimatedHours": 5,
+          "objectivesZh": [
+            "用波你尼公式（Dhātu + a + Tiṅ）推導第 1 類動詞現在式主動（Parasmaipada）單／雙／複數變位",
+            "掌握陽性與中性 -a 詞幹的主格（1st）與賓格（2nd），讀懂第一批完整梵語短句",
+            "熟悉 Maurer L1–2 與北塔 L1 核心詞彙（含 39+ 條真人 MP3 發音）"
+          ],
+          "objectivesEn": [
+            "Derive Class 1 Present Active (Parasmaipada) via Dhātu + a + Tiṅ across sg/du/pl",
+            "Decline masc./neut. -a stems in Nominative and Accusative to read complete sentences",
+            "Master Maurer L1–2 & Bandeng L1 core lexicon with MP3 shadowing"
+          ],
+          "sourceMappings": [
+            {"source": "Maurer", "label": "L1–L2 (Vocab 1&2)"},
+            {"source": "Bandeng_SKT2025", "label": "第1–2課 (p.49–55) + Anki L1–2"},
+            {"source": "LuoHong", "label": "第5–6課 句法與一致性 (p.30–42)"},
+            {"source": "AVG", "label": "Basic Structure Topic II (Building Blocks)"},
+            {"source": "Columbia", "label": "L2–L3"},
+            {"source": "UBC", "label": "L4"},
+            {"source": "LittleRedBook", "label": "#1 gaja, #2 phala"},
+            {"source": "Speijer", "label": "§1–§4 (句式與零繫詞), §31–§45 (主格/賓格)"}
+          ],
+          "status": "planned"
+        },
+        {
+          "id": "sa-u04",
+          "track": "sanskrit_core",
+          "unitNumber": 4,
+          "stage": "elementary",
+          "titleZh": "八格全覽（Kāraka ↔ Vibhakti）與第 4／6／10 類有主題動詞",
+          "titleEn": "All Eight Cases (Kāraka ↔ Vibhakti) & Thematic Classes 4, 6, 10",
+          "subtitleZh": "完整 -a 詞幹八格（具／與／從／屬／位／呼）、AVG 行為要素圖解與全部四類有主題動詞",
+          "estimatedHours": 5,
+          "objectivesZh": [
+            "區分波你尼語義角色（Kāraka：kartā, karma, karaṇa, sampradāna, apādāna, adhikaraṇa）與格詞尾（Vibhakti）",
+            "熟記陽／中性 -a 詞幹全部 8 格 × 3 數（24 格位）並練習格性數一致（KNG-Kongruenz）",
+            "掌握第 4 類（-ya）、第 6 類（無 Guṇa + -a）與第 10 類（-aya）現在式主動變位"
+          ],
+          "objectivesEn": [
+            "Distinguish Pāṇinian Kārakas from grammatical Vibhakti case endings",
+            "Complete the full 8-case × 3-number declension of m./n. -a stems with KNG agreement",
+            "Conjugate thematic verb classes 4 (-ya), 6 (-a), and 10 (-aya)"
+          ],
+          "sourceMappings": [
+            {"source": "Maurer", "label": "L3–L4 (Vocab 3&4 · Declension a&A slides)"},
+            {"source": "Bandeng_SKT2025", "label": "第2–3課 (p.52–61) + Anki L2–3"},
+            {"source": "AVG", "label": "Basic Structure Topic III (Kārakam p.11–35)"},
+            {"source": "LuoHong", "label": "第7–8課 語法概覽與釋讀技巧 (p.43–54)"},
+            {"source": "Columbia", "label": "L4–L5"},
+            {"source": "YeShaoyong", "label": "附表·詞法體系 & -a變格 (p.3–4)"},
+            {"source": "Speijer", "label": "§57–§150 (具格、與格、從格、屬格、位格核心用法)"}
+          ],
+          "status": "planned"
+        },
+        {
+          "id": "sa-u05",
+          "track": "sanskrit_core",
+          "unitNumber": 5,
+          "stage": "elementary",
+          "titleZh": "止聲連音（Visarga Sandhi）、頂化規則與陰性 -ā 詞幹",
+          "titleEn": "Visarga Sandhi, Retroflexion (ṇatva/ṣatva) & Feminine -ā Stems",
+          "subtitleZh": "徹底攻克最高頻連音障礙（-aḥ → -o/-a/-aś/-as）、Stenzler §45–47 捲舌規則與 senā 變格",
+          "estimatedHours": 5,
+          "objectivesZh": [
+            "系統掌握止聲（ḥ）依前置元音（-aḥ / -āḥ / 其他元音+ḥ）與後續清濁音變化的完整決策樹",
+            "應用頂化規則（ṇatva：r/ṣ/ṛ 促使 n→ṇ；RUKI ṣatva：s→ṣ），理解 rāmeṇa vs. rathena",
+            "掌握陰性 -ā 詞幹（senā / bālā）完整變格及陰陽性形容詞配合"
+          ],
+          "objectivesEn": [
+            "Master the complete Visarga Sandhi decision tree (-aḥ, -āḥ, non-a + ḥ)",
+            "Apply internal retroflexion rules (ṇatva & RUKI ṣatva per Stenzler §45–47)",
+            "Decline feminine -ā stems (senā) with adjectival agreement"
+          ],
+          "sourceMappings": [
+            {"source": "Maurer", "label": "L5–L6 (02.zip Visarga Sandhi & Declension a&A)"},
+            {"source": "Bandeng_SKT2025", "label": "第3–5課 頂化規則與 विसर्ग 連聲 (p.56–67)"},
+            {"source": "Goldman", "label": "L3, L5"},
+            {"source": "UBC", "label": "L3, L5"},
+            {"source": "LittleRedBook", "label": "#3 senā"},
+            {"source": "YeShaoyong", "label": "二、連聲·止聲與頂化 (p.2–3)"},
+            {"source": "Speijer", "label": "§18–§24 (性數一致與名詞修飾)"}
+          ],
+          "status": "planned"
+        },
+        {
+          "id": "sa-u06",
+          "track": "sanskrit_core",
+          "unitNumber": 6,
+          "stage": "elementary",
+          "titleZh": "未完成過去式（laṅ）、祈使式（loṭ）、願望式（liṅ）與動詞前綴（Upasarga）",
+          "titleEn": "Imperfect, Imperative, Optative (Parasmaipada) & Verbal Prefixes (Upasargas)",
+          "subtitleZh": "完整現在時系統四時態語氣＋前綴詞義衍化（pra-, ā-, anu-, ava-, upa-, nir-, sam-...）",
+          "estimatedHours": 5,
+          "objectivesZh": [
+            "掌握前加音節 a-（augment）與次級人稱詞尾構成的未完成過去式（Imperfect）",
+            "掌握祈使式（命令／祝願）與願望式（假設／應當／禮貌請求）的構成與語用差異",
+            "熟記 20 個核心動詞前綴（Upasarga）的空間與抽象引申義及與 augment a- 的元音連音"
+          ],
+          "objectivesEn": [
+            "Form the Imperfect (augment a- + secondary endings) across thematic classes",
+            "Conjugate and contrast Imperative (loṭ) and Optative (vidhi liṅ)",
+            "Analyze the 20 core Upasargas and their sandhi with the imperfect augment"
+          ],
+          "sourceMappings": [
+            {"source": "Columbia", "label": "L6, L15"},
+            {"source": "Maurer", "label": "L5–L8 (Vocab 5&6, 7&8)"},
+            {"source": "Bandeng_SKT2025", "label": "第6–10課 + Anki L6–10"},
+            {"source": "LuoHong", "label": "第12課 前綴 (p.69–73)"},
+            {"source": "UBC", "label": "L8, L11, L14"},
+            {"source": "Speijer", "label": "§328 (未完成過去式), §343–§355 (祈使與願望式)"}
+          ],
+          "status": "planned"
+        },
+        {
+          "id": "sa-u07",
+          "track": "sanskrit_core",
+          "unitNumber": 7,
+          "stage": "elementary",
+          "titleZh": "為自言（Ātmanepada）、代詞體系（K-Y-T 關聯句）與陰性 -ī / -ū 詞幹",
+          "titleEn": "Ātmanepada (Middle Voice), Pronouns & K-Y-T Relative Clauses, Feminine -ī/-ū Stems",
+          "subtitleZh": "有主題動詞為自言四語氣、人稱／指示／疑問／關係代詞與梵語經典 yaḥ...saḥ... 複句",
+          "estimatedHours": 6,
+          "objectivesZh": [
+            "掌握有主題動詞為自言（Ātmanepada）現在／未完成過去／祈使／願望式詞尾與語態語義",
+            "熟練運用第一／二人稱代詞（aham/tvam）含附著短形（me/te/naḥ/vaḥ）與指示代詞（tad/etad/idam）",
+            "構建並解析梵語最具代表性的關係—指示關聯從句（yad...tad...；K-Y-T 系列副詞）及 -ī/-ū 陰性詞幹"
+          ],
+          "objectivesEn": [
+            "Conjugate thematic Ātmanepada across the Present System",
+            "Master personal pronouns (including enclitics) and demonstrative/relative pronouns",
+            "Read and build K-Y-T relative-correlative clauses and feminine -ī/-ū stems (nadī, vadhū)"
+          ],
+          "sourceMappings": [
+            {"source": "Maurer", "label": "02.zip Conjugation 2 (Atmanepada) · Vocab 5&6–9&10"},
+            {"source": "Columbia", "label": "L7–L8, L10–L11"},
+            {"source": "UBC", "label": "L5–L7"},
+            {"source": "Bandeng_SKT2025", "label": "第7–12課 + Anki L7–12"},
+            {"source": "YeShaoyong", "label": "代詞變格 (p.8) · 為自言 (p.10)"},
+            {"source": "Speijer", "label": "§262–§288 (代詞), §316–§319 (為他/為自語態), §451–§460 (關係從句)"}
+          ],
+          "status": "planned"
+        },
+        {
+          "id": "sa-u08",
+          "track": "sanskrit_core",
+          "unitNumber": 8,
+          "stage": "elementary",
+          "titleZh": "元音詞幹（-i / -u / -ṛ）與輔音連音（Hal Sandhi）總整",
+          "titleEn": "Vowel Stems (-i, -u, -ṛ) & Complete Consonant Sandhi (Hal Sandhi)",
+          "subtitleZh": "muni / guru / pitṛ / kartṛ 陽陰中變格＋詞尾輔音同化全表",
+          "estimatedHours": 5,
+          "objectivesZh": [
+            "掌握 -i / -u 陽性、陰性、中性詞幹及親屬／施動者 -ṛ 詞幹（pitṛ, mātṛ, dātṛ）變格",
+            "貫通輔音外連音規則（詞尾清濁同化、齒音遇腭／捲舌音同化、鼻音化與 -m/-n 連音）",
+            "能獨立切分連續書寫的天城體句子（padaccheda 還原詞界）"
+          ],
+          "objectivesEn": [
+            "Decline m./f./n. -i, -u, and -ṛ nominal stems",
+            "Apply complete external consonant sandhi rules (-t, -n, -m, sibilant & palatal assimilation)",
+            "Perform padaccheda (word boundary restoration) on continuous Devanāgarī prose"
+          ],
+          "sourceMappings": [
+            {"source": "Columbia", "label": "L9, L13–L14"},
+            {"source": "Maurer", "label": "L7–L10 (Vocab 7&8, 9&10)"},
+            {"source": "Bandeng_SKT2025", "label": "第4, 11–16課 + Anki L11–16"},
+            {"source": "UBC", "label": "L6, L10"},
+            {"source": "LittleRedBook", "label": "#4–#11 (-i/-u/-ṛ)"},
+            {"source": "YeShaoyong", "label": "連聲全表 (p.2) · 元音變格 (p.4–6)"}
+          ],
+          "status": "planned"
+        },
+        {
+          "id": "sa-u09",
+          "track": "sanskrit_core",
+          "unitNumber": 9,
+          "stage": "intermediate",
+          "titleZh": "被動態（Karmaṇi）、獨立式（Gerund / tvā-lyap）與不定式（Infinitive / tum）",
+          "titleEn": "The Passive (Karmaṇi Prayoga), Gerunds (Absolutives) & Infinitive",
+          "subtitleZh": "古典梵語長句的兩大核心引擎：-ya- 被動句式＋動作連鎖的 -tvā / -ya 獨立式",
+          "estimatedHours": 6,
+          "objectivesZh": [
+            "構成被動態動詞（弱詞根 + -ya- + 為自言詞尾）並熟練轉換主動句 ↔ 被動句（施事用具格、受事用主格）",
+            "區分無前綴動詞用 -tvā 與帶前綴動詞用 -ya（lyap）構成獨立式，串聯連續動作從句",
+            "掌握 -tum 不定式（表目的、配合 √śak「能」、√iṣ「欲」、√arh「應」）"
+          ],
+          "objectivesEn": [
+            "Form passive stems (weak root + -ya- + Ātmanepada) and transform active ↔ passive clauses",
+            "Form and parse Gerunds (-tvā vs. prefixed -ya) chaining sequential actions",
+            "Use the Infinitive (-tum) with modal verbs (√śak, √iṣ, √arh)"
+          ],
+          "sourceMappings": [
+            {"source": "Columbia", "label": "L12, L16"},
+            {"source": "UBC", "label": "L9, L11, L13"},
+            {"source": "LuoHong", "label": "第10課 被動態 (p.60) · 第15課 絕對分詞 (p.90)"},
+            {"source": "Bandeng_SKT2025", "label": "第17–21課 + Anki L17–21"},
+            {"source": "Maurer", "label": "L11–L12 (Vocab 11, 12)"},
+            {"source": "Speijer", "label": "§319–§321 (被動), §379–§388 (獨立式與不定式)"}
+          ],
+          "status": "planned"
+        },
+        {
+          "id": "sa-u10",
+          "track": "sanskrit_core",
+          "unitNumber": 10,
+          "stage": "intermediate",
+          "titleZh": "分詞全體系（過去／現在／必要分詞）與獨立位格／屬格結構",
+          "titleEn": "Complete Participle System (-ta/-tavat, -ant/-māna, Gerundive) & Absolute Constructions",
+          "subtitleZh": "梵語敘事文核心：PPP 過去分詞作謂語、現在分詞伴隨動作、Kṛtya 必要分詞與 Locative Absolute",
+          "estimatedHours": 6,
+          "objectivesZh": [
+            "掌握過去被動分詞（-ta / -na）及其內部連音規則（如 √gam→gata, √budh→buddha, √viś→praviṣṭa）與主動式 -tavat",
+            "掌握現在分詞（主動 -ant / 為自言 -māna / 被動 -yamāna）與必要分詞（-tavya, -anīya, -ya）",
+            "精準解讀古典梵語極高頻的獨立位格（Locative Absolute，「當…之時」）與獨立屬格"
+          ],
+          "objectivesEn": [
+            "Form past participles (-ta/-na/-tavat) including internal sandhi changes",
+            "Master present participles (-ant/-māna/-yamāna) and gerundives (-tavya/-anīya/-ya)",
+            "Interpret Locative and Genitive Absolute participial clauses"
+          ],
+          "sourceMappings": [
+            {"source": "Columbia", "label": "L20–L22, L33, L35"},
+            {"source": "UBC", "label": "L10–L11, L15–L16, L18"},
+            {"source": "Maurer", "label": "L13–L14 (Vocab 13&14)"},
+            {"source": "Bandeng_SKT2025", "label": "第22–26課 + Anki L22–24"},
+            {"source": "YeShaoyong", "label": "五、分詞 (p.15–16)"},
+            {"source": "Speijer", "label": "§360–§378 (分詞句法與獨立位格/屬格)"}
+          ],
+          "status": "planned"
+        },
+        {
+          "id": "sa-u11",
+          "track": "sanskrit_core",
+          "unitNumber": 11,
+          "stage": "intermediate",
+          "titleZh": "輔音尾名詞變格（單／雙／三詞幹交替）",
+          "titleEn": "Consonant-Final Nominal Declensions (1-, 2-, and 3-Stem Alternations)",
+          "subtitleZh": "-as/-is/-us、-an（ātman/rājan/karman）、-in（yogin）、-ant/-mat/-vat 與單詞幹輔音尾（vāc/marut）",
+          "estimatedHours": 5,
+          "objectivesZh": [
+            "掌握通用輔音尾格詞尾總表及主格單數詞尾輔音簡化規律（最多保留一個合法韻尾）",
+            "掌握強／中／弱詞幹交替法則：-an（rājan/ātman）、-in（yogin）、-ant（bhagavant/bhavant）、-as（manas/havis）",
+            "熟悉比較級與最高級後綴（-tara/-tama 與 -īyas/-iṣṭha）"
+          ],
+          "objectivesEn": [
+            "Apply the universal consonant-stem endings and word-final cluster reduction",
+            "Master strong/middle/weak stem alternations in -an, -in, -ant, -mat/-vat, and -as stems",
+            "Form comparatives and superlatives (-tara/-tama, -īyas/-iṣṭha)"
+          ],
+          "sourceMappings": [
+            {"source": "Columbia", "label": "L19, L23–L24"},
+            {"source": "UBC", "label": "L8–L9, L11–L12"},
+            {"source": "LittleRedBook", "label": "#12–#30 (Consonant stems)"},
+            {"source": "YeShaoyong", "label": "輔音尾變格 (p.6–7)"},
+            {"source": "Bandeng_SKT2025", "label": "第27–32課"}
+          ],
+          "status": "planned"
+        },
+        {
+          "id": "sa-u12",
+          "track": "sanskrit_core",
+          "unitNumber": 12,
+          "stage": "intermediate",
+          "titleZh": "複合詞（Samāsa）全攻略與長複合詞樹狀拆解",
+          "titleEn": "Nominal Compounds (Samāsa): Dvandva, Tatpuruṣa, Karmadhāraya, Bahuvrīhi & Avyayībhāva",
+          "subtitleZh": "波你尼傳統複合詞分析法（vigrahavākya 釋義拆句）與嵌套長複合詞視覺化分解",
+          "estimatedHours": 6,
+          "objectivesZh": [
+            "準確辨析六大類複合詞（相違釋 Dvandva、依主釋 Tatpuruṣa、持業釋 Karmadhāraya、帶數釋 Dvigu、多財釋 Bahuvrīhi、副詞釋 Avyayībhāva）",
+            "學會以波你尼釋義句（vigrahavākya）由後向前／層層剝繭拆解 4–8 成分佛典與詩歌長複合詞",
+            "建立梵語複合詞與藏譯語序反轉的對照直覺（預備銜接藏語）"
+          ],
+          "objectivesEn": [
+            "Classify Dvandva, Tatpuruṣa, Karmadhāraya, Dvigu, Bahuvrīhi, and Avyayībhāva compounds",
+            "Resolve nested multi-member compounds using traditional vigrahavākya paraphrases",
+            "Recognize Sanskrit-to-Tibetan compound translation inversions"
+          ],
+          "sourceMappings": [
+            {"source": "UBC", "label": "L12–L14"},
+            {"source": "Columbia", "label": "L32"},
+            {"source": "LuoHong", "label": "第33課 依主釋複合词 (p.198–208)"},
+            {"source": "YeShaoyong", "label": "六、複合詞 (p.17–18)"},
+            {"source": "Bandeng_SKT2025", "label": "第33–35課"},
+            {"source": "Speijer", "label": "§204–§235 (複合詞句法與多財釋進階用法)"}
+          ],
+          "status": "planned"
+        },
+        {
+          "id": "sa-u13",
+          "track": "sanskrit_core",
+          "unitNumber": 13,
+          "stage": "intermediate",
+          "titleZh": "無主題動詞六大類（第 2／3／5／7／8／9 類）與單純將來時（lṛṭ）",
+          "titleEn": "Athematic Verb Classes (2, 3, 5, 7, 8, 9) & Simple Future (-sya/-iṣya)",
+          "subtitleZh": "強弱詞幹交替核心（√as, √i, √dā, √śru, √yuj, √kṛ, √jñā）＋將來時與條件式",
+          "estimatedHours": 6,
+          "objectivesZh": [
+            "掌握無主題動詞強詞幹（單數主動）與弱詞幹（雙複數與為自言）的音變規律",
+            "熟練高頻核心動詞：√as（是）、√brū（說）、√dā/√dhā（給/置）、√śru（聽）、√yuj（結合）、√kṛ（作）、√jñā（知）",
+            "掌握單純將來時（-sya/-iṣya；seṭ/aniṭ 區分）與條件式（lṛṅ）"
+          ],
+          "objectivesEn": [
+            "Master strong vs. weak stem alternations across athematic classes 2, 3, 5, 7, 8, 9",
+            "Fluently conjugate high-frequency roots (√as, √dā, √dhā, √śru, √yuj, √kṛ, √jñā)",
+            "Form Simple Future (lṛṭ) with seṭ/aniṭ i-insertion and Conditional (lṛṅ)"
+          ],
+          "sourceMappings": [
+            {"source": "Columbia", "label": "L17, L25–L31"},
+            {"source": "UBC", "label": "L7, L16"},
+            {"source": "Bandeng_SKT2025", "label": "第36–41課"},
+            {"source": "LittleRedBook", "label": "Athematic Verb Tables"},
+            {"source": "YeShaoyong", "label": "無主題變位與將來時 (p.10–14)"}
+          ],
+          "status": "planned"
+        },
+        {
+          "id": "sa-u14",
+          "track": "sanskrit_core",
+          "unitNumber": 14,
+          "stage": "advanced",
+          "titleZh": "完成時（Perfect / liṭ）、不定過去時（Aorist / luṅ）與迂迴將來時",
+          "titleEn": "Perfect (Liṭ), Aorist (Luṅ), Benedictive & Periphrastic Future",
+          "subtitleZh": "古典史詩與物語三大過去時全拼圖：重疊音節（abhyāsa）規則與七種不定過去時識別",
+          "estimatedHours": 5,
+          "objectivesZh": [
+            "掌握完成時重疊規則（如 √gam→jagāma, √vac→uvāca, √kṛ→cakāra）與迂迴完成時（-ām āsa/cakāra）",
+            "學會快速辨識文獻中出現的七類不定過去時（詞根／-a／重疊／-s／-iṣ／-siṣ／-sa Aorist）",
+            "理解完成時、未完成過去式與不定過去時在史詩與散文中的語體分工"
+          ],
+          "objectivesEn": [
+            "Master reduplicated and periphrastic Perfect (uvāca, jagāma, cakāra)",
+            "Recognize the 7 Aorist formations in classical prose and epic texts",
+            "Contrast narrative tense usage across Imperfect, Perfect, and Aorist"
+          ],
+          "sourceMappings": [
+            {"source": "Columbia", "label": "L35–L38"},
+            {"source": "UBC", "label": "L17"},
+            {"source": "LuoHong", "label": "第25課 第二過去式 (p.150)"},
+            {"source": "Bandeng_SKT2025", "label": "第42–45課"},
+            {"source": "YeShaoyong", "label": "一般時态 (p.12–14)"},
+            {"source": "Speijer", "label": "§329–§340 (三種過去時之句法辨析)"}
+          ],
+          "status": "planned"
+        },
+        {
+          "id": "sa-u15",
+          "track": "sanskrit_core",
+          "unitNumber": 15,
+          "stage": "advanced",
+          "titleZh": "派生態動詞（致使／願望／加強／名動詞）與構詞後綴（Kṛt / Taddhita）",
+          "titleEn": "Secondary Conjugations (Causative, Desiderative, Intensive, Denominative) & Word Formation",
+          "subtitleZh": "從詞根衍生萬詞的波你尼構詞引擎：一次詞綴（Kṛt）、二次詞綴（Taddhita）與陰性後綴",
+          "estimatedHours": 5,
+          "objectivesZh": [
+            "掌握致使動詞（-aya-，如 √gam→gamayati, √kṛ→kārayati）與致使句雙賓語／具格施事句法",
+            "辨識願望動詞（重疊+-sa-，如 √jñā→jijñāsate）、加強動詞與名動詞（Denominative）",
+            "熟記佛典與哲學論典高頻後綴（-tva/-tā 抽象名詞、-ka、-in/-mat/-vat、-ya/-ika 衍生形容詞）"
+          ],
+          "objectivesEn": [
+            "Form Causatives (-aya-) and parse causative argument structure",
+            "Recognize Desideratives (jijñāsate), Intensives, and Denominatives",
+            "Decode productive Kṛt (primary) and Taddhita (secondary) derivational suffixes"
+          ],
+          "sourceMappings": [
+            {"source": "Columbia", "label": "L40–L43"},
+            {"source": "Bandeng_SKT2025", "label": "構詞法 (p.253–262)"},
+            {"source": "YeShaoyong", "label": "派生动词 & 七、后缀 (p.15, p.18–19)"},
+            {"source": "Speijer", "label": "§48–§49 (致使句雙賓語), §236–§250 (構詞與詞類轉換)"}
+          ],
+          "status": "planned"
+        },
+        {
+          "id": "sa-u16",
+          "track": "sanskrit_core",
+          "unitNumber": 16,
+          "stage": "advanced",
+          "titleZh": "古典梵語格律（Chandas）與原典精讀（Nala、佛典偈頌、Subhāṣita）",
+          "titleEn": "Classical Sanskrit Meter (Chandas) & Annotated Anthology Readings",
+          "subtitleZh": "輕重音節（laghu/guru）標記、Anuṣṭubh（Śloka）與常見詩律＋YouTube 權威吟誦同步跟讀",
+          "estimatedHours": 6,
+          "objectivesZh": [
+            "掌握輕音節（laghu ◡）與重音節（guru —）判定規則與三音節音步（gaṇa）",
+            "能掃描並吟誦 Anuṣṭubh (Śloka)、Indravajrā / Upajāti、Vasantatilakā、Śārdūlavikrīḍita 等經典格律",
+            "結合萊比錫逐詞標注與 YouTube A-B 段落跟讀，精讀《那羅與達摩衍蒂》、格言詩與佛典頌文"
+          ],
+          "objectivesEn": [
+            "Scan laghu (light) and guru (heavy) syllables and Pāṇinian metrical feet",
+            "Recite and scan Anuṣṭubh, Upajāti, Vasantatilakā, and Śārdūlavikrīḍita meters",
+            "Read annotated selections from Nala & Damayantī, Subhāṣitāni, and Buddhist kārikās"
+          ],
+          "sourceMappings": [
+            {"source": "Maurer", "label": "Vol.2 Appendix I (Nala & Damayantī)"},
+            {"source": "Goldman", "label": "L22 (Rāmāyaṇa Verses)"},
+            {"source": "Bandeng_SKT2025", "label": "韻律概述 (p.263–275)"},
+            {"source": "YeShaoyong", "label": "八、格律 (p.20)"},
+            {"source": "Columbia", "label": "Subhāṣitāni & Reading"}
+          ],
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "tibetan_scripts",
+      "titleZh": "藏文烏梅體（Ume）與丘伊體（Khyug yig）字體識讀工坊",
+      "titleEn": "Tibetan Ume (dbu med) & Khyug yig (ʼkhyug yig) Script Decoding Studio",
+      "descriptionZh": "針對寫本與木刻古籍閱讀需求，專項訓練烏梅體（白簇體 Betsu / 長腳體 Tshugs ring）與丘伊行草體（Khyug yig）的結構解剖、連筆變形規律、縮寫字（bskungs yig）與即時四體對照快閃測驗。",
+      "accentColor": "#f59e0b",
+      "units": [
+        {
+          "id": "bo-sc-u01",
+          "track": "tibetan_scripts",
+          "unitNumber": 1,
+          "stage": "foundation",
+          "titleZh": "藏文音節解剖、基字判定與烏金 ↔ 烏梅對照起點",
+          "titleEn": "Syllable Anatomy, Root-Letter Identification & Uchen ↔ Ume Entry",
+          "subtitleZh": "三十字母、七大構件位置（前／上／基／下／元音／後／再後）與無頭體頭線省略原則",
+          "estimatedHours": 3,
+          "objectivesZh": [
+            "以 Bialek 2022 與 Bentor 規則 100% 準確判定任何藏文音節的基字（ming gzhi）",
+            "掌握烏金體（dbu can）轉為烏梅體（dbu med）時「去橫頭（mgo med）、改斜豎、收尾弧」的核心筆勢變化",
+            "使用即時字體切換器在烏金體與 Qomolangma-Betsu 烏梅體間進行 30 單字母與四元音（gi gu, zhabs kyu, ʼgreng bu, na ro）盲測"
+          ],
+          "objectivesEn": [
+            "Identify the root letter (ming gzhi) in any Tibetan syllable stack",
+            "Learn the core graphic shifts from headed Uchen to headless Ume scripts",
+            "Drill all 30 base letters and 4 vowel signs across Uchen and Qomolangma-Betsu"
+          ],
+          "sourceMappings": [
+            {"source": "Bialek2022", "label": "III. Tibetan script (p.27–49), App. A & C"},
+            {"source": "Bentor", "label": "Thirty Letters & Identifying Root Letter (p.14–16)"},
+            {"source": "Tournadre", "label": "Tibetan writing (p.40–75)"}
+          ],
+          "status": "planned"
+        },
+        {
+          "id": "bo-sc-u02",
+          "track": "tibetan_scripts",
+          "unitNumber": 2,
+          "stage": "elementary",
+          "titleZh": "烏梅體專項識讀（Ume：白簇體 Betsu & 長腳體 Tshugs ring）",
+          "titleEn": "Ume (dbu med) Mastery: Betsu & Tshugs ring Calligraphic Reading",
+          "subtitleZh": "上下加字（ra/la/sa mgo、ya/ra/la/wa btags）在烏梅體中的連寫變形與高頻佛典詞彙快閃",
+          "estimatedHours": 4,
+          "objectivesZh": [
+            "辨認上加字（r/l/s）與下加字（y/r/l/w）在烏梅體中的特定合體造形（特別是 ra-btags 與 ya-btags 的下掛筆勢）",
+            "對照練習易混烏梅字母組（如 བ/པ/ཕ、ང/ད、ཅ/ཆ/ཇ、ཙ/ཚ/ཛ）",
+            "流暢識讀 150 個佛典高頻烏梅體單詞與短句（Ume → 選 Uchen / 輸 EWTS）"
+          ],
+          "objectivesEn": [
+            "Decode superscript (r/l/s) and subscript (y/r/l/w) ligatures in Ume",
+            "Distinguish confusable Ume glyph pairs in timed drills",
+            "Read 150 high-frequency Buddhist terms directly in Ume script"
+          ],
+          "sourceMappings": [
+            {"source": "Bialek2022", "label": "App. C Combinations (p.302–305)"},
+            {"source": "Bialek2026", "label": "Ch. 4 Script and Phonetics (p.201–290)"}
+          ],
+          "status": "planned"
+        },
+        {
+          "id": "bo-sc-u03",
+          "track": "tibetan_scripts",
+          "unitNumber": 3,
+          "stage": "intermediate",
+          "titleZh": "丘伊行草體專項識讀（Khyug yig / ʼkhyug yig）",
+          "titleEn": "Khyug yig (ʼkhyug yig) Cursive Script Recognition & Speed Reading",
+          "subtitleZh": "Qomolangma-Chuyig 行草連筆法則、字形簡化譜系、音節點（tsheg）省略與行草辨異特訓",
+          "estimatedHours": 5,
+          "objectivesZh": [
+            "系統掌握丘伊行草體（ʼkhyug yig）對圓弧、豎腳與附標的連筆簡化規律",
+            "專攻行草高頻易混字群（པ/ཕ/བ/མ、ཏ/ཐ/ད/ན、ས/ལ/ཧ 及後加字連拖筆）的結構辨識",
+            "透過「行草卡片 → 懸停解剖基字＋Uchen 楷體對照」完成段落級行草速讀測驗"
+          ],
+          "objectivesEn": [
+            "Master cursive stroke simplifications and ligature flow in Khyug yig",
+            "Drill high-confusion cursive glyph clusters and trailing suffix strokes",
+            "Achieve paragraph-level Khyug yig decoding with instant Uchen/Wylie overlay"
+          ],
+          "sourceMappings": [
+            {"source": "Bialek2026", "label": "Ch. 4 Script & Manuscript Conventions"}
+          ],
+          "status": "planned"
+        },
+        {
+          "id": "bo-sc-u04",
+          "track": "tibetan_scripts",
+          "unitNumber": 4,
+          "stage": "advanced",
+          "titleZh": "藏文縮寫字（bskungs yig）、古寫本變體與真實寫本切片對讀",
+          "titleEn": "Scribal Contractions (bskungs yig), Archaic Variants & Manuscript Plate Reading",
+          "subtitleZh": "常見抄本縮寫（如 ཐམས་ཅད→ཐད、བྱང་ཆུབ→བྱུབ、རིན་པོ་ཆེ→རིནཆེ）與四體並列寫本實戰",
+          "estimatedHours": 4,
+          "objectivesZh": [
+            "記憶 60 個藏文寫本與木刻本最高頻縮寫字（bskungs yig / སྐུང་ཡིག）與合文標記",
+            "辨識古寫本反寫 gi gu（gigu inversé）、疊字標記與特殊梵音轉寫合字",
+            "支援載入真實寫本圖片切片進行逐行對照轉寫（Ume/Khyug 原圖 ↔ 標準 Uchen ↔ EWTS）"
+          ],
+          "objectivesEn": [
+            "Recognize 60 common scribal contractions (bskungs yig) in Tibetan manuscripts",
+            "Spot archaic paleographic features (reversed gigu, Sanskrit mantra stacks)",
+            "Transcribe authentic manuscript plates with interactive line-by-line verification"
+          ],
+          "sourceMappings": [
+            {"source": "Bialek2026", "label": "Ch. 4–5 Script & Orthography (p.201–319)"}
+          ],
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "tibetan_classical",
+      "titleZh": "古典藏語主線（佛典書面語）",
+      "titleEn": "Classical Tibetan Track (Literary & Buddhist Philology)",
+      "descriptionZh": "融合 Joanna Bialek (2022)、Michael Hahn、Yael Bentor 讀本與 Nathan Hill《Verbinator 2000》四時動詞詞典，建立嚴謹的古典藏語格助詞、動詞四時詞幹、副動詞與原典閱讀體系。",
+      "accentColor": "#34d399",
+      "units": [
+        {
+          "id": "bo-cl-u01",
+          "track": "tibetan_classical",
+          "unitNumber": 1,
+          "stage": "foundation",
+          "titleZh": "古典藏語語法基礎、EWTS 轉寫與名詞短語結構",
+          "titleEn": "Classical Tibetan Foundations, EWTS & Noun Phrase Structure",
+          "subtitleZh": "名詞後置修飾語序、不定冠詞（cig/zhig/shig）、複數標記與繫詞句（yin/yod）",
+          "estimatedHours": 4,
+          "objectivesZh": [
+            "熟練 EWTS 擴展威利轉寫與名詞短語（名詞 + 形容詞 + 數詞 + 指示詞）的右向擴展語序",
+            "掌握終結助詞（slar bsdu：go/ngo/do...）與不定助詞（cig/zhig/shig）依前音節後加字變化的連聲規律"
+          ],
+          "objectivesEn": [
+            "Master EWTS transliteration and right-branching Tibetan noun phrase order",
+            "Apply sandhi allomorphy of final particles (slar bsdu) and indefinite articles"
+          ],
+          "sourceMappings": [
+            {"source": "Bialek2022", "label": "L1–L2 (p.50–70)"},
+            {"source": "Hahn", "label": "L1–L3"},
+            {"source": "Bentor", "label": "Table of Connectors (p.17–19)"}
+          ],
+          "status": "planned"
+        },
+        {
+          "id": "bo-cl-u02",
+          "track": "tibetan_classical",
+          "unitNumber": 2,
+          "stage": "elementary",
+          "titleZh": "格助詞系統（屬格、作格／具格、la don 七形與從格）",
+          "titleEn": "Case Particles: Genitive, Ergative/Instrumental, Locative/Allative (la don) & Ablative",
+          "subtitleZh": "全套格助詞形態交替規則（gi/kyi/gyi/ʼi/yi、tu/du/ru/su/r/na/la）與句法功能",
+          "estimatedHours": 5,
+          "objectivesZh": [
+            "精準掌握屬格、作格／具格、la don（向格／位格／賓格標記）、從格（nas/las）與伴隨格（dang）的變體條件",
+            "理解古典藏語作格格局（Ergative-Absolutive）與動詞及物性的對應關係"
+          ],
+          "objectivesEn": [
+            "Master allomorphy and syntactic functions of genitive, ergative, la don, and ablative",
+            "Analyze Classical Tibetan ergative-absolutive alignment"
+          ],
+          "sourceMappings": [
+            {"source": "Bialek2022", "label": "L3–L6 (p.71–109), App. D"},
+            {"source": "Hahn", "label": "L4–L8"}
+          ],
+          "status": "planned"
+        },
+        {
+          "id": "bo-cl-u03",
+          "track": "tibetan_classical",
+          "unitNumber": 3,
+          "stage": "elementary",
+          "titleZh": "動詞四時詞幹與自他動詞（整合 Hill Verbinator 2000）",
+          "titleEn": "Four-Stem Verb Morphology & Volitionality (Hill Verbinator 2000)",
+          "subtitleZh": "現在／過去／未來／祈使詞幹屈折、tha dad pa（自主）vs. tha mi dad pa（非自主）與配價框架",
+          "estimatedHours": 6,
+          "objectivesZh": [
+            "解讀藏語動詞前加字（g/d/b/m/ʼ）、元音交替（a/e/o）與後加字 -s 構成的四時詞幹規律",
+            "區分自主動詞（controlled / tha dad pa）與非自主動詞（non-controlled / tha mi dad pa）及其論元格框架",
+            "運用內建 Verbinator 2000 檢索器查詢任意動詞四時詞幹與格框架"
+          ],
+          "objectivesEn": [
+            "Decode prefix, ablaut, and -s suffix patterns across Present/Past/Future/Imperative stems",
+            "Distinguish controlled (tha dad pa) vs. non-controlled verbs and their case frames",
+            "Query any Classical Tibetan verb via the integrated Verbinator 2000 engine"
+          ],
+          "sourceMappings": [
+            {"source": "Bialek2022", "label": "L7–L10 (p.110–147)"},
+            {"source": "Hill2000", "label": "Verbinator 2000 (Full 289p Verb Stem Lexicon)"},
+            {"source": "Hahn", "label": "L9–L13"}
+          ],
+          "status": "planned"
+        },
+        {
+          "id": "bo-cl-u04",
+          "track": "tibetan_classical",
+          "unitNumber": 4,
+          "stage": "intermediate",
+          "titleZh": "名詞化（Nominalization）、關係從句與修飾架構",
+          "titleEn": "Nominalization (pa/ba, mkhan, rgyu, sa) & Relative Clauses",
+          "subtitleZh": "佛典長定語的結構鑰匙：動名詞化小句如何透過屬格嵌入名詞短語",
+          "estimatedHours": 5,
+          "objectivesZh": [
+            "辨識 pa/ba 名詞化標記與主格／賓格／處所關係從句的組裝方向",
+            "熟練運用功能名詞化詞綴（mkhan 施事、rgyu 對象/未來、sa 處所、tshul 方式）"
+          ],
+          "objectivesEn": [
+            "Parse nominalized relative clauses built with pa/ba + genitive",
+            "Use functional nominalizers (mkhan, rgyu, sa, tshul) in academic reading"
+          ],
+          "sourceMappings": [
+            {"source": "Bialek2022", "label": "L11–L12 (p.148–168)"},
+            {"source": "Hahn", "label": "L14–L16"}
+          ],
+          "status": "planned"
+        },
+        {
+          "id": "bo-cl-u05",
+          "track": "tibetan_classical",
+          "unitNumber": 5,
+          "stage": "intermediate",
+          "titleZh": "副動詞連接詞（Converbs）與複合句鏈條",
+          "titleEn": "Converbal Particles (ste, cing, nas, la, pas, kyang) & Clause Chaining",
+          "subtitleZh": "破解藏文「一句數行不落地」的結構核心：時間先後、同時伴隨、因果、讓步與條件連接",
+          "estimatedHours": 5,
+          "objectivesZh": [
+            "區分半終結連詞（lhag bcas: ste/te/de）、同時連詞（cing/zhing/shing）、順承（nas）、因果（pas/bas）、讓步（kyang/yang/ʼang）與條件（na）",
+            "能將長篇佛典句切分為階層化的分句樹狀結構"
+          ],
+          "objectivesEn": [
+            "Differentiate converbal connectors by temporal, causal, concessive, and conditional semantics",
+            "Segment multi-clause literary periods into hierarchical clause chains"
+          ],
+          "sourceMappings": [
+            {"source": "Bialek2022", "label": "L13–L15 (p.169–202), App. E"},
+            {"source": "Bentor", "label": "Table of Connectors (p.17–19)"}
+          ],
+          "status": "planned"
+        },
+        {
+          "id": "bo-cl-u06",
+          "track": "tibetan_classical",
+          "unitNumber": 6,
+          "stage": "intermediate",
+          "titleZh": "分析式複合動詞、直接引語（zes/ces）與佛典譯經句法",
+          "titleEn": "Analytical Verb Constructions, Direct Quotation (zes/ces) & Sūtra/Śāstra Syntax",
+          "subtitleZh": "byed/gyur/ʼgyur 輕動詞結構、引語標記嵌套與經論標準科判句式",
+          "estimatedHours": 5,
+          "objectivesZh": [
+            "掌握輔助動詞結構（V + par byed / V + par ʼgyur / V + par mdzad）與敬語動詞轉換",
+            "準確追蹤多層直接引語（zes/ces/shes + 動詞）的起點與邊界"
+          ],
+          "objectivesEn": [
+            "Parse analytical verb constructions (par byed, par ʼgyur, par mdzad) and honorifics",
+            "Track nested quotation boundaries marked by zes/ces/shes"
+          ],
+          "sourceMappings": [
+            {"source": "Bialek2022", "label": "L16–L18 (p.203–239), App. F–G"},
+            {"source": "Hahn", "label": "L17–L20"}
+          ],
+          "status": "planned"
+        },
+        {
+          "id": "bo-cl-u07",
+          "track": "tibetan_classical",
+          "unitNumber": 7,
+          "stage": "advanced",
+          "titleZh": "古典藏文名篇精讀（一）：建塔、蓮師與密勒日巴傳",
+          "titleEn": "Classical Tibetan Reader I: Stūpa, Padmasaṃbhava & Milarepa",
+          "subtitleZh": "配合 Bentor 詞彙表與萊比錫逐詞標注精讀四篇經典傳記選段（支援切換 Ume/Khyug 閱讀）",
+          "estimatedHours": 6,
+          "objectivesZh": [
+            "結合萊比錫標注與 Verbinator 查詢精讀 Bentor 第 1–4 篇傳記文獻",
+            "嘗試切換為烏梅體／丘伊體複讀同一段落，打通語法與古籍手寫體雙重能力"
+          ],
+          "objectivesEn": [
+            "Close-read Bentor Chapters 1–4 with Leipzig glossing and verb stem lookup",
+            "Re-read mastered passages in Ume and Khyug yig modes"
+          ],
+          "sourceMappings": [
+            {"source": "Bentor", "label": "Ch. 1–4 (p.20–93)"},
+            {"source": "Bialek2022", "label": "Readings (p.240–261)"}
+          ],
+          "status": "planned"
+        },
+        {
+          "id": "bo-cl-u08",
+          "track": "tibetan_classical",
+          "unitNumber": 8,
+          "stage": "advanced",
+          "titleZh": "古典藏文名篇精讀（二）：無著見彌勒、成就者傳與阿底峽入藏",
+          "titleEn": "Classical Tibetan Reader II: Asaṅga, Mahāsiddhas & Atiśa",
+          "subtitleZh": "進階論典與史傳選讀（Bentor Ch. 5–12），強化長句分析與梵藏術語回溯",
+          "estimatedHours": 6,
+          "objectivesZh": [
+            "精讀 Bentor 第 5–12 篇（無著與彌勒、薩惹哈、寂護／阿底峽等）",
+            "結合梵藏詞庫將關鍵佛學概念回溯至對應梵語原詞"
+          ],
+          "objectivesEn": [
+            "Close-read Bentor Chapters 5–12 covering Mahāsiddha biographies and Atiśa",
+            "Trace key Buddhist doctrinal phrases back to their Sanskrit equivalents"
+          ],
+          "sourceMappings": [
+            {"source": "Bentor", "label": "Ch. 5–12 (p.94–158)"}
+          ],
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "tibetan_old",
+      "titleZh": "古藏語專題（Old Literary Tibetan）",
+      "titleEn": "Old Literary Tibetan Track (Bialek 2026)",
+      "descriptionZh": "以 Joanna Bialek 2026 年 1,100 頁權威專著為核心，系統梳理吐蕃時期碑銘與敦煌古藏文文獻的古正字法、音系形態與篇章語法，並與古典藏語進行歷時對照。",
+      "accentColor": "#a78bfa",
+      "units": [
+        {
+          "id": "bo-ot-u01",
+          "track": "tibetan_old",
+          "unitNumber": 1,
+          "stage": "intermediate",
+          "titleZh": "古藏語語料概覽與古正字法特徵（da drag、反寫 gi gu、myi/myed）",
+          "titleEn": "Old Tibetan Corpus & Archaic Orthography (da drag, gigu inversé, myi/myed)",
+          "subtitleZh": "吐蕃碑銘、敦煌《大事紀年》語料導論與古—典拼法自動對照規則",
+          "estimatedHours": 4,
+          "objectivesZh": [
+            "認識古藏語核心語料範圍（吐蕃金石碑銘、敦煌歷史文書與法制文獻）",
+            "掌握古藏語五大正字特徵：再次後加字 da drag（-d）、反寫 gi gu、唇音前腭化（myi/myed）、sts- 複輔音與古助詞拼法（kyis/gyis/ʼi/ste 等對應）"
+          ],
+          "objectivesEn": [
+            "Survey the Old Tibetan corpus (inscriptions, Old Tibetan Annals, Dunhuang manuscripts)",
+            "Master archaic orthographic markers: da drag, reversed gigu, palatalized myi/myed, sts- clusters"
+          ],
+          "sourceMappings": [
+            {"source": "Bialek2026", "label": "Intro (p.38–59), Ch. 4–5 Script & Orthography (p.201–319)"}
+          ],
+          "status": "planned"
+        },
+        {
+          "id": "bo-ot-u02",
+          "track": "tibetan_old",
+          "unitNumber": 2,
+          "stage": "advanced",
+          "titleZh": "古藏語音系、形態音位學與詞彙派生",
+          "titleEn": "Old Tibetan Phonology, Morphonology & Non-Syllabic Derivation",
+          "subtitleZh": "古藏語複輔音系統、前加／後加字構詞功能與名詞／動詞詞根派生",
+          "estimatedHours": 5,
+          "objectivesZh": [
+            "理解古藏語音位系統與詞素邊界的音變交替規律",
+            "分析非音節派生（前綴、清濁交替、元音交替）如何構成同源詞族與及物／不及物動詞對"
+          ],
+          "objectivesEn": [
+            "Analyze Old Tibetan phonology and morphonological alternations",
+            "Trace non-syllabic derivations (prefixes, voicing, ablaut) across lexical families"
+          ],
+          "sourceMappings": [
+            {"source": "Bialek2026", "label": "Ch. 6–10 (p.320–507)"}
+          ],
+          "status": "planned"
+        },
+        {
+          "id": "bo-ot-u03",
+          "track": "tibetan_old",
+          "unitNumber": 3,
+          "stage": "advanced",
+          "titleZh": "古藏語屈折變化、簡單句配價與語法關係",
+          "titleEn": "Inflexion, Simple Clause, Valency & Grammatical Relations in Old Tibetan",
+          "subtitleZh": "古藏語格標記演變、論元結構、配價增減與語態機制",
+          "estimatedHours": 5,
+          "objectivesZh": [
+            "比較古藏語與古典藏語在名詞格系統、動詞屈折與配價轉換上的歷時差異",
+            "掌握古藏語簡單句的作格配置與信息焦點標記"
+          ],
+          "objectivesEn": [
+            "Compare Old vs. Classical Tibetan inflexion, valency-changing constructions, and case marking",
+            "Analyze argument structure and grammatical relations in Old Tibetan clauses"
+          ],
+          "sourceMappings": [
+            {"source": "Bialek2026", "label": "Ch. 11–16 (p.508–837)"}
+          ],
+          "status": "planned"
+        },
+        {
+          "id": "bo-ot-u04",
+          "track": "tibetan_old",
+          "unitNumber": 4,
+          "stage": "advanced",
+          "titleZh": "古藏語複句篇章結構與吐蕃原典萊比錫精讀",
+          "titleEn": "Complex Clauses, Discourse Pragmatics & Glossed Old Tibetan Text Study",
+          "subtitleZh": "直接對照 Bialek 2026 Ch. 1–2 的形態標注方法，精讀吐蕃史料與敦煌寫卷",
+          "estimatedHours": 5,
+          "objectivesZh": [
+            "掌握古藏語複句連接策略、篇章銜接與語用標記",
+            "在萊比錫標注工作台中完成古藏語文本的逐詞形態切分與古→典正字對照"
+          ],
+          "objectivesEn": [
+            "Analyze Old Tibetan complex clauses, discourse cohesion, and pragmatics",
+            "Produce Leipzig morphological annotations of Old Tibetan historical texts"
+          ],
+          "sourceMappings": [
+            {"source": "Bialek2026", "label": "Ch. 1–2 Textual Study & Annotation (p.62–191), Ch. 17–20 (p.838–1033)"}
+          ],
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "tibetan_lhasa",
+      "titleZh": "現代拉薩話口語與示證系統（Modern Lhasa Spoken）",
+      "titleEn": "Modern Lhasa Spoken Tibetan & Evidentiality",
+      "descriptionZh": "整合周季文《藏文拼音教材·拉薩音》、Tournadre《Manual of Standard Tibetan》、Gawne & Hill《Evidential Systems》、Samuels 與《拉薩口語讀本》，徹底打通聲調拼讀、示證範疇與敬語會話。",
+      "accentColor": "#38bdf8",
+      "units": [
+        {
+          "id": "bo-lh-u01",
+          "track": "tibetan_lhasa",
+          "unitNumber": 1,
+          "stage": "foundation",
+          "titleZh": "拉薩音拼讀法則與聲調生成系統（高／低調與送氣對立）",
+          "titleEn": "Lhasa Phonology, Spelling-to-Sound Rules & Tonogenesis",
+          "subtitleZh": "從古典拼寫一秒推導拉薩口語發音：基字清濁決定高低調、前上加字改高調與去送氣、韻尾變音（-d/-n/-l/-s 引起元音變音與降調）",
+          "estimatedHours": 5,
+          "objectivesZh": [
+            "掌握周季文與 Tournadre 的拉薩音拼讀推導表（聲母清濁→高低調、上下前加字對聲調與送氣的影響）",
+            "掌握韻尾輔音（-g/-ng/-d/-n/-b/-m/-r/-l/-s）的弱化、鼻化與元音前移規則（如 a+d/n/l/s → ä/e, u → ü, o → ö）"
+          ],
+          "objectivesEn": [
+            "Derive Lhasa tone (high/low) and aspiration directly from Tibetan orthography",
+            "Apply syllable-final consonant reduction and vowel fronting/umlaut rules"
+          ],
+          "sourceMappings": [
+            {"source": "Tournadre", "label": "Pronunciation & Writing (p.31–75)"},
+            {"source": "LhasaReader", "label": "周季文《拉薩音》p.11–138"}
+          ],
+          "status": "planned"
+        },
+        {
+          "id": "bo-lh-u02",
+          "track": "tibetan_lhasa",
+          "unitNumber": 2,
+          "stage": "elementary",
+          "titleZh": "拉薩話核心繫詞與示證範疇入門（yin / red / yod / ʼdug / yod red）",
+          "titleEn": "Copulas & Core Evidentiality (Egophoric, Factual, Testimonial)",
+          "subtitleZh": "現代藏語最核心語法特徵：為什麼「我是／他是」「我有／他有」必須依證據來源選用不同動詞",
+          "estimatedHours": 5,
+          "objectivesZh": [
+            "區分判斷繫詞（yin 自知 vs. red 一般事實）與存在／所有繫詞（yod 自知 vs. ʼdug 親見感官 vs. yod red 普遍事實）",
+            "掌握疑問句中的「預期規則」（Anticipation Rule：問對方時預先採用對方回答時的自知示證詞）"
+          ],
+          "objectivesEn": [
+            "Contrast equative (yin/red) and existential (yod/ʼdug/yod red) evidential copulas",
+            "Apply the Anticipation Rule in Lhasa Tibetan questions"
+          ],
+          "sourceMappings": [
+            {"source": "Tournadre", "label": "L1–L6 (p.76–121)"},
+            {"source": "GawneHill2017", "label": "Ch. 1, Ch. 3 (Egophoric), Ch. 7 (Lhasa Predicates)"},
+            {"source": "Samuels", "label": "Colloquial Tibetan Units 1–4"}
+          ],
+          "status": "planned"
+        },
+        {
+          "id": "bo-lh-u03",
+          "track": "tibetan_lhasa",
+          "unitNumber": 3,
+          "stage": "intermediate",
+          "titleZh": "動詞時體與示證助動詞全系統（song / byung / bzhag / gi ʼdug）",
+          "titleEn": "Tense-Aspect & Evidential Auxiliaries (Direct, Inferential & Egophoric Past/Present/Future)",
+          "subtitleZh": "完整掌握拉薩話過去／進行／將來時態與親見、受事（byung）、推斷（bzhag）等示證標記",
+          "estimatedHours": 6,
+          "objectivesZh": [
+            "分辨過去時四大示證助動詞：pa yin（自主完成）、song（親見已發生）、byung（動作指向說話者）、bzhag（由結果推斷）",
+            "熟練運用進行／習慣體（gi yod / gi ʼdug / gi yod red）與將來體（gi yin / gi red）"
+          ],
+          "objectivesEn": [
+            "Differentiate past evidential auxiliaries (pa yin, song, byung, bzhag)",
+            "Form progressive, habitual, and future constructions with proper evidential selection"
+          ],
+          "sourceMappings": [
+            {"source": "Tournadre", "label": "L7–L15 (p.122–211)"},
+            {"source": "GawneHill2017", "label": "Ch. 5–6 (song/byung), Ch. 8 (Inference)"}
+          ],
+          "status": "planned"
+        },
+        {
+          "id": "bo-lh-u04",
+          "track": "tibetan_lhasa",
+          "unitNumber": 4,
+          "stage": "intermediate",
+          "titleZh": "敬語系統（zhe sa）與日常實境會話",
+          "titleEn": "Honorific System (zhe sa) & Colloquial Dialogues",
+          "subtitleZh": "身體／物品／飲食／動作敬語構詞法（sku-/phyag-/zhal-/gsung-/thugs-）與高頻日常會話",
+          "estimatedHours": 5,
+          "objectivesZh": [
+            "掌握敬語前綴構詞規則與常見不規則普通語 ↔ 敬語詞對（如 za→bzhes, ʼgro→phebs, lag pa→phyag）",
+            "能在日常社交、請益、佛寺交流情境中正確使用敬語與謙語"
+          ],
+          "objectivesEn": [
+            "Form honorific nouns/verbs via honorificizers (sku, phyag, zhal, gsung, thugs)",
+            "Conduct everyday and academic dialogues using natural Lhasa honorific registers"
+          ],
+          "sourceMappings": [
+            {"source": "Tournadre", "label": "L16–L22 (p.212–254)"},
+            {"source": "LhasaReader", "label": "拉薩口語讀本 會話單元"},
+            {"source": "Samuels", "label": "Colloquial Tibetan Units 5–10"}
+          ],
+          "status": "planned"
+        },
+        {
+          "id": "bo-lh-u05",
+          "track": "tibetan_lhasa",
+          "unitNumber": 5,
+          "stage": "advanced",
+          "titleZh": "現代拉薩口語 ↔ 古典書面藏語雙軌轉譯訓練",
+          "titleEn": "Bridging Modern Lhasa Spoken & Classical Literary Tibetan",
+          "subtitleZh": "同義句雙軌對照：看懂書面典籍如何轉述為道地拉薩口語，打通口語與文獻閱讀",
+          "estimatedHours": 4,
+          "objectivesZh": [
+            "系統比對書面語與拉薩口語在功能詞（las→las/nas、kyang→yang/ʼang、zes→zhes/zer）、動詞助詞與詞彙上的對應關係",
+            "練習將古典藏語短文改述為現代拉薩口語（兼練口語聽讀與書面精讀）"
+          ],
+          "objectivesEn": [
+            "Map Classical literary particles and verbs to their Modern Lhasa spoken equivalents",
+            "Practice bidirectional paraphrasing between Classical texts and Spoken Lhasa"
+          ],
+          "sourceMappings": [
+            {"source": "Tournadre", "label": "L23–L25 & Literary Bridge (p.255–275)"},
+            {"source": "LhasaReader", "label": "拉薩口語讀本 進階對讀"}
+          ],
+          "status": "planned"
+        }
+      ]
+    },
+    {
+      "id": "sa_bo_bridge",
+      "titleZh": "梵藏對勘語文學橋樑（Mahāvyutpatti 視角）",
+      "titleEn": "Sanskrit–Tibetan Comparative Philology Bridge",
+      "descriptionZh": "發揮你同時修習梵語與藏語的獨特優勢：系統梳理吐蕃大譯師（Lo tsā ba）的標準梵藏對譯法規，並在全局詞庫中打通梵語詞幹與古典藏語標準譯詞的雙向跳轉。",
+      "accentColor": "#f472b6",
+      "units": [
+        {
+          "id": "bridge-u01",
+          "track": "sa_bo_bridge",
+          "unitNumber": 1,
+          "stage": "intermediate",
+          "titleZh": "梵藏語法轉換律：格位、動詞前綴與複合詞（Samāsa）對譯規律",
+          "titleEn": "Sanskrit-to-Tibetan Translation Mechanics: Cases, Upasargas & Samāsa Inversion",
+          "subtitleZh": "掌握古譯師（sGra sbyor bam po gnyis pa 體系）的固定對應：pra→rab tu、vi→rnam par、sam→yang dag par、依主釋逆序還原",
+          "estimatedHours": 4,
+          "objectivesZh": [
+            "熟記 20 個梵語 Upasarga 的標準藏譯固定對應（如 anu→rjes su, prati→so sor, abhi→mngon par）",
+            "掌握梵語格位與藏語八格（rnam dbye brgyad）之對照及複合詞語序還原技巧"
+          ],
+          "objectivesEn": [
+            "Memorize standard Tibetan translation equivalents for the 20 Sanskrit Upasargas",
+            "Align Sanskrit vibhaktis and Samāsa compounds with Classical Tibetan translation rules"
+          ],
+          "sourceMappings": [
+            {"source": "LuoHong", "label": "《雅言拾級》梵藏銜接註記"},
+            {"source": "Bandeng_SKT2025", "label": "北塔藏文班梵藏對照註記"},
+            {"source": "Bialek2022", "label": "Traditional Tibetan Grammatical Framework"}
+          ],
+          "status": "planned"
+        },
+        {
+          "id": "bridge-u02",
+          "track": "sa_bo_bridge",
+          "unitNumber": 2,
+          "stage": "advanced",
+          "titleZh": "佛典梵藏平行句對勘工作台（對接 Vyutpatti 萊比錫標準）",
+          "titleEn": "Parallel Sanskrit–Tibetan Philological Collation Studio",
+          "subtitleZh": "同一偈頌／經句的 Devanāgarī / IAST / Uchen / Ume / Wylie 平行對讀與 LaTeX / Typst 輸出",
+          "estimatedHours": 4,
+          "objectivesZh": [
+            "利用雙向梵藏詞彙庫完成佛典核心術語的交叉驗證",
+            "產出符合 HMST 與 Vyutpatti 規範的梵藏雙語萊比錫逐詞標注筆記"
+          ],
+          "objectivesEn": [
+            "Cross-verify Buddhist terminology across the bidirectional Sanskrit–Tibetan lexicon",
+            "Export publication-ready parallel Sanskrit–Tibetan Leipzig glosses to LaTeX/Typst"
+          ],
+          "sourceMappings": [
+            {"source": "Bentor", "label": "Buddhist Terminology Glossary"},
+            {"source": "Bandeng_SKT2025", "label": "總詞彙表 (p.292–323)"}
+          ],
+          "status": "planned"
+        }
+      ]
+    }
+  ]
+}
