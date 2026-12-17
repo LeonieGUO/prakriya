@@ -10,7 +10,7 @@
 - **Tibetan Ume (`dbu med`) & Khyug yig (`ʼkhyug yig`) Studio**: Powered by **6 bundled Qomolangma Tibetan Unicode fonts** (`Uchen`, `Ume Betsu`, `Ume Tshugs ring`, `Khyug yig`, `Drutsa`, `Dunhuang`), 30-letter 6-script comparison matrix, 7-part syllable anatomy, Old Tibetan features (*da drag*, *myi/myed*), *bskungs yig* scribal contractions, blind calligraphic quiz, and live custom-text sandbox.
 - **Full 39-Unit Bilingual Roadmap & Wall Charts**: Complete cross-referenced syllabus across Sanskrit (16) + Tibetan Scripts (4) + Classical Tibetan (8, Bialek 2022/Hahn/Bentor/Hill Verbinator) + Old Tibetan (4, Bialek 2026) + Modern Lhasa Spoken & Evidentiality (5, Tournadre/周季文/Gawne & Hill) + Sanskrit–Tibetan Bridge (2).
 
-## Run on Your Mac Desktop (Like Vyutpatti)
+## Run on Your Mac Desktop
 1. Double-click **`Start_Prakriya.command`** (or run `python3 start_prakriya.py` in Terminal).
 2. It launches locally on port `3199` (never colliding with Vyutpatti's `3188`) and opens automatically in your browser.
 3. Click the browser address bar's **"Install App / Add to Dock"** button to pin **Prakriyā** with its custom emblem directly onto your macOS Desktop / Dock!
