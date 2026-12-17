@@ -1,0 +1,592 @@
+@import "tailwindcss";
+
+/* =========================================================================
+   Bundled Philological Script Fonts (Ported from Vyutpatti + Full Qomolangma Tibetan Suite)
+   ========================================================================= */
+@font-face {
+  font-family: "Tiro Devanagari Sanskrit";
+  src: url("../fonts/TiroDevanagariSanskrit-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Tiro Devanagari Sanskrit";
+  src: url("../fonts/TiroDevanagariSanskrit-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PrakriyaDevanagari";
+  src: url("../fonts/TiroDevanagariSanskrit-Regular.woff2") format("woff2");
+  unicode-range: U+0900-097F, U+A8E0-A8FF, U+1CD0-1CFF;
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "CharisSIL";
+  src: url("../fonts/CharisSIL-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "CharisSIL";
+  src: url("../fonts/CharisSIL-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Full Tibetan Multi-Script Calligraphic Suite */
+@font-face {
+  font-family: "QomolangmaUchen";
+  src: url("../fonts/Qomolangma-UchenSarchen.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "QomolangmaBetsu";
+  src: url("../fonts/Qomolangma-Betsu.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "QomolangmaTsuring";
+  src: url("../fonts/Qomolangma-Tsuring.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "QomolangmaChuyig";
+  src: url("../fonts/Qomolangma-Chuyig.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "QomolangmaDrutsa";
+  src: url("../fonts/Qomolangma-Drutsa.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "QomolangmaDunhuang";
+  src: url("../fonts/Qomolangma-Dunhuang.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PrakriyaTibetan";
+  src:
+    url("../fonts/Qomolangma-UchenSarchen.ttf") format("truetype"),
+    local("Kailasa"),
+    url("../fonts/Qomolangma-Betsu.woff2") format("woff2");
+  unicode-range: U+0F00-0FFF;
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* =========================================================================
+   Dedicated Tibetan Script Classes (ZERO letter-spacing, calibrated line-height)
+   ========================================================================= */
+.tib-uchen {
+  font-family: "QomolangmaUchen", "Kailasa", "Noto Serif Tibetan", serif !important;
+  letter-spacing: 0 !important;
+  line-height: 1.95;
+  font-variant-ligatures: normal;
+  text-rendering: optimizeLegibility;
+}
+
+.tib-ume-betsu {
+  font-family: "QomolangmaBetsu", "QomolangmaUchen", serif !important;
+  letter-spacing: 0 !important;
+  line-height: 2.15;
+  font-variant-ligatures: normal;
+  text-rendering: optimizeLegibility;
+}
+
+.tib-ume-tsuring {
+  font-family: "QomolangmaTsuring", "QomolangmaBetsu", serif !important;
+  letter-spacing: 0 !important;
+  line-height: 2.35;
+  font-variant-ligatures: normal;
+  text-rendering: optimizeLegibility;
+}
+
+.tib-khyug {
+  font-family: "QomolangmaChuyig", "QomolangmaBetsu", serif !important;
+  letter-spacing: 0 !important;
+  line-height: 2.25;
+  font-variant-ligatures: normal;
+  text-rendering: optimizeLegibility;
+}
+
+.tib-drutsa {
+  font-family: "QomolangmaDrutsa", "QomolangmaBetsu", serif !important;
+  letter-spacing: 0 !important;
+  line-height: 2.15;
+  font-variant-ligatures: normal;
+  text-rendering: optimizeLegibility;
+}
+
+.tib-dunhuang {
+  font-family: "QomolangmaDunhuang", "QomolangmaUchen", serif !important;
+  letter-spacing: 0 !important;
+  line-height: 2.05;
+  font-variant-ligatures: normal;
+  text-rendering: optimizeLegibility;
+}
+
+.devanagari-text {
+  font-family: "Tiro Devanagari Sanskrit", "PrakriyaDevanagari", "Noto Serif Devanagari", serif;
+  letter-spacing: 0 !important;
+  line-height: 1.75;
+  font-variant-ligatures: normal;
+  text-rendering: optimizeLegibility;
+}
+
+.iast-text {
+  font-family: "CharisSIL", "Gentium Plus", Georgia, serif;
+  letter-spacing: 0 !important;
+  font-feature-settings: "ccmp" 1, "mark" 1, "mkmk" 1;
+  text-rendering: optimizeLegibility;
+}
+
+/* =========================================================================
+   VākBod / Vyutpatti Obsidian-Glass Default Theme (#09090B + Antique Gold #E7C98A)
+   Harmonized with Prakriyā Saffron-Gold & Vermilion Endless-Knot Stūpa Emblem
+   ========================================================================= */
+:root,
+[data-theme="obsidian"] {
+  --bg-app: #09090b;
+  --bg-chrome: rgba(18, 18, 20, 0.86);
+  --bg-surface: rgba(18, 18, 20, 0.82);
+  --bg-elevated: rgba(22, 22, 26, 0.94);
+  --bg-card: rgba(255, 255, 255, 0.028);
+  --bg-subtle: rgba(255, 255, 255, 0.042);
+  --bg-hover: rgba(255, 255, 255, 0.06);
+  --bg-selected: rgba(255, 255, 255, 0.10);
+  --bg-active: rgba(255, 255, 255, 0.095);
+  --border-hairline: rgba(255, 255, 255, 0.065);
+  --border-subtle: rgba(255, 255, 255, 0.085);
+  --border-strong: rgba(255, 255, 255, 0.15);
+  --border-accent: rgba(231, 201, 138, 0.26);
+  --text-primary: #f4f4f5;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --accent: #e7c98a;
+  --accent-soft: rgba(231, 201, 138, 0.12);
+  --accent-hover: #f2dab0;
+  --vermilion: #df5b3c;
+  --vermilion-soft: rgba(223, 91, 60, 0.14);
+  --cta-bg: rgba(231, 201, 138, 0.14);
+  --cta-bg-hover: rgba(231, 201, 138, 0.22);
+  --cta-fg: #f3dfb3;
+  --seg-track: rgba(255, 255, 255, 0.045);
+  --seg-thumb: rgba(255, 255, 255, 0.11);
+  --seg-shadow: 0 1px 2px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --gold: #e7c98a;
+  --gold-soft: rgba(231, 201, 138, 0.10);
+  --emerald: #34d399;
+  --sky: #38bdf8;
+  --amber: #f59e0b;
+  --shadow-card: 0 20px 52px -18px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  --shadow-float: 0 24px 64px -12px rgba(0, 0, 0, 0.86), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --glass-blur: 16px;
+  --show-atmosphere: 1;
+}
+
+/* Daytime Ivory Theme (Ported from Vyutpatti) */
+[data-theme="ivory"] {
+  --bg-app: #f7f4ee;
+  --bg-chrome: rgba(250, 248, 243, 0.90);
+  --bg-surface: #faf8f3;
+  --bg-elevated: #ffffff;
+  --bg-card: rgba(33, 29, 24, 0.025);
+  --bg-subtle: rgba(33, 29, 24, 0.045);
+  --bg-hover: rgba(33, 29, 24, 0.06);
+  --bg-selected: rgba(33, 29, 24, 0.095);
+  --bg-active: rgba(33, 29, 24, 0.085);
+  --border-hairline: rgba(33, 29, 24, 0.09);
+  --border-subtle: rgba(33, 29, 24, 0.11);
+  --border-strong: rgba(33, 29, 24, 0.19);
+  --border-accent: rgba(139, 58, 43, 0.28);
+  --text-primary: #1c1917;
+  --text-secondary: #57534e;
+  --text-muted: #78716c;
+  --accent: #8b3a2b;
+  --accent-soft: rgba(139, 58, 43, 0.10);
+  --accent-hover: #702d20;
+  --vermilion: #b93822;
+  --vermilion-soft: rgba(185, 56, 34, 0.10);
+  --cta-bg: rgba(139, 58, 43, 0.12);
+  --cta-bg-hover: rgba(139, 58, 43, 0.18);
+  --cta-fg: #702d20;
+  --seg-track: rgba(33, 29, 24, 0.055);
+  --seg-thumb: #ffffff;
+  --seg-shadow: 0 1px 2px rgba(33, 29, 24, 0.10);
+  --gold: #9a6b2f;
+  --gold-soft: #f7eedc;
+  --emerald: #059669;
+  --sky: #0284c7;
+  --amber: #b45309;
+  --shadow-card: 0 2px 8px rgba(33, 29, 24, 0.05);
+  --shadow-float: 0 16px 40px rgba(33, 29, 24, 0.14);
+  --glass-blur: 14px;
+  --show-atmosphere: 0;
+}
+
+/* Warm Sepia Manuscript Theme (Ported from Vyutpatti) */
+[data-theme="sepia"] {
+  --bg-app: #efe6d5;
+  --bg-chrome: rgba(244, 236, 222, 0.90);
+  --bg-surface: #f4ecde;
+  --bg-elevated: #faf4e8;
+  --bg-card: rgba(44, 35, 25, 0.032);
+  --bg-subtle: rgba(44, 35, 25, 0.055);
+  --bg-hover: rgba(44, 35, 25, 0.07);
+  --bg-selected: rgba(44, 35, 25, 0.11);
+  --bg-active: rgba(44, 35, 25, 0.10);
+  --border-hairline: rgba(44, 35, 25, 0.10);
+  --border-subtle: rgba(44, 35, 25, 0.13);
+  --border-strong: rgba(44, 35, 25, 0.22);
+  --border-accent: rgba(127, 47, 33, 0.28);
+  --text-primary: #292017;
+  --text-secondary: #5c4b39;
+  --text-muted: #826f59;
+  --accent: #7f2f21;
+  --accent-soft: rgba(127, 47, 33, 0.11);
+  --accent-hover: #652418;
+  --vermilion: #a8321d;
+  --vermilion-soft: rgba(168, 50, 29, 0.12);
+  --cta-bg: rgba(127, 47, 33, 0.13);
+  --cta-bg-hover: rgba(127, 47, 33, 0.20);
+  --cta-fg: #652418;
+  --seg-track: rgba(44, 35, 25, 0.065);
+  --seg-thumb: #faf4e8;
+  --seg-shadow: 0 1px 2px rgba(44, 35, 25, 0.12);
+  --gold: #8c5c1f;
+  --gold-soft: #eedfb9;
+  --emerald: #059669;
+  --sky: #0369a1;
+  --amber: #a16207;
+  --shadow-card: 0 2px 8px rgba(44, 35, 25, 0.07);
+  --shadow-float: 0 16px 40px rgba(44, 35, 25, 0.16);
+  --glass-blur: 14px;
+  --show-atmosphere: 0;
+}
+
+:root {
+  --font-display: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", sans-serif;
+  --font-editorial: "Cormorant Garamond", "Baskerville", "Georgia", "Noto Serif TC", "Songti TC", serif;
+  --font-ui: "Inter", -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", sans-serif;
+  --font-mono: "PrakriyaTibetan", "PrakriyaDevanagari", "CharisSIL", "JetBrains Mono", ui-monospace, monospace;
+  --font-source-stack: "PrakriyaTibetan", "PrakriyaDevanagari", "CharisSIL", "Gentium Plus", "Cormorant Garamond", "Tiro Devanagari Sanskrit", "Noto Serif TC", Georgia, serif;
+  --font-zh-stack: "PrakriyaTibetan", "PrakriyaDevanagari", "Noto Serif TC", "Songti TC", "CharisSIL", "Gentium Plus", serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-app);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* =========================================================================
+   Layered Atmospheric Stage (Ported from Vyutpatti)
+   ========================================================================= */
+.bg-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: var(--bg-app);
+  opacity: var(--show-atmosphere);
+  transition: opacity 0.35s ease;
+}
+
+.bg-manuscript {
+  position: absolute;
+  inset: 0;
+  background-image: url("../manuscript-bg.jpg");
+  background-size: cover;
+  background-position: center 56%;
+  opacity: 0.24;
+  mix-blend-mode: lighten;
+  filter: saturate(0.55) contrast(1.22) brightness(0.78);
+  -webkit-mask-image: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.78) 0%,
+    rgba(0, 0, 0, 0.9) 34%,
+    rgba(0, 0, 0, 0.5) 64%,
+    rgba(0, 0, 0, 0.1) 84%,
+    transparent 96%
+  );
+  mask-image: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.78) 0%,
+    rgba(0, 0, 0, 0.9) 34%,
+    rgba(0, 0, 0, 0.5) 64%,
+    rgba(0, 0, 0, 0.1) 84%,
+    transparent 96%
+  );
+  transform: scale(1.04);
+}
+
+.bg-aurora {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 84% 78% at 52% 58%, transparent 36%, rgba(9, 9, 11, 0.88) 100%),
+    radial-gradient(ellipse 68% 48% at 18% 105%, rgba(30, 27, 75, 0.42), transparent 68%),
+    radial-gradient(ellipse 62% 46% at 82% 106%, rgba(120, 53, 15, 0.28), transparent 66%),
+    radial-gradient(ellipse 52% 38% at 50% 102%, rgba(154, 52, 18, 0.22), transparent 64%),
+    linear-gradient(
+      to bottom,
+      #09090b 0%,
+      rgba(9, 9, 11, 0.76) 22%,
+      rgba(9, 9, 11, 0.30) 56%,
+      rgba(9, 9, 11, 0.58) 100%
+    );
+}
+
+/* =========================================================================
+   Hero Epigraph & Typography (Vyutpatti Heritage)
+   ========================================================================= */
+.prakriya-hero-eyebrow {
+  font-family: "Tiro Devanagari Sanskrit", "QomolangmaBetsu", serif;
+  font-size: clamp(24px, 3vw, 34px);
+  letter-spacing: 0;
+  line-height: 1.5;
+  color: var(--accent);
+  margin: 0 0 10px;
+  text-align: center;
+  opacity: 0.96;
+}
+
+.prakriya-hero-headline {
+  margin: 0 auto 14px;
+  text-align: center;
+  font-family: var(--font-editorial);
+  font-size: clamp(30px, 4.2vw, 48px);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  color: var(--text-primary);
+  max-width: 820px;
+}
+
+.prakriya-hero-headline .line-accent {
+  display: block;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+/* =========================================================================
+   Apple macOS HIG × Linear Minimalist Chrome Controls (Ported from Vyutpatti)
+   ========================================================================= */
+.chrome-surface {
+  background-color: var(--bg-chrome);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+
+.ghost-btn {
+  background-color: transparent;
+  color: var(--text-secondary);
+  border-radius: 8px;
+  transition: background-color 140ms ease, color 140ms ease, opacity 140ms ease;
+}
+
+.ghost-btn:hover {
+  background-color: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+.ghost-btn[data-active="true"] {
+  background-color: var(--bg-selected);
+  color: var(--text-primary);
+}
+
+.nav-row {
+  background-color: transparent;
+  border-radius: 8px;
+  transition: background-color 130ms ease, color 130ms ease;
+}
+
+.nav-row:hover {
+  background-color: var(--bg-hover);
+}
+
+.nav-row[data-active="true"] {
+  background-color: var(--bg-selected);
+}
+
+.soft-cta {
+  background-color: var(--cta-bg);
+  color: var(--cta-fg);
+  border-radius: 8px;
+  transition: background-color 140ms ease, color 140ms ease, transform 120ms ease;
+}
+
+.soft-cta:hover {
+  background-color: var(--cta-bg-hover);
+}
+
+.apple-segmented {
+  background-color: var(--seg-track);
+  border-radius: 8px;
+  padding: 2px;
+}
+
+.apple-segmented-item {
+  border-radius: 6px;
+  color: var(--text-muted);
+  transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+}
+
+.apple-segmented-item:hover:not([data-active="true"]) {
+  color: var(--text-secondary);
+}
+
+.apple-segmented-item[data-active="true"] {
+  background-color: var(--seg-thumb);
+  color: var(--text-primary);
+  box-shadow: var(--seg-shadow);
+}
+
+.script-safe {
+  font-family: var(--font-source-stack);
+  letter-spacing: 0 !important;
+  font-variant-ligatures: normal;
+  text-rendering: optimizeLegibility;
+}
+
+/* =========================================================================
+   Publication-Grade Leipzig Interlinear Gloss (Direct Port from Vyutpatti)
+   ========================================================================= */
+.leipzig-gloss-ex {
+  font-family: var(--font-source-stack);
+  letter-spacing: 0 !important;
+  font-variant-ligatures: normal;
+  text-rendering: optimizeLegibility;
+  line-height: 1.9;
+}
+
+.leipzig-gloss-grid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  column-gap: 1.15rem;
+  row-gap: 1.45rem;
+}
+
+.leipzig-gloss-col {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.16rem;
+  max-width: 100%;
+  padding: 0.16rem 0.28rem;
+  margin: -0.16rem -0.28rem;
+  border-radius: 0.45rem;
+  transition: background-color 0.15s ease;
+}
+
+.leipzig-gloss-col:hover {
+  background-color: var(--bg-hover);
+}
+
+.leipzig-gla {
+  font-family: var(--font-source-stack);
+  font-size: 1.16rem;
+  line-height: 1.65;
+  color: var(--text-primary);
+  letter-spacing: 0 !important;
+}
+
+.leipzig-glb {
+  font-family: "CharisSIL", "Gentium Plus", Georgia, serif;
+  font-size: 0.92rem;
+  line-height: 1.44;
+  color: var(--text-primary);
+  opacity: 0.9;
+  letter-spacing: 0 !important;
+  font-feature-settings: "ccmp" 1, "mark" 1, "mkmk" 1;
+}
+
+.leipzig-glc {
+  font-family: var(--font-zh-stack);
+  font-size: 0.84rem;
+  line-height: 1.42;
+  color: var(--text-secondary);
+  letter-spacing: 0 !important;
+}
+
+.leipzig-tag {
+  color: var(--accent);
+  font-variant-caps: all-small-caps;
+  font-weight: 600;
+  font-size: 0.96em;
+  letter-spacing: 0.02em;
+}
+
+.leipzig-ft {
+  font-family: var(--font-zh-stack);
+  font-style: italic;
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--text-primary);
+  opacity: 0.92;
+  letter-spacing: 0 !important;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}

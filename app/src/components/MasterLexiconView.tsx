@@ -1,0 +1,458 @@
+import { useEffect, useMemo, useState } from 'react';
+import { BookMarked, Layers, RotateCw, Search, Sparkles, Volume2 } from 'lucide-react';
+import lexiconData from '../data/sanskrit_lexicon.json';
+import { AcademicShadowPlayer, InlineAudioButton } from './AudioShadowPlayer';
+
+export interface LexiconItem {
+  id: string;
+  devanagari: string;
+  iast: string;
+  headIast: string;
+  searchKey: string;
+  pos: string;
+  posZh: string;
+  genders: string[];
+  glossZh: string;
+  glossEn: string;
+  notes: string;
+  ganas: number[];
+  verbForms: Array<{ iast: string; devanagari: string; label: string }>;
+  unitIds: string[];
+  sourceTags: Array<{ book: string; location: string }>;
+  audio: Array<{ src: string; speaker: string; originalFilename?: string }>;
+  tibetanBridge?: { tibetan: string; wylie: string; note: string };
+}
+
+export const ALL_SANSKRIT_LEXICON = lexiconData.entries as LexiconItem[];
+
+interface SrsRecord {
+  ease: number;
+  intervalDays: number;
+  reps: number;
+  nextDue: number;
+}
+
+const SRS_KEY = 'prakriya_srs_sanskrit_v1';
+
+function loadSrs(): Record<string, SrsRecord> {
+  try {
+    return JSON.parse(localStorage.getItem(SRS_KEY) || '{}');
+  } catch {
+    return {};
+  }
+}
+
+export function MasterLexiconView({
+  scriptMode,
+  initialUnitFilter = 'all',
+}: {
+  scriptMode: 'devanagari' | 'iast' | 'both';
+  initialUnitFilter?: string;
+}) {
+  const [mode, setMode] = useState<'browse' | 'srs'>('browse');
+  const [query, setQuery] = useState('');
+  const [unitFilter, setUnitFilter] = useState(initialUnitFilter);
+  const [posFilter, setPosFilter] = useState('all');
+  const [sourceFilter, setSourceFilter] = useState('all');
+  const [onlyAudio, setOnlyAudio] = useState(false);
+  const [onlyBridge, setOnlyBridge] = useState(false);
+  const [shadowEntry, setShadowEntry] = useState<LexiconItem | null>(null);
+  const [pageSize, setPageSize] = useState(40);
+
+  // SRS state
+  const [srsMap, setSrsMap] = useState<Record<string, SrsRecord>>(loadSrs);
+  const [srsFlipped, setSrsFlipped] = useState(false);
+  const [srsCursor, setSrsCursor] = useState(0);
+
+  useEffect(() => {
+    setUnitFilter(initialUnitFilter);
+  }, [initialUnitFilter]);
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    return ALL_SANSKRIT_LEXICON.filter((item) => {
+      if (unitFilter !== 'all' && !item.unitIds.includes(unitFilter)) return false;
+      if (posFilter !== 'all' && item.pos !== posFilter) return false;
+      if (sourceFilter !== 'all' && !item.sourceTags.some((t) => t.book === sourceFilter)) return false;
+      if (onlyAudio && item.audio.length === 0) return false;
+      if (onlyBridge && !item.tibetanBridge) return false;
+      if (q) {
+        const hay = `${item.searchKey} ${item.devanagari} ${item.iast} ${item.glossZh} ${item.glossEn} ${item.tibetanBridge?.tibetan || ''} ${item.tibetanBridge?.wylie || ''}`.toLowerCase();
+        return hay.includes(q);
+      }
+      return true;
+    });
+  }, [query, unitFilter, posFilter, sourceFilter, onlyAudio, onlyBridge]);
+
+  const srsQueue = useMemo(() => {
+    const now = Date.now();
+    const due = filtered.filter((item) => {
+      const rec = srsMap[item.id];
+      return !rec || rec.nextDue <= now;
+    });
+    return due.length > 0 ? due : filtered;
+  }, [filtered, srsMap]);
+
+  const currentSrsCard = srsQueue[srsCursor % Math.max(1, srsQueue.length)];
+
+  const gradeSrs = (quality: 1 | 3 | 4 | 5) => {
+    if (!currentSrsCard) return;
+    const prev = srsMap[currentSrsCard.id] || { ease: 2.5, intervalDays: 0, reps: 0, nextDue: 0 };
+    let reps = prev.reps;
+    let intervalDays = prev.intervalDays;
+    let ease = prev.ease;
+
+    if (quality < 3) {
+      reps = 0;
+      intervalDays = 0.01; // review again soon
+    } else {
+      reps += 1;
+      if (reps === 1) intervalDays = 1;
+      else if (reps === 2) intervalDays = 4;
+      else intervalDays = Math.round(intervalDays * ease);
+      ease = Math.max(1.3, ease + (0.1 - (5 - quality) * (0.08 + (5 - quality) * 0.02)));
+    }
+    const nextMap = {
+      ...srsMap,
+      [currentSrsCard.id]: {
+        ease,
+        intervalDays,
+        reps,
+        nextDue: Date.now() + intervalDays * 86400_000,
+      },
+    };
+    setSrsMap(nextMap);
+    try {
+      localStorage.setItem(SRS_KEY, JSON.stringify(nextMap));
+    } catch {
+      // ignore
+    }
+    setSrsFlipped(false);
+    setSrsCursor((c) => c + 1);
+  };
+
+  const masteredCount = useMemo(
+    () => Object.values(srsMap).filter((r) => r.reps >= 2).length,
+    [srsMap],
+  );
+
+  return (
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-5">
+      {/* Header */}
+      <div className="flex flex-wrap items-end justify-between gap-4 pb-4 border-b" style={{ borderColor: 'var(--border-hairline)' }}>
+        <div>
+          <div className="text-[11.5px] font-mono uppercase tracking-wider mb-1" style={{ color: 'var(--accent)' }}>
+            Master Lexicon · {lexiconData.total} Lemmas · {lexiconData.withAudioCount} Bandeng MP3 · {lexiconData.withTibetanBridgeCount} 梵藏對譯
+          </div>
+          <h1 className="text-2xl sm:text-3xl font-semibold m-0" style={{ fontFamily: 'var(--font-editorial)' }}>
+            全局梵語詞彙庫與 SRS 間隔記憶
+          </h1>
+          <p className="text-[13px] mt-1 mb-0" style={{ color: 'var(--text-secondary)' }}>
+            雙向聯動北塔般燈《梵語入門》L1–24（含真人 MP3）與 Maurer L1–14；支援免變音符號模糊檢索（如打 <code className="font-mono">nrpa</code> 查 <code className="iast-text">nṛpa</code>）
+          </p>
+        </div>
+
+        <div className="apple-segmented inline-flex items-center text-[12px]">
+          <button
+            type="button"
+            onClick={() => setMode('browse')}
+            data-active={mode === 'browse'}
+            className="apple-segmented-item px-3 py-1.5 font-medium cursor-pointer inline-flex items-center gap-1.5"
+          >
+            <BookMarked className="w-3.5 h-3.5" />
+            <span>詞庫檢索 ({filtered.length})</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setMode('srs');
+              setSrsFlipped(false);
+            }}
+            data-active={mode === 'srs'}
+            className="apple-segmented-item px-3 py-1.5 font-medium cursor-pointer inline-flex items-center gap-1.5"
+          >
+            <Layers className="w-3.5 h-3.5" />
+            <span>SRS 閃卡 ({masteredCount} 已熟記)</span>
+          </button>
+        </div>
+      </div>
+
+      {/* Filter Bar */}
+      <div
+        className="rounded-2xl p-3.5 sm:p-4 flex flex-wrap items-center gap-2.5"
+        style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-hairline)' }}
+      >
+        <div
+          className="flex items-center gap-2 px-3 py-1.5 rounded-xl flex-1 min-w-[220px]"
+          style={{ backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-hairline)' }}
+        >
+          <Search className="w-4 h-4 shrink-0" style={{ color: 'var(--text-muted)' }} />
+          <input
+            type="text"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="搜尋天城體、IAST（可免變音符）、中英文釋義或藏譯..."
+            className="w-full bg-transparent border-0 outline-none text-[13px]"
+            style={{ color: 'var(--text-primary)' }}
+          />
+        </div>
+
+        <select
+          value={unitFilter}
+          onChange={(e) => setUnitFilter(e.target.value)}
+          className="rounded-lg px-2.5 py-1.5 text-[12px] outline-none"
+          style={{ backgroundColor: 'var(--bg-elevated)', color: 'var(--text-primary)', border: '1px solid var(--border-subtle)' }}
+        >
+          <option value="all">全部單元</option>
+          <option value="sa-u03">U03（Maurer L1–2 / 北塔 L1–2）</option>
+          <option value="sa-u04">U04（Maurer L3–4 / 北塔 L3）</option>
+          <option value="sa-u05">U05（Maurer L5–6 / 北塔 L4–5）</option>
+          <option value="sa-u06">U06（Maurer L7–8 / 北塔 L6–10）</option>
+          <option value="sa-u07">U07（北塔 L11–12）</option>
+          <option value="sa-u08">U08（Maurer L9–10 / 北塔 L13–16）</option>
+          <option value="sa-u09">U09（Maurer L11–12 / 北塔 L17–21）</option>
+          <option value="sa-u10">U10（Maurer L13–14 / 北塔 L22–24）</option>
+        </select>
+
+        <select
+          value={posFilter}
+          onChange={(e) => setPosFilter(e.target.value)}
+          className="rounded-lg px-2.5 py-1.5 text-[12px] outline-none"
+          style={{ backgroundColor: 'var(--bg-elevated)', color: 'var(--text-primary)', border: '1px solid var(--border-subtle)' }}
+        >
+          <option value="all">全部詞性</option>
+          <option value="noun">名詞 Noun</option>
+          <option value="verb">動詞詞根 Verb</option>
+          <option value="adjective">形容詞 Adj.</option>
+          <option value="adverb">副詞 Adv.</option>
+          <option value="pronoun">代詞 Pron.</option>
+          <option value="indeclinable">不變詞 Indecl.</option>
+        </select>
+
+        <select
+          value={sourceFilter}
+          onChange={(e) => setSourceFilter(e.target.value)}
+          className="rounded-lg px-2.5 py-1.5 text-[12px] outline-none"
+          style={{ backgroundColor: 'var(--bg-elevated)', color: 'var(--text-primary)', border: '1px solid var(--border-subtle)' }}
+        >
+          <option value="all">全部教材來源</option>
+          <option value="北塔般燈">北塔般燈 L1–24</option>
+          <option value="Maurer">Maurer L1–14</option>
+        </select>
+
+        <button
+          type="button"
+          onClick={() => setOnlyAudio((v) => !v)}
+          data-active={onlyAudio}
+          className="ghost-btn px-2.5 py-1.5 text-[12px] inline-flex items-center gap-1 cursor-pointer"
+        >
+          <Volume2 className="w-3.5 h-3.5" style={{ color: onlyAudio ? 'var(--accent)' : undefined }} />
+          <span>僅有聲</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setOnlyBridge((v) => !v)}
+          data-active={onlyBridge}
+          className="ghost-btn px-2.5 py-1.5 text-[12px] inline-flex items-center gap-1 cursor-pointer"
+        >
+          <Sparkles className="w-3.5 h-3.5" style={{ color: onlyBridge ? 'var(--accent)' : undefined }} />
+          <span>含梵藏對譯</span>
+        </button>
+      </div>
+
+      {/* Active Shadowing Player (if user clicked a word for slow shadowing) */}
+      {shadowEntry && shadowEntry.audio[0] && (
+        <AcademicShadowPlayer
+          title={`${shadowEntry.devanagari} · ${shadowEntry.iast}`}
+          subtitle={`${shadowEntry.glossZh || shadowEntry.glossEn} — ${shadowEntry.audio[0].speaker}`}
+          src={shadowEntry.audio[0].src}
+        />
+      )}
+
+      {/* BROWSE MODE */}
+      {mode === 'browse' && (
+        <div className="space-y-3">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+            {filtered.slice(0, pageSize).map((item) => (
+              <div
+                key={item.id}
+                className="rounded-xl p-4 flex flex-col justify-between gap-2.5 transition-colors"
+                style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-hairline)' }}
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0 space-y-0.5">
+                    <div className="flex flex-wrap items-baseline gap-2.5">
+                      {(scriptMode === 'both' || scriptMode === 'devanagari') && (
+                        <span className="devanagari-text text-[20px]" style={{ color: 'var(--text-primary)' }}>
+                          {item.devanagari}
+                        </span>
+                      )}
+                      {(scriptMode === 'both' || scriptMode === 'iast') && (
+                        <span className="iast-text text-[15px] font-medium" style={{ color: 'var(--accent)' }}>
+                          {item.iast}
+                        </span>
+                      )}
+                    </div>
+                    <div className="flex flex-wrap items-center gap-1.5 text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                      <span className="px-1.5 py-0.5 rounded font-mono" style={{ backgroundColor: 'var(--bg-subtle)' }}>
+                        {item.pos}
+                        {item.genders.length > 0 ? ` (${item.genders.join('/')})` : ''}
+                        {item.ganas.length > 0 ? ` · Cl.${item.ganas.join('/')}` : ''}
+                      </span>
+                      {item.sourceTags.map((st, idx) => (
+                        <span
+                          key={idx}
+                          className="px-1.5 py-0.5 rounded font-mono"
+                          style={{ backgroundColor: 'var(--bg-subtle)' }}
+                        >
+                          {st.book} {st.location}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  {item.audio[0] && (
+                    <div className="flex items-center gap-1 shrink-0">
+                      <InlineAudioButton src={item.audio[0].src} />
+                      <button
+                        type="button"
+                        onClick={() => setShadowEntry(item)}
+                        className="ghost-btn px-2 py-1 text-[11px] cursor-pointer"
+                        title="在頂部慢速跟讀器中開啟"
+                      >
+                        慢速跟讀
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                <div className="space-y-1 text-[13px]">
+                  {item.glossZh && (
+                    <div style={{ color: 'var(--text-primary)' }}>{item.glossZh}</div>
+                  )}
+                  {item.glossEn && (
+                    <div className="text-[12.5px]" style={{ color: 'var(--text-secondary)' }}>
+                      {item.glossEn}
+                    </div>
+                  )}
+                </div>
+
+                {item.tibetanBridge && (
+                  <div
+                    className="flex flex-wrap items-center gap-2 pt-2 border-t text-[12px]"
+                    style={{ borderColor: 'var(--border-hairline)' }}
+                  >
+                    <span className="text-[10.5px] font-mono px-1.5 py-0.5 rounded" style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }}>
+                      藏譯對照
+                    </span>
+                    <span className="tib-uchen text-[15px]" style={{ color: 'var(--text-primary)' }}>
+                      {item.tibetanBridge.tibetan}
+                    </span>
+                    <span className="iast-text text-[12px]" style={{ color: 'var(--text-muted)' }}>
+                      {item.tibetanBridge.wylie} · {item.tibetanBridge.note}
+                    </span>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+
+          {filtered.length > pageSize && (
+            <div className="text-center pt-2">
+              <button
+                type="button"
+                onClick={() => setPageSize((s) => s + 60)}
+                className="soft-cta px-5 py-2 text-[12.5px] font-medium cursor-pointer"
+              >
+                載入更多（已顯示 {pageSize} / {filtered.length}）
+              </button>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* SRS FLASHCARD MODE */}
+      {mode === 'srs' && currentSrsCard && (
+        <div className="max-w-xl mx-auto space-y-4 py-2">
+          <div className="flex items-center justify-between text-[12px]" style={{ color: 'var(--text-muted)' }}>
+            <span>待複習佇列：{srsQueue.length} 詞</span>
+            <span>本機 SM-2 進度自動保存</span>
+          </div>
+
+          <div
+            onClick={() => setSrsFlipped((v) => !v)}
+            className="rounded-2xl p-8 sm:p-10 text-center space-y-4 cursor-pointer select-none transition-all min-h-[290px] flex flex-col items-center justify-center"
+            style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-accent)' }}
+          >
+            <div className="devanagari-text text-[40px] sm:text-[48px] leading-snug" style={{ color: 'var(--text-primary)' }}>
+              {currentSrsCard.devanagari}
+            </div>
+            <div className="iast-text text-[20px]" style={{ color: 'var(--accent)' }}>
+              {currentSrsCard.iast}
+            </div>
+            {currentSrsCard.audio[0] && (
+              <div onClick={(e) => e.stopPropagation()}>
+                <InlineAudioButton src={currentSrsCard.audio[0].src} label="聽般燈法師發音" />
+              </div>
+            )}
+
+            {!srsFlipped ? (
+              <div className="pt-4 inline-flex items-center gap-1.5 text-[12px]" style={{ color: 'var(--text-muted)' }}>
+                <RotateCw className="w-3.5 h-3.5" />
+                <span>點擊卡片翻面看釋義與語法資訊</span>
+              </div>
+            ) : (
+              <div className="w-full pt-4 mt-2 border-t space-y-2 text-center" style={{ borderColor: 'var(--border-hairline)' }}>
+                {currentSrsCard.glossZh && (
+                  <div className="text-[16px] font-medium" style={{ color: 'var(--text-primary)' }}>
+                    {currentSrsCard.glossZh}
+                  </div>
+                )}
+                {currentSrsCard.glossEn && (
+                  <div className="text-[13.5px]" style={{ color: 'var(--text-secondary)' }}>
+                    {currentSrsCard.glossEn}
+                  </div>
+                )}
+                {currentSrsCard.tibetanBridge && (
+                  <div className="text-[13px] pt-1" style={{ color: 'var(--accent)' }}>
+                    藏譯：<span className="tib-uchen text-[16px]">{currentSrsCard.tibetanBridge.tibetan}</span> ({currentSrsCard.tibetanBridge.wylie})
+                  </div>
+                )}
+                <div className="text-[11px] font-mono pt-1" style={{ color: 'var(--text-muted)' }}>
+                  {currentSrsCard.sourceTags.map((t) => `${t.book} ${t.location}`).join(' · ')}
+                </div>
+              </div>
+            )}
+          </div>
+
+          {srsFlipped && (
+            <div className="grid grid-cols-4 gap-2">
+              {[
+                { q: 1 as const, label: '重來', sub: '10 分鐘', color: 'var(--vermilion)' },
+                { q: 3 as const, label: '困難', sub: '1 天', color: 'var(--amber)' },
+                { q: 4 as const, label: '良好', sub: '4 天', color: 'var(--emerald)' },
+                { q: 5 as const, label: '極熟', sub: '延後複習', color: 'var(--sky)' },
+              ].map((btn) => (
+                <button
+                  key={btn.q}
+                  type="button"
+                  onClick={() => gradeSrs(btn.q)}
+                  className="rounded-xl py-2.5 px-2 text-center cursor-pointer transition-colors"
+                  style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-subtle)' }}
+                >
+                  <div className="text-[13px] font-semibold" style={{ color: btn.color }}>
+                    {btn.label}
+                  </div>
+                  <div className="text-[10.5px]" style={{ color: 'var(--text-muted)' }}>
+                    {btn.sub}
+                  </div>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}

@@ -1,0 +1,5350 @@
+{
+  "source": "Maurer — The Sanskrit Language (Important Vocabulary Sheets, Lessons 1-14)",
+  "total_entries": 228,
+  "stats_by_file": [
+    {
+      "file": "Vocabulary 1&2.pdf",
+      "lessons": [
+        1,
+        2
+      ],
+      "count": 28,
+      "verbs": 10,
+      "nouns": 16
+    },
+    {
+      "file": "Vocabulary_3&4.pdf",
+      "lessons": [
+        3,
+        4
+      ],
+      "count": 29,
+      "verbs": 10,
+      "nouns": 11
+    },
+    {
+      "file": "Vocabulary_5&6.pdf",
+      "lessons": [
+        5,
+        6
+      ],
+      "count": 29,
+      "verbs": 13,
+      "nouns": 8
+    },
+    {
+      "file": "Vocabulary_7&8.pdf",
+      "lessons": [
+        7,
+        8
+      ],
+      "count": 27,
+      "verbs": 9,
+      "nouns": 15
+    },
+    {
+      "file": "Vocabulary_9&10.pdf",
+      "lessons": [
+        9,
+        10
+      ],
+      "count": 31,
+      "verbs": 6,
+      "nouns": 17
+    },
+    {
+      "file": "Vocabulary_11.pdf",
+      "lessons": [
+        11
+      ],
+      "count": 29,
+      "verbs": 10,
+      "nouns": 15
+    },
+    {
+      "file": "Vocabulary_12.pdf",
+      "lessons": [
+        12
+      ],
+      "count": 29,
+      "verbs": 7,
+      "nouns": 14
+    },
+    {
+      "file": "Vocabulary_13&14.pdf",
+      "lessons": [
+        13,
+        14
+      ],
+      "count": 26,
+      "verbs": 7,
+      "nouns": 17
+    }
+  ],
+  "entries": [
+    {
+      "iast": "ācārya",
+      "devanagari": "आचार्य",
+      "search_key": "acarya",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "teacher (cf. ā-√car)",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        1
+      ],
+      "source_file": "Vocabulary 1&2.pdf",
+      "source_tag": "Maurer L1&2",
+      "page": 1,
+      "id": "maurer-01-001"
+    },
+    {
+      "iast": "āśrama",
+      "devanagari": "आश्रम",
+      "search_key": "asrama",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "hermitage (esp. of ascetics); vgl. dt.: Aschram; cf. eng.: ashram",
+      "notes": "",
+      "additional": true,
+      "maurer_lessons": [
+        1,
+        2
+      ],
+      "source_file": "Vocabulary 1&2.pdf",
+      "source_tag": "Maurer L1&2",
+      "page": 1,
+      "id": "maurer-01-002"
+    },
+    {
+      "iast": "jana",
+      "devanagari": "जन",
+      "search_key": "jana",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "person; living being",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        2
+      ],
+      "source_file": "Vocabulary 1&2.pdf",
+      "source_tag": "Maurer L1&2",
+      "page": 1,
+      "id": "maurer-01-003"
+    },
+    {
+      "iast": "janaka",
+      "devanagari": "जनक",
+      "search_key": "janaka",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "father, ancestor",
+      "notes": "",
+      "additional": true,
+      "maurer_lessons": [
+        1,
+        2
+      ],
+      "source_file": "Vocabulary 1&2.pdf",
+      "source_tag": "Maurer L1&2",
+      "page": 1,
+      "id": "maurer-01-004"
+    },
+    {
+      "iast": "tāpa",
+      "devanagari": "ताप",
+      "search_key": "tapa",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "heat; pain",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        2
+      ],
+      "source_file": "Vocabulary 1&2.pdf",
+      "source_tag": "Maurer L1&2",
+      "page": 1,
+      "id": "maurer-01-005"
+    },
+    {
+      "iast": "tāpasa",
+      "devanagari": "तापस",
+      "search_key": "tapasa",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "ascetic",
+      "notes": "",
+      "additional": true,
+      "maurer_lessons": [
+        1,
+        2
+      ],
+      "source_file": "Vocabulary 1&2.pdf",
+      "source_tag": "Maurer L1&2",
+      "page": 1,
+      "id": "maurer-01-006"
+    },
+    {
+      "iast": "dhana",
+      "devanagari": "धन",
+      "search_key": "dhana",
+      "pos": "noun",
+      "gender": "n",
+      "verb_info": null,
+      "gloss_en": "wealth, property, money",
+      "notes": "(sadhana = wealthy  2 adhana = poor)",
+      "additional": false,
+      "maurer_lessons": [
+        1
+      ],
+      "source_file": "Vocabulary 1&2.pdf",
+      "source_tag": "Maurer L1&2",
+      "page": 1,
+      "id": "maurer-01-007"
+    },
+    {
+      "iast": "nṛpa",
+      "devanagari": "नृप",
+      "search_key": "nrpa",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "king (lit. „ruler of people“ [nṛ-pa])",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        1,
+        2
+      ],
+      "source_file": "Vocabulary 1&2.pdf",
+      "source_tag": "Maurer L1&2",
+      "page": 1,
+      "id": "maurer-01-008"
+    },
+    {
+      "iast": "prabhāva",
+      "devanagari": "प्रभाव",
+      "search_key": "prabhava",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "power, strength, force; majesty",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        1
+      ],
+      "source_file": "Vocabulary 1&2.pdf",
+      "source_tag": "Maurer L1&2",
+      "page": 1,
+      "id": "maurer-01-009"
+    },
+    {
+      "iast": "mārga",
+      "devanagari": "मार्ग",
+      "search_key": "marga",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "path, way",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        1,
+        2
+      ],
+      "source_file": "Vocabulary 1&2.pdf",
+      "source_tag": "Maurer L1&2",
+      "page": 1,
+      "id": "maurer-01-010"
+    },
+    {
+      "iast": "mānuṣa",
+      "devanagari": "मानुष",
+      "search_key": "manusa",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "man, human being, person",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        1
+      ],
+      "source_file": "Vocabulary 1&2.pdf",
+      "source_tag": "Maurer L1&2",
+      "page": 1,
+      "id": "maurer-01-011"
+    },
+    {
+      "iast": "yajña",
+      "devanagari": "यज्ञ",
+      "search_key": "yajna",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "(ritualistic) sacrifice, oblation (cf. √yaj)",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        1
+      ],
+      "source_file": "Vocabulary 1&2.pdf",
+      "source_tag": "Maurer L1&2",
+      "page": 1,
+      "id": "maurer-01-012"
+    },
+    {
+      "iast": "vana",
+      "devanagari": "वन",
+      "search_key": "vana",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "forest, grove",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        2
+      ],
+      "source_file": "Vocabulary 1&2.pdf",
+      "source_tag": "Maurer L1&2",
+      "page": 1,
+      "id": "maurer-01-013"
+    },
+    {
+      "iast": "sukha",
+      "devanagari": "सुख",
+      "search_key": "sukha",
+      "pos": "noun",
+      "gender": "n",
+      "verb_info": null,
+      "gloss_en": "happiness, contentment, well-being",
+      "notes": "(cf. in Buddhism sukha       duḥkha)",
+      "additional": false,
+      "maurer_lessons": [
+        1
+      ],
+      "source_file": "Vocabulary 1&2.pdf",
+      "source_tag": "Maurer L1&2",
+      "page": 1,
+      "id": "maurer-01-014"
+    },
+    {
+      "iast": "sthāna",
+      "devanagari": "स्थान",
+      "search_key": "sthana",
+      "pos": "noun",
+      "gender": "n",
+      "verb_info": null,
+      "gloss_en": "place, location, site (cf. √sthā)",
+      "notes": "[e.g. Pakistan, Afghanistan]",
+      "additional": false,
+      "maurer_lessons": [
+        2
+      ],
+      "source_file": "Vocabulary 1&2.pdf",
+      "source_tag": "Maurer L1&2",
+      "page": 1,
+      "id": "maurer-01-015"
+    },
+    {
+      "iast": "svarga",
+      "devanagari": "स्वर्ग",
+      "search_key": "svarga",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "heaven (religious), „paradise“",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        1,
+        2
+      ],
+      "source_file": "Vocabulary 1&2.pdf",
+      "source_tag": "Maurer L1&2",
+      "page": 1,
+      "id": "maurer-01-016"
+    },
+    {
+      "iast": "kṛṣṇa",
+      "devanagari": "कृष्ण",
+      "search_key": "krsna",
+      "pos": "adjective",
+      "gender": null,
+      "verb_info": null,
+      "gloss_en": "black, dark",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        1
+      ],
+      "source_file": "Vocabulary 1&2.pdf",
+      "source_tag": "Maurer L1&2",
+      "page": 1,
+      "id": "maurer-01-017"
+    },
+    {
+      "iast": "yukta",
+      "devanagari": "युक्त",
+      "search_key": "yukta",
+      "pos": "adjective",
+      "gender": null,
+      "verb_info": null,
+      "gloss_en": "connected (with), provided (with),",
+      "notes": "(cf. √yuj; eng.: yoke; dt.: das Joch)",
+      "additional": false,
+      "maurer_lessons": [
+        1
+      ],
+      "source_file": "Vocabulary 1&2.pdf",
+      "source_tag": "Maurer L1&2",
+      "page": 1,
+      "id": "maurer-01-018"
+    },
+    {
+      "iast": "ā-car",
+      "devanagari": "आ-√चर्",
+      "search_key": "a-car",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "ā-car",
+        "gana": [
+          1
+        ],
+        "forms": [
+          {
+            "iast": "ācarati",
+            "devanagari": "आचरति",
+            "label": "3.P.Sg. Pres. (he/she/it) practices"
+          }
+        ]
+      },
+      "gloss_en": "to practice, perform, carry out",
+      "notes": "",
+      "additional": true,
+      "maurer_lessons": [
+        1,
+        2
+      ],
+      "source_file": "Vocabulary 1&2.pdf",
+      "source_tag": "Maurer L1&2",
+      "page": 2,
+      "id": "maurer-01-019"
+    },
+    {
+      "iast": "gam",
+      "devanagari": "√गम्",
+      "search_key": "gam",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "gam",
+        "gana": [
+          1
+        ],
+        "forms": [
+          {
+            "iast": "gacchati",
+            "devanagari": "गच्छति",
+            "label": "3.P.Sg. Pres. goes"
+          }
+        ]
+      },
+      "gloss_en": "to go, walk, move (etc.)",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        1,
+        2
+      ],
+      "source_file": "Vocabulary 1&2.pdf",
+      "source_tag": "Maurer L1&2",
+      "page": 2,
+      "id": "maurer-01-020"
+    },
+    {
+      "iast": "cal",
+      "devanagari": "√चल्",
+      "search_key": "cal",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "cal",
+        "gana": [
+          1
+        ],
+        "forms": [
+          {
+            "iast": "calati",
+            "devanagari": "चलति",
+            "label": "3.P.Sg. Pres. moves"
+          }
+        ]
+      },
+      "gloss_en": "to go, move; to tremble, shake",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        1,
+        2
+      ],
+      "source_file": "Vocabulary 1&2.pdf",
+      "source_tag": "Maurer L1&2",
+      "page": 2,
+      "id": "maurer-01-021"
+    },
+    {
+      "iast": "tyaj",
+      "devanagari": "√त्यज्",
+      "search_key": "tyaj",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "tyaj",
+        "gana": [
+          1
+        ],
+        "forms": [
+          {
+            "iast": "tyajati",
+            "devanagari": "त्यजति",
+            "label": "3.P.Sg. Pres. leaves (behind)"
+          }
+        ]
+      },
+      "gloss_en": "to leave (behind), abandon",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        1,
+        2
+      ],
+      "source_file": "Vocabulary 1&2.pdf",
+      "source_tag": "Maurer L1&2",
+      "page": 2,
+      "id": "maurer-01-022"
+    },
+    {
+      "iast": "bhū",
+      "devanagari": "√भू",
+      "search_key": "bhu",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "bhū",
+        "gana": [
+          1
+        ],
+        "forms": [
+          {
+            "iast": "bhavati",
+            "devanagari": "भवति",
+            "label": "3.P.Sg. Pres. becomes/is"
+          }
+        ]
+      },
+      "gloss_en": "to become; to be",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        2
+      ],
+      "source_file": "Vocabulary 1&2.pdf",
+      "source_tag": "Maurer L1&2",
+      "page": 2,
+      "id": "maurer-01-023"
+    },
+    {
+      "iast": "yaj",
+      "devanagari": "√यज्",
+      "search_key": "yaj",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "yaj",
+        "gana": [
+          1
+        ],
+        "forms": [
+          {
+            "iast": "yajati",
+            "devanagari": "यजति",
+            "label": "3.P.Sg. Pres. sacrifices"
+          }
+        ]
+      },
+      "gloss_en": "to sacrifice, honour",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        1,
+        2
+      ],
+      "source_file": "Vocabulary 1&2.pdf",
+      "source_tag": "Maurer L1&2",
+      "page": 2,
+      "id": "maurer-01-024"
+    },
+    {
+      "iast": "ruh",
+      "devanagari": "√रुह्",
+      "search_key": "ruh",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "ruh",
+        "gana": [
+          1
+        ],
+        "forms": [
+          {
+            "iast": "rohati",
+            "devanagari": "रोहति",
+            "label": "3.P.Sg. Pres. grows"
+          }
+        ]
+      },
+      "gloss_en": "to grow; to ascend",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        1,
+        2
+      ],
+      "source_file": "Vocabulary 1&2.pdf",
+      "source_tag": "Maurer L1&2",
+      "page": 2,
+      "id": "maurer-01-025"
+    },
+    {
+      "iast": "vad",
+      "devanagari": "√वद्",
+      "search_key": "vad",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "vad",
+        "gana": [
+          1
+        ],
+        "forms": [
+          {
+            "iast": "vadati",
+            "devanagari": "वदति",
+            "label": "3.P.Sg. Pres. says"
+          }
+        ]
+      },
+      "gloss_en": "to say, talk",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        2
+      ],
+      "source_file": "Vocabulary 1&2.pdf",
+      "source_tag": "Maurer L1&2",
+      "page": 2,
+      "id": "maurer-01-026"
+    },
+    {
+      "iast": "sthā",
+      "devanagari": "√स्था",
+      "search_key": "stha",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "sthā",
+        "gana": [
+          1
+        ],
+        "forms": [
+          {
+            "iast": "tiṣṭhati",
+            "devanagari": "तिष्ठति",
+            "label": "3.P.Sg. Pres. stands/is (at…)"
+          }
+        ]
+      },
+      "gloss_en": "to stay, stand, be (at/in etc.)",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        2
+      ],
+      "source_file": "Vocabulary 1&2.pdf",
+      "source_tag": "Maurer L1&2",
+      "page": 2,
+      "id": "maurer-01-027"
+    },
+    {
+      "iast": "yuj",
+      "devanagari": "√युज्",
+      "search_key": "yuj",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "yuj",
+        "gana": [
+          7
+        ],
+        "forms": [
+          {
+            "iast": "yunakti",
+            "devanagari": "युनक्ति",
+            "label": "3.P.Sg. Pres. unites"
+          }
+        ]
+      },
+      "gloss_en": "to connect, unite; to harness; to utilize sth.",
+      "notes": "hence: योग → yoga (lit. „union“)",
+      "additional": true,
+      "maurer_lessons": [
+        1,
+        2
+      ],
+      "source_file": "Vocabulary 1&2.pdf",
+      "source_tag": "Maurer L1&2",
+      "page": 2,
+      "id": "maurer-01-028"
+    },
+    {
+      "iast": "īśvara",
+      "devanagari": "ईश्वर",
+      "search_key": "isvara",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "lord (god/king)",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        3,
+        4
+      ],
+      "source_file": "Vocabulary_3&4.pdf",
+      "source_tag": "Maurer L3&4",
+      "page": 1,
+      "id": "maurer-03-001"
+    },
+    {
+      "iast": "citta",
+      "devanagari": "चित्त",
+      "search_key": "citta",
+      "pos": "noun",
+      "gender": "n",
+      "verb_info": null,
+      "gloss_en": "heart, mind, thoughts",
+      "notes": "",
+      "additional": true,
+      "maurer_lessons": [
+        3,
+        4
+      ],
+      "source_file": "Vocabulary_3&4.pdf",
+      "source_tag": "Maurer L3&4",
+      "page": 1,
+      "id": "maurer-03-002"
+    },
+    {
+      "iast": "divasa",
+      "devanagari": "दिवस",
+      "search_key": "divasa",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "day",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        3,
+        4
+      ],
+      "source_file": "Vocabulary_3&4.pdf",
+      "source_tag": "Maurer L3&4",
+      "page": 1,
+      "id": "maurer-03-003"
+    },
+    {
+      "iast": "deva",
+      "devanagari": "देव",
+      "search_key": "deva",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "god; lord, king",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        3,
+        4
+      ],
+      "source_file": "Vocabulary_3&4.pdf",
+      "source_tag": "Maurer L3&4",
+      "page": 1,
+      "id": "maurer-03-004"
+    },
+    {
+      "iast": "dhyāna",
+      "devanagari": "ध्यान",
+      "search_key": "dhyana",
+      "pos": "noun",
+      "gender": "n",
+      "verb_info": null,
+      "gloss_en": "meditation",
+      "notes": "(hence: chin.: chán, jap.: zen [禅])",
+      "additional": false,
+      "maurer_lessons": [
+        3,
+        4
+      ],
+      "source_file": "Vocabulary_3&4.pdf",
+      "source_tag": "Maurer L3&4",
+      "page": 1,
+      "id": "maurer-03-005"
+    },
+    {
+      "iast": "padma",
+      "devanagari": "पद्म",
+      "search_key": "padma",
+      "pos": "noun",
+      "gender": "n",
+      "verb_info": null,
+      "gloss_en": "lotus",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        3,
+        4
+      ],
+      "source_file": "Vocabulary_3&4.pdf",
+      "source_tag": "Maurer L3&4",
+      "page": 1,
+      "id": "maurer-03-006"
+    },
+    {
+      "iast": "madhya",
+      "devanagari": "मध्य",
+      "search_key": "madhya",
+      "pos": "noun",
+      "gender": "n",
+      "verb_info": null,
+      "gloss_en": "middle",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        3,
+        4
+      ],
+      "source_file": "Vocabulary_3&4.pdf",
+      "source_tag": "Maurer L3&4",
+      "page": 1,
+      "id": "maurer-03-007"
+    },
+    {
+      "iast": "vacana",
+      "devanagari": "वचन",
+      "search_key": "vacana",
+      "pos": "noun",
+      "gender": "n",
+      "verb_info": null,
+      "gloss_en": "word; sentence; speech",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        3,
+        4
+      ],
+      "source_file": "Vocabulary_3&4.pdf",
+      "source_tag": "Maurer L3&4",
+      "page": 1,
+      "id": "maurer-03-008"
+    },
+    {
+      "iast": "varṣa",
+      "devanagari": "वर्ष",
+      "search_key": "varsa",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "year; rain, rainy season (monsoon)",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        3,
+        4
+      ],
+      "source_file": "Vocabulary_3&4.pdf",
+      "source_tag": "Maurer L3&4",
+      "page": 1,
+      "id": "maurer-03-009"
+    },
+    {
+      "iast": "śabda",
+      "devanagari": "शब्द",
+      "search_key": "sabda",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "word; sound, noise",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        3,
+        4
+      ],
+      "source_file": "Vocabulary_3&4.pdf",
+      "source_tag": "Maurer L3&4",
+      "page": 1,
+      "id": "maurer-03-010"
+    },
+    {
+      "iast": "śruti",
+      "devanagari": "श्रुति",
+      "search_key": "sruti",
+      "pos": "noun",
+      "gender": "f",
+      "verb_info": null,
+      "gloss_en": "‘the heard‘ (cf. √śru) → the Vedas",
+      "notes": "",
+      "additional": true,
+      "maurer_lessons": [
+        3,
+        4
+      ],
+      "source_file": "Vocabulary_3&4.pdf",
+      "source_tag": "Maurer L3&4",
+      "page": 1,
+      "id": "maurer-03-011"
+    },
+    {
+      "iast": "para/parama",
+      "devanagari": "पर/परम",
+      "search_key": "para/parama",
+      "pos": "adjective",
+      "gender": null,
+      "verb_info": null,
+      "gloss_en": "highest, best, supreme",
+      "notes": "",
+      "additional": true,
+      "maurer_lessons": [
+        3,
+        4
+      ],
+      "source_file": "Vocabulary_3&4.pdf",
+      "source_tag": "Maurer L3&4",
+      "page": 1,
+      "id": "maurer-03-012"
+    },
+    {
+      "iast": "saṃtuṣṭa",
+      "devanagari": "संतुष्ट",
+      "search_key": "samtusta",
+      "pos": "adjective",
+      "gender": null,
+      "verb_info": null,
+      "gloss_en": "content, happy",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        3,
+        4
+      ],
+      "source_file": "Vocabulary_3&4.pdf",
+      "source_tag": "Maurer L3&4",
+      "page": 1,
+      "id": "maurer-03-013"
+    },
+    {
+      "iast": "atra",
+      "devanagari": "अत्र",
+      "search_key": "atra",
+      "pos": "adverb",
+      "gender": null,
+      "verb_info": null,
+      "gloss_en": "here",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        3,
+        4
+      ],
+      "source_file": "Vocabulary_3&4.pdf",
+      "source_tag": "Maurer L3&4",
+      "page": 1,
+      "id": "maurer-03-014"
+    },
+    {
+      "iast": "kutra",
+      "devanagari": "कुत्र",
+      "search_key": "kutra",
+      "pos": "adverb",
+      "gender": null,
+      "verb_info": null,
+      "gloss_en": "where?",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        3,
+        4
+      ],
+      "source_file": "Vocabulary_3&4.pdf",
+      "source_tag": "Maurer L3&4",
+      "page": 1,
+      "id": "maurer-03-015"
+    },
+    {
+      "iast": "tatra",
+      "devanagari": "तत्र",
+      "search_key": "tatra",
+      "pos": "adverb",
+      "gender": null,
+      "verb_info": null,
+      "gloss_en": "there",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        3,
+        4
+      ],
+      "source_file": "Vocabulary_3&4.pdf",
+      "source_tag": "Maurer L3&4",
+      "page": 1,
+      "id": "maurer-03-016"
+    },
+    {
+      "iast": "aham",
+      "devanagari": "अहम्",
+      "search_key": "aham",
+      "pos": "pronoun",
+      "gender": null,
+      "verb_info": null,
+      "gloss_en": "I (Nom. Sg. asmad)",
+      "notes": "",
+      "additional": true,
+      "maurer_lessons": [
+        3,
+        4
+      ],
+      "source_file": "Vocabulary_3&4.pdf",
+      "source_tag": "Maurer L3&4",
+      "page": 1,
+      "id": "maurer-03-017"
+    },
+    {
+      "iast": "kaścit",
+      "devanagari": "कश्चित्",
+      "search_key": "kascit",
+      "pos": "pronoun",
+      "gender": null,
+      "verb_info": null,
+      "gloss_en": "some, someone, any; a certain",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        3,
+        4
+      ],
+      "source_file": "Vocabulary_3&4.pdf",
+      "source_tag": "Maurer L3&4",
+      "page": 1,
+      "id": "maurer-03-018"
+    },
+    {
+      "iast": "tvam",
+      "devanagari": "त्वम्",
+      "search_key": "tvam",
+      "pos": "pronoun",
+      "gender": null,
+      "verb_info": null,
+      "gloss_en": "you (Nom. Sg. yuṣmad)",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        3,
+        4
+      ],
+      "source_file": "Vocabulary_3&4.pdf",
+      "source_tag": "Maurer L3&4",
+      "page": 1,
+      "id": "maurer-03-019"
+    },
+    {
+      "iast": "iṣ",
+      "devanagari": "√इष्",
+      "search_key": "is",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "iṣ",
+        "gana": [
+          6
+        ],
+        "forms": [
+          {
+            "iast": "icchati",
+            "devanagari": "इच्छति",
+            "label": "3.P.Sg. Pres. wishes"
+          }
+        ]
+      },
+      "gloss_en": "to wish, desire",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        3,
+        4
+      ],
+      "source_file": "Vocabulary_3&4.pdf",
+      "source_tag": "Maurer L3&4",
+      "page": 2,
+      "id": "maurer-03-020"
+    },
+    {
+      "iast": "kṛ",
+      "devanagari": "√कृ",
+      "search_key": "kr",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "kṛ",
+        "gana": [
+          8
+        ],
+        "forms": [
+          {
+            "iast": "karoti",
+            "devanagari": "करोति",
+            "label": "3.P.Sg. Pres. does"
+          },
+          {
+            "iast": "kartum",
+            "devanagari": "कर्तुम्",
+            "label": "Infinitive: to do"
+          }
+        ]
+      },
+      "gloss_en": "to make, do, create, build, etc.",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        3,
+        4
+      ],
+      "source_file": "Vocabulary_3&4.pdf",
+      "source_tag": "Maurer L3&4",
+      "page": 2,
+      "id": "maurer-03-021"
+    },
+    {
+      "iast": "gā",
+      "devanagari": "√गा",
+      "search_key": "ga",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "gā",
+        "gana": [
+          4
+        ],
+        "forms": [
+          {
+            "iast": "gāyati",
+            "devanagari": "गायति",
+            "label": "3.P.Sg. Pres. sings"
+          }
+        ]
+      },
+      "gloss_en": "to sing, praise",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        3,
+        4
+      ],
+      "source_file": "Vocabulary_3&4.pdf",
+      "source_tag": "Maurer L3&4",
+      "page": 2,
+      "id": "maurer-03-022"
+    },
+    {
+      "iast": "cint",
+      "devanagari": "√चिन्त्",
+      "search_key": "cint",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "cint",
+        "gana": [
+          10
+        ],
+        "forms": [
+          {
+            "iast": "cintayati",
+            "devanagari": "चिन्तयति",
+            "label": "3.P.Sg. Pres. thinks"
+          }
+        ]
+      },
+      "gloss_en": "to think",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        3,
+        4
+      ],
+      "source_file": "Vocabulary_3&4.pdf",
+      "source_tag": "Maurer L3&4",
+      "page": 2,
+      "id": "maurer-03-023"
+    },
+    {
+      "iast": "dṛś",
+      "devanagari": "√दृश्",
+      "search_key": "drs",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "dṛś",
+        "gana": [
+          1
+        ],
+        "forms": [
+          {
+            "iast": "dṛṣṭvā",
+            "devanagari": "दृष्ट्वा",
+            "label": "Absol.: having seen"
+          }
+        ]
+      },
+      "gloss_en": "to see, look at, view substituted by √paś → paśyati!)",
+      "notes": "(NO present tense, present tense is",
+      "additional": false,
+      "maurer_lessons": [
+        3,
+        4
+      ],
+      "source_file": "Vocabulary_3&4.pdf",
+      "source_tag": "Maurer L3&4",
+      "page": 2,
+      "id": "maurer-03-024"
+    },
+    {
+      "iast": "nī",
+      "devanagari": "√नी",
+      "search_key": "ni",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "nī",
+        "gana": [
+          1
+        ],
+        "forms": [
+          {
+            "iast": "nayati",
+            "devanagari": "नयति",
+            "label": "3.P.Sg. Pres. guides"
+          }
+        ]
+      },
+      "gloss_en": "to guide, lead, take along",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        3,
+        4
+      ],
+      "source_file": "Vocabulary_3&4.pdf",
+      "source_tag": "Maurer L3&4",
+      "page": 2,
+      "id": "maurer-03-025"
+    },
+    {
+      "iast": "vac",
+      "devanagari": "√वच्",
+      "search_key": "vac",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "vac",
+        "gana": [
+          2
+        ],
+        "forms": [
+          {
+            "iast": "vakti",
+            "devanagari": "वक्ति",
+            "label": "3.P.Sg. Pres. says"
+          },
+          {
+            "iast": "uktvā",
+            "devanagari": "उक्त्वा",
+            "label": "Absol.: having said"
+          }
+        ]
+      },
+      "gloss_en": "to say, speak, talk",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        3,
+        4
+      ],
+      "source_file": "Vocabulary_3&4.pdf",
+      "source_tag": "Maurer L3&4",
+      "page": 2,
+      "id": "maurer-03-026"
+    },
+    {
+      "iast": "viś",
+      "devanagari": "√विश्",
+      "search_key": "vis",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "viś",
+        "gana": [
+          6
+        ],
+        "forms": [
+          {
+            "iast": "viśati",
+            "devanagari": "विशति",
+            "label": "3.P.Sg. Pres. enters"
+          }
+        ]
+      },
+      "gloss_en": "to enter, go into",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        3,
+        4
+      ],
+      "source_file": "Vocabulary_3&4.pdf",
+      "source_tag": "Maurer L3&4",
+      "page": 2,
+      "id": "maurer-03-027"
+    },
+    {
+      "iast": "śru",
+      "devanagari": "√श्रु",
+      "search_key": "sru",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "śru",
+        "gana": [
+          5
+        ],
+        "forms": [
+          {
+            "iast": "śṛṇoti",
+            "devanagari": "शृणोति",
+            "label": "3.P.Sg. Pres. hears"
+          },
+          {
+            "iast": "śrutvā",
+            "devanagari": "श्रुत्वा",
+            "label": "Absol.: having heard"
+          }
+        ]
+      },
+      "gloss_en": "to hear, listen to; learn",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        3,
+        4
+      ],
+      "source_file": "Vocabulary_3&4.pdf",
+      "source_tag": "Maurer L3&4",
+      "page": 2,
+      "id": "maurer-03-028"
+    },
+    {
+      "iast": "svap",
+      "devanagari": "√स्वप्",
+      "search_key": "svap",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "svap",
+        "gana": [
+          2
+        ],
+        "forms": [
+          {
+            "iast": "svapiti",
+            "devanagari": "स्वपिति",
+            "label": "3.P.Sg. Pres. sleeps"
+          },
+          {
+            "iast": "suptvā",
+            "devanagari": "सुप्त्वा",
+            "label": "Absol.: having slept"
+          }
+        ]
+      },
+      "gloss_en": "to sleep, fall asleep",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        3,
+        4
+      ],
+      "source_file": "Vocabulary_3&4.pdf",
+      "source_tag": "Maurer L3&4",
+      "page": 2,
+      "id": "maurer-03-029"
+    },
+    {
+      "iast": "kāla",
+      "devanagari": "काल",
+      "search_key": "kala",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "time",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        5,
+        6
+      ],
+      "source_file": "Vocabulary_5&6.pdf",
+      "source_tag": "Maurer L5&6",
+      "page": 1,
+      "id": "maurer-05-001"
+    },
+    {
+      "iast": "kriyā",
+      "devanagari": "क्रिया",
+      "search_key": "kriya",
+      "pos": "noun",
+      "gender": "f",
+      "verb_info": null,
+      "gloss_en": "deed, action",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        5,
+        6
+      ],
+      "source_file": "Vocabulary_5&6.pdf",
+      "source_tag": "Maurer L5&6",
+      "page": 1,
+      "id": "maurer-05-002"
+    },
+    {
+      "iast": "jāti",
+      "devanagari": "जाति",
+      "search_key": "jati",
+      "pos": "noun",
+      "gender": "f",
+      "verb_info": null,
+      "gloss_en": "birth; lineage, „caste“",
+      "notes": "",
+      "additional": true,
+      "maurer_lessons": [
+        5,
+        6
+      ],
+      "source_file": "Vocabulary_5&6.pdf",
+      "source_tag": "Maurer L5&6",
+      "page": 1,
+      "id": "maurer-05-003"
+    },
+    {
+      "iast": "putra",
+      "devanagari": "पुत्र",
+      "search_key": "putra",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "son",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        5,
+        6
+      ],
+      "source_file": "Vocabulary_5&6.pdf",
+      "source_tag": "Maurer L5&6",
+      "page": 1,
+      "id": "maurer-05-004"
+    },
+    {
+      "iast": "bāla",
+      "devanagari": "बाल",
+      "search_key": "bala",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "child",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        5,
+        6
+      ],
+      "source_file": "Vocabulary_5&6.pdf",
+      "source_tag": "Maurer L5&6",
+      "page": 1,
+      "id": "maurer-05-005"
+    },
+    {
+      "iast": "bhāryā",
+      "devanagari": "भार्या",
+      "search_key": "bharya",
+      "pos": "noun",
+      "gender": "f",
+      "verb_info": null,
+      "gloss_en": "wife",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        5,
+        6
+      ],
+      "source_file": "Vocabulary_5&6.pdf",
+      "source_tag": "Maurer L5&6",
+      "page": 1,
+      "id": "maurer-05-006"
+    },
+    {
+      "iast": "vidyā",
+      "devanagari": "विद्या",
+      "search_key": "vidya",
+      "pos": "noun",
+      "gender": "f",
+      "verb_info": null,
+      "gloss_en": "knowledge",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        5,
+        6
+      ],
+      "source_file": "Vocabulary_5&6.pdf",
+      "source_tag": "Maurer L5&6",
+      "page": 1,
+      "id": "maurer-05-007"
+    },
+    {
+      "iast": "sukṛta",
+      "devanagari": "सुकृत",
+      "search_key": "sukrta",
+      "pos": "noun",
+      "gender": "n",
+      "verb_info": null,
+      "gloss_en": "good deed, beneficence",
+      "notes": "(prefix su- [good] + PPP of √kṛ)",
+      "additional": true,
+      "maurer_lessons": [
+        5,
+        6
+      ],
+      "source_file": "Vocabulary_5&6.pdf",
+      "source_tag": "Maurer L5&6",
+      "page": 1,
+      "id": "maurer-05-008"
+    },
+    {
+      "iast": "dīrgha",
+      "devanagari": "दीर्घ",
+      "search_key": "dirgha",
+      "pos": "adjective",
+      "gender": null,
+      "verb_info": null,
+      "gloss_en": "long",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        5,
+        6
+      ],
+      "source_file": "Vocabulary_5&6.pdf",
+      "source_tag": "Maurer L5&6",
+      "page": 1,
+      "id": "maurer-05-009"
+    },
+    {
+      "iast": "pāpa",
+      "devanagari": "पाप",
+      "search_key": "papa",
+      "pos": "adjective",
+      "gender": null,
+      "verb_info": null,
+      "gloss_en": "bad (as noun = „sin“ etc.)",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        5,
+        6
+      ],
+      "source_file": "Vocabulary_5&6.pdf",
+      "source_tag": "Maurer L5&6",
+      "page": 1,
+      "id": "maurer-05-010"
+    },
+    {
+      "iast": "bahu",
+      "devanagari": "बहु",
+      "search_key": "bahu",
+      "pos": "adjective",
+      "gender": null,
+      "verb_info": null,
+      "gloss_en": "many",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        5,
+        6
+      ],
+      "source_file": "Vocabulary_5&6.pdf",
+      "source_tag": "Maurer L5&6",
+      "page": 1,
+      "id": "maurer-05-011"
+    },
+    {
+      "iast": "kimartham",
+      "devanagari": "किमर्थम्",
+      "search_key": "kimartham",
+      "pos": "adverb",
+      "gender": null,
+      "verb_info": null,
+      "gloss_en": "why? (lit.: for what purpose?)",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        5,
+        6
+      ],
+      "source_file": "Vocabulary_5&6.pdf",
+      "source_tag": "Maurer L5&6",
+      "page": 1,
+      "id": "maurer-05-012"
+    },
+    {
+      "iast": "yadi/yadā…tadā…",
+      "devanagari": "यदि/यदा…तदा…",
+      "search_key": "yadi/yada…tada…",
+      "pos": "adverb",
+      "gender": null,
+      "verb_info": null,
+      "gloss_en": "if/when…then…",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        5,
+        6
+      ],
+      "source_file": "Vocabulary_5&6.pdf",
+      "source_tag": "Maurer L5&6",
+      "page": 1,
+      "id": "maurer-05-013"
+    },
+    {
+      "iast": "tvām",
+      "devanagari": "त्वाम्",
+      "search_key": "tvam",
+      "pos": "pronoun",
+      "gender": null,
+      "verb_info": null,
+      "gloss_en": "(to) you (Acc. Sg. of yuṣmad)",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        5,
+        6
+      ],
+      "source_file": "Vocabulary_5&6.pdf",
+      "source_tag": "Maurer L5&6",
+      "page": 1,
+      "id": "maurer-05-014"
+    },
+    {
+      "iast": "mama",
+      "devanagari": "मम",
+      "search_key": "mama",
+      "pos": "pronoun",
+      "gender": null,
+      "verb_info": null,
+      "gloss_en": "my (Gen. Sg. of asmad)",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        5,
+        6
+      ],
+      "source_file": "Vocabulary_5&6.pdf",
+      "source_tag": "Maurer L5&6",
+      "page": 1,
+      "id": "maurer-05-015"
+    },
+    {
+      "iast": "tu",
+      "devanagari": "तु",
+      "search_key": "tu",
+      "pos": "conjunction",
+      "gender": null,
+      "verb_info": null,
+      "gloss_en": "but (never in the first position!)",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        5,
+        6
+      ],
+      "source_file": "Vocabulary_5&6.pdf",
+      "source_tag": "Maurer L5&6",
+      "page": 1,
+      "id": "maurer-05-016"
+    },
+    {
+      "iast": "adhi-gam",
+      "devanagari": "अधि-√गम्",
+      "search_key": "adhi-gam",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "adhi-gam",
+        "gana": [
+          1
+        ],
+        "forms": [
+          {
+            "iast": "adhigacchati",
+            "devanagari": "अधिगच्छति",
+            "label": "3.P.Sg. Pres. arrives"
+          }
+        ]
+      },
+      "gloss_en": "to arrive, reach",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        5,
+        6
+      ],
+      "source_file": "Vocabulary_5&6.pdf",
+      "source_tag": "Maurer L5&6",
+      "page": 2,
+      "id": "maurer-05-017"
+    },
+    {
+      "iast": "ava-sthā",
+      "devanagari": "अव-√स्था",
+      "search_key": "ava-stha",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "ava-sthā",
+        "gana": [
+          1
+        ],
+        "forms": [
+          {
+            "iast": "avatiṣṭhati",
+            "devanagari": "अवतिष्ठति",
+            "label": "3.P.Sg. Pres. stops"
+          },
+          {
+            "iast": "avasthāpayati",
+            "devanagari": "अवस्थापयति",
+            "label": "3.P.Sg. Pres. Caus. lets stop"
+          }
+        ]
+      },
+      "gloss_en": "to stop, stall",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        5,
+        6
+      ],
+      "source_file": "Vocabulary_5&6.pdf",
+      "source_tag": "Maurer L5&6",
+      "page": 2,
+      "id": "maurer-05-018"
+    },
+    {
+      "iast": "jan",
+      "devanagari": "√जन्",
+      "search_key": "jan",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "jan",
+        "gana": [
+          4
+        ],
+        "forms": [
+          {
+            "iast": "jāyate",
+            "devanagari": "जायते",
+            "label": "3.P.Sg. Pres. gets born"
+          }
+        ]
+      },
+      "gloss_en": "to get born",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        5,
+        6
+      ],
+      "source_file": "Vocabulary_5&6.pdf",
+      "source_tag": "Maurer L5&6",
+      "page": 2,
+      "id": "maurer-05-019"
+    },
+    {
+      "iast": "dā",
+      "devanagari": "√दा",
+      "search_key": "da",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "dā",
+        "gana": [
+          3
+        ],
+        "forms": [
+          {
+            "iast": "dadāti",
+            "devanagari": "ददाति",
+            "label": "3.P.Sg. Pres. gives"
+          },
+          {
+            "iast": "dātum",
+            "devanagari": "दातुम्",
+            "label": "Infin.: to give"
+          }
+        ]
+      },
+      "gloss_en": "to give",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        5,
+        6
+      ],
+      "source_file": "Vocabulary_5&6.pdf",
+      "source_tag": "Maurer L5&6",
+      "page": 2,
+      "id": "maurer-05-020"
+    },
+    {
+      "iast": "prach",
+      "devanagari": "√प्रछ्",
+      "search_key": "prach",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "prach",
+        "gana": [
+          6
+        ],
+        "forms": [
+          {
+            "iast": "pṛcchati",
+            "devanagari": "पृच्छति",
+            "label": "3.P.Sg. Pres. asks"
+          }
+        ]
+      },
+      "gloss_en": "to ask, inquire",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        5,
+        6
+      ],
+      "source_file": "Vocabulary_5&6.pdf",
+      "source_tag": "Maurer L5&6",
+      "page": 2,
+      "id": "maurer-05-021"
+    },
+    {
+      "iast": "prati-gam",
+      "devanagari": "प्रति-√गम्",
+      "search_key": "prati-gam",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "prati-gam",
+        "gana": [
+          1
+        ],
+        "forms": [
+          {
+            "iast": "pratigacchati",
+            "devanagari": "प्रतिगच्छति",
+            "label": "3.P.Sg. Pres. returns"
+          }
+        ]
+      },
+      "gloss_en": "to return",
+      "notes": "",
+      "additional": true,
+      "maurer_lessons": [
+        5,
+        6
+      ],
+      "source_file": "Vocabulary_5&6.pdf",
+      "source_tag": "Maurer L5&6",
+      "page": 2,
+      "id": "maurer-05-022"
+    },
+    {
+      "iast": "prati-vad",
+      "devanagari": "प्रति-√वद्",
+      "search_key": "prati-vad",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "prati-vad",
+        "gana": [
+          1
+        ],
+        "forms": [
+          {
+            "iast": "prativadati",
+            "devanagari": "प्रतिवदति",
+            "label": "3.P.Sg. Pres. answers"
+          }
+        ]
+      },
+      "gloss_en": "to answer, reply",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        5,
+        6
+      ],
+      "source_file": "Vocabulary_5&6.pdf",
+      "source_tag": "Maurer L5&6",
+      "page": 2,
+      "id": "maurer-05-023"
+    },
+    {
+      "iast": "bhakṣ",
+      "devanagari": "√भक्ष्",
+      "search_key": "bhaks",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "bhakṣ",
+        "gana": [
+          10
+        ],
+        "forms": [
+          {
+            "iast": "bhakṣayati",
+            "devanagari": "भक्षयति",
+            "label": "3.P.Sg. Pres. eats"
+          }
+        ]
+      },
+      "gloss_en": "to eat, devour",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        5,
+        6
+      ],
+      "source_file": "Vocabulary_5&6.pdf",
+      "source_tag": "Maurer L5&6",
+      "page": 2,
+      "id": "maurer-05-024"
+    },
+    {
+      "iast": "labh",
+      "devanagari": "√लभ्",
+      "search_key": "labh",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "labh",
+        "gana": [
+          1
+        ],
+        "forms": [
+          {
+            "iast": "labhate",
+            "devanagari": "लभते",
+            "label": "3.P.Sg. Pres. attains"
+          },
+          {
+            "iast": "labdha",
+            "devanagari": "लब्ध",
+            "label": "PPP: (got) attained"
+          }
+        ]
+      },
+      "gloss_en": "to attain, obtain, reach",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        5,
+        6
+      ],
+      "source_file": "Vocabulary_5&6.pdf",
+      "source_tag": "Maurer L5&6",
+      "page": 2,
+      "id": "maurer-05-025"
+    },
+    {
+      "iast": "vas",
+      "devanagari": "√वस्",
+      "search_key": "vas",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "vas",
+        "gana": [
+          1
+        ],
+        "forms": [
+          {
+            "iast": "vasati",
+            "devanagari": "वसति",
+            "label": "3.P.Sg. Pres. dwells"
+          },
+          {
+            "iast": "uṣitvā",
+            "devanagari": "उषित्वा",
+            "label": "Absol.: having dwelled"
+          }
+        ]
+      },
+      "gloss_en": "to live, dwell, reside",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        5,
+        6
+      ],
+      "source_file": "Vocabulary_5&6.pdf",
+      "source_tag": "Maurer L5&6",
+      "page": 2,
+      "id": "maurer-05-026"
+    },
+    {
+      "iast": "vid",
+      "devanagari": "√विद्",
+      "search_key": "vid",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "vid",
+        "gana": [
+          2
+        ],
+        "forms": [
+          {
+            "iast": "vetti",
+            "devanagari": "वेत्ति",
+            "label": "3.P.Sg. Pres. knows"
+          }
+        ]
+      },
+      "gloss_en": "to know",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        5,
+        6
+      ],
+      "source_file": "Vocabulary_5&6.pdf",
+      "source_tag": "Maurer L5&6",
+      "page": 3,
+      "id": "maurer-05-027"
+    },
+    {
+      "iast": "vid",
+      "devanagari": "√विद्",
+      "search_key": "vid",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "vid",
+        "gana": [
+          6
+        ],
+        "forms": [
+          {
+            "iast": "vindati",
+            "devanagari": "विन्दति",
+            "label": "3.P.Sg. Pres. finds"
+          }
+        ]
+      },
+      "gloss_en": "to find (out)",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        5,
+        6
+      ],
+      "source_file": "Vocabulary_5&6.pdf",
+      "source_tag": "Maurer L5&6",
+      "page": 3,
+      "id": "maurer-05-028"
+    },
+    {
+      "iast": "han",
+      "devanagari": "√हन्",
+      "search_key": "han",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "han",
+        "gana": [
+          2
+        ],
+        "forms": [
+          {
+            "iast": "hanti",
+            "devanagari": "हन्ति",
+            "label": "3.P.Sg. Pres. kills"
+          },
+          {
+            "iast": "hata",
+            "devanagari": "हत",
+            "label": "PPP: (got) killed"
+          }
+        ]
+      },
+      "gloss_en": "to kill, slaughter, murder",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        5,
+        6
+      ],
+      "source_file": "Vocabulary_5&6.pdf",
+      "source_tag": "Maurer L5&6",
+      "page": 3,
+      "id": "maurer-05-029"
+    },
+    {
+      "iast": "anurāga",
+      "devanagari": "अनुराग",
+      "search_key": "anuraga",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "love, affection, lust",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        7,
+        8
+      ],
+      "source_file": "Vocabulary_7&8.pdf",
+      "source_tag": "Maurer L7&8",
+      "page": 1,
+      "id": "maurer-07-001"
+    },
+    {
+      "iast": "kandara",
+      "devanagari": "कन्दर",
+      "search_key": "kandara",
+      "pos": "noun",
+      "gender": "n",
+      "verb_info": null,
+      "gloss_en": "cave, ravine",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        7,
+        8
+      ],
+      "source_file": "Vocabulary_7&8.pdf",
+      "source_tag": "Maurer L7&8",
+      "page": 1,
+      "id": "maurer-07-002"
+    },
+    {
+      "iast": "krodha",
+      "devanagari": "क्रोध",
+      "search_key": "krodha",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "anger, rage, wrath",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        7,
+        8
+      ],
+      "source_file": "Vocabulary_7&8.pdf",
+      "source_tag": "Maurer L7&8",
+      "page": 1,
+      "id": "maurer-07-003"
+    },
+    {
+      "iast": "khaṇḍa",
+      "devanagari": "खण्ड",
+      "search_key": "khanda",
+      "pos": "noun",
+      "gender": "m./n",
+      "verb_info": null,
+      "gloss_en": "piece, part",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        7,
+        8
+      ],
+      "source_file": "Vocabulary_7&8.pdf",
+      "source_tag": "Maurer L7&8",
+      "page": 1,
+      "id": "maurer-07-004"
+    },
+    {
+      "iast": "divasa",
+      "devanagari": "दिवस",
+      "search_key": "divasa",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "day",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        7,
+        8
+      ],
+      "source_file": "Vocabulary_7&8.pdf",
+      "source_tag": "Maurer L7&8",
+      "page": 1,
+      "id": "maurer-07-005"
+    },
+    {
+      "iast": "dravya",
+      "devanagari": "द्रव्य",
+      "search_key": "dravya",
+      "pos": "noun",
+      "gender": "n",
+      "verb_info": null,
+      "gloss_en": "thing, object, substance",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        7,
+        8
+      ],
+      "source_file": "Vocabulary_7&8.pdf",
+      "source_tag": "Maurer L7&8",
+      "page": 1,
+      "id": "maurer-07-006"
+    },
+    {
+      "iast": "dharma",
+      "devanagari": "धर्म",
+      "search_key": "dharma",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "law, rules; morale; right conduct",
+      "notes": "",
+      "additional": true,
+      "maurer_lessons": [
+        7,
+        8
+      ],
+      "source_file": "Vocabulary_7&8.pdf",
+      "source_tag": "Maurer L7&8",
+      "page": 1,
+      "id": "maurer-07-007"
+    },
+    {
+      "iast": "patnī",
+      "devanagari": "पत्नी",
+      "search_key": "patni",
+      "pos": "noun",
+      "gender": "f",
+      "verb_info": null,
+      "gloss_en": "wife [→ पित = husband]",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        7,
+        8
+      ],
+      "source_file": "Vocabulary_7&8.pdf",
+      "source_tag": "Maurer L7&8",
+      "page": 1,
+      "id": "maurer-07-008"
+    },
+    {
+      "iast": "parvata",
+      "devanagari": "पर्वत",
+      "search_key": "parvata",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "mountain",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        7,
+        8
+      ],
+      "source_file": "Vocabulary_7&8.pdf",
+      "source_tag": "Maurer L7&8",
+      "page": 1,
+      "id": "maurer-07-009"
+    },
+    {
+      "iast": "mitra",
+      "devanagari": "मित्र",
+      "search_key": "mitra",
+      "pos": "noun",
+      "gender": "m./n",
+      "verb_info": null,
+      "gloss_en": "friend",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        7,
+        8
+      ],
+      "source_file": "Vocabulary_7&8.pdf",
+      "source_tag": "Maurer L7&8",
+      "page": 1,
+      "id": "maurer-07-010"
+    },
+    {
+      "iast": "rāga",
+      "devanagari": "राग",
+      "search_key": "raga",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "love, affection, lust",
+      "notes": "",
+      "additional": true,
+      "maurer_lessons": [
+        7,
+        8
+      ],
+      "source_file": "Vocabulary_7&8.pdf",
+      "source_tag": "Maurer L7&8",
+      "page": 1,
+      "id": "maurer-07-011"
+    },
+    {
+      "iast": "rātrī",
+      "devanagari": "रात्री",
+      "search_key": "ratri",
+      "pos": "noun",
+      "gender": "f",
+      "verb_info": null,
+      "gloss_en": "night",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        7,
+        8
+      ],
+      "source_file": "Vocabulary_7&8.pdf",
+      "source_tag": "Maurer L7&8",
+      "page": 1,
+      "id": "maurer-07-012"
+    },
+    {
+      "iast": "śayyā",
+      "devanagari": "शय्या",
+      "search_key": "sayya",
+      "pos": "noun",
+      "gender": "f",
+      "verb_info": null,
+      "gloss_en": "bed, couch",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        7,
+        8
+      ],
+      "source_file": "Vocabulary_7&8.pdf",
+      "source_tag": "Maurer L7&8",
+      "page": 1,
+      "id": "maurer-07-013"
+    },
+    {
+      "iast": "suhṛd",
+      "devanagari": "सुहृद्",
+      "search_key": "suhrd",
+      "pos": "noun",
+      "gender": "m./f",
+      "verb_info": null,
+      "gloss_en": "friend, ally",
+      "notes": "",
+      "additional": true,
+      "maurer_lessons": [
+        7,
+        8
+      ],
+      "source_file": "Vocabulary_7&8.pdf",
+      "source_tag": "Maurer L7&8",
+      "page": 1,
+      "id": "maurer-07-014"
+    },
+    {
+      "iast": "hṛdaya",
+      "devanagari": "हृदय",
+      "search_key": "hrdaya",
+      "pos": "noun",
+      "gender": "n",
+      "verb_info": null,
+      "gloss_en": "heart",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        7,
+        8
+      ],
+      "source_file": "Vocabulary_7&8.pdf",
+      "source_tag": "Maurer L7&8",
+      "page": 1,
+      "id": "maurer-07-015"
+    },
+    {
+      "iast": "dharmya",
+      "devanagari": "धर्म्य",
+      "search_key": "dharmya",
+      "pos": "adjective",
+      "gender": null,
+      "verb_info": null,
+      "gloss_en": "lawful, right",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        7,
+        8
+      ],
+      "source_file": "Vocabulary_7&8.pdf",
+      "source_tag": "Maurer L7&8",
+      "page": 1,
+      "id": "maurer-07-016"
+    },
+    {
+      "iast": "pūrva",
+      "devanagari": "पूर्व",
+      "search_key": "purva",
+      "pos": "adjective",
+      "gender": null,
+      "verb_info": null,
+      "gloss_en": "old, ancient; earlier, before",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        7,
+        8
+      ],
+      "source_file": "Vocabulary_7&8.pdf",
+      "source_tag": "Maurer L7&8",
+      "page": 1,
+      "id": "maurer-07-017"
+    },
+    {
+      "iast": "evam",
+      "devanagari": "एवम्",
+      "search_key": "evam",
+      "pos": "adverb",
+      "gender": null,
+      "verb_info": null,
+      "gloss_en": "thus, hence, in this way",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        7,
+        8
+      ],
+      "source_file": "Vocabulary_7&8.pdf",
+      "source_tag": "Maurer L7&8",
+      "page": 1,
+      "id": "maurer-07-018"
+    },
+    {
+      "iast": "kṣip",
+      "devanagari": "√क्षिप्",
+      "search_key": "ksip",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "kṣip",
+        "gana": [
+          6
+        ],
+        "forms": [
+          {
+            "iast": "kṣipati",
+            "devanagari": "क्षिपति",
+            "label": "3.P.Sg. Pres. throws"
+          }
+        ]
+      },
+      "gloss_en": "to throw, hurl",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        7,
+        8
+      ],
+      "source_file": "Vocabulary_7&8.pdf",
+      "source_tag": "Maurer L7&8",
+      "page": 2,
+      "id": "maurer-07-019"
+    },
+    {
+      "iast": "gam",
+      "devanagari": "√गम्",
+      "search_key": "gam",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "gam",
+        "gana": [
+          1
+        ],
+        "forms": [
+          {
+            "iast": "gacchati",
+            "devanagari": "गच्छति",
+            "label": "3.P.Sg. Pres. goes"
+          },
+          {
+            "iast": "gata",
+            "devanagari": "गत",
+            "label": "PPP: gone"
+          },
+          {
+            "iast": "apagata",
+            "devanagari": "अपगत",
+            "label": "PPP: gone away, passed away"
+          }
+        ]
+      },
+      "gloss_en": "to go, walk, move",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        7,
+        8
+      ],
+      "source_file": "Vocabulary_7&8.pdf",
+      "source_tag": "Maurer L7&8",
+      "page": 2,
+      "id": "maurer-07-020"
+    },
+    {
+      "iast": "taḍ",
+      "devanagari": "√तड्",
+      "search_key": "tad",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "taḍ",
+        "gana": [
+          10
+        ],
+        "forms": [
+          {
+            "iast": "tāḍayati",
+            "devanagari": "ताडयति",
+            "label": "3.P.Sg. Pres. hits"
+          }
+        ]
+      },
+      "gloss_en": "to hit, strike, beat",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        7,
+        8
+      ],
+      "source_file": "Vocabulary_7&8.pdf",
+      "source_tag": "Maurer L7&8",
+      "page": 2,
+      "id": "maurer-07-021"
+    },
+    {
+      "iast": "tyaj",
+      "devanagari": "√त्यज्",
+      "search_key": "tyaj",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "tyaj",
+        "gana": [
+          1
+        ],
+        "forms": [
+          {
+            "iast": "tyajati",
+            "devanagari": "त्यजति",
+            "label": "3.P.Sg. Pres. abandoned"
+          },
+          {
+            "iast": "tyaktvā",
+            "devanagari": "त्यक्त्वा",
+            "label": "Absol.: having abandoned"
+          }
+        ]
+      },
+      "gloss_en": "to leave (behind), abandon",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        7,
+        8
+      ],
+      "source_file": "Vocabulary_7&8.pdf",
+      "source_tag": "Maurer L7&8",
+      "page": 2,
+      "id": "maurer-07-022"
+    },
+    {
+      "iast": "dā",
+      "devanagari": "√दा",
+      "search_key": "da",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "dā",
+        "gana": [
+          3
+        ],
+        "forms": [
+          {
+            "iast": "dadāti",
+            "devanagari": "ददाति",
+            "label": "3.P.Sg. Pres. gives"
+          },
+          {
+            "iast": "datta",
+            "devanagari": "दत्त",
+            "label": "PPP: (been) given"
+          }
+        ]
+      },
+      "gloss_en": "to give, hand over",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        7,
+        8
+      ],
+      "source_file": "Vocabulary_7&8.pdf",
+      "source_tag": "Maurer L7&8",
+      "page": 2,
+      "id": "maurer-07-023"
+    },
+    {
+      "iast": "pra-āp",
+      "devanagari": "प्र-√आप्",
+      "search_key": "pra-ap",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "pra-āp",
+        "gana": [
+          5
+        ],
+        "forms": [
+          {
+            "iast": "prāpnoti",
+            "devanagari": "प्राप्नोति",
+            "label": "3.P.Sg. Pres. obtained"
+          },
+          {
+            "iast": "prāpta",
+            "devanagari": "प्राप्त",
+            "label": "PPP: (been) obtained"
+          },
+          {
+            "iast": "prāpya",
+            "devanagari": "प्राप्य",
+            "label": "Absol.: having obtained"
+          }
+        ]
+      },
+      "gloss_en": "to obtain, achieve, attain; reach",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        7,
+        8
+      ],
+      "source_file": "Vocabulary_7&8.pdf",
+      "source_tag": "Maurer L7&8",
+      "page": 2,
+      "id": "maurer-07-024"
+    },
+    {
+      "iast": "prati-vac",
+      "devanagari": "प्रति-√वच्",
+      "search_key": "prati-vac",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "prati-vac",
+        "gana": [
+          2
+        ],
+        "forms": [
+          {
+            "iast": "prativakti",
+            "devanagari": "प्रतिवक्ति",
+            "label": "3.P.Sg. Pres. answers"
+          },
+          {
+            "iast": "pratyukta",
+            "devanagari": "प्रत्युक्त",
+            "label": "PPP: (been) answered"
+          }
+        ]
+      },
+      "gloss_en": "to answer, respond, reply",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        7,
+        8
+      ],
+      "source_file": "Vocabulary_7&8.pdf",
+      "source_tag": "Maurer L7&8",
+      "page": 2,
+      "id": "maurer-07-025"
+    },
+    {
+      "iast": "budh",
+      "devanagari": "√बुध्",
+      "search_key": "budh",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "budh",
+        "gana": [
+          1
+        ],
+        "forms": [
+          {
+            "iast": "bodhati",
+            "devanagari": "बोधति",
+            "label": "3.P.Sg. Pres. awakes"
+          },
+          {
+            "iast": "buddha",
+            "devanagari": "बुद्ध",
+            "label": "PPP: (been) awoken"
+          },
+          {
+            "iast": "buddhvā",
+            "devanagari": "बुद्ध्वा",
+            "label": "Absol.: having awoken"
+          }
+        ]
+      },
+      "gloss_en": "to awake, wake up",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        7,
+        8
+      ],
+      "source_file": "Vocabulary_7&8.pdf",
+      "source_tag": "Maurer L7&8",
+      "page": 2,
+      "id": "maurer-07-026"
+    },
+    {
+      "iast": "vṛdh",
+      "devanagari": "√वृध्",
+      "search_key": "vrdh",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "vṛdh",
+        "gana": [
+          1
+        ],
+        "forms": [
+          {
+            "iast": "vardhate",
+            "devanagari": "वर्धते",
+            "label": "3.P.Sg. Pres. grows"
+          },
+          {
+            "iast": "vṛddha",
+            "devanagari": "वृद्ध",
+            "label": "PPP: (been) grown"
+          }
+        ]
+      },
+      "gloss_en": "to grow, increase, rise",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        7,
+        8
+      ],
+      "source_file": "Vocabulary_7&8.pdf",
+      "source_tag": "Maurer L7&8",
+      "page": 3,
+      "id": "maurer-07-027"
+    },
+    {
+      "iast": "atithi",
+      "devanagari": "अतिथि",
+      "search_key": "atithi",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "guest",
+      "notes": "",
+      "additional": true,
+      "maurer_lessons": [
+        9,
+        10
+      ],
+      "source_file": "Vocabulary_9&10.pdf",
+      "source_tag": "Maurer L9&10",
+      "page": 1,
+      "id": "maurer-09-001"
+    },
+    {
+      "iast": "ari",
+      "devanagari": "अरि",
+      "search_key": "ari",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "enemy, foe",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        9,
+        10
+      ],
+      "source_file": "Vocabulary_9&10.pdf",
+      "source_tag": "Maurer L9&10",
+      "page": 1,
+      "id": "maurer-09-002"
+    },
+    {
+      "iast": "ahiṃsā",
+      "devanagari": "अहिंसा",
+      "search_key": "ahimsa",
+      "pos": "noun",
+      "gender": "f",
+      "verb_info": null,
+      "gloss_en": "non-violence",
+      "notes": "",
+      "additional": true,
+      "maurer_lessons": [
+        9,
+        10
+      ],
+      "source_file": "Vocabulary_9&10.pdf",
+      "source_tag": "Maurer L9&10",
+      "page": 1,
+      "id": "maurer-09-003"
+    },
+    {
+      "iast": "ātithya",
+      "devanagari": "आतिथ्य",
+      "search_key": "atithya",
+      "pos": "noun",
+      "gender": "n",
+      "verb_info": null,
+      "gloss_en": "hospitality",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        9,
+        10
+      ],
+      "source_file": "Vocabulary_9&10.pdf",
+      "source_tag": "Maurer L9&10",
+      "page": 1,
+      "id": "maurer-09-004"
+    },
+    {
+      "iast": "ātman",
+      "devanagari": "आत्मन्",
+      "search_key": "atman",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "(individual) soul, the I, ego",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        9,
+        10
+      ],
+      "source_file": "Vocabulary_9&10.pdf",
+      "source_tag": "Maurer L9&10",
+      "page": 1,
+      "id": "maurer-09-005"
+    },
+    {
+      "iast": "āhāra",
+      "devanagari": "आहार",
+      "search_key": "ahara",
+      "pos": "noun",
+      "gender": "n",
+      "verb_info": null,
+      "gloss_en": "food",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        9,
+        10
+      ],
+      "source_file": "Vocabulary_9&10.pdf",
+      "source_tag": "Maurer L9&10",
+      "page": 1,
+      "id": "maurer-09-006"
+    },
+    {
+      "iast": "guru",
+      "devanagari": "गुरु",
+      "search_key": "guru",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "teacher, preceptor, master",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        9,
+        10
+      ],
+      "source_file": "Vocabulary_9&10.pdf",
+      "source_tag": "Maurer L9&10",
+      "page": 1,
+      "id": "maurer-09-007"
+    },
+    {
+      "iast": "jīvana",
+      "devanagari": "जीवन",
+      "search_key": "jivana",
+      "pos": "noun",
+      "gender": "n",
+      "verb_info": null,
+      "gloss_en": "life, existence",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        9,
+        10
+      ],
+      "source_file": "Vocabulary_9&10.pdf",
+      "source_tag": "Maurer L9&10",
+      "page": 1,
+      "id": "maurer-09-008"
+    },
+    {
+      "iast": "tīra",
+      "devanagari": "तीर",
+      "search_key": "tira",
+      "pos": "noun",
+      "gender": "n",
+      "verb_info": null,
+      "gloss_en": "river bed, bank, shore, coast",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        9,
+        10
+      ],
+      "source_file": "Vocabulary_9&10.pdf",
+      "source_tag": "Maurer L9&10",
+      "page": 1,
+      "id": "maurer-09-009"
+    },
+    {
+      "iast": "pāda",
+      "devanagari": "पाद",
+      "search_key": "pada",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "foot",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        9,
+        10
+      ],
+      "source_file": "Vocabulary_9&10.pdf",
+      "source_tag": "Maurer L9&10",
+      "page": 1,
+      "id": "maurer-09-010"
+    },
+    {
+      "iast": "mati",
+      "devanagari": "मति",
+      "search_key": "mati",
+      "pos": "noun",
+      "gender": "f",
+      "verb_info": null,
+      "gloss_en": "mind, comprehension; opinion",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        9,
+        10
+      ],
+      "source_file": "Vocabulary_9&10.pdf",
+      "source_tag": "Maurer L9&10",
+      "page": 1,
+      "id": "maurer-09-011"
+    },
+    {
+      "iast": "mṛga",
+      "devanagari": "मृग",
+      "search_key": "mrga",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "(wild) animal; deer",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        9,
+        10
+      ],
+      "source_file": "Vocabulary_9&10.pdf",
+      "source_tag": "Maurer L9&10",
+      "page": 1,
+      "id": "maurer-09-012"
+    },
+    {
+      "iast": "vadha",
+      "devanagari": "वध",
+      "search_key": "vadha",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "murder; murderer",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        9,
+        10
+      ],
+      "source_file": "Vocabulary_9&10.pdf",
+      "source_tag": "Maurer L9&10",
+      "page": 1,
+      "id": "maurer-09-013"
+    },
+    {
+      "iast": "vasati",
+      "devanagari": "वसति",
+      "search_key": "vasati",
+      "pos": "noun",
+      "gender": "f",
+      "verb_info": null,
+      "gloss_en": "accomodation, dwelling, house",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        9,
+        10
+      ],
+      "source_file": "Vocabulary_9&10.pdf",
+      "source_tag": "Maurer L9&10",
+      "page": 1,
+      "id": "maurer-09-014"
+    },
+    {
+      "iast": "vihaga",
+      "devanagari": "विहग",
+      "search_key": "vihaga",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "bird (lit.: „sky-walker“)",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        9,
+        10
+      ],
+      "source_file": "Vocabulary_9&10.pdf",
+      "source_tag": "Maurer L9&10",
+      "page": 1,
+      "id": "maurer-09-015"
+    },
+    {
+      "iast": "sādhu",
+      "devanagari": "साधु",
+      "search_key": "sadhu",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "wise man, holy man, saint",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        9,
+        10
+      ],
+      "source_file": "Vocabulary_9&10.pdf",
+      "source_tag": "Maurer L9&10",
+      "page": 1,
+      "id": "maurer-09-016"
+    },
+    {
+      "iast": "hiṃsā",
+      "devanagari": "हिंसा",
+      "search_key": "himsa",
+      "pos": "noun",
+      "gender": "f",
+      "verb_info": null,
+      "gloss_en": "violence",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        9,
+        10
+      ],
+      "source_file": "Vocabulary_9&10.pdf",
+      "source_tag": "Maurer L9&10",
+      "page": 1,
+      "id": "maurer-09-017"
+    },
+    {
+      "iast": "durvṛtta",
+      "devanagari": "दुर्वृत्त",
+      "search_key": "durvrtta",
+      "pos": "adjective",
+      "gender": null,
+      "verb_info": null,
+      "gloss_en": "vicious, mean, dangerous",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        9,
+        10
+      ],
+      "source_file": "Vocabulary_9&10.pdf",
+      "source_tag": "Maurer L9&10",
+      "page": 1,
+      "id": "maurer-09-018"
+    },
+    {
+      "iast": "sādhu",
+      "devanagari": "साधु",
+      "search_key": "sadhu",
+      "pos": "adjective",
+      "gender": null,
+      "verb_info": null,
+      "gloss_en": "excellent, perfect, great; noble, wise; well disposed, good willing",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        9,
+        10
+      ],
+      "source_file": "Vocabulary_9&10.pdf",
+      "source_tag": "Maurer L9&10",
+      "page": 1,
+      "id": "maurer-09-019"
+    },
+    {
+      "iast": "suvṛtta",
+      "devanagari": "सुवृत्त",
+      "search_key": "suvrtta",
+      "pos": "adjective",
+      "gender": null,
+      "verb_info": null,
+      "gloss_en": "good, nice, virtuous",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        9,
+        10
+      ],
+      "source_file": "Vocabulary_9&10.pdf",
+      "source_tag": "Maurer L9&10",
+      "page": 1,
+      "id": "maurer-09-020"
+    },
+    {
+      "iast": "upari",
+      "devanagari": "उपरि",
+      "search_key": "upari",
+      "pos": "adverb",
+      "gender": null,
+      "verb_info": null,
+      "gloss_en": "Postpos. with Gen.: above, on, on top of; up to",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        9,
+        10
+      ],
+      "source_file": "Vocabulary_9&10.pdf",
+      "source_tag": "Maurer L9&10",
+      "page": 2,
+      "id": "maurer-09-021"
+    },
+    {
+      "iast": "ekadā",
+      "devanagari": "एकदा",
+      "search_key": "ekada",
+      "pos": "adverb",
+      "gender": null,
+      "verb_info": null,
+      "gloss_en": "once, once upon a time; at once",
+      "notes": "",
+      "additional": true,
+      "maurer_lessons": [
+        9,
+        10
+      ],
+      "source_file": "Vocabulary_9&10.pdf",
+      "source_tag": "Maurer L9&10",
+      "page": 2,
+      "id": "maurer-09-022"
+    },
+    {
+      "iast": "kadācit",
+      "devanagari": "कदाचित्",
+      "search_key": "kadacit",
+      "pos": "adverb",
+      "gender": null,
+      "verb_info": null,
+      "gloss_en": "some time, some day",
+      "notes": "",
+      "additional": true,
+      "maurer_lessons": [
+        9,
+        10
+      ],
+      "source_file": "Vocabulary_9&10.pdf",
+      "source_tag": "Maurer L9&10",
+      "page": 2,
+      "id": "maurer-09-023"
+    },
+    {
+      "iast": "yadā…tadā…",
+      "devanagari": "यदा…तदा…",
+      "search_key": "yada…tada…",
+      "pos": "adverb",
+      "gender": null,
+      "verb_info": null,
+      "gloss_en": "when … then …",
+      "notes": "",
+      "additional": true,
+      "maurer_lessons": [
+        9,
+        10
+      ],
+      "source_file": "Vocabulary_9&10.pdf",
+      "source_tag": "Maurer L9&10",
+      "page": 2,
+      "id": "maurer-09-024"
+    },
+    {
+      "iast": "sarvadā",
+      "devanagari": "सर्वदा",
+      "search_key": "sarvada",
+      "pos": "adverb",
+      "gender": null,
+      "verb_info": null,
+      "gloss_en": "always, at all times",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        9,
+        10
+      ],
+      "source_file": "Vocabulary_9&10.pdf",
+      "source_tag": "Maurer L9&10",
+      "page": 2,
+      "id": "maurer-09-025"
+    },
+    {
+      "iast": "abhi-bhāṣ",
+      "devanagari": "अभि-√भाष्",
+      "search_key": "abhi-bhas",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "abhi-bhāṣ",
+        "gana": [
+          1
+        ],
+        "forms": [
+          {
+            "iast": "abhibhāṣate",
+            "devanagari": "अभिभाषते",
+            "label": "3.P.Sg. Pres. says"
+          }
+        ]
+      },
+      "gloss_en": "to say; to tell; to address",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        9,
+        10
+      ],
+      "source_file": "Vocabulary_9&10.pdf",
+      "source_tag": "Maurer L9&10",
+      "page": 2,
+      "id": "maurer-09-026"
+    },
+    {
+      "iast": "grah",
+      "devanagari": "√ग्रह्",
+      "search_key": "grah",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "grah",
+        "gana": [
+          9
+        ],
+        "forms": [
+          {
+            "iast": "gṛhṇāti",
+            "devanagari": "गृह्णाति",
+            "label": "3.P.Sg. Pres. takes"
+          },
+          {
+            "iast": "gṛhītvā",
+            "devanagari": "गृहीत्वा",
+            "label": "Absol.: having taken"
+          }
+        ]
+      },
+      "gloss_en": "to take, grab",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        9,
+        10
+      ],
+      "source_file": "Vocabulary_9&10.pdf",
+      "source_tag": "Maurer L9&10",
+      "page": 2,
+      "id": "maurer-09-027"
+    },
+    {
+      "iast": "dhṛ",
+      "devanagari": "√धृ",
+      "search_key": "dhr",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "dhṛ",
+        "gana": [
+          10
+        ],
+        "forms": [
+          {
+            "iast": "dhārayati",
+            "devanagari": "धारयति",
+            "label": "3.P.Sg. Pres. keeps"
+          },
+          {
+            "iast": "dhṛta",
+            "devanagari": "धृत",
+            "label": "PPP: (been) kept"
+          }
+        ]
+      },
+      "gloss_en": "to keep (e.g. animals), sustain",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        9,
+        10
+      ],
+      "source_file": "Vocabulary_9&10.pdf",
+      "source_tag": "Maurer L9&10",
+      "page": 2,
+      "id": "maurer-09-028"
+    },
+    {
+      "iast": "pīḍ",
+      "devanagari": "√पीड्",
+      "search_key": "pid",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "pīḍ",
+        "gana": [
+          10
+        ],
+        "forms": [
+          {
+            "iast": "pīḍayati",
+            "devanagari": "पीडयति",
+            "label": "3.P.Sg. Pres. hurts"
+          },
+          {
+            "iast": "pīḍita",
+            "devanagari": "पीडित",
+            "label": "PPP: (been) hurt"
+          }
+        ]
+      },
+      "gloss_en": "to hurt, injure; to harrass",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        9,
+        10
+      ],
+      "source_file": "Vocabulary_9&10.pdf",
+      "source_tag": "Maurer L9&10",
+      "page": 2,
+      "id": "maurer-09-029"
+    },
+    {
+      "iast": "man",
+      "devanagari": "√मन्",
+      "search_key": "man",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "man",
+        "gana": [
+          4
+        ],
+        "forms": [
+          {
+            "iast": "manyate",
+            "devanagari": "मन्यते",
+            "label": "3.P.Sg. Pres. thinks"
+          }
+        ]
+      },
+      "gloss_en": "to think, believe; to understand",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        9,
+        10
+      ],
+      "source_file": "Vocabulary_9&10.pdf",
+      "source_tag": "Maurer L9&10",
+      "page": 2,
+      "id": "maurer-09-030"
+    },
+    {
+      "iast": "vi-ā-pad",
+      "devanagari": "वि-√आ-√पद्",
+      "search_key": "vi-a-pad",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "vi-ā-pad",
+        "gana": [
+          4
+        ],
+        "forms": [
+          {
+            "iast": "( vyāpad)",
+            "devanagari": "( व्यापद्)",
+            "label": ""
+          },
+          {
+            "iast": "vyāpadyate",
+            "devanagari": "व्यापद्यते",
+            "label": "3.P.Sg. Pres. dies"
+          },
+          {
+            "iast": "vyāpādita",
+            "devanagari": "व्यापादित",
+            "label": "Caus. PPP: (been) killed"
+          }
+        ]
+      },
+      "gloss_en": "to fall down; to die, perish",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        9,
+        10
+      ],
+      "source_file": "Vocabulary_9&10.pdf",
+      "source_tag": "Maurer L9&10",
+      "page": 2,
+      "id": "maurer-09-031"
+    },
+    {
+      "iast": "adhikāra",
+      "devanagari": "अधिकार",
+      "search_key": "adhikara",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "duty, charge",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        11
+      ],
+      "source_file": "Vocabulary_11.pdf",
+      "source_tag": "Maurer L11",
+      "page": 1,
+      "id": "maurer-11-001"
+    },
+    {
+      "iast": "āhāra",
+      "devanagari": "आहार",
+      "search_key": "ahara",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "food",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        11
+      ],
+      "source_file": "Vocabulary_11.pdf",
+      "source_tag": "Maurer L11",
+      "page": 1,
+      "id": "maurer-11-002"
+    },
+    {
+      "iast": "icchā",
+      "devanagari": "इच्छा",
+      "search_key": "iccha",
+      "pos": "noun",
+      "gender": "f",
+      "verb_info": null,
+      "gloss_en": "wish, desire",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        11
+      ],
+      "source_file": "Vocabulary_11.pdf",
+      "source_tag": "Maurer L11",
+      "page": 1,
+      "id": "maurer-11-003"
+    },
+    {
+      "iast": "upayoga",
+      "devanagari": "उपयोग",
+      "search_key": "upayoga",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "use, employment",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        11
+      ],
+      "source_file": "Vocabulary_11.pdf",
+      "source_tag": "Maurer L11",
+      "page": 1,
+      "id": "maurer-11-004"
+    },
+    {
+      "iast": "kukkura",
+      "devanagari": "कुक्कुर",
+      "search_key": "kukkura",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "dog",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        11
+      ],
+      "source_file": "Vocabulary_11.pdf",
+      "source_tag": "Maurer L11",
+      "page": 1,
+      "id": "maurer-11-005"
+    },
+    {
+      "iast": "caura",
+      "devanagari": "चौर",
+      "search_key": "caura",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "thief",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        11
+      ],
+      "source_file": "Vocabulary_11.pdf",
+      "source_tag": "Maurer L11",
+      "page": 1,
+      "id": "maurer-11-006"
+    },
+    {
+      "iast": "dāna",
+      "devanagari": "दान",
+      "search_key": "dana",
+      "pos": "noun",
+      "gender": "n",
+      "verb_info": null,
+      "gloss_en": "gift",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        11
+      ],
+      "source_file": "Vocabulary_11.pdf",
+      "source_tag": "Maurer L11",
+      "page": 1,
+      "id": "maurer-11-007"
+    },
+    {
+      "iast": "dravya",
+      "devanagari": "द्रव्य",
+      "search_key": "dravya",
+      "pos": "noun",
+      "gender": "n",
+      "verb_info": null,
+      "gloss_en": "thing, object",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        11
+      ],
+      "source_file": "Vocabulary_11.pdf",
+      "source_tag": "Maurer L11",
+      "page": 1,
+      "id": "maurer-11-008"
+    },
+    {
+      "iast": "nidrā",
+      "devanagari": "निद्रा",
+      "search_key": "nidra",
+      "pos": "noun",
+      "gender": "f",
+      "verb_info": null,
+      "gloss_en": "sleep",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        11
+      ],
+      "source_file": "Vocabulary_11.pdf",
+      "source_tag": "Maurer L11",
+      "page": 1,
+      "id": "maurer-11-009"
+    },
+    {
+      "iast": "niyoga",
+      "devanagari": "नियोग",
+      "search_key": "niyoga",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "duty, task, command",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        11
+      ],
+      "source_file": "Vocabulary_11.pdf",
+      "source_tag": "Maurer L11",
+      "page": 1,
+      "id": "maurer-11-010"
+    },
+    {
+      "iast": "prabhu",
+      "devanagari": "प्रभु",
+      "search_key": "prabhu",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "lord, master",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        11
+      ],
+      "source_file": "Vocabulary_11.pdf",
+      "source_tag": "Maurer L11",
+      "page": 1,
+      "id": "maurer-11-011"
+    },
+    {
+      "iast": "bhṛtya",
+      "devanagari": "भृत्य",
+      "search_key": "bhrtya",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "servant",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        11
+      ],
+      "source_file": "Vocabulary_11.pdf",
+      "source_tag": "Maurer L11",
+      "page": 1,
+      "id": "maurer-11-012"
+    },
+    {
+      "iast": "rakṣaka",
+      "devanagari": "रक्षक",
+      "search_key": "raksaka",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "protector, guardian",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        11
+      ],
+      "source_file": "Vocabulary_11.pdf",
+      "source_tag": "Maurer L11",
+      "page": 1,
+      "id": "maurer-11-013"
+    },
+    {
+      "iast": "vārāṇasī",
+      "devanagari": "वाराणसी",
+      "search_key": "varanasi",
+      "pos": "noun",
+      "gender": "f",
+      "verb_info": null,
+      "gloss_en": "Varanasi/Benares/Banāras/Kāśī one of the oldest cities and a religious center of India; in today’s Uttar Pradesh by the Gaṅgā river)",
+      "notes": "(",
+      "additional": false,
+      "maurer_lessons": [
+        11
+      ],
+      "source_file": "Vocabulary_11.pdf",
+      "source_tag": "Maurer L11",
+      "page": 1,
+      "id": "maurer-11-014"
+    },
+    {
+      "iast": "hita",
+      "devanagari": "हित",
+      "search_key": "hita",
+      "pos": "noun",
+      "gender": "n",
+      "verb_info": null,
+      "gloss_en": "advantage, benefit",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        11
+      ],
+      "source_file": "Vocabulary_11.pdf",
+      "source_tag": "Maurer L11",
+      "page": 1,
+      "id": "maurer-11-015"
+    },
+    {
+      "iast": "aharniśam",
+      "devanagari": "अहर्निशम्",
+      "search_key": "aharnisam",
+      "pos": "adverb",
+      "gender": null,
+      "verb_info": null,
+      "gloss_en": "day and night",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        11
+      ],
+      "source_file": "Vocabulary_11.pdf",
+      "source_tag": "Maurer L11",
+      "page": 1,
+      "id": "maurer-11-016"
+    },
+    {
+      "iast": "uccaiḥ",
+      "devanagari": "उच्चैः",
+      "search_key": "uccaih",
+      "pos": "adverb",
+      "gender": null,
+      "verb_info": null,
+      "gloss_en": "intensely, much; loud",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        11
+      ],
+      "source_file": "Vocabulary_11.pdf",
+      "source_tag": "Maurer L11",
+      "page": 1,
+      "id": "maurer-11-017"
+    },
+    {
+      "iast": "cirāt",
+      "devanagari": "चिरात्",
+      "search_key": "cirat",
+      "pos": "adverb",
+      "gender": null,
+      "verb_info": null,
+      "gloss_en": "for a long time",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        11
+      ],
+      "source_file": "Vocabulary_11.pdf",
+      "source_tag": "Maurer L11",
+      "page": 1,
+      "id": "maurer-11-018"
+    },
+    {
+      "iast": "sahasā",
+      "devanagari": "सहसा",
+      "search_key": "sahasa",
+      "pos": "adverb",
+      "gender": null,
+      "verb_info": null,
+      "gloss_en": "suddenly",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        11
+      ],
+      "source_file": "Vocabulary_11.pdf",
+      "source_tag": "Maurer L11",
+      "page": 1,
+      "id": "maurer-11-019"
+    },
+    {
+      "iast": "anu-bhū",
+      "devanagari": "अनु-√भू",
+      "search_key": "anu-bhu",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "anu-bhū",
+        "gana": [
+          1
+        ],
+        "forms": [
+          {
+            "iast": "anubhavati",
+            "devanagari": "अनुभवति",
+            "label": "3.P.Sg. Pres. experiences"
+          }
+        ]
+      },
+      "gloss_en": "to enjoy; to experience",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        11
+      ],
+      "source_file": "Vocabulary_11.pdf",
+      "source_tag": "Maurer L11",
+      "page": 2,
+      "id": "maurer-11-020"
+    },
+    {
+      "iast": "ava-gam",
+      "devanagari": "अव-√गम्",
+      "search_key": "ava-gam",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "ava-gam",
+        "gana": [
+          1
+        ],
+        "forms": [
+          {
+            "iast": "avagacchati",
+            "devanagari": "अवगच्छति",
+            "label": "3.P.Sg. Pres. knows"
+          }
+        ]
+      },
+      "gloss_en": "to know, understand, believe",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        11
+      ],
+      "source_file": "Vocabulary_11.pdf",
+      "source_tag": "Maurer L11",
+      "page": 2,
+      "id": "maurer-11-021"
+    },
+    {
+      "iast": "upa-viś",
+      "devanagari": "उप-√विश्",
+      "search_key": "upa-vis",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "upa-viś",
+        "gana": [
+          6
+        ],
+        "forms": [
+          {
+            "iast": "upaviśati",
+            "devanagari": "उपविशति",
+            "label": "3.P.Sg. Pres. sits"
+          }
+        ]
+      },
+      "gloss_en": "to sit (down)",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        11
+      ],
+      "source_file": "Vocabulary_11.pdf",
+      "source_tag": "Maurer L11",
+      "page": 2,
+      "id": "maurer-11-022"
+    },
+    {
+      "iast": "dhā",
+      "devanagari": "√धा",
+      "search_key": "dha",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "dhā",
+        "gana": [
+          3
+        ],
+        "forms": [
+          {
+            "iast": "dadhāti",
+            "devanagari": "दधाति",
+            "label": "3.P.Sg. Pres. gives"
+          },
+          {
+            "iast": "hita",
+            "devanagari": "हित",
+            "label": "PPP: (been) given"
+          }
+        ]
+      },
+      "gloss_en": "to place, put; to give; to hold",
+      "notes": "",
+      "additional": true,
+      "maurer_lessons": [
+        11
+      ],
+      "source_file": "Vocabulary_11.pdf",
+      "source_tag": "Maurer L11",
+      "page": 2,
+      "id": "maurer-11-023"
+    },
+    {
+      "iast": "ni-yuj",
+      "devanagari": "नि-√युज्",
+      "search_key": "ni-yuj",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "ni-yuj",
+        "gana": [
+          7
+        ],
+        "forms": [
+          {
+            "iast": "niyunakti",
+            "devanagari": "नियुनक्ति",
+            "label": "3.P.Sg. Pres. binds"
+          }
+        ]
+      },
+      "gloss_en": "to bind, tie, fasten",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        11
+      ],
+      "source_file": "Vocabulary_11.pdf",
+      "source_tag": "Maurer L11",
+      "page": 2,
+      "id": "maurer-11-024"
+    },
+    {
+      "iast": "nir-vṛ",
+      "devanagari": "निर्-√वृ",
+      "search_key": "nir-vr",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "nir-vṛ",
+        "gana": [
+          5
+        ],
+        "forms": [
+          {
+            "iast": "nirvṛta",
+            "devanagari": "निर्वृत",
+            "label": "PPP: (been) pleased"
+          }
+        ]
+      },
+      "gloss_en": "to feel happy, be pleased, satisfied",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        11
+      ],
+      "source_file": "Vocabulary_11.pdf",
+      "source_tag": "Maurer L11",
+      "page": 2,
+      "id": "maurer-11-025"
+    },
+    {
+      "iast": "pra-budh",
+      "devanagari": "प्र-√बुध्",
+      "search_key": "pra-budh",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "pra-budh",
+        "gana": [
+          1
+        ],
+        "forms": [
+          {
+            "iast": "prabodhati",
+            "devanagari": "प्रबोधति",
+            "label": "3.P.Sg. Pres. wakes up"
+          }
+        ]
+      },
+      "gloss_en": "to wake up",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        11
+      ],
+      "source_file": "Vocabulary_11.pdf",
+      "source_tag": "Maurer L11",
+      "page": 2,
+      "id": "maurer-11-026"
+    },
+    {
+      "iast": "pra-viś",
+      "devanagari": "प्र-√विश्",
+      "search_key": "pra-vis",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "pra-viś",
+        "gana": [
+          6
+        ],
+        "forms": [
+          {
+            "iast": "praviśati",
+            "devanagari": "प्रविशति",
+            "label": "3.P.Sg. Pres. enters"
+          },
+          {
+            "iast": "praviṣṭa",
+            "devanagari": "प्रविष्ट",
+            "label": "PPP: (been) entered"
+          }
+        ]
+      },
+      "gloss_en": "to enter",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        11
+      ],
+      "source_file": "Vocabulary_11.pdf",
+      "source_tag": "Maurer L11",
+      "page": 2,
+      "id": "maurer-11-027"
+    },
+    {
+      "iast": "bandh",
+      "devanagari": "√बन्ध्",
+      "search_key": "bandh",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "bandh",
+        "gana": [
+          9
+        ],
+        "forms": [
+          {
+            "iast": "badhnāti",
+            "devanagari": "बध्नाति",
+            "label": "3.P.Sg. Pres. binds"
+          },
+          {
+            "iast": "baddha",
+            "devanagari": "बद्ध",
+            "label": "PPP: (been) bound"
+          }
+        ]
+      },
+      "gloss_en": "to bind, tie, fasten; to stop",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        11
+      ],
+      "source_file": "Vocabulary_11.pdf",
+      "source_tag": "Maurer L11",
+      "page": 2,
+      "id": "maurer-11-028"
+    },
+    {
+      "iast": "bhṛ",
+      "devanagari": "√भृ",
+      "search_key": "bhr",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "bhṛ",
+        "gana": [
+          1,
+          3
+        ],
+        "forms": [
+          {
+            "iast": "bharati/bibharti 3.P.Sg. Pres. supports",
+            "devanagari": "भरति/बिभर्ति ३.प्.स्ग्. प्रेस्. सुप्पोर्त्स्",
+            "label": ""
+          },
+          {
+            "iast": "bhṛtya",
+            "devanagari": "भृत्य",
+            "label": "“so. who must be supported”,"
+          }
+        ]
+      },
+      "gloss_en": "to carry, support, bear i.e. a servant, dependent",
+      "notes": "",
+      "additional": true,
+      "maurer_lessons": [
+        11
+      ],
+      "source_file": "Vocabulary_11.pdf",
+      "source_tag": "Maurer L11",
+      "page": 2,
+      "id": "maurer-11-029"
+    },
+    {
+      "iast": "avatāra",
+      "devanagari": "अवतार",
+      "search_key": "avatara",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "manifestation, incarnation",
+      "notes": "(e.g. of a god)",
+      "additional": true,
+      "maurer_lessons": [
+        12
+      ],
+      "source_file": "Vocabulary_12.pdf",
+      "source_tag": "Maurer L12",
+      "page": 1,
+      "id": "maurer-12-001"
+    },
+    {
+      "iast": "āsana",
+      "devanagari": "आसन",
+      "search_key": "asana",
+      "pos": "noun",
+      "gender": "n",
+      "verb_info": null,
+      "gloss_en": "seat; position",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        12
+      ],
+      "source_file": "Vocabulary_12.pdf",
+      "source_tag": "Maurer L12",
+      "page": 1,
+      "id": "maurer-12-002"
+    },
+    {
+      "iast": "kalpa",
+      "devanagari": "कल्प",
+      "search_key": "kalpa",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "age, era; religious precept",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        12
+      ],
+      "source_file": "Vocabulary_12.pdf",
+      "source_tag": "Maurer L12",
+      "page": 1,
+      "id": "maurer-12-003"
+    },
+    {
+      "iast": "kāṣṭa",
+      "devanagari": "काष्ट",
+      "search_key": "kasta",
+      "pos": "noun",
+      "gender": "n",
+      "verb_info": null,
+      "gloss_en": "fire wood",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        12
+      ],
+      "source_file": "Vocabulary_12.pdf",
+      "source_tag": "Maurer L12",
+      "page": 1,
+      "id": "maurer-12-004"
+    },
+    {
+      "iast": "jala",
+      "devanagari": "जल",
+      "search_key": "jala",
+      "pos": "noun",
+      "gender": "n",
+      "verb_info": null,
+      "gloss_en": "water",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        12
+      ],
+      "source_file": "Vocabulary_12.pdf",
+      "source_tag": "Maurer L12",
+      "page": 1,
+      "id": "maurer-12-005"
+    },
+    {
+      "iast": "jāla",
+      "devanagari": "जाल",
+      "search_key": "jala",
+      "pos": "noun",
+      "gender": "n",
+      "verb_info": null,
+      "gloss_en": "(fish) net",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        12
+      ],
+      "source_file": "Vocabulary_12.pdf",
+      "source_tag": "Maurer L12",
+      "page": 1,
+      "id": "maurer-12-006"
+    },
+    {
+      "iast": "tīra",
+      "devanagari": "तीर",
+      "search_key": "tira",
+      "pos": "noun",
+      "gender": "n",
+      "verb_info": null,
+      "gloss_en": "shore, river bed",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        12
+      ],
+      "source_file": "Vocabulary_12.pdf",
+      "source_tag": "Maurer L12",
+      "page": 1,
+      "id": "maurer-12-007"
+    },
+    {
+      "iast": "nadī",
+      "devanagari": "नदी",
+      "search_key": "nadi",
+      "pos": "noun",
+      "gender": "f",
+      "verb_info": null,
+      "gloss_en": "river",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        12
+      ],
+      "source_file": "Vocabulary_12.pdf",
+      "source_tag": "Maurer L12",
+      "page": 1,
+      "id": "maurer-12-008"
+    },
+    {
+      "iast": "pūjana",
+      "devanagari": "पूजन",
+      "search_key": "pujana",
+      "pos": "noun",
+      "gender": "n",
+      "verb_info": null,
+      "gloss_en": "worshipping, honouring, adoring",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        12
+      ],
+      "source_file": "Vocabulary_12.pdf",
+      "source_tag": "Maurer L12",
+      "page": 1,
+      "id": "maurer-12-009"
+    },
+    {
+      "iast": "pūjā",
+      "devanagari": "पूजा",
+      "search_key": "puja",
+      "pos": "noun",
+      "gender": "f",
+      "verb_info": null,
+      "gloss_en": "worship, honour, adoration",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        12
+      ],
+      "source_file": "Vocabulary_12.pdf",
+      "source_tag": "Maurer L12",
+      "page": 1,
+      "id": "maurer-12-010"
+    },
+    {
+      "iast": "prakāra",
+      "devanagari": "प्रकार",
+      "search_key": "prakara",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "manner; kind, species",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        12
+      ],
+      "source_file": "Vocabulary_12.pdf",
+      "source_tag": "Maurer L12",
+      "page": 1,
+      "id": "maurer-12-011"
+    },
+    {
+      "iast": "matsya",
+      "devanagari": "मत्स्य",
+      "search_key": "matsya",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "fish",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        12
+      ],
+      "source_file": "Vocabulary_12.pdf",
+      "source_tag": "Maurer L12",
+      "page": 1,
+      "id": "maurer-12-012"
+    },
+    {
+      "iast": "mūla",
+      "devanagari": "मूल",
+      "search_key": "mula",
+      "pos": "noun",
+      "gender": "n",
+      "verb_info": null,
+      "gloss_en": "root (also figuratively)",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        12
+      ],
+      "source_file": "Vocabulary_12.pdf",
+      "source_tag": "Maurer L12",
+      "page": 1,
+      "id": "maurer-12-013"
+    },
+    {
+      "iast": "varṣā",
+      "devanagari": "वर्षा",
+      "search_key": "varsa",
+      "pos": "noun",
+      "gender": "f",
+      "verb_info": null,
+      "gloss_en": "rainy season, monsoon; year",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        12
+      ],
+      "source_file": "Vocabulary_12.pdf",
+      "source_tag": "Maurer L12",
+      "page": 1,
+      "id": "maurer-12-014"
+    },
+    {
+      "iast": "acala",
+      "devanagari": "अचल",
+      "search_key": "acala",
+      "pos": "adjective",
+      "gender": null,
+      "verb_info": null,
+      "gloss_en": "unmoving, steadfast",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        12
+      ],
+      "source_file": "Vocabulary_12.pdf",
+      "source_tag": "Maurer L12",
+      "page": 1,
+      "id": "maurer-12-015"
+    },
+    {
+      "iast": "aneka",
+      "devanagari": "अनेक",
+      "search_key": "aneka",
+      "pos": "adjective",
+      "gender": null,
+      "verb_info": null,
+      "gloss_en": "many (अन्-एक = „not one“)",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        12
+      ],
+      "source_file": "Vocabulary_12.pdf",
+      "source_tag": "Maurer L12",
+      "page": 1,
+      "id": "maurer-12-016"
+    },
+    {
+      "iast": "alpa",
+      "devanagari": "अल्प",
+      "search_key": "alpa",
+      "pos": "adjective",
+      "gender": null,
+      "verb_info": null,
+      "gloss_en": "small, minute; unsignificant",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        12
+      ],
+      "source_file": "Vocabulary_12.pdf",
+      "source_tag": "Maurer L12",
+      "page": 1,
+      "id": "maurer-12-017"
+    },
+    {
+      "iast": "katipaya",
+      "devanagari": "कतिपय",
+      "search_key": "katipaya",
+      "pos": "adjective",
+      "gender": null,
+      "verb_info": null,
+      "gloss_en": "some, a few",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        12
+      ],
+      "source_file": "Vocabulary_12.pdf",
+      "source_tag": "Maurer L12",
+      "page": 1,
+      "id": "maurer-12-018"
+    },
+    {
+      "iast": "kovida",
+      "devanagari": "कोविद",
+      "search_key": "kovida",
+      "pos": "adjective",
+      "gender": null,
+      "verb_info": null,
+      "gloss_en": "experienced, smart, intelligent, wise",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        12
+      ],
+      "source_file": "Vocabulary_12.pdf",
+      "source_tag": "Maurer L12",
+      "page": 1,
+      "id": "maurer-12-019"
+    },
+    {
+      "iast": "prabhūta",
+      "devanagari": "प्रभूत",
+      "search_key": "prabhuta",
+      "pos": "adjective",
+      "gender": null,
+      "verb_info": null,
+      "gloss_en": "a lot, plenty, abundant",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        12
+      ],
+      "source_file": "Vocabulary_12.pdf",
+      "source_tag": "Maurer L12",
+      "page": 1,
+      "id": "maurer-12-020"
+    },
+    {
+      "iast": "vividha",
+      "devanagari": "विविध",
+      "search_key": "vividha",
+      "pos": "adjective",
+      "gender": null,
+      "verb_info": null,
+      "gloss_en": "manifold, different",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        12
+      ],
+      "source_file": "Vocabulary_12.pdf",
+      "source_tag": "Maurer L12",
+      "page": 1,
+      "id": "maurer-12-021"
+    },
+    {
+      "iast": "dīrghakālam",
+      "devanagari": "दीर्घकालम्",
+      "search_key": "dirghakalam",
+      "pos": "adverb",
+      "gender": null,
+      "verb_info": null,
+      "gloss_en": "for a long time",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        12
+      ],
+      "source_file": "Vocabulary_12.pdf",
+      "source_tag": "Maurer L12",
+      "page": 1,
+      "id": "maurer-12-022"
+    },
+    {
+      "iast": "ava-tṝ",
+      "devanagari": "अव-√तॄ",
+      "search_key": "ava-tr",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "ava-tṝ",
+        "gana": [
+          1
+        ],
+        "forms": [
+          {
+            "iast": "avatarati",
+            "devanagari": "अवतरति",
+            "label": "3.P.Sg. Pres. descends"
+          }
+        ]
+      },
+      "gloss_en": "to descend, come down",
+      "notes": "",
+      "additional": true,
+      "maurer_lessons": [
+        12
+      ],
+      "source_file": "Vocabulary_12.pdf",
+      "source_tag": "Maurer L12",
+      "page": 2,
+      "id": "maurer-12-023"
+    },
+    {
+      "iast": "upa-jīv",
+      "devanagari": "उप-√जीव्",
+      "search_key": "upa-jiv",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "upa-jīv",
+        "gana": [
+          1
+        ],
+        "forms": [
+          {
+            "iast": "upajīvati",
+            "devanagari": "उपजीवति",
+            "label": "3.P.Sg. Pres. lives upon (e.g. fruits)"
+          }
+        ]
+      },
+      "gloss_en": "to subsist by, live upon (+ Instr.)",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        12
+      ],
+      "source_file": "Vocabulary_12.pdf",
+      "source_tag": "Maurer L12",
+      "page": 2,
+      "id": "maurer-12-024"
+    },
+    {
+      "iast": "tṝ",
+      "devanagari": "√तॄ",
+      "search_key": "tr",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "tṝ",
+        "gana": [
+          1
+        ],
+        "forms": [
+          {
+            "iast": "tarati",
+            "devanagari": "तरति",
+            "label": "3.P.Sg. Pres. crosses"
+          }
+        ]
+      },
+      "gloss_en": "to cross (over), traverse",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        12
+      ],
+      "source_file": "Vocabulary_12.pdf",
+      "source_tag": "Maurer L12",
+      "page": 2,
+      "id": "maurer-12-025"
+    },
+    {
+      "iast": "div",
+      "devanagari": "√दिव्",
+      "search_key": "div",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "div",
+        "gana": [
+          4
+        ],
+        "forms": [
+          {
+            "iast": "dīvyati",
+            "devanagari": "दीव्यति",
+            "label": "3.P.Sg. Pres. throws"
+          }
+        ]
+      },
+      "gloss_en": "to cast, throw; to play (e.g. dice)",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        12
+      ],
+      "source_file": "Vocabulary_12.pdf",
+      "source_tag": "Maurer L12",
+      "page": 2,
+      "id": "maurer-12-026"
+    },
+    {
+      "iast": "paṭh",
+      "devanagari": "√पठ्",
+      "search_key": "path",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "paṭh",
+        "gana": [
+          1
+        ],
+        "forms": [
+          {
+            "iast": "paṭhati",
+            "devanagari": "पठति",
+            "label": "3.P.Sg. Pres. reads"
+          }
+        ]
+      },
+      "gloss_en": "to recite, read",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        12
+      ],
+      "source_file": "Vocabulary_12.pdf",
+      "source_tag": "Maurer L12",
+      "page": 2,
+      "id": "maurer-12-027"
+    },
+    {
+      "iast": "pari-plu",
+      "devanagari": "परि-√प्लु",
+      "search_key": "pari-plu",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "pari-plu",
+        "gana": [
+          1
+        ],
+        "forms": [
+          {
+            "iast": "pariplavate",
+            "devanagari": "परिप्लवते",
+            "label": "3.P.Sg. Pres. bathes"
+          }
+        ]
+      },
+      "gloss_en": "to bathe, plunge into",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        12
+      ],
+      "source_file": "Vocabulary_12.pdf",
+      "source_tag": "Maurer L12",
+      "page": 2,
+      "id": "maurer-12-028"
+    },
+    {
+      "iast": "vi-vad",
+      "devanagari": "वि-√वद्",
+      "search_key": "vi-vad",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "vi-vad",
+        "gana": [
+          1
+        ],
+        "forms": [
+          {
+            "iast": "vivadate",
+            "devanagari": "विवदते",
+            "label": "3.P.Sg. Pres. argues"
+          }
+        ]
+      },
+      "gloss_en": "to fight, dispute, argue",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        12
+      ],
+      "source_file": "Vocabulary_12.pdf",
+      "source_tag": "Maurer L12",
+      "page": 2,
+      "id": "maurer-12-029"
+    },
+    {
+      "iast": "ādi",
+      "devanagari": "आदि",
+      "search_key": "adi",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "start, beginning; (at the end of a coumpound: „etc.“; “and so on” lit.: „beginning with“)",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        13,
+        14
+      ],
+      "source_file": "Vocabulary_13&14.pdf",
+      "source_tag": "Maurer L13&14",
+      "page": 1,
+      "id": "maurer-13-001"
+    },
+    {
+      "iast": "upadeśa",
+      "devanagari": "उपदेश",
+      "search_key": "upadesa",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "instruction, precept",
+      "notes": "",
+      "additional": true,
+      "maurer_lessons": [
+        13,
+        14
+      ],
+      "source_file": "Vocabulary_13&14.pdf",
+      "source_tag": "Maurer L13&14",
+      "page": 1,
+      "id": "maurer-13-002"
+    },
+    {
+      "iast": "kumāra",
+      "devanagari": "कुमार",
+      "search_key": "kumara",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "boy; son; prince",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        13,
+        14
+      ],
+      "source_file": "Vocabulary_13&14.pdf",
+      "source_tag": "Maurer L13&14",
+      "page": 1,
+      "id": "maurer-13-003"
+    },
+    {
+      "iast": "kṣaṇa",
+      "devanagari": "क्षण",
+      "search_key": "ksana",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "moment",
+      "notes": "deity (lit.: “godhood”)",
+      "additional": false,
+      "maurer_lessons": [
+        13,
+        14
+      ],
+      "source_file": "Vocabulary_13&14.pdf",
+      "source_tag": "Maurer L13&14",
+      "page": 1,
+      "id": "maurer-13-004"
+    },
+    {
+      "iast": "nīti",
+      "devanagari": "नीति",
+      "search_key": "niti",
+      "pos": "noun",
+      "gender": "f",
+      "verb_info": null,
+      "gloss_en": "right behaviour, moral wisdom",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        13,
+        14
+      ],
+      "source_file": "Vocabulary_13&14.pdf",
+      "source_tag": "Maurer L13&14",
+      "page": 1,
+      "id": "maurer-13-005"
+    },
+    {
+      "iast": "pacana",
+      "devanagari": "पचन",
+      "search_key": "pacana",
+      "pos": "noun",
+      "gender": "n",
+      "verb_info": null,
+      "gloss_en": "the (act of) cooking/baking",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        13,
+        14
+      ],
+      "source_file": "Vocabulary_13&14.pdf",
+      "source_tag": "Maurer L13&14",
+      "page": 1,
+      "id": "maurer-13-006"
+    },
+    {
+      "iast": "paṇḍita",
+      "devanagari": "पण्डित",
+      "search_key": "pandita",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "scholar, pandit",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        13,
+        14
+      ],
+      "source_file": "Vocabulary_13&14.pdf",
+      "source_tag": "Maurer L13&14",
+      "page": 1,
+      "id": "maurer-13-007"
+    },
+    {
+      "iast": "prabhāva",
+      "devanagari": "प्रभाव",
+      "search_key": "prabhava",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "might, power, majesty",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        13,
+        14
+      ],
+      "source_file": "Vocabulary_13&14.pdf",
+      "source_tag": "Maurer L13&14",
+      "page": 1,
+      "id": "maurer-13-008"
+    },
+    {
+      "iast": "bala",
+      "devanagari": "बल",
+      "search_key": "bala",
+      "pos": "noun",
+      "gender": "n",
+      "verb_info": null,
+      "gloss_en": "strength, power",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        13,
+        14
+      ],
+      "source_file": "Vocabulary_13&14.pdf",
+      "source_tag": "Maurer L13&14",
+      "page": 1,
+      "id": "maurer-13-009"
+    },
+    {
+      "iast": "bhaya",
+      "devanagari": "भय",
+      "search_key": "bhaya",
+      "pos": "noun",
+      "gender": "n",
+      "verb_info": null,
+      "gloss_en": "fear",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        13,
+        14
+      ],
+      "source_file": "Vocabulary_13&14.pdf",
+      "source_tag": "Maurer L13&14",
+      "page": 1,
+      "id": "maurer-13-010"
+    },
+    {
+      "iast": "bhikṣā",
+      "devanagari": "भिक्षा",
+      "search_key": "bhiksa",
+      "pos": "noun",
+      "gender": "f",
+      "verb_info": null,
+      "gloss_en": "collecting alms, begging",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        13,
+        14
+      ],
+      "source_file": "Vocabulary_13&14.pdf",
+      "source_tag": "Maurer L13&14",
+      "page": 1,
+      "id": "maurer-13-011"
+    },
+    {
+      "iast": "bhikṣu",
+      "devanagari": "भिक्षु",
+      "search_key": "bhiksu",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "beggar (esp. buddhist monks)",
+      "notes": "",
+      "additional": true,
+      "maurer_lessons": [
+        13,
+        14
+      ],
+      "source_file": "Vocabulary_13&14.pdf",
+      "source_tag": "Maurer L13&14",
+      "page": 1,
+      "id": "maurer-13-012"
+    },
+    {
+      "iast": "rūpa",
+      "devanagari": "रूप",
+      "search_key": "rupa",
+      "pos": "noun",
+      "gender": "n",
+      "verb_info": null,
+      "gloss_en": "form, shape",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        13,
+        14
+      ],
+      "source_file": "Vocabulary_13&14.pdf",
+      "source_tag": "Maurer L13&14",
+      "page": 1,
+      "id": "maurer-13-013"
+    },
+    {
+      "iast": "vismaya",
+      "devanagari": "विस्मय",
+      "search_key": "vismaya",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "astonishment, surprise",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        13,
+        14
+      ],
+      "source_file": "Vocabulary_13&14.pdf",
+      "source_tag": "Maurer L13&14",
+      "page": 1,
+      "id": "maurer-13-014"
+    },
+    {
+      "iast": "vyāghra",
+      "devanagari": "व्याघ्र",
+      "search_key": "vyaghra",
+      "pos": "noun",
+      "gender": "m",
+      "verb_info": null,
+      "gloss_en": "tiger",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        13,
+        14
+      ],
+      "source_file": "Vocabulary_13&14.pdf",
+      "source_tag": "Maurer L13&14",
+      "page": 1,
+      "id": "maurer-13-015"
+    },
+    {
+      "iast": "śiras",
+      "devanagari": "शिरस्",
+      "search_key": "siras",
+      "pos": "noun",
+      "gender": "n",
+      "verb_info": null,
+      "gloss_en": "head; peak",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        13,
+        14
+      ],
+      "source_file": "Vocabulary_13&14.pdf",
+      "source_tag": "Maurer L13&14",
+      "page": 1,
+      "id": "maurer-13-016"
+    },
+    {
+      "iast": "smṛti",
+      "devanagari": "स्मृति",
+      "search_key": "smrti",
+      "pos": "noun",
+      "gender": "f",
+      "verb_info": null,
+      "gloss_en": "memory, remembrance; a collection of important texts to Ҫुित (heard wisdom",
+      "notes": "(remembered wisdom), opposite",
+      "additional": true,
+      "maurer_lessons": [
+        13,
+        14
+      ],
+      "source_file": "Vocabulary_13&14.pdf",
+      "source_tag": "Maurer L13&14",
+      "page": 1,
+      "id": "maurer-13-017"
+    },
+    {
+      "iast": "samanvita",
+      "devanagari": "समन्वित",
+      "search_key": "samanvita",
+      "pos": "adjective",
+      "gender": null,
+      "verb_info": null,
+      "gloss_en": "(equipped) with sth. (+ Instrumental)",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        13,
+        14
+      ],
+      "source_file": "Vocabulary_13&14.pdf",
+      "source_tag": "Maurer L13&14",
+      "page": 1,
+      "id": "maurer-13-018"
+    },
+    {
+      "iast": "samartha",
+      "devanagari": "समर्थ",
+      "search_key": "samartha",
+      "pos": "adjective",
+      "gender": null,
+      "verb_info": null,
+      "gloss_en": "able, competent (+ Infinitive)",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        13,
+        14
+      ],
+      "source_file": "Vocabulary_13&14.pdf",
+      "source_tag": "Maurer L13&14",
+      "page": 1,
+      "id": "maurer-13-019"
+    },
+    {
+      "iast": "ā-dā",
+      "devanagari": "आ-√दा",
+      "search_key": "a-da",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "ā-dā",
+        "gana": [
+          3
+        ],
+        "forms": [
+          {
+            "iast": "ādatte",
+            "devanagari": "आदत्ते",
+            "label": "3.P.Sg. Pres. gets"
+          }
+        ]
+      },
+      "gloss_en": "to get, receive; to take",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        13,
+        14
+      ],
+      "source_file": "Vocabulary_13&14.pdf",
+      "source_tag": "Maurer L13&14",
+      "page": 2,
+      "id": "maurer-13-020"
+    },
+    {
+      "iast": "ā-nī",
+      "devanagari": "आ-√नी",
+      "search_key": "a-ni",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "ā-nī",
+        "gana": [
+          1
+        ],
+        "forms": [
+          {
+            "iast": "ānayati",
+            "devanagari": "आनयति",
+            "label": "3.P.Sg. Pres. brings"
+          }
+        ]
+      },
+      "gloss_en": "to bring, get",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        13,
+        14
+      ],
+      "source_file": "Vocabulary_13&14.pdf",
+      "source_tag": "Maurer L13&14",
+      "page": 2,
+      "id": "maurer-13-021"
+    },
+    {
+      "iast": "upa-diś",
+      "devanagari": "उप-√दिश्",
+      "search_key": "upa-dis",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "upa-diś",
+        "gana": [
+          6
+        ],
+        "forms": [
+          {
+            "iast": "upadiśati",
+            "devanagari": "उपदिशति",
+            "label": "3.P.Sg. Pres. explains"
+          }
+        ]
+      },
+      "gloss_en": "to teach, explain",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        13,
+        14
+      ],
+      "source_file": "Vocabulary_13&14.pdf",
+      "source_tag": "Maurer L13&14",
+      "page": 2,
+      "id": "maurer-13-022"
+    },
+    {
+      "iast": "dā",
+      "devanagari": "√दा",
+      "search_key": "da",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "dā",
+        "gana": [
+          3
+        ],
+        "forms": [
+          {
+            "iast": "dadāti",
+            "devanagari": "ददाति",
+            "label": "3.P.Sg. Pres. gives"
+          }
+        ]
+      },
+      "gloss_en": "to give, gift, bestow",
+      "notes": "",
+      "additional": true,
+      "maurer_lessons": [
+        13,
+        14
+      ],
+      "source_file": "Vocabulary_13&14.pdf",
+      "source_tag": "Maurer L13&14",
+      "page": 2,
+      "id": "maurer-13-023"
+    },
+    {
+      "iast": "nī",
+      "devanagari": "√नी",
+      "search_key": "ni",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "nī",
+        "gana": [
+          1
+        ],
+        "forms": [
+          {
+            "iast": "nayati",
+            "devanagari": "नयति",
+            "label": "3.P.Sg. Pres. leads"
+          }
+        ]
+      },
+      "gloss_en": "to lead; to carry; to bring",
+      "notes": "",
+      "additional": true,
+      "maurer_lessons": [
+        13,
+        14
+      ],
+      "source_file": "Vocabulary_13&14.pdf",
+      "source_tag": "Maurer L13&14",
+      "page": 2,
+      "id": "maurer-13-024"
+    },
+    {
+      "iast": "pac",
+      "devanagari": "√पच्",
+      "search_key": "pac",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "pac",
+        "gana": [
+          1
+        ],
+        "forms": [
+          {
+            "iast": "pacati",
+            "devanagari": "पचति",
+            "label": "3.P.Sg. Pres. bakes"
+          }
+        ]
+      },
+      "gloss_en": "to cook, bake, roast",
+      "notes": "",
+      "additional": true,
+      "maurer_lessons": [
+        13,
+        14
+      ],
+      "source_file": "Vocabulary_13&14.pdf",
+      "source_tag": "Maurer L13&14",
+      "page": 2,
+      "id": "maurer-13-025"
+    },
+    {
+      "iast": "smṛ",
+      "devanagari": "√स्मृ",
+      "search_key": "smr",
+      "pos": "verb",
+      "gender": null,
+      "verb_info": {
+        "root_iast": "smṛ",
+        "gana": [
+          1
+        ],
+        "forms": [
+          {
+            "iast": "smarati",
+            "devanagari": "स्मरति",
+            "label": "3.P.Sg. Pres. remembers"
+          }
+        ]
+      },
+      "gloss_en": "to remember",
+      "notes": "",
+      "additional": false,
+      "maurer_lessons": [
+        13,
+        14
+      ],
+      "source_file": "Vocabulary_13&14.pdf",
+      "source_tag": "Maurer L13&14",
+      "page": 2,
+      "id": "maurer-13-026"
+    }
+  ]
+}
