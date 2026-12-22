@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import {
   BookOpen,
   CheckCircle2,
+  Circle,
   Database,
   Feather,
   GraduationCap,
@@ -44,26 +45,31 @@ export type TibetanSubMode =
   | 'verbinator';
 
 const TRACK_TABS: Array<{ id: TibetanSubMode; label: string; color: string }> = [
-  { id: 'tibetan_classical', label: '古典藏語 (8)', color: '#34d399' },
-  { id: 'tibetan_old', label: '古藏語 Bialek 2026 (4)', color: '#a78bfa' },
-  { id: 'tibetan_lhasa', label: '拉薩口語與示證 (5)', color: '#38bdf8' },
-  { id: 'sa_bo_bridge', label: '梵藏對勘橋樑 (2)', color: '#f472b6' },
-  { id: 'verbinator', label: `Verbinator 動詞庫 (${ALL_VERBS.length})`, color: '#e7c98a' },
+  { id: 'tibetan_classical', label: '古典藏語 (8)', color: '#15803d' },
+  { id: 'tibetan_old', label: '古藏語 Bialek 2026 (4)', color: '#6d28d9' },
+  { id: 'tibetan_lhasa', label: '拉薩口語與示證 (5)', color: '#1e4e68' },
+  { id: 'sa_bo_bridge', label: '梵藏對勘橋樑 (2)', color: '#9a3412' },
+  { id: 'verbinator', label: `Verbinator 動詞庫 (${ALL_VERBS.length})`, color: '#b45309' },
 ];
 
 export function TibetanWorkbenchView({
   initialTrack = 'tibetan_classical',
   initialUnitId,
+  completedUnits = [],
+  onToggleComplete,
   onOpenScriptStudio,
 }: {
   initialTrack?: TibetanSubMode;
   initialUnitId?: string;
+  completedUnits?: string[];
+  onToggleComplete?: (unitId: string) => void;
   onOpenScriptStudio: () => void;
 }) {
   const [subMode, setSubMode] = useState<TibetanSubMode>(initialTrack);
   const [selectedUnitId, setSelectedUnitId] = useState<string>(initialUnitId || 'bo-cl-u01');
   const [readingFont, setReadingFont] = useState<TibetanFontKey>('uchen');
   const [drillAnswers, setDrillAnswers] = useState<Record<string, string>>({});
+  const completedSet = useMemo(() => new Set(completedUnits), [completedUnits]);
 
   // Verbinator 2000 search & filter state
   const [verbQuery, setVerbQuery] = useState('');
@@ -333,6 +339,7 @@ export function TibetanWorkbenchView({
             </div>
             {trackUnits.map((u) => {
               const active = u.id === activeUnit.id;
+              const done = completedSet.has(u.id);
               return (
                 <button
                   key={u.id}
@@ -341,21 +348,27 @@ export function TibetanWorkbenchView({
                   data-active={active}
                   className="nav-row w-full text-left px-2.5 py-2.5 flex items-start gap-2.5 cursor-pointer"
                 >
-                  <span
-                    className="font-mono text-[11px] font-semibold px-1.5 py-0.5 rounded shrink-0 mt-0.5"
-                    style={{
-                      backgroundColor: active ? 'var(--cta-bg)' : 'var(--bg-subtle)',
-                      color: active ? 'var(--accent)' : 'var(--text-muted)',
-                    }}
-                  >
-                    U{String(u.unitNumber).padStart(2, '0')}
+                  <span className="mt-0.5 shrink-0">
+                    {done ? (
+                      <CheckCircle2 className="w-4 h-4" style={{ color: 'var(--emerald)' }} />
+                    ) : (
+                      <span
+                        className="font-mono text-[11px] font-semibold px-1.5 py-0.5 rounded inline-block"
+                        style={{
+                          backgroundColor: active ? 'var(--cta-bg)' : 'var(--bg-subtle)',
+                          color: active ? 'var(--accent)' : 'var(--text-muted)',
+                        }}
+                      >
+                        {String(u.unitNumber).padStart(2, '0')}
+                      </span>
+                    )}
                   </span>
                   <div className="min-w-0">
-                    <div className="text-[12.5px] font-medium leading-snug" style={{ color: active ? 'var(--text-primary)' : 'var(--text-secondary)' }}>
+                    <div
+                      className="text-[12.5px] leading-snug"
+                      style={{ color: active ? 'var(--accent)' : 'var(--text-secondary)', fontWeight: active ? 600 : 400 }}
+                    >
                       {u.titleZh}
-                    </div>
-                    <div className="text-[10.5px] mt-0.5" style={{ color: 'var(--emerald)' }}>
-                      ● 完整互動課
                     </div>
                   </div>
                 </button>
@@ -366,24 +379,38 @@ export function TibetanWorkbenchView({
           {/* Right Unit Studio */}
           <main className="flex-1 min-w-0 space-y-5">
             {/* Unit Header */}
-            <div
-              className="rounded-2xl p-5 sm:p-6 space-y-3"
-              style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-hairline)' }}
-            >
+            <div className="paper-card rounded-xl p-5 sm:p-6 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-mono text-[11.5px] px-2 py-0.5 rounded-md" style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }}>
-                  {activeTrackData?.titleEn.split('(')[0].trim()} · Unit {String(activeUnit.unitNumber).padStart(2, '0')}
+                <span className="font-mono text-[11.5px] px-2 py-0.5 rounded-md" style={{ backgroundColor: 'var(--tibetan-soft)', color: 'var(--tibetan)' }}>
+                  {activeTrackData?.titleEn.split('(')[0].trim()} · 第 {String(activeUnit.unitNumber).padStart(2, '0')} 課
                 </span>
-                {activeUnit.id === 'bo-cl-u03' && (
-                  <button
-                    type="button"
-                    onClick={() => setSubMode('verbinator')}
-                    className="soft-cta px-3 py-1 text-[12px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
-                  >
-                    <Database className="w-3.5 h-3.5" />
-                    <span>開啟 Verbinator 2000 (1,383 動詞)</span>
-                  </button>
-                )}
+                <div className="flex flex-wrap items-center gap-2">
+                  {activeUnit.id === 'bo-cl-u03' && (
+                    <button
+                      type="button"
+                      onClick={() => setSubMode('verbinator')}
+                      className="soft-cta px-3 py-1 text-[12px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <Database className="w-3.5 h-3.5" />
+                      <span>開啟 Verbinator 動詞庫</span>
+                    </button>
+                  )}
+                  {onToggleComplete && (
+                    <button
+                      type="button"
+                      onClick={() => onToggleComplete(activeUnit.id)}
+                      className="px-3 py-1 rounded-lg text-[12px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
+                      style={{
+                        backgroundColor: completedSet.has(activeUnit.id) ? 'var(--success-soft)' : 'var(--bg-subtle)',
+                        color: completedSet.has(activeUnit.id) ? 'var(--emerald)' : 'var(--text-secondary)',
+                        border: `1px solid ${completedSet.has(activeUnit.id) ? 'var(--success-border)' : 'var(--border-hairline)'}`,
+                      }}
+                    >
+                      {completedSet.has(activeUnit.id) ? <CheckCircle2 className="w-3.5 h-3.5" /> : <Circle className="w-3.5 h-3.5" />}
+                      <span>{completedSet.has(activeUnit.id) ? '已完成本課' : '標記本課已完成'}</span>
+                    </button>
+                  )}
+                </div>
               </div>
 
               <h1 className="text-xl sm:text-2xl font-semibold m-0 leading-snug" style={{ fontFamily: 'var(--font-editorial)' }}>
@@ -556,8 +583,8 @@ export function TibetanWorkbenchView({
                           let border = 'var(--border-hairline)';
                           if (picked) {
                             if (opt === d.answer) {
-                              bg = 'rgba(52, 211, 153, 0.14)';
-                              border = 'rgba(52, 211, 153, 0.45)';
+                              bg = 'var(--success-soft)';
+                              border = 'var(--success-border)';
                             } else if (opt === picked) {
                               bg = 'var(--vermilion-soft)';
                               border = 'var(--vermilion)';

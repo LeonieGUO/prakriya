@@ -32,11 +32,22 @@ const TAG_FILTERS = [
   { key: 'complex-consonant::double-consonant', label: '疊音合字 (23)' },
 ];
 
-export function DevanagariLabView() {
-  const [subTab, setSubTab] = useState<'matrix' | 'cards' | 'quiz'>('matrix');
+export function DevanagariLabView({
+  initialSubTab = 'matrix',
+}: {
+  initialSubTab?: 'matrix' | 'cards' | 'quiz';
+} = {}) {
+  const [subTab, setSubTab] = useState<'matrix' | 'cards' | 'quiz'>(initialSubTab);
   const [selectedTag, setSelectedTag] = useState<string>('independent-vowel');
   const [showAnswers, setShowAnswers] = useState(true);
-  const [activePhoneme, setActivePhoneme] = useState<{ dev: string; iast: string; ipa: string; place: string; note?: string } | null>(null);
+  const [activePhoneme, setActivePhoneme] = useState<{
+    group: 'vowel' | 'consonant';
+    dev: string;
+    iast: string;
+    ipa: string;
+    place: string;
+    note?: string;
+  } | null>(null);
   const [playingDev, setPlayingDev] = useState<string | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
@@ -196,7 +207,7 @@ export function DevanagariLabView() {
                   點擊任意元音即刻播放 UBC 真人發音（Prof. Adheesh Sathaye）
                 </p>
               </div>
-              {activePhoneme && (
+              {activePhoneme?.group === 'vowel' && (
                 <button
                   type="button"
                   onClick={() => playDevanagari(activePhoneme.dev)}
@@ -250,6 +261,7 @@ export function DevanagariLabView() {
                             type="button"
                             onClick={() => {
                               setActivePhoneme({
+                                group: 'vowel',
                                 dev: cell.devanagari,
                                 iast: cell.iast,
                                 ipa: cell.ipa,
@@ -301,7 +313,7 @@ export function DevanagariLabView() {
                   點擊任意字母格即刻播放發音並查看發音器官、IAST 與 IPA 標音（據 Arṇanidhi p.1、葉少勇《梵語寶典》p.1 · 音檔來源 UBC Sanskrit）
                 </p>
               </div>
-              {activePhoneme && (
+              {activePhoneme?.group === 'consonant' && (
                 <button
                   type="button"
                   onClick={() => playDevanagari(activePhoneme.dev)}
@@ -364,6 +376,7 @@ export function DevanagariLabView() {
                             type="button"
                             onClick={() => {
                               setActivePhoneme({
+                                group: 'consonant',
                                 dev: cell.devanagari,
                                 iast: cell.iast,
                                 ipa: cell.ipa,
@@ -626,8 +639,8 @@ export function DevanagariLabView() {
                 let border = 'var(--border-hairline)';
                 if (selectedChoice) {
                   if (isRight) {
-                    bg = 'rgba(52, 211, 153, 0.14)';
-                    border = 'rgba(52, 211, 153, 0.5)';
+                    bg = 'var(--success-soft)';
+                    border = 'var(--success-border)';
                   } else if (isPicked) {
                     bg = 'var(--vermilion-soft)';
                     border = 'var(--vermilion)';

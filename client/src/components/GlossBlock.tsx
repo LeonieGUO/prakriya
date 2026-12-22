@@ -185,7 +185,7 @@ export function GlossBlock({
             type="button"
             onClick={() => handleCopy('latex')}
             className="ghost-btn inline-flex items-center gap-1 px-2 py-1 text-[11px] cursor-pointer"
-            title="複製為 LaTeX expex 格式（與 Vyutpatti 相容）"
+            title="複製為 LaTeX expex 格式"
           >
             {copied === 'latex' ? <Check className="w-3 h-3" style={{ color: 'var(--emerald)' }} /> : <Code2 className="w-3 h-3" />}
             <span>LaTeX</span>

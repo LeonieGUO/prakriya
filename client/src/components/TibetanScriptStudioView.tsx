@@ -401,8 +401,8 @@ export function TibetanScriptStudioView() {
                 let border = 'var(--border-hairline)';
                 if (picked) {
                   if (isRight) {
-                    bg = 'rgba(52, 211, 153, 0.14)';
-                    border = 'rgba(52, 211, 153, 0.5)';
+                    bg = 'var(--success-soft)';
+                    border = 'var(--success-border)';
                   } else if (isPicked) {
                     bg = 'var(--vermilion-soft)';
                     border = 'var(--vermilion)';

@@ -1,15 +1,17 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
+  ArrowLeft,
   ArrowRight,
   BookOpen,
   CheckCircle2,
   ChevronDown,
   ChevronRight,
+  Circle,
   Compass,
   FileText,
   GraduationCap,
   Layers,
-  Sparkles,
+  Table2,
   Volume2,
 } from 'lucide-react';
 import roadmapData from '../data/curriculum_roadmap.json';
@@ -27,10 +29,9 @@ import {
 } from '../data/sanskrit_lessons_advanced';
 import { AcademicShadowPlayer, InlineAudioButton, YouTubeRecitationCard } from './AudioShadowPlayer';
 import { GlossBlock } from './GlossBlock';
+import type { LessonTabKey } from './HomePortalView';
 import { InlineRichText } from './InlineRichText';
 import { ALL_SANSKRIT_LEXICON } from './MasterLexiconView';
-
-type TabKey = 'overview' | 'phonetics' | 'grammar' | 'vocab' | 'readings' | 'drills';
 
 const SANSKRIT_UNITS = roadmapData.tracks.find((t) => t.id === 'sanskrit_core')?.units || [];
 const ALL_RICH_UNITS = { ...RICH_SANSKRIT_UNITS, ...RICH_SANSKRIT_UNITS_ADVANCED };
@@ -38,28 +39,71 @@ const ALL_SANDHI_RULES = [...SANDHI_LAB_RULES, ...SANDHI_LAB_RULES_ADVANCED];
 const ALL_PARADIGM_TABLES = [...PARADIGM_TABLES, ...PARADIGM_TABLES_ADVANCED];
 const ALL_YOUTUBE = [...YOUTUBE_RECITATIONS, ...YOUTUBE_RECITATIONS_ADVANCED];
 
+const SIDEBAR_GROUPS: Array<{ label: string; stage: string }> = [
+  { label: '一 · 聲音與文字入門', stage: 'foundation' },
+  { label: '二 · 初級語法與句型', stage: 'elementary' },
+  { label: '三 · 中級詞法與複合詞', stage: 'intermediate' },
+  { label: '四 · 進階時態與原典', stage: 'advanced' },
+];
+
 export function LessonWorkbenchView({
   scriptMode,
-  initialUnitId = 'sa-u03',
+  initialUnitId = 'sa-u01',
+  initialTab = 'overview',
+  completedUnits,
+  onToggleComplete,
+  onSelectUnit,
+  onBackToSyllabus,
   onOpenDevanagariLab,
   onOpenMasterLexicon,
+  onOpenReferenceTables,
 }: {
   scriptMode: 'devanagari' | 'iast' | 'both';
   initialUnitId?: string;
+  initialTab?: LessonTabKey;
+  completedUnits: string[];
+  onToggleComplete: (unitId: string) => void;
+  onSelectUnit?: (unitId: string) => void;
+  onBackToSyllabus: () => void;
   onOpenDevanagariLab: () => void;
   onOpenMasterLexicon: (unitId: string) => void;
+  onOpenReferenceTables: () => void;
 }) {
   const [selectedUnitId, setSelectedUnitId] = useState(initialUnitId);
-  const [activeTab, setActiveTab] = useState<TabKey>('overview');
+  const [activeTab, setActiveTab] = useState<LessonTabKey>(initialTab);
   const [revealedSandhi, setRevealedSandhi] = useState<Record<string, boolean>>({});
   const [drillAnswers, setDrillAnswers] = useState<Record<string, string>>({});
-  const [openSpeijer, setOpenSpeijer] = useState<Record<number, boolean>>({ 0: true });
+  const [openSpeijer, setOpenSpeijer] = useState<Record<number, boolean>>({});
   const [selectedCell, setSelectedCell] = useState<{ label: string; dev: string; iast: string; stem?: string; ending?: string } | null>(null);
 
-  const unit = useMemo(
-    () => SANSKRIT_UNITS.find((u) => u.id === selectedUnitId) || SANSKRIT_UNITS[0],
-    [selectedUnitId],
-  );
+  useEffect(() => {
+    setSelectedUnitId(initialUnitId);
+  }, [initialUnitId]);
+
+  useEffect(() => {
+    setActiveTab(initialTab);
+  }, [initialTab]);
+
+  const completedSet = useMemo(() => new Set(completedUnits), [completedUnits]);
+
+  const unitIndex = useMemo(() => {
+    const idx = SANSKRIT_UNITS.findIndex((u) => u.id === selectedUnitId);
+    return idx >= 0 ? idx : 0;
+  }, [selectedUnitId]);
+
+  const unit = SANSKRIT_UNITS[unitIndex] || SANSKRIT_UNITS[0];
+  const prevUnit = unitIndex > 0 ? SANSKRIT_UNITS[unitIndex - 1] : null;
+  const nextUnit = unitIndex < SANSKRIT_UNITS.length - 1 ? SANSKRIT_UNITS[unitIndex + 1] : null;
+  const isCompleted = completedSet.has(unit.id);
+
+  const goToUnit = (uid: string, tab: LessonTabKey = 'overview') => {
+    setSelectedUnitId(uid);
+    setActiveTab(tab);
+    setSelectedCell(null);
+    setOpenSpeijer({});
+    onSelectUnit?.(uid);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const richContent = ALL_RICH_UNITS[unit.id];
   const unitSandhi = useMemo(() => {
@@ -87,121 +131,154 @@ export function LessonWorkbenchView({
     return exact.length > 0 ? exact : ALL_YOUTUBE;
   }, [unit.id]);
 
-  const tabs: Array<{ key: TabKey; label: string; icon: typeof Compass; count?: number }> = [
-    { key: 'overview', label: '1. 導覽與教材映射', icon: Compass },
-    { key: 'phonetics', label: '2. 發音與連音實驗室', icon: Volume2, count: unitSandhi.length },
-    { key: 'grammar', label: '3. 核心語法與變化表', icon: Layers, count: unitParadigms.length || undefined },
-    { key: 'vocab', label: '4. 本課詞彙表', icon: BookOpen, count: unitVocab.length },
-    { key: 'readings', label: '5. 精讀與萊比錫標注', icon: FileText, count: richContent?.readings.length },
-    { key: 'drills', label: '6. 練習與 Speijer 句法', icon: GraduationCap, count: richContent?.drills.length },
+  const tabs: Array<{ key: LessonTabKey; label: string; icon: typeof Compass; count?: number }> = [
+    { key: 'overview', label: '本課導覽', icon: Compass },
+    { key: 'phonetics', label: '語音連音', icon: Volume2, count: unitSandhi.length },
+    { key: 'grammar', label: '語法變化表', icon: Layers, count: unitParadigms.length || undefined },
+    { key: 'vocab', label: '本課詞彙', icon: BookOpen, count: unitVocab.length || undefined },
+    { key: 'readings', label: '原典精讀', icon: FileText, count: richContent?.readings.length },
+    { key: 'drills', label: '課後練習', icon: GraduationCap, count: richContent?.drills.length },
   ];
 
   const stageLabel: Record<string, string> = {
-    foundation: '基礎',
-    elementary: '初級',
-    intermediate: '中級',
-    advanced: '進階',
+    foundation: '基礎入門',
+    elementary: '初級語法',
+    intermediate: '中級詞法',
+    advanced: '進階原典',
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-3 sm:px-6 py-5 flex flex-col lg:flex-row gap-5">
-      {/* Left Syllabus Sidebar (Vyutpatti style) */}
-      <aside
-        className="w-full lg:w-72 shrink-0 rounded-2xl p-3 space-y-1.5 self-start lg:sticky lg:top-20 max-h-[calc(100vh-6rem)] overflow-y-auto"
-        style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-hairline)' }}
-      >
-        <div className="px-2.5 py-1.5 flex items-center justify-between">
-          <span className="text-[11.5px] font-mono uppercase tracking-wider" style={{ color: 'var(--accent)' }}>
-            梵語核心 16 單元
-          </span>
-          <span className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
-            螺旋讀寫主線
+    <div className="max-w-7xl mx-auto px-3 sm:px-6 py-6 flex flex-col lg:flex-row gap-6">
+      {/* Left Course Sidebar: Clean Textbook Chapter List */}
+      <aside className="paper-card w-full lg:w-72 shrink-0 rounded-xl p-3 space-y-3 self-start lg:sticky lg:top-20 max-h-[calc(100vh-6rem)] overflow-y-auto">
+        <div className="px-2 pt-1 pb-2 border-b flex items-center justify-between" style={{ borderColor: 'var(--border-hairline)' }}>
+          <button
+            type="button"
+            onClick={onBackToSyllabus}
+            className="text-[12px] font-medium inline-flex items-center gap-1 cursor-pointer bg-transparent border-0 p-0 hover:underline"
+            style={{ color: 'var(--accent)' }}
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>返回課程目錄</span>
+          </button>
+          <span className="font-mono text-[11px]" style={{ color: 'var(--text-muted)' }}>
+            {SANSKRIT_UNITS.filter((u) => completedSet.has(u.id)).length}/{SANSKRIT_UNITS.length}
           </span>
         </div>
 
-        {SANSKRIT_UNITS.map((u) => {
-          const isSelected = u.id === unit.id;
-          const isRich = Boolean(ALL_RICH_UNITS[u.id]);
-          return (
-            <button
-              key={u.id}
-              type="button"
-              onClick={() => {
-                setSelectedUnitId(u.id);
-                setSelectedCell(null);
-              }}
-              data-active={isSelected}
-              className="nav-row w-full text-left px-2.5 py-2 flex items-start gap-2.5 cursor-pointer"
-            >
-              <span
-                className="font-mono text-[11px] font-semibold px-1.5 py-0.5 rounded shrink-0 mt-0.5"
-                style={{
-                  backgroundColor: isSelected ? 'var(--cta-bg)' : 'var(--bg-subtle)',
-                  color: isSelected ? 'var(--accent)' : 'var(--text-muted)',
-                }}
-              >
-                U{String(u.unitNumber).padStart(2, '0')}
-              </span>
-              <div className="min-w-0 flex-1">
-                <div
-                  className="text-[12.5px] font-medium leading-snug line-clamp-2"
-                  style={{ color: isSelected ? 'var(--text-primary)' : 'var(--text-secondary)' }}
-                >
-                  {u.titleZh}
+        <div className="space-y-3">
+          {SIDEBAR_GROUPS.map((group) => {
+            const items = SANSKRIT_UNITS.filter((u) => u.stage === group.stage);
+            return (
+              <div key={group.stage} className="space-y-0.5">
+                <div className="px-2 py-1 text-[11px] font-semibold tracking-wide" style={{ color: 'var(--text-muted)' }}>
+                  {group.label}
                 </div>
-                <div className="flex items-center gap-1.5 mt-1 text-[10.5px]" style={{ color: 'var(--text-muted)' }}>
-                  <span>{stageLabel[u.stage] || u.stage}</span>
-                  <span>·</span>
-                  {isRich ? (
-                    <span style={{ color: 'var(--emerald)' }}>● 精做完整課</span>
-                  ) : (
-                    <span>大綱＋詞庫聯動</span>
-                  )}
-                </div>
+                {items.map((u) => {
+                  const isSelected = u.id === unit.id;
+                  const done = completedSet.has(u.id);
+                  return (
+                    <button
+                      key={u.id}
+                      type="button"
+                      onClick={() => goToUnit(u.id, 'overview')}
+                      data-active={isSelected}
+                      className="nav-row w-full text-left px-2 py-2 flex items-start gap-2 cursor-pointer"
+                    >
+                      <span className="mt-0.5 shrink-0">
+                        {done ? (
+                          <CheckCircle2 className="w-3.5 h-3.5" style={{ color: 'var(--emerald)' }} />
+                        ) : (
+                          <span
+                            className="font-mono text-[10.5px] font-semibold inline-block w-5 text-center rounded"
+                            style={{
+                              backgroundColor: isSelected ? 'var(--cta-bg)' : 'var(--bg-subtle)',
+                              color: isSelected ? 'var(--accent)' : 'var(--text-muted)',
+                            }}
+                          >
+                            {String(u.unitNumber).padStart(2, '0')}
+                          </span>
+                        )}
+                      </span>
+                      <span
+                        className="text-[12.5px] leading-snug line-clamp-2 flex-1"
+                        style={{
+                          color: isSelected ? 'var(--accent)' : 'var(--text-secondary)',
+                          fontWeight: isSelected ? 600 : 400,
+                        }}
+                      >
+                        {u.titleZh}
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
-            </button>
-          );
-        })}
+            );
+          })}
+        </div>
       </aside>
 
-      {/* Main 6-Tab Lesson Studio */}
+      {/* Main Lesson Reading & Study Column */}
       <main className="flex-1 min-w-0 space-y-5">
-        {/* Unit Title Banner */}
-        <div
-          className="rounded-2xl p-5 sm:p-6 space-y-3"
-          style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-hairline)' }}
-        >
+        {/* Lesson Title Header + Underline Tab Bar */}
+        <div className="paper-card rounded-xl px-5 sm:px-6 pt-5 pb-0 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="inline-flex items-center gap-2 text-[11.5px] font-mono">
-              <span className="px-2 py-0.5 rounded-md" style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }}>
-                Unit {String(unit.unitNumber).padStart(2, '0')} · {stageLabel[unit.stage]}
+            <div className="inline-flex items-center gap-2 text-[12px]">
+              <span
+                className="font-mono font-semibold px-2 py-0.5 rounded"
+                style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }}
+              >
+                第 {String(unit.unitNumber).padStart(2, '0')} 課
               </span>
-              <span style={{ color: 'var(--text-muted)' }}>建議修習 {unit.estimatedHours} 小時</span>
+              <span style={{ color: 'var(--text-muted)' }}>{stageLabel[unit.stage]}</span>
+              <span style={{ color: 'var(--text-muted)' }}>·</span>
+              <span style={{ color: 'var(--text-muted)' }}>建議學習 {unit.estimatedHours} 小時</span>
             </div>
-            {(unit.id === 'sa-u01' || unit.id === 'sa-u02') && (
+
+            <div className="flex flex-wrap items-center gap-2">
+              {(unit.id === 'sa-u01' || unit.id === 'sa-u02') && (
+                <button
+                  type="button"
+                  onClick={onOpenDevanagariLab}
+                  className="soft-cta px-3 py-1.5 text-[12px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
+                >
+                  <Volume2 className="w-3.5 h-3.5" />
+                  <span>開啟 46 字母發音表</span>
+                </button>
+              )}
               <button
                 type="button"
-                onClick={onOpenDevanagariLab}
-                className="soft-cta px-3 py-1 text-[12px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
+                onClick={() => onToggleComplete(unit.id)}
+                className="px-3 py-1.5 rounded-lg text-[12px] font-medium inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                style={{
+                  backgroundColor: isCompleted ? 'var(--success-soft)' : 'var(--bg-subtle)',
+                  color: isCompleted ? 'var(--emerald)' : 'var(--text-secondary)',
+                  border: `1px solid ${isCompleted ? 'var(--success-border)' : 'var(--border-hairline)'}`,
+                }}
               >
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>開啟 471 張天城體實驗室</span>
+                {isCompleted ? <CheckCircle2 className="w-3.5 h-3.5" /> : <Circle className="w-3.5 h-3.5" />}
+                <span>{isCompleted ? '已完成本課' : '標記本課已完成'}</span>
               </button>
-            )}
+            </div>
           </div>
 
-          <h1 className="text-xl sm:text-2xl font-semibold m-0 leading-snug" style={{ fontFamily: 'var(--font-editorial)' }}>
-            {unit.titleZh}
-          </h1>
-          <div className="iast-text text-[13.5px]" style={{ color: 'var(--accent)' }}>
-            {unit.titleEn}
+          <div className="space-y-1">
+            <h1
+              className="text-xl sm:text-[26px] font-semibold m-0 leading-snug"
+              style={{ fontFamily: 'var(--font-editorial)', color: 'var(--text-primary)' }}
+            >
+              {unit.titleZh}
+            </h1>
+            <div className="iast-text text-[13.5px]" style={{ color: 'var(--accent)' }}>
+              {unit.titleEn}
+            </div>
+            <p className="text-[13.5px] m-0 leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+              {unit.subtitleZh}
+            </p>
           </div>
-          <p className="text-[13px] m-0" style={{ color: 'var(--text-secondary)' }}>
-            {unit.subtitleZh}
-          </p>
 
-          {/* 6-Tab Bar */}
-          <div className="flex flex-wrap gap-1.5 pt-3 border-t" style={{ borderColor: 'var(--border-hairline)' }}>
+          {/* Clean Underline Academic Tabs */}
+          <div className="flex items-center gap-1 sm:gap-2 overflow-x-auto pt-2 border-t" style={{ borderColor: 'var(--border-hairline)' }}>
             {tabs.map((t) => {
               const Icon = t.icon;
               const active = activeTab === t.key;
@@ -210,17 +287,13 @@ export function LessonWorkbenchView({
                   key={t.key}
                   type="button"
                   onClick={() => setActiveTab(t.key)}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12px] font-medium cursor-pointer transition-all"
-                  style={{
-                    backgroundColor: active ? 'var(--cta-bg)' : 'var(--bg-subtle)',
-                    color: active ? 'var(--accent)' : 'var(--text-secondary)',
-                    border: `1px solid ${active ? 'var(--border-accent)' : 'transparent'}`,
-                  }}
+                  data-active={active}
+                  className="underline-tab inline-flex items-center gap-1.5 px-3 py-2.5 text-[13px] font-medium cursor-pointer whitespace-nowrap bg-transparent border-x-0 border-t-0"
                 >
                   <Icon className="w-3.5 h-3.5" />
                   <span>{t.label}</span>
                   {typeof t.count === 'number' && t.count > 0 && (
-                    <span className="font-mono text-[10.5px] opacity-75">({t.count})</span>
+                    <span className="font-mono text-[11px] opacity-70">({t.count})</span>
                   )}
                 </button>
               );
@@ -228,22 +301,29 @@ export function LessonWorkbenchView({
           </div>
         </div>
 
-        {/* TAB 1: Overview & Multi-Textbook Mapping */}
+        {/* TAB 1: Overview & Multi-Textbook Cross-Reference */}
         {activeTab === 'overview' && (
           <div className="space-y-4">
-            <div
-              className="rounded-2xl p-5 space-y-3"
-              style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-hairline)' }}
-            >
-              <h2 className="text-[15px] font-semibold m-0">本單元核心學習目標</h2>
-              <ul className="space-y-2 m-0 pl-0 list-none">
+            <div className="paper-card rounded-xl p-5 sm:p-6 space-y-3.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h2 className="text-[16px] font-semibold m-0">本課學習目標</h2>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab(unit.id === 'sa-u01' ? 'phonetics' : 'grammar')}
+                  className="soft-cta px-3 py-1 text-[12px] font-medium inline-flex items-center gap-1 cursor-pointer"
+                >
+                  <span>開始本課正文</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+              <ul className="space-y-2.5 m-0 pl-0 list-none">
                 {unit.objectivesZh.map((obj, idx) => (
-                  <li key={idx} className="flex items-start gap-2.5 text-[13.5px] leading-relaxed">
-                    <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" style={{ color: 'var(--emerald)' }} />
+                  <li key={idx} className="flex items-start gap-2.5 text-[14px] leading-relaxed">
+                    <CheckCircle2 className="w-4 h-4 shrink-0 mt-1" style={{ color: 'var(--emerald)' }} />
                     <div>
                       <div style={{ color: 'var(--text-primary)' }}>{obj}</div>
                       {unit.objectivesEn[idx] && (
-                        <div className="text-[12px] mt-0.5" style={{ color: 'var(--text-muted)' }}>
+                        <div className="text-[12.5px] mt-0.5" style={{ color: 'var(--text-muted)' }}>
                           {unit.objectivesEn[idx]}
                         </div>
                       )}
@@ -253,19 +333,29 @@ export function LessonWorkbenchView({
               </ul>
             </div>
 
-            <div
-              className="rounded-2xl p-5 space-y-3"
-              style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-hairline)' }}
-            >
-              <h2 className="text-[15px] font-semibold m-0">多教材交叉章節映射（Cross-Reference Badges）</h2>
-              <p className="text-[12px] m-0" style={{ color: 'var(--text-muted)' }}>
-                對應你書架上的各本原典教材與線上大學課程頁碼，方便隨時回查原書例句：
-              </p>
+            <div className="paper-card rounded-xl p-5 sm:p-6 space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 className="text-[15.5px] font-semibold m-0">對應經典教材章節</h2>
+                  <p className="text-[12.5px] m-0 mt-0.5" style={{ color: 'var(--text-muted)' }}>
+                    方便你搭配手邊的紙本教材（Maurer、Goldman、北塔般燈、雅言拾級等）同步查閱：
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={onOpenReferenceTables}
+                  className="ghost-btn px-2.5 py-1 text-[12px] inline-flex items-center gap-1 cursor-pointer"
+                  style={{ border: '1px solid var(--border-hairline)' }}
+                >
+                  <Table2 className="w-3.5 h-3.5" />
+                  <span>查閱語法總表</span>
+                </button>
+              </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
                 {unit.sourceMappings.map((m, i) => (
                   <div
                     key={i}
-                    className="rounded-xl px-3.5 py-2.5 flex items-center justify-between gap-2"
+                    className="rounded-lg px-3.5 py-2.5 flex items-center justify-between gap-2"
                     style={{ backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-hairline)' }}
                   >
                     <span className="font-mono text-[12px] font-semibold" style={{ color: 'var(--accent)' }}>
@@ -284,25 +374,54 @@ export function LessonWorkbenchView({
         {/* TAB 2: Phonetics & Sandhi Lab */}
         {activeTab === 'phonetics' && (
           <div className="space-y-4">
+            {(unit.id === 'sa-u01' || unit.id === 'sa-u02') && (
+              <div
+                className="rounded-xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3"
+                style={{ backgroundColor: 'var(--accent-soft)', border: '1px solid var(--border-accent)' }}
+              >
+                <div className="space-y-0.5">
+                  <div className="text-[14px] font-semibold" style={{ color: 'var(--text-primary)' }}>
+                    配合 46 個天城體真人發音表練習（UBC Sanskrit 錄音）
+                  </div>
+                  <div className="text-[12.5px]" style={{ color: 'var(--text-secondary)' }}>
+                    包含 13 個獨立元音、33 個五處輔音發音矩陣，以及 471 張合字認字卡片與盲測練習。
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={onOpenDevanagariLab}
+                  className="primary-cta px-4 py-2 text-[12.5px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
+                >
+                  <Volume2 className="w-4 h-4" />
+                  <span>前往字母發音表</span>
+                </button>
+              </div>
+            )}
+
             {featuredAudioEntry && featuredAudioEntry.audio[0] && (
               <AcademicShadowPlayer
-                title={`本課示範發音跟讀：${featuredAudioEntry.devanagari} · ${featuredAudioEntry.iast}`}
+                title={`本課詞彙跟讀示範：${featuredAudioEntry.devanagari} · ${featuredAudioEntry.iast}`}
                 subtitle={`${featuredAudioEntry.glossZh || featuredAudioEntry.glossEn}（支援 0.5x–1.25x 調速與單詞循環）`}
                 src={featuredAudioEntry.audio[0].src}
               />
             )}
 
-            <div
-              className="rounded-2xl p-5 space-y-3"
-              style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-hairline)' }}
-            >
+            <div className="paper-card rounded-xl p-5 sm:p-6 space-y-3.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h2 className="text-[15px] font-semibold m-0">互動連音實驗室（Sandhi Joiner / Splitter）</h2>
-                  <p className="text-[12px] m-0 mt-0.5" style={{ color: 'var(--text-muted)' }}>
-                    點擊任一卡片切換「分詞原形 ↔ 連音結果」，內建元音連音、止聲連音與 Stenzler 頂化律
+                  <h2 className="text-[15.5px] font-semibold m-0">本課連音規則練習（Sandhi）</h2>
+                  <p className="text-[12.5px] m-0 mt-0.5" style={{ color: 'var(--text-muted)' }}>
+                    點擊任一條規則展開詳細音變條件與例詞解析
                   </p>
                 </div>
+                <button
+                  type="button"
+                  onClick={onOpenReferenceTables}
+                  className="ghost-btn px-2.5 py-1 text-[12px] cursor-pointer"
+                  style={{ border: '1px solid var(--border-hairline)' }}
+                >
+                  查看全部連音總表 →
+                </button>
               </div>
 
               <div className="space-y-2.5">
@@ -347,7 +466,7 @@ export function LessonWorkbenchView({
                       </div>
 
                       {isOpen && (
-                        <div className="text-[12.5px] leading-relaxed pt-2 border-t" style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-secondary)' }}>
+                        <div className="text-[13px] leading-relaxed pt-2 border-t" style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-secondary)' }}>
                           {rule.noteZh}
                         </div>
                       )}
@@ -359,24 +478,20 @@ export function LessonWorkbenchView({
           </div>
         )}
 
-        {/* TAB 3: Core Grammar, AVG Visual Diagrams & Clickable Paradigms */}
+        {/* TAB 3: Core Grammar, Flow Diagrams & Interactive Paradigms */}
         {activeTab === 'grammar' && (
           <div className="space-y-4">
-            {richContent ? (
+            {richContent && (
               <>
                 {richContent.grammarBlocks.map((gb, i) => (
-                  <div
-                    key={i}
-                    className="rounded-2xl p-5 space-y-2.5"
-                    style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-hairline)' }}
-                  >
+                  <div key={i} className="paper-card rounded-xl p-5 sm:p-6 space-y-2.5">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h3 className="text-[15.5px] font-semibold m-0">{gb.titleZh}</h3>
+                      <h3 className="text-[16px] font-semibold m-0">{gb.titleZh}</h3>
                       <span className="font-mono text-[11px] px-2 py-0.5 rounded" style={{ backgroundColor: 'var(--bg-subtle)', color: 'var(--text-muted)' }}>
                         {gb.badge}
                       </span>
                     </div>
-                    <p className="text-[13.5px] leading-relaxed whitespace-pre-line m-0" style={{ color: 'var(--text-secondary)' }}>
+                    <p className="text-[14px] leading-7 whitespace-pre-line m-0" style={{ color: 'var(--text-secondary)' }}>
                       <InlineRichText text={gb.bodyZh} />
                     </p>
                     {gb.formula && (
@@ -384,7 +499,7 @@ export function LessonWorkbenchView({
                         {gb.formula.map((f, fi) => (
                           <span
                             key={fi}
-                            className="script-safe text-[12.5px] px-3 py-1 rounded-lg"
+                            className="script-safe text-[13px] px-3 py-1 rounded-lg"
                             style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)', border: '1px solid var(--border-accent)' }}
                           >
                             {f}
@@ -395,22 +510,22 @@ export function LessonWorkbenchView({
                   </div>
                 ))}
 
-                {/* AVG-Style Pāṇinian Flow Diagrams */}
+                {/* Pāṇinian Step-by-Step Derivation Flows */}
                 {richContent.paninianFlows?.map((flow, fi) => (
                   <div
                     key={fi}
-                    className="rounded-2xl p-5 space-y-4"
-                    style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-accent)' }}
+                    className="paper-card rounded-xl p-5 sm:p-6 space-y-4"
+                    style={{ borderColor: 'var(--border-accent)' }}
                   >
                     <div className="text-[11px] font-mono uppercase tracking-wider" style={{ color: 'var(--accent)' }}>
-                      AVG 波你尼視覺推導流程（Prakriyā Flow）
+                      構詞推導步驟（Prakriyā Flow）
                     </div>
-                    <h3 className="text-[15px] font-semibold m-0">{flow.titleZh}</h3>
+                    <h3 className="text-[15.5px] font-semibold m-0">{flow.titleZh}</h3>
                     <div className="flex flex-wrap items-center gap-2">
                       {flow.steps.map((st, si) => (
                         <div key={si} className="flex items-center gap-2">
                           <div
-                            className="rounded-xl px-3.5 py-2 text-center"
+                            className="rounded-lg px-3.5 py-2 text-center"
                             style={{
                               backgroundColor: st.accent ? 'var(--accent-soft)' : 'var(--bg-subtle)',
                               border: `1px solid ${st.accent ? 'var(--border-accent)' : 'var(--border-hairline)'}`,
@@ -427,39 +542,25 @@ export function LessonWorkbenchView({
                         </div>
                       ))}
                     </div>
-                    <div className="rounded-xl px-4 py-2.5 text-[14px] font-semibold script-safe" style={{ backgroundColor: 'var(--bg-subtle)', color: 'var(--emerald)' }}>
+                    <div className="rounded-lg px-4 py-2.5 text-[14.5px] font-semibold script-safe" style={{ backgroundColor: 'var(--success-soft)', color: 'var(--emerald)' }}>
                       ⇒ {flow.result}
                     </div>
-                    <p className="text-[12.5px] m-0" style={{ color: 'var(--text-secondary)' }}>
+                    <p className="text-[13px] leading-relaxed m-0" style={{ color: 'var(--text-secondary)' }}>
                       <InlineRichText text={flow.captionZh} />
                     </p>
                   </div>
                 ))}
               </>
-            ) : (
-              <div
-                className="rounded-2xl p-6 text-center space-y-2"
-                style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-hairline)' }}
-              >
-                <div className="text-[14px] font-medium">本單元語法正文將於 Phase 4 批次由教材管線填入</div>
-                <p className="text-[12.5px] m-0" style={{ color: 'var(--text-muted)' }}>
-                  目前可先切換至「1. 導覽與教材映射」查看原書章節，或至「4. 本課詞彙表」開始背誦本單元真實詞彙與北塔 MP3 發音！
-                </p>
-              </div>
             )}
 
             {/* Clickable Paradigm Tables */}
             {unitParadigms.map((tbl) => (
-              <div
-                key={tbl.id}
-                className="rounded-2xl p-5 space-y-3 overflow-x-auto"
-                style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-hairline)' }}
-              >
+              <div key={tbl.id} className="paper-card rounded-xl p-5 sm:p-6 space-y-3 overflow-x-auto">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <h3 className="text-[15.5px] font-semibold m-0 script-safe">{tbl.titleZh}</h3>
-                    <div className="text-[11.5px] font-mono mt-0.5" style={{ color: 'var(--text-muted)' }}>
-                      {tbl.sourceRef} · 點擊任一詞形檢視詞幹／詞尾高亮拆解
+                    <div className="text-[12px] mt-0.5" style={{ color: 'var(--text-muted)' }}>
+                      {tbl.sourceRef} · 點擊任一詞形檢視詞幹與詞尾拆解
                     </div>
                   </div>
                   {selectedCell && (
@@ -476,10 +577,10 @@ export function LessonWorkbenchView({
 
                 <table className="w-full border-collapse min-w-[540px]">
                   <thead>
-                    <tr className="border-b text-[12px]" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-muted)' }}>
-                      <th className="text-left p-2.5">格位 / 人稱</th>
+                    <tr className="border-b text-[12px]" style={{ backgroundColor: 'var(--bg-subtle)', borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}>
+                      <th className="text-left p-2.5 font-semibold">格位 / 人稱</th>
                       {tbl.columns.map((c) => (
-                        <th key={c} className="text-left p-2.5">{c}</th>
+                        <th key={c} className="text-left p-2.5 font-semibold">{c}</th>
                       ))}
                     </tr>
                   </thead>
@@ -487,7 +588,7 @@ export function LessonWorkbenchView({
                     {tbl.rows.map((r) => (
                       <tr key={r.labelZh} className="border-b" style={{ borderColor: 'var(--border-hairline)' }}>
                         <td className="p-2.5">
-                          <div className="text-[12.5px] font-medium">{r.labelZh}</div>
+                          <div className="text-[13px] font-medium">{r.labelZh}</div>
                           <div className="iast-text text-[11px]" style={{ color: 'var(--text-muted)' }}>{r.labelEn}</div>
                         </td>
                         {r.cells.map((cell, ci) => (
@@ -532,16 +633,18 @@ export function LessonWorkbenchView({
         {activeTab === 'vocab' && (
           <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="text-[13px]" style={{ color: 'var(--text-secondary)' }}>
-                本單元自動同步自全局詞庫：共 <strong style={{ color: 'var(--accent)' }}>{unitVocab.length}</strong> 條詞彙（含北塔真人 MP3 與 Maurer 詞條）
+              <div className="text-[13.5px]" style={{ color: 'var(--text-secondary)' }}>
+                本課收錄 <strong style={{ color: 'var(--accent)' }}>{unitVocab.length}</strong> 條詞彙（含真人發音 MP3 與中英釋義）
               </div>
-              <button
-                type="button"
-                onClick={() => onOpenMasterLexicon(unit.id)}
-                className="soft-cta px-3.5 py-1.5 text-[12px] font-medium cursor-pointer"
-              >
-                在全局詞庫與 SRS 閃卡中開啟本課詞彙 →
-              </button>
+              {unitVocab.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => onOpenMasterLexicon(unit.id)}
+                  className="soft-cta px-3.5 py-1.5 text-[12.5px] font-medium cursor-pointer"
+                >
+                  用 SRS 閃卡複習本課詞彙 →
+                </button>
+              )}
             </div>
 
             {unitVocab.length > 0 ? (
@@ -549,8 +652,7 @@ export function LessonWorkbenchView({
                 {unitVocab.slice(0, 60).map((v) => (
                   <div
                     key={v.id}
-                    className="rounded-xl p-3.5 flex items-start justify-between gap-3"
-                    style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-hairline)' }}
+                    className="paper-card rounded-xl p-3.5 flex items-start justify-between gap-3"
                   >
                     <div className="min-w-0 space-y-1">
                       <div className="flex flex-wrap items-baseline gap-2">
@@ -563,11 +665,11 @@ export function LessonWorkbenchView({
                           </span>
                         )}
                       </div>
-                      <div className="text-[12.5px]" style={{ color: 'var(--text-primary)' }}>
+                      <div className="text-[13px]" style={{ color: 'var(--text-primary)' }}>
                         {v.glossZh || v.glossEn}
                       </div>
                       {v.glossZh && v.glossEn && (
-                        <div className="text-[11.5px]" style={{ color: 'var(--text-secondary)' }}>
+                        <div className="text-[12px]" style={{ color: 'var(--text-secondary)' }}>
                           {v.glossEn}
                         </div>
                       )}
@@ -582,23 +684,42 @@ export function LessonWorkbenchView({
                 ))}
               </div>
             ) : (
-              <div className="rounded-2xl p-6 text-center text-[13px]" style={{ backgroundColor: 'var(--bg-card)', color: 'var(--text-muted)' }}>
-                本進階單元詞彙將於 Phase 4 從北塔 L25–45 與羅鴻《雅言拾級》批次匯入。
+              <div className="paper-card rounded-xl p-6 text-center space-y-3">
+                <div className="text-[14px] font-medium" style={{ color: 'var(--text-primary)' }}>
+                  本課聚焦於天城體語音、字形與連音規則，正式分課詞彙從第 3 課起導入。
+                </div>
+                <div className="flex flex-wrap items-center justify-center gap-2">
+                  <button
+                    type="button"
+                    onClick={onOpenDevanagariLab}
+                    className="soft-cta px-3.5 py-1.5 text-[12.5px] font-medium cursor-pointer"
+                  >
+                    練習 46 字母發音與 471 張字形卡
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onOpenMasterLexicon('all')}
+                    className="ghost-btn px-3.5 py-1.5 text-[12.5px] cursor-pointer"
+                    style={{ border: '1px solid var(--border-hairline)' }}
+                  >
+                    瀏覽全局詞彙庫
+                  </button>
+                </div>
               </div>
             )}
           </div>
         )}
 
-        {/* TAB 5: Annotated Readings & Vyutpatti Leipzig Gloss Studio + YouTube */}
+        {/* TAB 5: Annotated Readings & Recitations */}
         {activeTab === 'readings' && (
           <div className="space-y-4">
             {richContent?.readings.map((r) => (
               <div key={r.id} className="space-y-2.5">
-                <div className="text-[13.5px] font-semibold">{r.title}</div>
+                <div className="text-[14px] font-semibold">{r.title}</div>
                 <GlossBlock raw={r.rawGloss} scriptMode={scriptMode} />
                 {r.sandhiNoteZh && (
                   <div
-                    className="rounded-xl px-4 py-2.5 text-[12.5px]"
+                    className="rounded-xl px-4 py-3 text-[13px] leading-relaxed"
                     style={{ backgroundColor: 'var(--bg-subtle)', color: 'var(--text-secondary)' }}
                   >
                     <strong style={{ color: 'var(--accent)' }}>連音與詞法註記：</strong>
@@ -606,11 +727,8 @@ export function LessonWorkbenchView({
                   </div>
                 )}
                 {r.tibetanParallel && (
-                  <div
-                    className="rounded-xl px-4 py-3 space-y-1"
-                    style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-hairline)' }}
-                  >
-                    <div className="text-[11px] font-mono" style={{ color: 'var(--accent)' }}>
+                  <div className="paper-card rounded-xl px-4 py-3 space-y-1">
+                    <div className="text-[11px] font-mono" style={{ color: 'var(--tibetan)' }}>
                       梵藏平行對照（Classical Tibetan Parallel）
                     </div>
                     <div className="tib-uchen text-[18px]">{r.tibetanParallel.tibetan}</div>
@@ -623,7 +741,7 @@ export function LessonWorkbenchView({
             ))}
 
             <div className="pt-2 space-y-3">
-              <h3 className="text-[14.5px] font-semibold m-0">精選 YouTube 梵語朗讀與格律跟讀</h3>
+              <h3 className="text-[15px] font-semibold m-0">精選梵語朗讀與格律跟讀</h3>
               {unitYouTube.map((yt) => (
                 <YouTubeRecitationCard key={yt.id} item={yt} />
               ))}
@@ -631,29 +749,25 @@ export function LessonWorkbenchView({
           </div>
         )}
 
-        {/* TAB 6: Interactive Drills & Collapsible Speijer Syntax Deep-Dive */}
+        {/* TAB 6: Interactive Drills & Optional Speijer Reference */}
         {activeTab === 'drills' && (
           <div className="space-y-5">
             {richContent?.drills && richContent.drills.length > 0 && (
               <div className="space-y-3">
-                <h2 className="text-[15.5px] font-semibold m-0">本課互動測驗（即時批改與語法解析）</h2>
+                <h2 className="text-[16px] font-semibold m-0">課後互動練習（即時核對與解析）</h2>
                 {richContent.drills.map((d, di) => {
                   const picked = drillAnswers[d.id];
                   const isCorrect = picked === d.answer;
                   return (
-                    <div
-                      key={d.id}
-                      className="rounded-2xl p-5 space-y-3"
-                      style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-hairline)' }}
-                    >
-                      <div className="text-[14px] font-medium">
+                    <div key={d.id} className="paper-card rounded-xl p-5 space-y-3">
+                      <div className="text-[14.5px] font-medium">
                         <span className="font-mono mr-2" style={{ color: 'var(--accent)' }}>
                           Q{di + 1}.
                         </span>
                         <InlineRichText text={d.promptZh} />
                       </div>
                       {d.stimulus && (
-                        <div className="devanagari-text text-[26px] px-3 py-1.5 rounded-lg inline-block" style={{ backgroundColor: 'var(--bg-subtle)' }}>
+                        <div className="devanagari-text text-[26px] px-3.5 py-1.5 rounded-lg inline-block" style={{ backgroundColor: 'var(--bg-subtle)' }}>
                           {d.stimulus}
                         </div>
                       )}
@@ -663,8 +777,8 @@ export function LessonWorkbenchView({
                           let border = 'var(--border-hairline)';
                           if (picked) {
                             if (opt === d.answer) {
-                              bg = 'rgba(52, 211, 153, 0.14)';
-                              border = 'rgba(52, 211, 153, 0.45)';
+                              bg = 'var(--success-soft)';
+                              border = 'var(--success-border)';
                             } else if (opt === picked) {
                               bg = 'var(--vermilion-soft)';
                               border = 'var(--vermilion)';
@@ -675,7 +789,7 @@ export function LessonWorkbenchView({
                               key={opt}
                               type="button"
                               onClick={() => setDrillAnswers((prev) => ({ ...prev, [d.id]: opt }))}
-                              className="text-left rounded-xl px-3.5 py-2.5 text-[13.5px] script-safe cursor-pointer transition-all"
+                              className="text-left rounded-lg px-3.5 py-2.5 text-[13.5px] script-safe cursor-pointer transition-all"
                               style={{ backgroundColor: bg, border: `1px solid ${border}`, color: 'var(--text-primary)' }}
                             >
                               {opt}
@@ -685,7 +799,7 @@ export function LessonWorkbenchView({
                       </div>
                       {picked && (
                         <div
-                          className="rounded-xl px-3.5 py-2.5 text-[12.5px] leading-relaxed"
+                          className="rounded-lg px-3.5 py-2.5 text-[13px] leading-relaxed"
                           style={{ backgroundColor: 'var(--bg-subtle)', color: 'var(--text-secondary)' }}
                         >
                           <strong style={{ color: isCorrect ? 'var(--emerald)' : 'var(--vermilion)' }}>
@@ -700,53 +814,51 @@ export function LessonWorkbenchView({
               </div>
             )}
 
-            {/* Collapsible Speijer Syntax Corner */}
+            {/* Optional Collapsible Speijer Syntax Reference (Collapsed by default for clean focus) */}
             {richContent?.speijerCards && richContent.speijerCards.length > 0 && (
-              <div className="space-y-3 pt-2">
-                <div className="flex items-center gap-2">
-                  <span className="px-2 py-0.5 rounded font-mono text-[11px]" style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }}>
-                    Speijer Syntax Corner
+              <div className="space-y-2.5 pt-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="px-2 py-0.5 rounded font-mono text-[11px]" style={{ backgroundColor: 'var(--bg-subtle)', color: 'var(--text-muted)' }}>
+                    選讀參考
                   </span>
-                  <h2 className="text-[15.5px] font-semibold m-0">進階句法深潛（J. S. Speijer 1886）</h2>
+                  <h2 className="text-[15px] font-semibold m-0">進階古典句法補充（J. S. Speijer 1886）</h2>
                 </div>
                 {richContent.speijerCards.map((card, idx) => {
                   const expanded = Boolean(openSpeijer[idx]);
                   return (
-                    <div
-                      key={idx}
-                      className="rounded-2xl overflow-hidden"
-                      style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-accent)' }}
-                    >
+                    <div key={idx} className="paper-card rounded-xl overflow-hidden">
                       <button
                         type="button"
                         onClick={() => setOpenSpeijer((prev) => ({ ...prev, [idx]: !prev[idx] }))}
-                        className="w-full px-5 py-3.5 flex items-center justify-between gap-3 text-left cursor-pointer"
+                        className="w-full px-5 py-3.5 flex items-center justify-between gap-3 text-left cursor-pointer bg-transparent border-0"
                       >
                         <div>
                           <div className="font-mono text-[11px]" style={{ color: 'var(--accent)' }}>
                             {card.sections}
                           </div>
-                          <div className="text-[14.5px] font-semibold mt-0.5">{card.titleZh}</div>
+                          <div className="text-[14px] font-semibold mt-0.5" style={{ color: 'var(--text-primary)' }}>
+                            {card.titleZh}
+                          </div>
                         </div>
                         {expanded ? <ChevronDown className="w-4 h-4 shrink-0" /> : <ChevronRight className="w-4 h-4 shrink-0" />}
                       </button>
 
                       {expanded && (
                         <div className="px-5 pb-5 pt-1 space-y-3 border-t" style={{ borderColor: 'var(--border-hairline)' }}>
-                          <p className="text-[13px] leading-relaxed m-0 pt-2" style={{ color: 'var(--text-secondary)' }}>
+                          <p className="text-[13.5px] leading-relaxed m-0 pt-2" style={{ color: 'var(--text-secondary)' }}>
                             <InlineRichText text={card.summaryZh} />
                           </p>
                           {card.examples.map((ex, ei) => (
                             <div
                               key={ei}
-                              className="rounded-xl p-3.5 space-y-1"
+                              className="rounded-lg p-3.5 space-y-1"
                               style={{ backgroundColor: 'var(--bg-subtle)' }}
                             >
                               <div className="devanagari-text text-[17px]">{ex.dev}</div>
                               <div className="iast-text text-[13.5px]" style={{ color: 'var(--accent)' }}>
                                 {ex.iast}
                               </div>
-                              <div className="text-[12.5px]" style={{ color: 'var(--text-primary)' }}>
+                              <div className="text-[13px]" style={{ color: 'var(--text-primary)' }}>
                                 {ex.zh}
                               </div>
                               <div className="text-[11px] font-mono" style={{ color: 'var(--text-muted)' }}>
@@ -763,6 +875,60 @@ export function LessonWorkbenchView({
             )}
           </div>
         )}
+
+        {/* Textbook Footer: Previous Lesson / Mark Complete / Next Lesson */}
+        <footer
+          className="paper-card rounded-xl px-4 py-3.5 flex flex-wrap items-center justify-between gap-3"
+        >
+          <div>
+            {prevUnit ? (
+              <button
+                type="button"
+                onClick={() => goToUnit(prevUnit.id, 'overview')}
+                className="ghost-btn px-3 py-1.5 text-[12.5px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span>上一課：第 {String(prevUnit.unitNumber).padStart(2, '0')} 課</span>
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={onBackToSyllabus}
+                className="ghost-btn px-3 py-1.5 text-[12.5px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span>返回課程目錄</span>
+              </button>
+            )}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => onToggleComplete(unit.id)}
+            className="px-3.5 py-1.5 rounded-lg text-[12.5px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
+            style={{
+              backgroundColor: isCompleted ? 'var(--success-soft)' : 'var(--bg-subtle)',
+              color: isCompleted ? 'var(--emerald)' : 'var(--text-primary)',
+              border: `1px solid ${isCompleted ? 'var(--success-border)' : 'var(--border-hairline)'}`,
+            }}
+          >
+            {isCompleted ? <CheckCircle2 className="w-4 h-4" /> : <Circle className="w-4 h-4" />}
+            <span>{isCompleted ? '已完成本課' : '標記本課已完成'}</span>
+          </button>
+
+          <div>
+            {nextUnit && (
+              <button
+                type="button"
+                onClick={() => goToUnit(nextUnit.id, 'overview')}
+                className="primary-cta px-4 py-1.5 text-[12.5px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <span>下一課：第 {String(nextUnit.unitNumber).padStart(2, '0')} 課</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
+        </footer>
       </main>
     </div>
   );
