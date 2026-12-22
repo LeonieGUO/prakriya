@@ -11,6 +11,123 @@ export interface PhonologyCell {
   noteZh?: string;
 }
 
+export interface VowelPhonologyRow {
+  placeZh: string;
+  placeSkt: string;
+  placeEn: string;
+  short: PhonologyCell | null;
+  long: PhonologyCell[];
+}
+
+export const DEVANAGARI_AUDIO_MAP: Record<string, string> = {
+  // 13 Svara (Vowels) — UBC Sanskrit Learning Tools (Prof. Adheesh Sathaye)
+  'अ': '/audio/devanagari/a.mp3',
+  'आ': '/audio/devanagari/aa.mp3',
+  'इ': '/audio/devanagari/i.mp3',
+  'ई': '/audio/devanagari/ii.mp3',
+  'उ': '/audio/devanagari/u.mp3',
+  'ऊ': '/audio/devanagari/uu.mp3',
+  'ऋ': '/audio/devanagari/rv.mp3',
+  'ॠ': '/audio/devanagari/rrv.mp3',
+  'ऌ': '/audio/devanagari/lv.mp3',
+  'ए': '/audio/devanagari/e.mp3',
+  'ऐ': '/audio/devanagari/ai.mp3',
+  'ओ': '/audio/devanagari/o.mp3',
+  'औ': '/audio/devanagari/au.mp3',
+  // 33 Vyañjana (Consonants)
+  'क': '/audio/devanagari/ka.mp3',
+  'ख': '/audio/devanagari/kha.mp3',
+  'ग': '/audio/devanagari/ga.mp3',
+  'घ': '/audio/devanagari/gha.mp3',
+  'ङ': '/audio/devanagari/nga.mp3',
+  'ह': '/audio/devanagari/ha.mp3',
+  'च': '/audio/devanagari/ca.mp3',
+  'छ': '/audio/devanagari/cha.mp3',
+  'ज': '/audio/devanagari/ja.mp3',
+  'झ': '/audio/devanagari/jha.mp3',
+  'ञ': '/audio/devanagari/nya.mp3',
+  'य': '/audio/devanagari/ya.mp3',
+  'श': '/audio/devanagari/sha.mp3',
+  'ट': '/audio/devanagari/tta.mp3',
+  'ठ': '/audio/devanagari/ttha.mp3',
+  'ड': '/audio/devanagari/dda.mp3',
+  'ढ': '/audio/devanagari/ddha.mp3',
+  'ण': '/audio/devanagari/nna.mp3',
+  'र': '/audio/devanagari/ra.mp3',
+  'ष': '/audio/devanagari/ssa.mp3',
+  'त': '/audio/devanagari/ta.mp3',
+  'थ': '/audio/devanagari/tha.mp3',
+  'द': '/audio/devanagari/da.mp3',
+  'ध': '/audio/devanagari/dha.mp3',
+  'न': '/audio/devanagari/na.mp3',
+  'ल': '/audio/devanagari/la.mp3',
+  'स': '/audio/devanagari/sa.mp3',
+  'प': '/audio/devanagari/pa.mp3',
+  'फ': '/audio/devanagari/pha.mp3',
+  'ब': '/audio/devanagari/ba.mp3',
+  'भ': '/audio/devanagari/bha.mp3',
+  'म': '/audio/devanagari/ma.mp3',
+  'व': '/audio/devanagari/va.mp3',
+};
+
+export const SVARA_PHONOLOGY_ROWS: VowelPhonologyRow[] = [
+  {
+    placeZh: '喉音（軟腭）',
+    placeSkt: 'kaṇṭhya',
+    placeEn: 'Velar',
+    short: { devanagari: 'अ', iast: 'a', ipa: 'ə', noteZh: '固有短元音，輔音默認附帶' },
+    long: [{ devanagari: 'आ', iast: 'ā', ipa: 'aː', noteZh: '長喉元音，音長為短元音兩拍' }],
+  },
+  {
+    placeZh: '硬腭音',
+    placeSkt: 'tālavya',
+    placeEn: 'Palatal',
+    short: { devanagari: 'इ', iast: 'i', ipa: 'i' },
+    long: [{ devanagari: 'ई', iast: 'ī', ipa: 'iː' }],
+  },
+  {
+    placeZh: '唇音',
+    placeSkt: 'oṣṭhya',
+    placeEn: 'Labial',
+    short: { devanagari: 'उ', iast: 'u', ipa: 'u' },
+    long: [{ devanagari: 'ऊ', iast: 'ū', ipa: 'uː' }],
+  },
+  {
+    placeZh: '頂音（捲舌）',
+    placeSkt: 'mūrdhanya',
+    placeEn: 'Retroflex',
+    short: { devanagari: 'ऋ', iast: 'ṛ', ipa: 'r̩', noteZh: '成音節捲舌顫音' },
+    long: [{ devanagari: 'ॠ', iast: 'ṝ', ipa: 'r̩ː', noteZh: '長捲舌元音，見於親屬名詞複數屬格等' }],
+  },
+  {
+    placeZh: '齒音',
+    placeSkt: 'dantya',
+    placeEn: 'Dental',
+    short: { devanagari: 'ऌ', iast: 'ḷ', ipa: 'l̩', noteZh: '罕見成音節邊音，主要見於詞根 √kḷp' },
+    long: [],
+  },
+  {
+    placeZh: '喉腭二合音',
+    placeSkt: 'kaṇṭhatālavya',
+    placeEn: 'Palato-Velar',
+    short: null,
+    long: [
+      { devanagari: 'ए', iast: 'e', ipa: 'eː', noteZh: 'Guṇa 複合長元音（永長）' },
+      { devanagari: 'ऐ', iast: 'ai', ipa: 'aiː', noteZh: 'Vṛddhi 雙元音（永長）' },
+    ],
+  },
+  {
+    placeZh: '喉唇二合音',
+    placeSkt: 'kaṇṭhoṣṭhya',
+    placeEn: 'Labio-Velar',
+    short: null,
+    long: [
+      { devanagari: 'ओ', iast: 'o', ipa: 'oː', noteZh: 'Guṇa 複合長元音（永長）' },
+      { devanagari: 'औ', iast: 'au', ipa: 'auː', noteZh: 'Vṛddhi 雙元音（永長）' },
+    ],
+  },
+];
+
 export interface PhonologyRow {
   placeZh: string;
   placeSkt: string;

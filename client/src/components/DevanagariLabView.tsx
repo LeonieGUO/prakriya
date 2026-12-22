@@ -1,11 +1,14 @@
-import { useMemo, useState } from 'react';
-import { CheckCircle2, Download, Eye, EyeOff, RotateCcw, Shuffle, Sparkles } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { CheckCircle2, Download, Eye, EyeOff, RotateCcw, Shuffle, Sparkles, Volume2 } from 'lucide-react';
 import vrddhiData from '../data/devanagari_cards.json';
 import {
+  DEVANAGARI_AUDIO_MAP,
   PHONOLOGY_COLUMNS,
   PHONOLOGY_MATRIX,
+  SVARA_PHONOLOGY_ROWS,
   VOWEL_GRADATION_TABLE,
 } from '../data/sanskrit_lessons_content';
+import { assetUrl } from '../utils/assetUrl';
 
 interface VrddhiCard {
   id: string;
@@ -34,6 +37,8 @@ export function DevanagariLabView() {
   const [selectedTag, setSelectedTag] = useState<string>('independent-vowel');
   const [showAnswers, setShowAnswers] = useState(true);
   const [activePhoneme, setActivePhoneme] = useState<{ dev: string; iast: string; ipa: string; place: string; note?: string } | null>(null);
+  const [playingDev, setPlayingDev] = useState<string | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
 
   // Blind recognition quiz state
   const [quizPoolTag, setQuizPoolTag] = useState<string>('independent-vowel');
@@ -41,6 +46,36 @@ export function DevanagariLabView() {
   const [selectedChoice, setSelectedChoice] = useState<string | null>(null);
   const [stats, setStats] = useState({ correct: 0, total: 0 });
   const [shuffleSeed, setShuffleSeed] = useState(1);
+
+  useEffect(() => {
+    return () => {
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current = null;
+      }
+    };
+  }, []);
+
+  const playDevanagari = useCallback((dev: string) => {
+    const rawPath = DEVANAGARI_AUDIO_MAP[dev];
+    if (!rawPath) return;
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current = null;
+    }
+    const audio = new Audio(assetUrl(rawPath));
+    audioRef.current = audio;
+    setPlayingDev(dev);
+    audio.onended = () => {
+      setPlayingDev((cur) => (cur === dev ? null : cur));
+    };
+    audio.onerror = () => {
+      setPlayingDev((cur) => (cur === dev ? null : cur));
+    };
+    void audio.play().catch(() => {
+      setPlayingDev((cur) => (cur === dev ? null : cur));
+    });
+  }, []);
 
   const filteredCards = useMemo(() => {
     if (selectedTag === 'all') return ALL_CARDS;
@@ -80,6 +115,9 @@ export function DevanagariLabView() {
     setSelectedChoice(choice);
     const isCorrect = choice === currentQuizCard.iast;
     setStats((st) => ({ correct: st.correct + (isCorrect ? 1 : 0), total: st.total + 1 }));
+    if (DEVANAGARI_AUDIO_MAP[currentQuizCard.devanagari]) {
+      playDevanagari(currentQuizCard.devanagari);
+    }
   };
 
   const nextQuiz = () => {
@@ -93,13 +131,13 @@ export function DevanagariLabView() {
       <div className="flex flex-wrap items-end justify-between gap-4 pb-4 border-b" style={{ borderColor: 'var(--border-hairline)' }}>
         <div>
           <div className="text-[11.5px] font-mono uppercase tracking-wider mb-1" style={{ color: 'var(--accent)' }}>
-            Varṇamālā &amp; Saṃyuktākṣara Lab · 471 Vr̥ddhi IPA Cards
+            Varṇamālā &amp; Saṃyuktākṣara Lab · 471 Vr̥ddhi IPA Cards · 46 UBC Audio
           </div>
           <h1 className="text-2xl sm:text-3xl font-semibold m-0" style={{ fontFamily: 'var(--font-editorial)' }}>
             天城體音韻矩陣與合字識讀實驗室
           </h1>
           <p className="text-[13px] mt-1 mb-0" style={{ color: 'var(--text-secondary)' }}>
-            整合 Vr̥ddhi-Dēvanāgarī 471 張 IPA 卡片、Arṇanidhi 五處發音矩陣、AVG 字母書與手寫描紅帖
+            整合 Vr̥ddhi-Dēvanāgarī 471 張 IPA 卡片、Arṇanidhi 五處發音矩陣、UBC 真人字母發音（46 音）、AVG 字母書與手寫描紅帖
           </p>
         </div>
 
@@ -143,25 +181,33 @@ export function DevanagariLabView() {
         </div>
       </div>
 
-      {/* SubTab 1: 5-Sthāna × Prayatna Phonology Matrix + Vowel Gradation */}
+      {/* SubTab 1: Svara Vowel Chart + 5-Sthāna × Prayatna Consonant Matrix + Vowel Gradation */}
       {subTab === 'matrix' && (
         <div className="space-y-6">
+          {/* Svara (13 Vowels) Click-to-Play Grid */}
           <div
-            className="rounded-2xl p-4 sm:p-5 overflow-x-auto"
+            className="rounded-2xl p-4 sm:p-5"
             style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-hairline)' }}
           >
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
               <div>
-                <h2 className="text-[15.5px] font-semibold m-0">波你尼發音部位矩陣（Sthāna × Prayatna）</h2>
+                <h2 className="text-[15.5px] font-semibold m-0">元音發音表（Svara · 13 獨立元音）</h2>
                 <p className="text-[12px] m-0 mt-0.5" style={{ color: 'var(--text-muted)' }}>
-                  點擊任意字母格查看發音器官、IAST 與 IPA 標音（據 Arṇanidhi p.1 &amp; 葉少勇《梵語寶典》p.1）
+                  點擊任意元音即刻播放 UBC 真人發音（Prof. Adheesh Sathaye）
                 </p>
               </div>
               {activePhoneme && (
-                <div
-                  className="inline-flex items-center gap-3 px-3.5 py-1.5 rounded-xl text-[12.5px]"
-                  style={{ backgroundColor: 'var(--accent-soft)', border: '1px solid var(--border-accent)' }}
+                <button
+                  type="button"
+                  onClick={() => playDevanagari(activePhoneme.dev)}
+                  className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl text-[12.5px] cursor-pointer transition-colors"
+                  style={{ backgroundColor: 'var(--accent-soft)', border: '1px solid var(--border-accent)', color: 'var(--text-primary)' }}
+                  title="點擊重播發音"
                 >
+                  <Volume2
+                    className={`w-3.5 h-3.5 shrink-0 ${playingDev === activePhoneme.dev ? 'animate-pulse' : ''}`}
+                    style={{ color: 'var(--accent)' }}
+                  />
                   <span className="devanagari-text text-xl" style={{ color: 'var(--accent)' }}>
                     {activePhoneme.dev}
                   </span>
@@ -172,7 +218,112 @@ export function DevanagariLabView() {
                   <span className="text-xs" style={{ color: 'var(--text-secondary)' }}>
                     {activePhoneme.place} {activePhoneme.note ? `· ${activePhoneme.note}` : ''}
                   </span>
-                </div>
+                </button>
+              )}
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+              {SVARA_PHONOLOGY_ROWS.map((row) => {
+                const items = [
+                  ...(row.short ? [{ cell: row.short, lengthLabel: '短 hrasva' }] : []),
+                  ...row.long.map((c) => ({ cell: c, lengthLabel: '長 dīrgha' })),
+                ];
+                return (
+                  <div
+                    key={row.placeSkt}
+                    className="rounded-xl p-2.5 flex flex-col gap-2"
+                    style={{ backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-hairline)' }}
+                  >
+                    <div className="flex items-baseline justify-between gap-1 px-0.5">
+                      <span className="text-[12px] font-medium">{row.placeZh}</span>
+                      <span className="iast-text text-[10.5px]" style={{ color: 'var(--text-muted)' }}>
+                        {row.placeSkt}
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-2 gap-1.5">
+                      {items.map(({ cell, lengthLabel }) => {
+                        const isActive = activePhoneme?.dev === cell.devanagari;
+                        const isPlaying = playingDev === cell.devanagari;
+                        return (
+                          <button
+                            key={cell.devanagari}
+                            type="button"
+                            onClick={() => {
+                              setActivePhoneme({
+                                dev: cell.devanagari,
+                                iast: cell.iast,
+                                ipa: cell.ipa,
+                                place: `${row.placeZh} (${row.placeSkt}) · ${lengthLabel}`,
+                                note: cell.noteZh,
+                              });
+                              playDevanagari(cell.devanagari);
+                            }}
+                            className="group relative rounded-lg py-2 px-1.5 transition-all cursor-pointer flex flex-col items-center gap-0.5"
+                            style={{
+                              backgroundColor: isActive ? 'var(--accent-soft)' : 'var(--bg-card)',
+                              border: `1px solid ${isActive || isPlaying ? 'var(--border-accent)' : 'var(--border-hairline)'}`,
+                            }}
+                            title={`播放 ${cell.devanagari} (${cell.iast}) 發音`}
+                          >
+                            <Volume2
+                              className={`w-3 h-3 absolute top-1.5 right-1.5 transition-opacity ${
+                                isPlaying ? 'opacity-100 animate-pulse' : 'opacity-30 group-hover:opacity-90'
+                              }`}
+                              style={{ color: 'var(--accent)' }}
+                            />
+                            <span className="devanagari-text text-[22px] leading-tight" style={{ color: 'var(--text-primary)' }}>
+                              {cell.devanagari}
+                            </span>
+                            <span className="iast-text text-[12px]" style={{ color: 'var(--accent)' }}>
+                              {cell.iast}
+                            </span>
+                            <span className="font-mono text-[10px]" style={{ color: 'var(--text-muted)' }}>
+                              /{cell.ipa}/
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div
+            className="rounded-2xl p-4 sm:p-5 overflow-x-auto"
+            style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-hairline)' }}
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <div>
+                <h2 className="text-[15.5px] font-semibold m-0">波你尼發音部位矩陣（Sthāna × Prayatna）</h2>
+                <p className="text-[12px] m-0 mt-0.5" style={{ color: 'var(--text-muted)' }}>
+                  點擊任意字母格即刻播放發音並查看發音器官、IAST 與 IPA 標音（據 Arṇanidhi p.1、葉少勇《梵語寶典》p.1 · 音檔來源 UBC Sanskrit）
+                </p>
+              </div>
+              {activePhoneme && (
+                <button
+                  type="button"
+                  onClick={() => playDevanagari(activePhoneme.dev)}
+                  className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-xl text-[12.5px] cursor-pointer transition-colors"
+                  style={{ backgroundColor: 'var(--accent-soft)', border: '1px solid var(--border-accent)', color: 'var(--text-primary)' }}
+                  title="點擊重播發音"
+                >
+                  <Volume2
+                    className={`w-3.5 h-3.5 shrink-0 ${playingDev === activePhoneme.dev ? 'animate-pulse' : ''}`}
+                    style={{ color: 'var(--accent)' }}
+                  />
+                  <span className="devanagari-text text-xl" style={{ color: 'var(--accent)' }}>
+                    {activePhoneme.dev}
+                  </span>
+                  <span className="iast-text font-semibold">{activePhoneme.iast}</span>
+                  <span className="font-mono text-xs" style={{ color: 'var(--text-secondary)' }}>
+                    /{activePhoneme.ipa}/
+                  </span>
+                  <span className="text-xs" style={{ color: 'var(--text-secondary)' }}>
+                    {activePhoneme.place} {activePhoneme.note ? `· ${activePhoneme.note}` : ''}
+                  </span>
+                </button>
               )}
             </div>
 
@@ -211,24 +362,34 @@ export function DevanagariLabView() {
                         {cell ? (
                           <button
                             type="button"
-                            onClick={() =>
+                            onClick={() => {
                               setActivePhoneme({
                                 dev: cell.devanagari,
                                 iast: cell.iast,
                                 ipa: cell.ipa,
                                 place: `${row.placeZh} (${row.placeSkt})`,
                                 note: cell.noteZh,
-                              })
-                            }
-                            className="w-full rounded-xl py-2 px-1 transition-all cursor-pointer flex flex-col items-center gap-0.5"
+                              });
+                              playDevanagari(cell.devanagari);
+                            }}
+                            className="group relative w-full rounded-xl py-2 px-1 transition-all cursor-pointer flex flex-col items-center gap-0.5"
                             style={{
                               backgroundColor:
                                 activePhoneme?.dev === cell.devanagari ? 'var(--accent-soft)' : 'var(--bg-subtle)',
                               border: `1px solid ${
-                                activePhoneme?.dev === cell.devanagari ? 'var(--border-accent)' : 'transparent'
+                                activePhoneme?.dev === cell.devanagari || playingDev === cell.devanagari
+                                  ? 'var(--border-accent)'
+                                  : 'transparent'
                               }`,
                             }}
+                            title={`播放 ${cell.devanagari} (${cell.iast}) 發音`}
                           >
+                            <Volume2
+                              className={`w-3 h-3 absolute top-1.5 right-1.5 transition-opacity ${
+                                playingDev === cell.devanagari ? 'opacity-100 animate-pulse' : 'opacity-25 group-hover:opacity-85'
+                              }`}
+                              style={{ color: 'var(--accent)' }}
+                            />
                             <span className="devanagari-text text-[22px] leading-tight" style={{ color: 'var(--text-primary)' }}>
                               {cell.devanagari}
                             </span>
@@ -326,36 +487,64 @@ export function DevanagariLabView() {
           </div>
 
           <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-8 gap-2.5">
-            {filteredCards.slice(0, 120).map((card) => (
-              <div
-                key={card.id}
-                className="group rounded-xl p-3 flex flex-col items-center justify-center text-center gap-1 transition-all"
-                style={{
-                  backgroundColor: 'var(--bg-card)',
-                  border: '1px solid var(--border-hairline)',
-                }}
-              >
-                <div className="devanagari-text text-[28px] leading-snug" style={{ color: 'var(--text-primary)' }}>
-                  {card.devanagari}
-                </div>
+            {filteredCards.slice(0, 120).map((card) => {
+              const hasAudio = Boolean(DEVANAGARI_AUDIO_MAP[card.devanagari]);
+              const isPlaying = playingDev === card.devanagari;
+              return (
                 <div
-                  className={`iast-text text-[13px] font-medium transition-opacity ${
-                    showAnswers ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
+                  key={card.id}
+                  role={hasAudio ? 'button' : undefined}
+                  tabIndex={hasAudio ? 0 : undefined}
+                  onClick={hasAudio ? () => playDevanagari(card.devanagari) : undefined}
+                  onKeyDown={
+                    hasAudio
+                      ? (e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            playDevanagari(card.devanagari);
+                          }
+                        }
+                      : undefined
+                  }
+                  title={hasAudio ? `點擊播放 ${card.devanagari} (${card.iast}) 發音` : undefined}
+                  className={`group relative rounded-xl p-3 flex flex-col items-center justify-center text-center gap-1 transition-all ${
+                    hasAudio ? 'cursor-pointer' : ''
                   }`}
-                  style={{ color: 'var(--accent)' }}
+                  style={{
+                    backgroundColor: isPlaying ? 'var(--accent-soft)' : 'var(--bg-card)',
+                    border: `1px solid ${isPlaying ? 'var(--border-accent)' : 'var(--border-hairline)'}`,
+                  }}
                 >
-                  {card.iast}
+                  {hasAudio && (
+                    <Volume2
+                      className={`w-3 h-3 absolute top-2 right-2 transition-opacity ${
+                        isPlaying ? 'opacity-100 animate-pulse' : 'opacity-30 group-hover:opacity-90'
+                      }`}
+                      style={{ color: 'var(--accent)' }}
+                    />
+                  )}
+                  <div className="devanagari-text text-[28px] leading-snug" style={{ color: 'var(--text-primary)' }}>
+                    {card.devanagari}
+                  </div>
+                  <div
+                    className={`iast-text text-[13px] font-medium transition-opacity ${
+                      showAnswers ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
+                    }`}
+                    style={{ color: 'var(--accent)' }}
+                  >
+                    {card.iast}
+                  </div>
+                  <div
+                    className={`font-mono text-[10.5px] transition-opacity ${
+                      showAnswers ? 'opacity-80' : 'opacity-0 group-hover:opacity-80'
+                    }`}
+                    style={{ color: 'var(--text-muted)' }}
+                  >
+                    /{card.ipa}/
+                  </div>
                 </div>
-                <div
-                  className={`font-mono text-[10.5px] transition-opacity ${
-                    showAnswers ? 'opacity-80' : 'opacity-0 group-hover:opacity-80'
-                  }`}
-                  style={{ color: 'var(--text-muted)' }}
-                >
-                  /{card.ipa}/
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
           {filteredCards.length > 120 && (
             <p className="text-center text-xs" style={{ color: 'var(--text-muted)' }}>
@@ -469,14 +658,29 @@ export function DevanagariLabView() {
                     IPA /{currentQuizCard.ipa}/ · ISO {currentQuizCard.iso15919}
                   </span>
                 </div>
-                <button
-                  type="button"
-                  onClick={nextQuiz}
-                  className="soft-cta inline-flex items-center gap-1.5 px-4 py-2 text-[13px] font-medium cursor-pointer"
-                >
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>下一題</span>
-                </button>
+                <div className="flex items-center gap-2">
+                  {DEVANAGARI_AUDIO_MAP[currentQuizCard.devanagari] && (
+                    <button
+                      type="button"
+                      onClick={() => playDevanagari(currentQuizCard.devanagari)}
+                      className="ghost-btn inline-flex items-center gap-1.5 px-3 py-2 text-[12.5px] font-medium cursor-pointer"
+                    >
+                      <Volume2
+                        className={`w-3.5 h-3.5 ${playingDev === currentQuizCard.devanagari ? 'animate-pulse' : ''}`}
+                        style={{ color: 'var(--accent)' }}
+                      />
+                      <span>重播發音</span>
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={nextQuiz}
+                    className="soft-cta inline-flex items-center gap-1.5 px-4 py-2 text-[13px] font-medium cursor-pointer"
+                  >
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>下一題</span>
+                  </button>
+                </div>
               </div>
             )}
           </div>
