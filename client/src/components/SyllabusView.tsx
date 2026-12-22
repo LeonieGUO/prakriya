@@ -54,8 +54,9 @@ const SANSKRIT_STAGES: SyllabusStage[] = [
 const SANSKRIT_UNITS = roadmapData.tracks.find((t) => t.id === 'sanskrit_core')?.units || [];
 const TIBETAN_SCRIPT_UNITS = roadmapData.tracks.find((t) => t.id === 'tibetan_scripts')?.units || [];
 const TIBETAN_TRACKS = roadmapData.tracks.filter((t) =>
-  ['tibetan_classical', 'tibetan_old', 'tibetan_lhasa', 'sa_bo_bridge'].includes(t.id),
+  ['tibetan_classical', 'tibetan_old', 'sa_bo_bridge'].includes(t.id),
 );
+const SPOKEN_TIBETAN_TRACK = roadmapData.tracks.find((t) => t.id === 'tibetan_lhasa');
 
 const UNIT_VOCAB_COUNT: Record<string, number> = {};
 for (const entry of lexiconData.entries as Array<{ unitIds: string[] }>) {
@@ -425,10 +426,10 @@ export function TibetanSyllabusView({
               className="text-2xl sm:text-[32px] font-semibold m-0 leading-tight"
               style={{ fontFamily: 'var(--font-editorial)', color: 'var(--text-primary)' }}
             >
-              藏語系統課程目錄（書體工坊 ＋ 19 課）
+              書面藏語系統課程目錄（書體工坊 ＋ 14 課）
             </h1>
             <p className="text-[13.5px] m-0" style={{ color: 'var(--text-secondary)' }}>
-              從三十字母與烏金／烏梅／丘伊多書體識讀起步，涵蓋古典藏語、古藏語文獻、拉薩口語示證與梵藏對勘。
+              從三十字母與烏金／烏梅／丘伊多書體識讀起步，涵蓋古典藏語、古藏語文獻、梵藏對勘與四時動詞詞典。
             </p>
           </div>
 
@@ -650,3 +651,171 @@ export function TibetanSyllabusView({
     </div>
   );
 }
+
+export function SpokenTibetanSyllabusView({
+  completedUnits,
+  onToggleComplete,
+  onBackHome,
+  onOpenSpokenLesson,
+  onOpenScriptStudio,
+}: {
+  completedUnits: string[];
+  onToggleComplete: (unitId: string) => void;
+  onBackHome: () => void;
+  onOpenSpokenLesson: (unitId: string) => void;
+  onOpenScriptStudio: () => void;
+}) {
+  const completedSet = useMemo(() => new Set(completedUnits), [completedUnits]);
+  const units = SPOKEN_TIBETAN_TRACK?.units || [];
+  const doneCount = useMemo(
+    () => units.filter((u) => completedSet.has(u.id)).length,
+    [completedSet, units],
+  );
+  const nextUnit = useMemo(
+    () => units.find((u) => !completedSet.has(u.id)) || units[0],
+    [completedSet, units],
+  );
+  const progressPct = Math.round((doneCount / Math.max(1, units.length)) * 100);
+
+  return (
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-7 sm:py-9 space-y-7">
+      <header className="space-y-4">
+        <button
+          type="button"
+          onClick={onBackHome}
+          className="text-[12.5px] font-medium inline-flex items-center gap-1.5 cursor-pointer bg-transparent border-0 p-0 hover:underline"
+          style={{ color: 'var(--text-muted)' }}
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          <span>返回 Prakriyā 首頁</span>
+        </button>
+
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b" style={{ borderColor: 'var(--border-hairline)' }}>
+          <div className="space-y-1">
+            <div className="tib-ume-betsu text-[22px]" style={{ color: 'var(--emerald)' }}>
+              ལྷ་སའི་ཁ་སྐད།
+            </div>
+            <h1
+              className="text-2xl sm:text-[32px] font-semibold m-0 leading-tight"
+              style={{ fontFamily: 'var(--font-editorial)', color: 'var(--text-primary)' }}
+            >
+              藏語口語課程目錄（現代拉薩話 · 5 課）
+            </h1>
+            <p className="text-[13.5px] m-0" style={{ color: 'var(--text-secondary)' }}>
+              依據 Tournadre &amp; Dorje 與現代拉薩語法體系：從聲調拼讀、示證繫詞、時體助動詞到日常敬語會話與口書對譯。
+            </p>
+          </div>
+
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={onOpenScriptStudio}
+              className="ghost-btn px-3.5 py-2 text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
+              style={{ border: '1px solid var(--border-hairline)' }}
+            >
+              <Feather className="w-4 h-4" style={{ color: 'var(--tibetan)' }} />
+              <span>書體對照</span>
+            </button>
+            {nextUnit && (
+              <button
+                type="button"
+                onClick={() => onOpenSpokenLesson(nextUnit.id)}
+                className="px-4 py-2 rounded-lg text-[13px] font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-opacity hover:opacity-90"
+                style={{ backgroundColor: 'var(--emerald)', color: '#071a12', border: '1px solid transparent' }}
+              >
+                <span>{doneCount === 0 ? '從口語第 1 課開始' : `繼續第 ${nextUnit.unitNumber} 課`}</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Spoken Progress Bar */}
+        <div className="paper-card rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1.5 flex-1 min-w-0">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12.5px]">
+              <span className="font-semibold" style={{ color: 'var(--text-primary)' }}>
+                藏語口語進度
+              </span>
+              <span style={{ color: 'var(--text-secondary)' }}>
+                已完成 <strong style={{ color: 'var(--emerald)' }}>{doneCount} / {units.length}</strong> 課（{progressPct}%）
+              </span>
+            </div>
+            <div className="h-1.5 rounded-full overflow-hidden max-w-md" style={{ backgroundColor: 'var(--bg-subtle)' }}>
+              <div
+                className="h-full rounded-full transition-all duration-300"
+                style={{ width: `${progressPct}%`, backgroundColor: 'var(--emerald)' }}
+              />
+            </div>
+            {nextUnit && (
+              <div className="text-[12.5px] truncate" style={{ color: 'var(--text-muted)' }}>
+                建議下一步：第 {String(nextUnit.unitNumber).padStart(2, '0')} 課 · {nextUnit.titleZh}
+              </div>
+            )}
+          </div>
+        </div>
+      </header>
+
+      <section className="space-y-2.5">
+        {units.map((u) => {
+          const isDone = completedSet.has(u.id);
+          return (
+            <div
+              key={u.id}
+              className="syllabus-row rounded-xl px-4 py-3.5 flex items-center justify-between gap-3"
+            >
+              <div className="flex items-start gap-3 min-w-0 flex-1">
+                <button
+                  type="button"
+                  onClick={() => onToggleComplete(u.id)}
+                  className="mt-0.5 p-0.5 rounded-full cursor-pointer shrink-0 bg-transparent border-0"
+                  title={isDone ? '取消已完成標記' : '標記本課已完成'}
+                >
+                  {isDone ? (
+                    <CheckCircle2 className="w-5 h-5" style={{ color: 'var(--emerald)' }} />
+                  ) : (
+                    <Circle className="w-5 h-5" style={{ color: 'var(--border-strong)' }} />
+                  )}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => onOpenSpokenLesson(u.id)}
+                  className="text-left min-w-0 flex-1 cursor-pointer bg-transparent border-0 p-0 group"
+                >
+                  <div className="flex flex-wrap items-baseline gap-2">
+                    <span
+                      className="font-mono text-[11.5px] font-semibold px-1.5 py-0.5 rounded"
+                      style={{ backgroundColor: 'var(--success-soft)', color: 'var(--emerald)' }}
+                    >
+                      口語第 {String(u.unitNumber).padStart(2, '0')} 課
+                    </span>
+                    <span
+                      className="text-[14.5px] font-semibold group-hover:underline"
+                      style={{ color: 'var(--text-primary)' }}
+                    >
+                      {u.titleZh}
+                    </span>
+                  </div>
+                  <div className="text-[12px] mt-1" style={{ color: 'var(--text-muted)' }}>
+                    {u.subtitleZh}
+                  </div>
+                </button>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => onOpenSpokenLesson(u.id)}
+                className="ghost-btn px-3 py-1.5 text-[12px] font-medium shrink-0 cursor-pointer"
+                style={{ backgroundColor: 'var(--bg-subtle)' }}
+              >
+                進入課程
+              </button>
+            </div>
+          );
+        })}
+      </section>
+    </div>
+  );
+}
+

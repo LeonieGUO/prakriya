@@ -55,21 +55,31 @@ const TRACK_TABS: Array<{ id: TibetanSubMode; label: string; color: string }> = 
 export function TibetanWorkbenchView({
   initialTrack = 'tibetan_classical',
   initialUnitId,
+  scope = 'all',
   completedUnits = [],
   onToggleComplete,
   onOpenScriptStudio,
 }: {
   initialTrack?: TibetanSubMode;
   initialUnitId?: string;
+  scope?: 'literary' | 'spoken' | 'all';
   completedUnits?: string[];
   onToggleComplete?: (unitId: string) => void;
   onOpenScriptStudio: () => void;
 }) {
-  const [subMode, setSubMode] = useState<TibetanSubMode>(initialTrack);
-  const [selectedUnitId, setSelectedUnitId] = useState<string>(initialUnitId || 'bo-cl-u01');
+  const [subMode, setSubMode] = useState<TibetanSubMode>(scope === 'spoken' ? 'tibetan_lhasa' : initialTrack);
+  const [selectedUnitId, setSelectedUnitId] = useState<string>(
+    initialUnitId || (scope === 'spoken' ? 'bo-lh-u01' : 'bo-cl-u01'),
+  );
   const [readingFont, setReadingFont] = useState<TibetanFontKey>('uchen');
   const [drillAnswers, setDrillAnswers] = useState<Record<string, string>>({});
   const completedSet = useMemo(() => new Set(completedUnits), [completedUnits]);
+
+  const visibleTrackTabs = useMemo(() => {
+    if (scope === 'spoken') return TRACK_TABS.filter((t) => t.id === 'tibetan_lhasa');
+    if (scope === 'literary') return TRACK_TABS.filter((t) => t.id !== 'tibetan_lhasa');
+    return TRACK_TABS;
+  }, [scope]);
 
   // Verbinator 2000 search & filter state
   const [verbQuery, setVerbQuery] = useState('');
@@ -126,7 +136,7 @@ export function TibetanWorkbenchView({
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap gap-1.5">
-            {TRACK_TABS.map((tab) => {
+            {visibleTrackTabs.map((tab) => {
               const active = subMode === tab.id;
               return (
                 <button

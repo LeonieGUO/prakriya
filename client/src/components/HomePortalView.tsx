@@ -8,6 +8,7 @@ import {
   Feather,
   Languages,
   ListOrdered,
+  MessageCircle,
   ScrollText,
   Table2,
   Volume2,
@@ -27,15 +28,18 @@ export type AppView =
   | 'lexicon'
   | 'tables'
   | 'bo_syllabus'
-  | 'tibetan';
+  | 'tibetan'
+  | 'bo_spoken_syllabus'
+  | 'tibetan_spoken';
 
 export type LessonTabKey = 'overview' | 'phonetics' | 'grammar' | 'vocab' | 'readings' | 'drills';
 
 const SANSKRIT_UNITS = roadmapData.tracks.find((t) => t.id === 'sanskrit_core')?.units || [];
-const TIBETAN_TRACKS = roadmapData.tracks.filter((t) =>
-  ['tibetan_classical', 'tibetan_old', 'tibetan_lhasa', 'sa_bo_bridge'].includes(t.id),
+const LITERARY_TIBETAN_TRACKS = roadmapData.tracks.filter((t) =>
+  ['tibetan_classical', 'tibetan_old', 'sa_bo_bridge'].includes(t.id),
 );
-const TIBETAN_ALL_UNITS = TIBETAN_TRACKS.flatMap((t) => t.units);
+const LITERARY_TIBETAN_UNITS = LITERARY_TIBETAN_TRACKS.flatMap((t) => t.units);
+const SPOKEN_TIBETAN_UNITS = roadmapData.tracks.find((t) => t.id === 'tibetan_lhasa')?.units || [];
 
 export function HomePortalView({
   completedUnits,
@@ -46,6 +50,8 @@ export function HomePortalView({
   onOpenTables,
   onOpenTibetanSyllabus,
   onOpenTibetan,
+  onOpenSpokenSyllabus,
+  onOpenSpokenLesson,
 }: {
   completedUnits: string[];
   onOpenSanskritSyllabus: () => void;
@@ -55,9 +61,12 @@ export function HomePortalView({
   onOpenTables: (subTab?: ReferenceTabKey) => void;
   onOpenTibetanSyllabus: () => void;
   onOpenTibetan: (section: 'studio' | 'lessons' | 'verbinator', track?: TibetanSubMode, unitId?: string) => void;
+  onOpenSpokenSyllabus: () => void;
+  onOpenSpokenLesson: (unitId?: string) => void;
 }) {
   const completedSet = useMemo(() => new Set(completedUnits), [completedUnits]);
 
+  // 1. Sanskrit Progress
   const sanskritDoneCount = useMemo(
     () => SANSKRIT_UNITS.filter((u) => completedSet.has(u.id)).length,
     [completedSet],
@@ -68,24 +77,36 @@ export function HomePortalView({
   );
   const sanskritPct = Math.round((sanskritDoneCount / Math.max(1, SANSKRIT_UNITS.length)) * 100);
 
-  const tibetanDoneCount = useMemo(
-    () => TIBETAN_ALL_UNITS.filter((u) => completedSet.has(u.id)).length,
+  // 2. Literary Tibetan Progress (Classical 8 + Old 4 + Bridge 2 = 14)
+  const literaryDoneCount = useMemo(
+    () => LITERARY_TIBETAN_UNITS.filter((u) => completedSet.has(u.id)).length,
     [completedSet],
   );
-  const nextTibetanUnit = useMemo(
-    () => TIBETAN_ALL_UNITS.find((u) => !completedSet.has(u.id)) || TIBETAN_ALL_UNITS[0],
+  const nextLiteraryUnit = useMemo(
+    () => LITERARY_TIBETAN_UNITS.find((u) => !completedSet.has(u.id)) || LITERARY_TIBETAN_UNITS[0],
     [completedSet],
   );
-  const nextTibetanTrack = useMemo(
+  const nextLiteraryTrack = useMemo(
     () =>
-      (TIBETAN_TRACKS.find((t) => t.units.some((u) => u.id === nextTibetanUnit?.id))?.id ||
+      (LITERARY_TIBETAN_TRACKS.find((t) => t.units.some((u) => u.id === nextLiteraryUnit?.id))?.id ||
         'tibetan_classical') as TibetanSubMode,
-    [nextTibetanUnit],
+    [nextLiteraryUnit],
   );
-  const tibetanPct = Math.round((tibetanDoneCount / Math.max(1, TIBETAN_ALL_UNITS.length)) * 100);
+  const literaryPct = Math.round((literaryDoneCount / Math.max(1, LITERARY_TIBETAN_UNITS.length)) * 100);
+
+  // 3. Spoken Lhasa Tibetan Progress (5 units)
+  const spokenDoneCount = useMemo(
+    () => SPOKEN_TIBETAN_UNITS.filter((u) => completedSet.has(u.id)).length,
+    [completedSet],
+  );
+  const nextSpokenUnit = useMemo(
+    () => SPOKEN_TIBETAN_UNITS.find((u) => !completedSet.has(u.id)) || SPOKEN_TIBETAN_UNITS[0],
+    [completedSet],
+  );
+  const spokenPct = Math.round((spokenDoneCount / Math.max(1, SPOKEN_TIBETAN_UNITS.length)) * 100);
 
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-12 min-h-[calc(100vh-3.5rem)] flex flex-col justify-between gap-10">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-11 min-h-[calc(100vh-3.5rem)] flex flex-col justify-between gap-10">
       <div className="space-y-8 sm:space-y-10">
         {/* Clean Centered Course Home Header */}
         <header className="text-center max-w-4xl mx-auto space-y-3">
@@ -107,18 +128,17 @@ export function HomePortalView({
           </h1>
         </header>
 
-        {/* Two Completely Separated Language Spaces: Sanskrit (Left) & Tibetan (Right) */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
-          {/* ===================== SANSKRIT PORTAL ===================== */}
+        {/* Three Separated Pillars: Sanskrit | Literary Tibetan | Spoken Lhasa Tibetan */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-stretch">
+          {/* ===================== COLUMN 1: SANSKRIT ===================== */}
           <section
-            className="paper-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-6"
+            className="paper-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-5"
             style={{ borderColor: 'var(--border-accent)' }}
           >
-            <div className="flex-1 flex flex-col justify-between gap-5">
-              {/* Language Identity */}
+            <div className="flex-1 flex flex-col justify-between gap-4">
               <div className="space-y-1.5">
-                <div className="flex items-center gap-2.5 h-8">
-                  <span className="devanagari-text text-[22px] leading-none" style={{ color: 'var(--accent)' }} lang="sa">
+                <div className="flex items-center gap-2 h-8">
+                  <span className="devanagari-text text-[21px] leading-none" style={{ color: 'var(--accent)' }} lang="sa">
                     संस्कृतम्
                   </span>
                   <span
@@ -129,23 +149,22 @@ export function HomePortalView({
                   </span>
                 </div>
                 <h2
-                  className="text-[22px] font-semibold m-0"
+                  className="text-[20px] font-semibold m-0"
                   style={{ fontFamily: 'var(--font-editorial)', color: 'var(--text-primary)' }}
                 >
                   梵語系統課程
                 </h2>
-                <p className="text-[13px] m-0 leading-relaxed min-h-[42px]" style={{ color: 'var(--text-secondary)' }}>
+                <p className="text-[12.5px] m-0 leading-relaxed min-h-[40px]" style={{ color: 'var(--text-secondary)' }}>
                   從 46 個天城體真人發音起步，循序掌握名詞八格、動詞時態、連音、複合詞與古典原典精讀。
                 </p>
               </div>
 
-              <div className="space-y-4">
-                {/* Sanskrit-Only Progress Box */}
+              <div className="space-y-3.5">
                 <div
-                  className="rounded-xl p-4 space-y-2"
+                  className="rounded-xl p-3.5 space-y-2"
                   style={{ backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-hairline)' }}
                 >
-                  <div className="flex items-center justify-between text-[12.5px]">
+                  <div className="flex items-center justify-between text-[12px]">
                     <span className="font-medium" style={{ color: 'var(--text-primary)' }}>
                       梵語學習進度
                     </span>
@@ -159,93 +178,89 @@ export function HomePortalView({
                       style={{ width: `${sanskritPct}%`, backgroundColor: 'var(--accent)' }}
                     />
                   </div>
-                  <div className="text-[12px] truncate" style={{ color: 'var(--text-muted)' }}>
-                    建議下一步：第 {String(nextSanskritUnit.unitNumber).padStart(2, '0')} 課 · {nextSanskritUnit.titleZh}
+                  <div className="text-[11.5px] truncate" style={{ color: 'var(--text-muted)' }}>
+                    下一步：第 {String(nextSanskritUnit.unitNumber).padStart(2, '0')} 課 · {nextSanskritUnit.titleZh}
                   </div>
                 </div>
 
-                {/* Primary Sanskrit Actions */}
-                <div className="flex flex-wrap items-center gap-2.5">
+                <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
                     onClick={() => onOpenSanskritLesson(nextSanskritUnit.id, 'overview')}
-                    className="primary-cta px-4 py-2.5 text-[13px] font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                    className="primary-cta px-3.5 py-2 text-[12.5px] font-semibold inline-flex items-center gap-1.5 cursor-pointer"
                   >
                     <span>
-                      {sanskritDoneCount === 0
-                        ? '從第 1 課開始'
-                        : `繼續第 ${nextSanskritUnit.unitNumber} 課`}
+                      {sanskritDoneCount === 0 ? '從第 1 課開始' : `繼續第 ${nextSanskritUnit.unitNumber} 課`}
                     </span>
-                    <ArrowRight className="w-4 h-4" />
+                    <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                   <button
                     type="button"
                     onClick={onOpenSanskritSyllabus}
-                    className="soft-cta px-4 py-2.5 text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
+                    className="soft-cta px-3.5 py-2 text-[12.5px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
                   >
-                    <ListOrdered className="w-4 h-4" />
-                    <span>梵語課程目錄（第 1–16 課）</span>
+                    <ListOrdered className="w-3.5 h-3.5" />
+                    <span>課程目錄</span>
                   </button>
                 </div>
               </div>
             </div>
 
-            {/* Sanskrit Direct Study Modules */}
-            <div className="space-y-2.5 pt-4 border-t" style={{ borderColor: 'var(--border-hairline)' }}>
-              <div className="text-[11.5px] font-medium" style={{ color: 'var(--text-muted)' }}>
-                梵語常用學習入口
+            <div className="space-y-2 pt-4 border-t" style={{ borderColor: 'var(--border-hairline)' }}>
+              <div className="text-[11px] font-medium" style={{ color: 'var(--text-muted)' }}>
+                梵語常用入口
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              <div className="grid grid-cols-2 gap-2">
                 <button
                   type="button"
                   onClick={() => onOpenDevanagari('matrix')}
-                  className="ghost-btn px-3 py-2.5 text-left cursor-pointer space-y-0.5"
+                  className="ghost-btn px-2.5 py-2 text-left cursor-pointer space-y-0.5"
                   style={{ backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-hairline)' }}
                 >
-                  <div className="text-[12.5px] font-medium inline-flex items-center gap-1.5" style={{ color: 'var(--text-primary)' }}>
+                  <div className="text-[12px] font-medium inline-flex items-center gap-1.5" style={{ color: 'var(--text-primary)' }}>
                     <Volume2 className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent)' }} />
                     <span>字母發音表</span>
                   </div>
-                  <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>46 個真人音檔</div>
+                  <div className="text-[10.5px]" style={{ color: 'var(--text-muted)' }}>46 個真人音檔</div>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => onOpenDevanagari('cards')}
-                  className="ghost-btn px-3 py-2.5 text-left cursor-pointer space-y-0.5"
+                  className="ghost-btn px-2.5 py-2 text-left cursor-pointer space-y-0.5"
                   style={{ backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-hairline)' }}
                 >
-                  <div className="text-[12.5px] font-medium inline-flex items-center gap-1.5" style={{ color: 'var(--text-primary)' }}>
+                  <div className="text-[12px] font-medium inline-flex items-center gap-1.5" style={{ color: 'var(--text-primary)' }}>
                     <Languages className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent)' }} />
                     <span>合字卡片 ({vrddhiData.total})</span>
                   </div>
-                  <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>認字與盲測練習</div>
+                  <div className="text-[10.5px]" style={{ color: 'var(--text-muted)' }}>認字與盲測練習</div>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => onOpenSanskritLesson(nextSanskritUnit.id, 'overview')}
-                  className="ghost-btn px-3 py-2.5 text-left cursor-pointer space-y-0.5"
+                  className="ghost-btn px-2.5 py-2 text-left cursor-pointer space-y-0.5"
                   style={{ backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-hairline)' }}
                 >
-                  <div className="text-[12.5px] font-medium inline-flex items-center gap-1.5" style={{ color: 'var(--text-primary)' }}>
+                  <div className="text-[12px] font-medium inline-flex items-center gap-1.5" style={{ color: 'var(--text-primary)' }}>
                     <BookOpen className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent)' }} />
                     <span>梵語課堂</span>
                   </div>
-                  <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>精讀、連音與練習</div>
+                  <div className="text-[10.5px]" style={{ color: 'var(--text-muted)' }}>16 課精讀與練習</div>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => onOpenLexicon('all')}
-                  className="ghost-btn px-3 py-2.5 text-left cursor-pointer space-y-0.5"
+                  className="ghost-btn px-2.5 py-2 text-left cursor-pointer space-y-0.5"
                   style={{ backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-hairline)' }}
                 >
-                  <div className="text-[12.5px] font-medium inline-flex items-center gap-1.5" style={{ color: 'var(--text-primary)' }}>
+                  <div className="text-[12px] font-medium inline-flex items-center gap-1.5" style={{ color: 'var(--text-primary)' }}>
                     <BookMarked className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--emerald)' }} />
                     <span>詞彙與閃卡</span>
                   </div>
-                  <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                  <div className="text-[10.5px]" style={{ color: 'var(--text-muted)' }}>
                     {lexiconData.total.toLocaleString()} 詞 · {lexiconData.withAudioCount} 音檔
                   </div>
                 </button>
@@ -253,209 +268,349 @@ export function HomePortalView({
                 <button
                   type="button"
                   onClick={() => onOpenTables('paradigms')}
-                  className="ghost-btn px-3 py-2.5 text-left cursor-pointer space-y-0.5"
+                  className="ghost-btn px-2.5 py-2 text-left cursor-pointer space-y-0.5"
                   style={{ backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-hairline)' }}
                 >
-                  <div className="text-[12.5px] font-medium inline-flex items-center gap-1.5" style={{ color: 'var(--text-primary)' }}>
+                  <div className="text-[12px] font-medium inline-flex items-center gap-1.5" style={{ color: 'var(--text-primary)' }}>
                     <Table2 className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent)' }} />
                     <span>語法總表</span>
                   </div>
-                  <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>變化表、連音與掛圖</div>
+                  <div className="text-[10.5px]" style={{ color: 'var(--text-muted)' }}>變化表、連音、掛圖</div>
                 </button>
 
                 <a
                   href="./docs/devanagari_writing_practice.pdf"
                   target="_blank"
                   rel="noreferrer"
-                  className="ghost-btn px-3 py-2.5 text-left no-underline space-y-0.5 block"
+                  className="ghost-btn px-2.5 py-2 text-left no-underline space-y-0.5 block"
                   style={{ backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-hairline)' }}
                 >
-                  <div className="text-[12.5px] font-medium inline-flex items-center gap-1.5" style={{ color: 'var(--text-primary)' }}>
+                  <div className="text-[12px] font-medium inline-flex items-center gap-1.5" style={{ color: 'var(--text-primary)' }}>
                     <Download className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--text-secondary)' }} />
                     <span>手寫描紅帖</span>
                   </div>
-                  <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>天城體 PDF 練習</div>
+                  <div className="text-[10.5px]" style={{ color: 'var(--text-muted)' }}>天城體 PDF 練習</div>
                 </a>
               </div>
             </div>
           </section>
 
-          {/* ===================== TIBETAN PORTAL ===================== */}
+          {/* ===================== COLUMN 2: LITERARY TIBETAN ===================== */}
           <section
-            className="paper-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-6"
+            className="paper-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-5"
             style={{ borderColor: 'rgba(103, 178, 214, 0.28)' }}
           >
-            <div className="flex-1 flex flex-col justify-between gap-5">
-              {/* Language Identity */}
+            <div className="flex-1 flex flex-col justify-between gap-4">
               <div className="space-y-1.5">
-                <div className="flex items-center gap-2.5 h-8">
-                  <span className="tib-ume-betsu text-[24px] leading-none" style={{ color: 'var(--tibetan)' }}>
-                    བོད་སྐད།
+                <div className="flex items-center gap-2 h-8">
+                  <span className="tib-ume-betsu text-[23px] leading-none" style={{ color: 'var(--tibetan)' }}>
+                    བོད་ཡིག
                   </span>
                   <span
                     className="font-mono text-[11px] px-2 py-0.5 rounded whitespace-nowrap"
                     style={{ backgroundColor: 'var(--tibetan-soft)', color: 'var(--tibetan)' }}
                   >
-                    Tibetan · 書體 ＋ 19 課
+                    Literary · 書體＋14 課
                   </span>
                 </div>
                 <h2
-                  className="text-[22px] font-semibold m-0"
+                  className="text-[20px] font-semibold m-0"
                   style={{ fontFamily: 'var(--font-editorial)', color: 'var(--text-primary)' }}
                 >
-                  藏語系統課程
+                  書面藏語課程
                 </h2>
-                <p className="text-[13px] m-0 leading-relaxed min-h-[42px]" style={{ color: 'var(--text-secondary)' }}>
-                  從三十字母與烏金／烏梅／丘伊六體識讀起步，分軌學習古典藏語、古藏語文獻、拉薩口語與梵藏對勘。
+                <p className="text-[12.5px] m-0 leading-relaxed min-h-[40px]" style={{ color: 'var(--text-secondary)' }}>
+                  三十字母與烏金／烏梅／丘伊六體識讀、古典佛典藏語、古藏語文獻、梵藏對勘與動詞詞典。
                 </p>
               </div>
 
-              <div className="space-y-4">
-                {/* Tibetan-Only Progress Box */}
+              <div className="space-y-3.5">
                 <div
-                  className="rounded-xl p-4 space-y-2"
+                  className="rounded-xl p-3.5 space-y-2"
                   style={{ backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-hairline)' }}
                 >
-                  <div className="flex items-center justify-between text-[12.5px]">
+                  <div className="flex items-center justify-between text-[12px]">
                     <span className="font-medium" style={{ color: 'var(--text-primary)' }}>
-                      藏語學習進度
+                      書面藏語進度
                     </span>
                     <span className="font-mono" style={{ color: 'var(--tibetan)' }}>
-                      {tibetanDoneCount} / {TIBETAN_ALL_UNITS.length} 課 ({tibetanPct}%)
+                      {literaryDoneCount} / {LITERARY_TIBETAN_UNITS.length} 課 ({literaryPct}%)
                     </span>
                   </div>
                   <div className="h-1.5 rounded-full overflow-hidden" style={{ backgroundColor: 'rgba(255,255,255,0.08)' }}>
                     <div
                       className="h-full rounded-full transition-all duration-300"
-                      style={{ width: `${tibetanPct}%`, backgroundColor: 'var(--tibetan)' }}
+                      style={{ width: `${literaryPct}%`, backgroundColor: 'var(--tibetan)' }}
                     />
                   </div>
-                  {nextTibetanUnit && (
-                    <div className="text-[12px] truncate" style={{ color: 'var(--text-muted)' }}>
-                      建議下一步：第 {String(nextTibetanUnit.unitNumber).padStart(2, '0')} 課 · {nextTibetanUnit.titleZh}
+                  {nextLiteraryUnit && (
+                    <div className="text-[11.5px] truncate" style={{ color: 'var(--text-muted)' }}>
+                      下一步：第 {String(nextLiteraryUnit.unitNumber).padStart(2, '0')} 課 · {nextLiteraryUnit.titleZh}
                     </div>
                   )}
                 </div>
 
-                {/* Primary Tibetan Actions */}
-                <div className="flex flex-wrap items-center gap-2.5">
+                <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
                     onClick={() =>
-                      tibetanDoneCount === 0
+                      literaryDoneCount === 0
                         ? onOpenTibetan('studio')
-                        : onOpenTibetan('lessons', nextTibetanTrack, nextTibetanUnit?.id)
+                        : onOpenTibetan('lessons', nextLiteraryTrack, nextLiteraryUnit?.id)
                     }
-                    className="px-4 py-2.5 rounded-lg text-[13px] font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-opacity hover:opacity-90"
+                    className="px-3.5 py-2 rounded-lg text-[12.5px] font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-opacity hover:opacity-90"
                     style={{ backgroundColor: 'var(--tibetan)', color: '#0b141a', border: '1px solid transparent' }}
                   >
                     <span>
-                      {tibetanDoneCount === 0
-                        ? '從藏文字母與書體開始'
-                        : `繼續第 ${nextTibetanUnit?.unitNumber} 課`}
+                      {literaryDoneCount === 0 ? '從字母與書體開始' : `繼續第 ${nextLiteraryUnit?.unitNumber} 課`}
                     </span>
-                    <ArrowRight className="w-4 h-4" />
+                    <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                   <button
                     type="button"
                     onClick={onOpenTibetanSyllabus}
-                    className="px-4 py-2.5 rounded-lg text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                    className="px-3.5 py-2 rounded-lg text-[12.5px] font-medium inline-flex items-center gap-1.5 cursor-pointer transition-colors"
                     style={{
                       backgroundColor: 'var(--tibetan-soft)',
                       color: 'var(--tibetan)',
                       border: '1px solid rgba(103, 178, 214, 0.30)',
                     }}
                   >
-                    <ListOrdered className="w-4 h-4" />
-                    <span>藏語課程目錄（書體 ＋ 19 課）</span>
+                    <ListOrdered className="w-3.5 h-3.5" />
+                    <span>課程目錄</span>
                   </button>
                 </div>
               </div>
             </div>
 
-            {/* Tibetan Direct Study Modules */}
-            <div className="space-y-2.5 pt-4 border-t" style={{ borderColor: 'var(--border-hairline)' }}>
-              <div className="text-[11.5px] font-medium" style={{ color: 'var(--text-muted)' }}>
-                藏語常用學習入口
+            <div className="space-y-2 pt-4 border-t" style={{ borderColor: 'var(--border-hairline)' }}>
+              <div className="text-[11px] font-medium" style={{ color: 'var(--text-muted)' }}>
+                書面藏語入口
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+              <div className="grid grid-cols-2 gap-2">
                 <button
                   type="button"
                   onClick={() => onOpenTibetan('studio')}
-                  className="ghost-btn px-3 py-2.5 text-left cursor-pointer space-y-0.5"
+                  className="ghost-btn px-2.5 py-2 text-left cursor-pointer space-y-0.5"
                   style={{ backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-hairline)' }}
                 >
-                  <div className="text-[12.5px] font-medium inline-flex items-center gap-1.5" style={{ color: 'var(--text-primary)' }}>
+                  <div className="text-[12px] font-medium inline-flex items-center gap-1.5" style={{ color: 'var(--text-primary)' }}>
                     <Feather className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--tibetan)' }} />
                     <span>字母與書體</span>
                   </div>
-                  <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>烏金・烏梅・丘伊</div>
+                  <div className="text-[10.5px]" style={{ color: 'var(--text-muted)' }}>烏金・烏梅・丘伊</div>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => onOpenTibetan('lessons', 'tibetan_classical', 'bo-cl-u01')}
-                  className="ghost-btn px-3 py-2.5 text-left cursor-pointer space-y-0.5"
+                  className="ghost-btn px-2.5 py-2 text-left cursor-pointer space-y-0.5"
                   style={{ backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-hairline)' }}
                 >
-                  <div className="text-[12.5px] font-medium inline-flex items-center gap-1.5" style={{ color: 'var(--text-primary)' }}>
+                  <div className="text-[12px] font-medium inline-flex items-center gap-1.5" style={{ color: 'var(--text-primary)' }}>
                     <ScrollText className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--emerald)' }} />
                     <span>古典藏語 (8)</span>
                   </div>
-                  <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>佛典書面語法</div>
+                  <div className="text-[10.5px]" style={{ color: 'var(--text-muted)' }}>佛典書面語法</div>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => onOpenTibetan('lessons', 'tibetan_old', 'bo-ot-u01')}
-                  className="ghost-btn px-3 py-2.5 text-left cursor-pointer space-y-0.5"
+                  className="ghost-btn px-2.5 py-2 text-left cursor-pointer space-y-0.5"
                   style={{ backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-hairline)' }}
                 >
-                  <div className="text-[12.5px] font-medium inline-flex items-center gap-1.5" style={{ color: 'var(--text-primary)' }}>
+                  <div className="text-[12px] font-medium inline-flex items-center gap-1.5" style={{ color: 'var(--text-primary)' }}>
                     <ScrollText className="w-3.5 h-3.5 shrink-0" style={{ color: '#a78bfa' }} />
                     <span>古藏語 (4)</span>
                   </div>
-                  <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>敦煌寫本與古正字</div>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => onOpenTibetan('lessons', 'tibetan_lhasa', 'bo-lh-u01')}
-                  className="ghost-btn px-3 py-2.5 text-left cursor-pointer space-y-0.5"
-                  style={{ backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-hairline)' }}
-                >
-                  <div className="text-[12.5px] font-medium inline-flex items-center gap-1.5" style={{ color: 'var(--text-primary)' }}>
-                    <Volume2 className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--tibetan)' }} />
-                    <span>拉薩口語 (5)</span>
-                  </div>
-                  <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>聲調與示證體系</div>
+                  <div className="text-[10.5px]" style={{ color: 'var(--text-muted)' }}>敦煌寫本與古正字</div>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => onOpenTibetan('lessons', 'sa_bo_bridge', 'bridge-u01')}
-                  className="ghost-btn px-3 py-2.5 text-left cursor-pointer space-y-0.5"
+                  className="ghost-btn px-2.5 py-2 text-left cursor-pointer space-y-0.5"
                   style={{ backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-hairline)' }}
                 >
-                  <div className="text-[12.5px] font-medium inline-flex items-center gap-1.5" style={{ color: 'var(--text-primary)' }}>
+                  <div className="text-[12px] font-medium inline-flex items-center gap-1.5" style={{ color: 'var(--text-primary)' }}>
                     <BookOpen className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--amber)' }} />
                     <span>梵藏對勘 (2)</span>
                   </div>
-                  <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>譯經語法轉換律</div>
+                  <div className="text-[10.5px]" style={{ color: 'var(--text-muted)' }}>譯經語法轉換律</div>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => onOpenTibetan('verbinator', 'verbinator')}
-                  className="ghost-btn px-3 py-2.5 text-left cursor-pointer space-y-0.5"
+                  className="ghost-btn px-2.5 py-2 text-left cursor-pointer space-y-0.5 col-span-2"
                   style={{ backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-hairline)' }}
                 >
-                  <div className="text-[12.5px] font-medium inline-flex items-center gap-1.5" style={{ color: 'var(--text-primary)' }}>
+                  <div className="text-[12px] font-medium inline-flex items-center gap-1.5" style={{ color: 'var(--text-primary)' }}>
                     <Database className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent)' }} />
-                    <span>動詞詞典</span>
+                    <span>Verbinator 2000 藏語四時動詞詞典</span>
                   </div>
-                  <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
-                    Verbinator {verbinatorData.total.toLocaleString()} 條
+                  <div className="text-[10.5px]" style={{ color: 'var(--text-muted)' }}>
+                    收錄 {verbinatorData.total.toLocaleString()} 個古典藏語動詞 · 四時詞幹與格框架檢索
+                  </div>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          {/* ===================== COLUMN 3: SPOKEN LHASA TIBETAN ===================== */}
+          <section
+            className="paper-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between gap-5"
+            style={{ borderColor: 'var(--success-border)' }}
+          >
+            <div className="flex-1 flex flex-col justify-between gap-4">
+              <div className="space-y-1.5">
+                <div className="flex items-center gap-2 h-8">
+                  <span className="tib-ume-betsu text-[23px] leading-none" style={{ color: 'var(--emerald)' }}>
+                    ཁ་སྐད།
+                  </span>
+                  <span
+                    className="font-mono text-[11px] px-2 py-0.5 rounded whitespace-nowrap"
+                    style={{ backgroundColor: 'var(--success-soft)', color: 'var(--emerald)' }}
+                  >
+                    Spoken Lhasa · 5 課
+                  </span>
+                </div>
+                <h2
+                  className="text-[20px] font-semibold m-0"
+                  style={{ fontFamily: 'var(--font-editorial)', color: 'var(--text-primary)' }}
+                >
+                  藏語口語課程
+                </h2>
+                <p className="text-[12.5px] m-0 leading-relaxed min-h-[40px]" style={{ color: 'var(--text-secondary)' }}>
+                  現代拉薩口語與示證系統專線：聲調拼讀、核心繫詞、時體助動詞、敬語會話與口書雙軌轉譯。
+                </p>
+              </div>
+
+              <div className="space-y-3.5">
+                <div
+                  className="rounded-xl p-3.5 space-y-2"
+                  style={{ backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-hairline)' }}
+                >
+                  <div className="flex items-center justify-between text-[12px]">
+                    <span className="font-medium" style={{ color: 'var(--text-primary)' }}>
+                      藏語口語進度
+                    </span>
+                    <span className="font-mono" style={{ color: 'var(--emerald)' }}>
+                      {spokenDoneCount} / {SPOKEN_TIBETAN_UNITS.length} 課 ({spokenPct}%)
+                    </span>
+                  </div>
+                  <div className="h-1.5 rounded-full overflow-hidden" style={{ backgroundColor: 'rgba(255,255,255,0.08)' }}>
+                    <div
+                      className="h-full rounded-full transition-all duration-300"
+                      style={{ width: `${spokenPct}%`, backgroundColor: 'var(--emerald)' }}
+                    />
+                  </div>
+                  {nextSpokenUnit && (
+                    <div className="text-[11.5px] truncate" style={{ color: 'var(--text-muted)' }}>
+                      下一步：第 {String(nextSpokenUnit.unitNumber).padStart(2, '0')} 課 · {nextSpokenUnit.titleZh}
+                    </div>
+                  )}
+                </div>
+
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => onOpenSpokenLesson(nextSpokenUnit?.id || 'bo-lh-u01')}
+                    className="px-3.5 py-2 rounded-lg text-[12.5px] font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-opacity hover:opacity-90"
+                    style={{ backgroundColor: 'var(--emerald)', color: '#071a12', border: '1px solid transparent' }}
+                  >
+                    <span>
+                      {spokenDoneCount === 0 ? '從口語第 1 課開始' : `繼續第 ${nextSpokenUnit?.unitNumber} 課`}
+                    </span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={onOpenSpokenSyllabus}
+                    className="px-3.5 py-2 rounded-lg text-[12.5px] font-medium inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                    style={{
+                      backgroundColor: 'var(--success-soft)',
+                      color: 'var(--emerald)',
+                      border: '1px solid var(--success-border)',
+                    }}
+                  >
+                    <ListOrdered className="w-3.5 h-3.5" />
+                    <span>口語目錄</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-2 pt-4 border-t" style={{ borderColor: 'var(--border-hairline)' }}>
+              <div className="text-[11px] font-medium" style={{ color: 'var(--text-muted)' }}>
+                拉薩口語五課直達
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => onOpenSpokenLesson('bo-lh-u01')}
+                  className="ghost-btn px-2.5 py-2 text-left cursor-pointer space-y-0.5"
+                  style={{ backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-hairline)' }}
+                >
+                  <div className="text-[12px] font-medium inline-flex items-center gap-1.5" style={{ color: 'var(--text-primary)' }}>
+                    <Volume2 className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--emerald)' }} />
+                    <span>01 拼讀與聲調</span>
+                  </div>
+                  <div className="text-[10.5px]" style={{ color: 'var(--text-muted)' }}>高低調與送氣規則</div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => onOpenSpokenLesson('bo-lh-u02')}
+                  className="ghost-btn px-2.5 py-2 text-left cursor-pointer space-y-0.5"
+                  style={{ backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-hairline)' }}
+                >
+                  <div className="text-[12px] font-medium inline-flex items-center gap-1.5" style={{ color: 'var(--text-primary)' }}>
+                    <MessageCircle className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--emerald)' }} />
+                    <span>02 繫詞與示證</span>
+                  </div>
+                  <div className="text-[10.5px]" style={{ color: 'var(--text-muted)' }}>yin / red / yod / ʼdug</div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => onOpenSpokenLesson('bo-lh-u03')}
+                  className="ghost-btn px-2.5 py-2 text-left cursor-pointer space-y-0.5"
+                  style={{ backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-hairline)' }}
+                >
+                  <div className="text-[12px] font-medium inline-flex items-center gap-1.5" style={{ color: 'var(--text-primary)' }}>
+                    <MessageCircle className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--emerald)' }} />
+                    <span>03 時體助動詞</span>
+                  </div>
+                  <div className="text-[10.5px]" style={{ color: 'var(--text-muted)' }}>song / byung / bzhag</div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => onOpenSpokenLesson('bo-lh-u04')}
+                  className="ghost-btn px-2.5 py-2 text-left cursor-pointer space-y-0.5"
+                  style={{ backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-hairline)' }}
+                >
+                  <div className="text-[12px] font-medium inline-flex items-center gap-1.5" style={{ color: 'var(--text-primary)' }}>
+                    <MessageCircle className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--emerald)' }} />
+                    <span>04 敬語與會話</span>
+                  </div>
+                  <div className="text-[10.5px]" style={{ color: 'var(--text-muted)' }}>zhe sa 實境對話</div>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => onOpenSpokenLesson('bo-lh-u05')}
+                  className="ghost-btn px-2.5 py-2 text-left cursor-pointer space-y-0.5 col-span-2"
+                  style={{ backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-hairline)' }}
+                >
+                  <div className="text-[12px] font-medium inline-flex items-center gap-1.5" style={{ color: 'var(--text-primary)' }}>
+                    <BookOpen className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--emerald)' }} />
+                    <span>05 拉薩口語 ↔ 古典書面藏語雙軌轉譯</span>
+                  </div>
+                  <div className="text-[10.5px]" style={{ color: 'var(--text-muted)' }}>
+                    銜接口語表達與書面文獻閱讀（Tournadre &amp; Dorje 體系）
                   </div>
                 </button>
               </div>
@@ -469,7 +624,7 @@ export function HomePortalView({
         className="flex flex-wrap items-center justify-between gap-2 pt-4 border-t text-[12px]"
         style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-muted)' }}
       >
-        <span>Prakriyā · 梵語與藏語互動自學平台（本地離線運行，進度自動保存）</span>
+        <span>Prakriyā · 本地離線運行，進度自動保存</span>
         <span className="font-mono text-[11px]">
           UBC 46 字母發音 · {lexiconData.withAudioCount} 條詞彙 MP3 · Qomolangma 6 套藏文字體
         </span>
