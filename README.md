@@ -16,7 +16,7 @@
   - **Interactive Verbinator 2000 Engine**: Full-text Wylie & Tibetan search across **1,383 Classical Tibetan verbs** (Present / Past / Future / Imperative stems, volitionality, transitivity, and argument frames).
 - **Full 39-Unit Interactive Roadmap & Wall Charts**: Every unit across all 6 tracks clicks directly into its workbench, alongside high-resolution grammar & Stenzler §45–47 retroflexion wall charts.
 
-## Quick Start (Same Local Architecture as Vyutpatti)
+## Quick Start (Local-Only macOS App, Same Architecture as Vyutpatti)
 
 ```bash
 git clone https://github.com/LeonieGUO/prakriya.git ~/Prakriya
@@ -28,11 +28,7 @@ python3 install_macos_app.py
 python3 start_prakriya.py
 ```
 
-To upgrade an existing installation to the latest version:
-```bash
-cd ~/Prakriya && git pull && npm run build && python3 start_prakriya.py
-```
-
-- Opens `http://127.0.0.1:3199` (never collides with Vyutpatti on `3188`).
+- **Automatic Updates on Launch**: Every time you open **`~/Desktop/Prakriyā.app`** (or run `python3 start_prakriya.py`), it silently checks `origin/main` (6s offline-safe timeout), automatically pulls new lessons/fixes, rebuilds if needed, restarts the local server, and opens `http://127.0.0.1:3199`. Set `PRAKRIYA_NO_AUTO_UPDATE=1` to skip the check.
+- Runs strictly locally on `http://127.0.0.1:3199` (never collides with Vyutpatti on `3188`).
 - `install_macos_app.py` builds a native macOS **`~/Desktop/Prakriyā.app`** with the custom emblem via `osacompile`, while keeping the source folder cleanly tucked inside `~/Prakriya`.
-- SRS progress and preferences are persisted locally to `data/prakriya_state.json`.
+- SRS progress and preferences are persisted locally to `data/prakriya_state.json` (gitignored and preserved across automatic updates).

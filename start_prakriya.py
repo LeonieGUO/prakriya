@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
-"""Smart macOS desktop launcher for Prakriyā (1:1 mirror of start_vyutpatti.py).
+"""Smart macOS desktop launcher for Prakriyā with automatic GitHub self-update.
 
-- Checks if Prakriyā is already running on port 3199; if so, opens it immediately.
-- If an older version is running, gracefully stops it via /api/shutdown and restarts.
-- Otherwise spawns the local Node.js server (`server/dist/index.js`) detached in the background,
-  waits until `/api/health` responds, and opens `http://127.0.0.1:3199` in the default browser.
+Behavior on every launch (e.g., double-clicking ~/Desktop/Prakriyā.app):
+1. Checks `origin/main` silently (with a 6s timeout so offline launches stay instant).
+2. If new commits exist on GitHub:
+   - Shows a native macOS notification while updating in the background.
+   - Runs `git pull --ff-only origin main` (user progress in `data/` is gitignored & preserved).
+   - Runs `npm install` only if `client/package.json` or `server/package.json` changed.
+   - Rebuilds `client/` and `server/` via `npm run build`.
+   - Gracefully stops any previously running server via `/api/shutdown` and starts the new build.
+3. If already up to date and the matching server is running on port 3199, opens it immediately.
+4. Otherwise starts `server/dist/index.js` detached in the background and opens `http://127.0.0.1:3199`.
 """
 
 from __future__ import annotations
@@ -15,6 +21,7 @@ import os
 import shutil
 import socket
 import subprocess
+import sys
 import time
 import urllib.request
 import webbrowser
@@ -22,6 +29,7 @@ from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 PREFERRED_PORT = 3199
+GIT_TIMEOUT_SEC = 6
 
 
 def read_package_version() -> str:
@@ -32,7 +40,21 @@ def read_package_version() -> str:
         return "1.0.0"
 
 
-REQUIRED_VERSION = read_package_version()
+def notify_macos(message: str, title: str = "Prakriyā") -> None:
+    if sys.platform != "darwin":
+        return
+    safe_msg = message.replace("\\", "\\\\").replace('"', '\\"')
+    safe_title = title.replace("\\", "\\\\").replace('"', '\\"')
+    try:
+        subprocess.run(
+            ["osascript", "-e", f'display notification "{safe_msg}" with title "{safe_title}"'],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            timeout=3,
+            check=False,
+        )
+    except Exception:
+        pass
 
 
 def find_node() -> str:
@@ -47,6 +69,20 @@ def find_node() -> str:
         if path and os.path.isfile(path) and os.access(path, os.X_OK):
             return path
     raise RuntimeError("找不到 node 執行檔，請確認已安裝 Node.js。")
+
+
+def find_npm(node_bin: str) -> str:
+    sibling = str(Path(node_bin).parent / "npm")
+    if os.path.isfile(sibling) and os.access(sibling, os.X_OK):
+        return sibling
+    return shutil.which("npm") or "npm"
+
+
+def find_git() -> str | None:
+    for path in ["/opt/homebrew/bin/git", "/usr/local/bin/git", "/usr/bin/git", shutil.which("git") or ""]:
+        if path and os.path.isfile(path) and os.access(path, os.X_OK):
+            return path
+    return None
 
 
 def get_health(port: int):
@@ -69,7 +105,7 @@ def shutdown_server(port: int) -> None:
             pass
     except Exception:
         pass
-    for _ in range(20):
+    for _ in range(25):
         if get_health(port) is None:
             return
         time.sleep(0.15)
@@ -84,32 +120,147 @@ def find_free_port(preferred: int) -> int:
         return int(s.getsockname()[1])
 
 
-def main() -> None:
-    st = get_health(PREFERRED_PORT)
-    if st and st.get("app") == "prakriya":
-        if st.get("version") == REQUIRED_VERSION:
-            webbrowser.open(f"http://127.0.0.1:{PREFERRED_PORT}")
-            return
-        shutdown_server(PREFERRED_PORT)
+def auto_update_if_available(env: dict[str, str], node_bin: str, log_file) -> bool:
+    """Pulls latest commits from origin/main and rebuilds automatically.
 
-    port = find_free_port(PREFERRED_PORT)
+    Returns True if the local build was updated and the server must restart.
+    """
+    if os.environ.get("PRAKRIYA_NO_AUTO_UPDATE") == "1":
+        return False
+    if not (PROJECT_ROOT / ".git").exists():
+        return False
+
+    git_bin = find_git()
+    if not git_bin:
+        return False
+
+    git_env = {**env, "GIT_TERMINAL_PROMPT": "0"}
+    try:
+        fetch = subprocess.run(
+            [git_bin, "fetch", "--quiet", "origin", "main"],
+            cwd=str(PROJECT_ROOT),
+            env=git_env,
+            stdout=log_file,
+            stderr=log_file,
+            timeout=GIT_TIMEOUT_SEC,
+            check=False,
+        )
+        if fetch.returncode != 0:
+            return False
+
+        local_sha = subprocess.check_output(
+            [git_bin, "rev-parse", "HEAD"], cwd=str(PROJECT_ROOT), env=git_env, text=True
+        ).strip()
+        remote_sha = subprocess.check_output(
+            [git_bin, "rev-parse", "origin/main"], cwd=str(PROJECT_ROOT), env=git_env, text=True
+        ).strip()
+        if not remote_sha or local_sha == remote_sha:
+            return False
+
+        changed_files = subprocess.check_output(
+            [git_bin, "diff", "--name-only", f"{local_sha}..{remote_sha}"],
+            cwd=str(PROJECT_ROOT),
+            env=git_env,
+            text=True,
+        ).splitlines()
+
+        log_file.write(f"[Prakriyā auto-update] Updating {local_sha[:7]} -> {remote_sha[:7]} ({len(changed_files)} files)\n")
+        log_file.flush()
+        notify_macos("偵測到新版本，正在背景自動升級並重新編譯⋯")
+
+        pull = subprocess.run(
+            [git_bin, "pull", "--ff-only", "origin", "main"],
+            cwd=str(PROJECT_ROOT),
+            env=git_env,
+            stdout=log_file,
+            stderr=log_file,
+            timeout=30,
+            check=False,
+        )
+        if pull.returncode != 0:
+            log_file.write("[Prakriyā auto-update] git pull --ff-only failed; continuing with local build.\n")
+            log_file.flush()
+            return False
+
+        npm_bin = find_npm(node_bin)
+        if any(f in ("client/package.json", "client/package-lock.json") for f in changed_files):
+            subprocess.run(
+                [npm_bin, "--prefix", "client", "install"],
+                cwd=str(PROJECT_ROOT),
+                env=env,
+                stdout=log_file,
+                stderr=log_file,
+                check=True,
+            )
+        if any(f in ("server/package.json", "server/package-lock.json") for f in changed_files):
+            subprocess.run(
+                [npm_bin, "--prefix", "server", "install"],
+                cwd=str(PROJECT_ROOT),
+                env=env,
+                stdout=log_file,
+                stderr=log_file,
+                check=True,
+            )
+
+        subprocess.run(
+            [npm_bin, "run", "build"],
+            cwd=str(PROJECT_ROOT),
+            env=env,
+            stdout=log_file,
+            stderr=log_file,
+            check=True,
+        )
+
+        new_ver = read_package_version()
+        log_file.write(f"[Prakriyā auto-update] Upgraded cleanly to v{new_ver}.\n")
+        log_file.flush()
+        notify_macos(f"已自動升級至 v{new_ver}，正在為您開啟！")
+        return True
+    except Exception as exc:
+        log_file.write(f"[Prakriyā auto-update] Skipped ({exc})\n")
+        log_file.flush()
+        return False
+
+
+def main() -> None:
     log_dir = PROJECT_ROOT / "data"
     log_dir.mkdir(parents=True, exist_ok=True)
     log_file = open(log_dir / "prakriya_server.log", "a", encoding="utf-8")
 
-    env = os.environ.copy()
-    env["PORT"] = str(port)
-    env["PATH"] = "/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:" + env.get("PATH", "")
-
     node_bin = find_node()
+    node_dir = str(Path(node_bin).parent)
+    env = os.environ.copy()
+    env["PATH"] = f"{node_dir}:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:" + env.get("PATH", "")
+
+    # 1. Silently check GitHub & auto-update if newer commits exist
+    updated = auto_update_if_available(env, node_bin, log_file)
+    required_version = read_package_version()
+
+    # 2. Check existing running server on port 3199
+    st = get_health(PREFERRED_PORT)
+    if st and st.get("app") == "prakriya":
+        if not updated and st.get("version") == required_version:
+            webbrowser.open(f"http://127.0.0.1:{PREFERRED_PORT}")
+            return
+        shutdown_server(PREFERRED_PORT)
+
+    # 3. Ensure build artifacts exist
     server_entry = PROJECT_ROOT / "server" / "dist" / "index.js"
     client_index = PROJECT_ROOT / "client" / "dist" / "index.html"
     if not server_entry.exists() or not client_index.exists():
-        npm_bin = str(Path(node_bin).parent / "npm")
-        if not os.path.isfile(npm_bin):
-            npm_bin = shutil.which("npm") or "npm"
-        subprocess.run([npm_bin, "run", "build"], cwd=str(PROJECT_ROOT), env=env, check=True)
+        npm_bin = find_npm(node_bin)
+        subprocess.run(
+            [npm_bin, "run", "build"],
+            cwd=str(PROJECT_ROOT),
+            env=env,
+            stdout=log_file,
+            stderr=log_file,
+            check=True,
+        )
 
+    # 4. Start Node.js server cleanly in background
+    port = find_free_port(PREFERRED_PORT)
+    env["PORT"] = str(port)
     subprocess.Popen(
         [node_bin, str(server_entry)],
         cwd=str(PROJECT_ROOT),
@@ -120,7 +271,7 @@ def main() -> None:
     )
 
     url = f"http://127.0.0.1:{port}"
-    for _ in range(40):
+    for _ in range(50):
         cur = get_health(port)
         if cur and cur.get("app") == "prakriya":
             break
