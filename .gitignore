@@ -8,4 +8,5 @@ data/prakriya_server.log
 data/prakriya_state.json
 .DS_Store
 *.log
+*.tsbuildinfo
 __pycache__/

@@ -168,13 +168,23 @@ def auto_update_if_available(env: dict[str, str], node_bin: str, log_file) -> bo
         log_file.flush()
         notify_macos("偵測到新版本，正在背景自動升級並重新編譯⋯")
 
+        # Clear any dirty TypeScript build-info cache so fast-forward pull never fails
+        subprocess.run(
+            [git_bin, "checkout", "--", "client/tsconfig.tsbuildinfo"],
+            cwd=str(PROJECT_ROOT),
+            env=git_env,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            check=False,
+        )
+
         pull = subprocess.run(
             [git_bin, "pull", "--ff-only", "origin", "main"],
             cwd=str(PROJECT_ROOT),
             env=git_env,
             stdout=log_file,
             stderr=log_file,
-            timeout=30,
+            timeout=45,
             check=False,
         )
         if pull.returncode != 0:
