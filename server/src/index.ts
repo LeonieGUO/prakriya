@@ -1,9 +1,13 @@
 import compression from 'compression';
 import cors from 'cors';
 import express from 'express';
+import { execFile, spawn } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { promisify } from 'node:util';
+
+const execFileAsync = promisify(execFile);
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -27,6 +31,21 @@ function readAppVersion(): string {
 }
 
 const APP_VERSION = readAppVersion();
+
+function buildCmdEnv(): NodeJS.ProcessEnv {
+  const nodeDir = path.dirname(process.execPath);
+  return {
+    ...process.env,
+    PATH: `${nodeDir}:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:${process.env.PATH || ''}`,
+    GIT_TERMINAL_PROMPT: '0',
+  };
+}
+
+function findNpmBin(): string {
+  const sibling = path.join(path.dirname(process.execPath), 'npm');
+  if (fs.existsSync(sibling)) return sibling;
+  return 'npm';
+}
 
 export interface PrakriyaUserState {
   theme: 'obsidian' | 'ivory' | 'sepia';
@@ -83,7 +102,10 @@ app.use(compression());
 app.use(cors());
 app.use(express.json({ limit: '4mb' }));
 
-// Health check endpoint (exact same contract as Vyutpatti's start_vyutpatti.py)
+let serverInstance: ReturnType<typeof app.listen> | null = null;
+let updateInProgress = false;
+
+// Health check endpoint
 app.get('/api/health', (_req, res) => {
   res.json({
     ok: true,
@@ -92,6 +114,125 @@ app.get('/api/health', (_req, res) => {
     port: PORT,
     dataDir: DATA_DIR,
   });
+});
+
+// Check GitHub origin/main for newer commits
+app.get('/api/update-check', async (_req, res) => {
+  const env = buildCmdEnv();
+  try {
+    if (!fs.existsSync(path.join(PROJECT_ROOT, '.git'))) {
+      res.json({ ok: false, currentVersion: APP_VERSION, hasUpdate: false, error: 'not a git repository' });
+      return;
+    }
+    await execFileAsync('git', ['fetch', 'origin'], { cwd: PROJECT_ROOT, env, timeout: 15000 });
+    const { stdout: localOut } = await execFileAsync('git', ['rev-parse', 'HEAD'], { cwd: PROJECT_ROOT, env });
+    const { stdout: remoteOut } = await execFileAsync('git', ['rev-parse', 'origin/main'], { cwd: PROJECT_ROOT, env });
+    const { stdout: behindOut } = await execFileAsync('git', ['rev-list', '--count', 'HEAD..origin/main'], {
+      cwd: PROJECT_ROOT,
+      env,
+    });
+    const localSha = localOut.trim();
+    const remoteSha = remoteOut.trim();
+    const behindCount = Number.parseInt(behindOut.trim(), 10) || 0;
+
+    let remoteVersion = APP_VERSION;
+    try {
+      const { stdout: pkgRaw } = await execFileAsync('git', ['show', 'origin/main:package.json'], {
+        cwd: PROJECT_ROOT,
+        env,
+      });
+      const parsed = JSON.parse(pkgRaw);
+      if (parsed?.version) remoteVersion = String(parsed.version);
+    } catch {
+      // ignore
+    }
+
+    res.json({
+      ok: true,
+      currentVersion: APP_VERSION,
+      remoteVersion,
+      behindCount,
+      hasUpdate: behindCount > 0 || (Boolean(remoteSha) && localSha !== remoteSha),
+      localSha: localSha.slice(0, 7),
+      remoteSha: remoteSha.slice(0, 7),
+    });
+  } catch (err) {
+    res.json({
+      ok: false,
+      currentVersion: APP_VERSION,
+      hasUpdate: false,
+      error: err instanceof Error ? err.message : String(err),
+    });
+  }
+});
+
+// One-click in-app update: git pull --ff-only + npm run build + seamless server restart
+app.post('/api/update', async (_req, res) => {
+  if (updateInProgress) {
+    res.status(409).json({ ok: false, error: '已有更新正在執行中，請稍候。' });
+    return;
+  }
+  updateInProgress = true;
+  const env = buildCmdEnv();
+  const npmBin = findNpmBin();
+  try {
+    await execFileAsync('git', ['fetch', 'origin'], { cwd: PROJECT_ROOT, env, timeout: 20000 });
+    const { stdout: beforeSha } = await execFileAsync('git', ['rev-parse', 'HEAD'], { cwd: PROJECT_ROOT, env });
+    const { stdout: afterSha } = await execFileAsync('git', ['rev-parse', 'origin/main'], { cwd: PROJECT_ROOT, env });
+    const { stdout: diffOut } = await execFileAsync(
+      'git',
+      ['diff', '--name-only', `${beforeSha.trim()}..${afterSha.trim()}`],
+      { cwd: PROJECT_ROOT, env },
+    );
+    const changedFiles = diffOut.split('\n').map((s) => s.trim()).filter(Boolean);
+
+    // Clear stale TypeScript build-info cache if present
+    try {
+      await execFileAsync('git', ['checkout', '--', 'client/tsconfig.tsbuildinfo'], { cwd: PROJECT_ROOT, env });
+    } catch {
+      // ignore if untracked
+    }
+
+    await execFileAsync('git', ['pull', '--ff-only', 'origin', 'main'], { cwd: PROJECT_ROOT, env, timeout: 45000 });
+
+    if (changedFiles.some((f) => f === 'client/package.json' || f === 'client/package-lock.json')) {
+      await execFileAsync(npmBin, ['--prefix', 'client', 'install'], { cwd: PROJECT_ROOT, env, timeout: 120000 });
+    }
+    if (changedFiles.some((f) => f === 'server/package.json' || f === 'server/package-lock.json')) {
+      await execFileAsync(npmBin, ['--prefix', 'server', 'install'], { cwd: PROJECT_ROOT, env, timeout: 120000 });
+    }
+
+    await execFileAsync(npmBin, ['run', 'build'], { cwd: PROJECT_ROOT, env, timeout: 120000 });
+
+    const newVersion = readAppVersion();
+    res.json({ ok: true, updated: true, version: newVersion, restarting: true });
+
+    // Gracefully close current listener and spawn the freshly built server on the same port
+    setTimeout(() => {
+      const respawn = () => {
+        const child = spawn(process.execPath, [path.join(PROJECT_ROOT, 'server/dist/index.js')], {
+          cwd: PROJECT_ROOT,
+          env: { ...env, PORT: String(PORT), HOST },
+          detached: true,
+          stdio: 'ignore',
+        });
+        child.unref();
+        process.exit(0);
+      };
+      if (serverInstance) {
+        serverInstance.close(() => respawn());
+        setTimeout(() => respawn(), 1500);
+      } else {
+        respawn();
+      }
+    }, 200);
+  } catch (err) {
+    updateInProgress = false;
+    res.status(500).json({
+      ok: false,
+      error: err instanceof Error ? err.message : String(err),
+    });
+  }
 });
 
 // Graceful shutdown endpoint (used by start_prakriya.py during version restarts)
@@ -133,7 +274,7 @@ if (fs.existsSync(CLIENT_DIST)) {
   });
 }
 
-app.listen(PORT, HOST, () => {
+serverInstance = app.listen(PORT, HOST, () => {
   console.log(`[Prakriyā v${APP_VERSION}] Local server listening at http://${HOST}:${PORT}`);
   console.log(`[Prakriyā] State storage: ${STATE_FILE}`);
 });

@@ -10,6 +10,7 @@ import {
   ListOrdered,
   MessageCircle,
   Moon,
+  RefreshCw,
   Scroll,
   ScrollText,
   Sun,
@@ -110,6 +111,73 @@ export default function App() {
   const [scriptMode, setScriptMode] = useState<ScriptMode>('both');
   const [completedUnits, setCompletedUnits] = useState<string[]>(readInitialCompleted);
   const [localServerSynced, setLocalServerSynced] = useState(false);
+  const [updateInfo, setUpdateInfo] = useState<{
+    currentVersion: string;
+    remoteVersion: string;
+    hasUpdate: boolean;
+  } | null>(null);
+  const [checkingUpdate, setCheckingUpdate] = useState(false);
+  const [updatingApp, setUpdatingApp] = useState(false);
+
+  const checkForUpdates = useCallback(async () => {
+    setCheckingUpdate(true);
+    try {
+      const resp = await fetch('./api/update-check', { headers: { Accept: 'application/json' } });
+      if (!resp.ok) return;
+      const data = await resp.json();
+      if (data?.ok) {
+        setUpdateInfo({
+          currentVersion: String(data.currentVersion || ''),
+          remoteVersion: String(data.remoteVersion || ''),
+          hasUpdate: Boolean(data.hasUpdate),
+        });
+      }
+    } catch {
+      // offline or static build
+    } finally {
+      setCheckingUpdate(false);
+    }
+  }, []);
+
+  const runInAppUpdate = useCallback(async () => {
+    if (updatingApp) return;
+    setUpdatingApp(true);
+    try {
+      const resp = await fetch('./api/update', { method: 'POST' });
+      const data = await resp.json().catch(() => ({}));
+      if (!resp.ok || !data?.ok) {
+        setUpdatingApp(false);
+        window.alert(`自動更新失敗：${data?.error || resp.statusText}`);
+        return;
+      }
+      // Wait for restarted server to come back up, then hard reload
+      const targetVer = data.version;
+      for (let i = 0; i < 30; i += 1) {
+        await new Promise((r) => setTimeout(r, 400));
+        try {
+          const h = await fetch('./api/health', { cache: 'no-store' });
+          if (h.ok) {
+            const hj = await h.json();
+            if (!targetVer || hj?.version === targetVer || i > 5) {
+              window.location.reload();
+              return;
+            }
+          }
+        } catch {
+          // server still restarting
+        }
+      }
+      window.location.reload();
+    } catch {
+      setUpdatingApp(false);
+    }
+  }, [updatingApp]);
+
+  useEffect(() => {
+    if (localServerSynced) {
+      void checkForUpdates();
+    }
+  }, [localServerSynced, checkForUpdates]);
 
   const current = historyState.stack[historyState.index] || INITIAL_NAV;
   const {
@@ -423,8 +491,38 @@ export default function App() {
             })}
           </nav>
 
-          {/* Right: Script Toggle + Theme Switcher */}
+          {/* Right: In-App Update Button + Script Toggle + Theme Switcher */}
           <div className="flex items-center gap-2 shrink-0">
+            {localServerSynced && (
+              updateInfo?.hasUpdate ? (
+                <button
+                  type="button"
+                  onClick={() => void runInAppUpdate()}
+                  disabled={updatingApp}
+                  className="primary-cta px-2.5 py-1 text-[11.5px] font-semibold inline-flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
+                  title={`目前 v${updateInfo.currentVersion}，點擊一鍵升級至 v${updateInfo.remoteVersion}`}
+                >
+                  <RefreshCw className={`w-3 h-3 ${updatingApp ? 'animate-spin' : ''}`} />
+                  <span>{updatingApp ? '更新編譯中⋯' : `更新 v${updateInfo.remoteVersion}`}</span>
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => void checkForUpdates()}
+                  disabled={checkingUpdate}
+                  className="ghost-btn p-1.5 inline-flex items-center justify-center cursor-pointer disabled:opacity-50"
+                  title={
+                    updateInfo?.currentVersion
+                      ? `目前已是最新 v${updateInfo.currentVersion}（點擊重新檢查更新）`
+                      : '檢查 GitHub 更新'
+                  }
+                  aria-label="檢查更新"
+                >
+                  <RefreshCw className={`w-3.5 h-3.5 ${checkingUpdate ? 'animate-spin' : ''}`} />
+                </button>
+              )
+            )}
+
             {(activeSpace === 'home' || activeSpace === 'sanskrit') && (
               <div className="apple-segmented hidden sm:inline-flex items-center text-[11.5px]" title="切換梵語文字顯示方式">
                 {(

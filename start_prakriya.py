@@ -2,22 +2,26 @@
 """Smart macOS desktop launcher for Prakriyā with automatic GitHub self-update.
 
 Behavior on every launch (e.g., double-clicking ~/Desktop/Prakriyā.app):
-1. Checks `origin/main` silently (with a 6s timeout so offline launches stay instant).
-2. If new commits exist on GitHub:
-   - Shows a native macOS notification while updating in the background.
-   - Runs `git pull --ff-only origin main` (user progress in `data/` is gitignored & preserved).
+1. Loads macOS system proxy settings (via `scutil --proxy`) if env proxies are unset.
+2. Checks `origin/main` (15s offline-safe timeout) and logs full diagnostics to `data/prakriya_server.log`.
+3. If new commits exist on GitHub:
+   - Shows a native macOS notification while updating.
+   - Clears stale `client/tsconfig.tsbuildinfo`, runs `git pull --ff-only origin main`
+     (user progress in `data/` is gitignored & preserved).
    - Runs `npm install` only if `client/package.json` or `server/package.json` changed.
    - Rebuilds `client/` and `server/` via `npm run build`.
    - Gracefully stops any previously running server via `/api/shutdown` and starts the new build.
-3. If already up to date and the matching server is running on port 3199, opens it immediately.
-4. Otherwise starts `server/dist/index.js` detached in the background and opens `http://127.0.0.1:3199`.
+4. If already up to date and the matching server is running on port 3199, opens it immediately.
+5. Otherwise starts `server/dist/index.js` detached in the background and opens `http://127.0.0.1:3199`.
 """
 
 from __future__ import annotations
 
+import datetime
 import glob
 import json
 import os
+import re
 import shutil
 import socket
 import subprocess
@@ -29,7 +33,13 @@ from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent
 PREFERRED_PORT = 3199
-GIT_TIMEOUT_SEC = 6
+GIT_TIMEOUT_SEC = 15
+
+
+def log_line(log_file, msg: str) -> None:
+    ts = datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    log_file.write(f"[{ts}] {msg}\n")
+    log_file.flush()
 
 
 def read_package_version() -> str:
@@ -53,6 +63,34 @@ def notify_macos(message: str, title: str = "Prakriyā") -> None:
             timeout=3,
             check=False,
         )
+    except Exception:
+        pass
+
+
+def inject_macos_proxy_env(env: dict[str, str], log_file) -> None:
+    """When launched via macOS AppleScript (.app), ~/.zshrc proxy env vars aren't loaded.
+    Read active macOS system HTTP/HTTPS proxy via `scutil --proxy` so `git fetch` works behind proxies."""
+    if sys.platform != "darwin":
+        return
+    if env.get("HTTPS_PROXY") or env.get("https_proxy") or env.get("ALL_PROXY") or env.get("all_proxy"):
+        return
+    try:
+        out = subprocess.check_output(["scutil", "--proxy"], text=True, timeout=3)
+        https_enable = re.search(r"HTTPSEnable\s*:\s*1", out)
+        https_host = re.search(r"HTTPSProxy\s*:\s*(\S+)", out)
+        https_port = re.search(r"HTTPSPort\s*:\s*(\d+)", out)
+        if https_enable and https_host and https_port:
+            proxy_url = f"http://{https_host.group(1)}:{https_port.group(1)}"
+            env["HTTPS_PROXY"] = proxy_url
+            env["https_proxy"] = proxy_url
+            log_line(log_file, f"[Prakriyā proxy] Detected macOS HTTPS proxy {proxy_url}")
+        http_enable = re.search(r"HTTPEnable\s*:\s*1", out)
+        http_host = re.search(r"HTTPProxy\s*:\s*(\S+)", out)
+        http_port = re.search(r"HTTPPort\s*:\s*(\d+)", out)
+        if http_enable and http_host and http_port:
+            proxy_url = f"http://{http_host.group(1)}:{http_port.group(1)}"
+            env["HTTP_PROXY"] = proxy_url
+            env["http_proxy"] = proxy_url
     except Exception:
         pass
 
@@ -128,16 +166,19 @@ def auto_update_if_available(env: dict[str, str], node_bin: str, log_file) -> bo
     if os.environ.get("PRAKRIYA_NO_AUTO_UPDATE") == "1":
         return False
     if not (PROJECT_ROOT / ".git").exists():
+        log_line(log_file, "[Prakriyā auto-update] No .git directory; skipping.")
         return False
 
     git_bin = find_git()
     if not git_bin:
+        log_line(log_file, "[Prakriyā auto-update] git executable not found; skipping.")
         return False
 
     git_env = {**env, "GIT_TERMINAL_PROMPT": "0"}
     try:
+        log_line(log_file, f"[Prakriyā auto-update] Checking origin/main in {PROJECT_ROOT}...")
         fetch = subprocess.run(
-            [git_bin, "fetch", "--quiet", "origin", "main"],
+            [git_bin, "fetch", "origin"],
             cwd=str(PROJECT_ROOT),
             env=git_env,
             stdout=log_file,
@@ -146,6 +187,7 @@ def auto_update_if_available(env: dict[str, str], node_bin: str, log_file) -> bo
             check=False,
         )
         if fetch.returncode != 0:
+            log_line(log_file, f"[Prakriyā auto-update] git fetch failed (exit {fetch.returncode}).")
             return False
 
         local_sha = subprocess.check_output(
@@ -155,6 +197,7 @@ def auto_update_if_available(env: dict[str, str], node_bin: str, log_file) -> bo
             [git_bin, "rev-parse", "origin/main"], cwd=str(PROJECT_ROOT), env=git_env, text=True
         ).strip()
         if not remote_sha or local_sha == remote_sha:
+            log_line(log_file, f"[Prakriyā auto-update] Already up to date ({local_sha[:7]}).")
             return False
 
         changed_files = subprocess.check_output(
@@ -164,8 +207,7 @@ def auto_update_if_available(env: dict[str, str], node_bin: str, log_file) -> bo
             text=True,
         ).splitlines()
 
-        log_file.write(f"[Prakriyā auto-update] Updating {local_sha[:7]} -> {remote_sha[:7]} ({len(changed_files)} files)\n")
-        log_file.flush()
+        log_line(log_file, f"[Prakriyā auto-update] Updating {local_sha[:7]} -> {remote_sha[:7]} ({len(changed_files)} files)")
         notify_macos("偵測到新版本，正在背景自動升級並重新編譯⋯")
 
         # Clear any dirty TypeScript build-info cache so fast-forward pull never fails
@@ -188,8 +230,8 @@ def auto_update_if_available(env: dict[str, str], node_bin: str, log_file) -> bo
             check=False,
         )
         if pull.returncode != 0:
-            log_file.write("[Prakriyā auto-update] git pull --ff-only failed; continuing with local build.\n")
-            log_file.flush()
+            log_line(log_file, f"[Prakriyā auto-update] git pull --ff-only failed (exit {pull.returncode}).")
+            notify_macos("自動拉取失敗，請在應用程式內點擊「更新」或檢視日誌。")
             return False
 
         npm_bin = find_npm(node_bin)
@@ -222,13 +264,11 @@ def auto_update_if_available(env: dict[str, str], node_bin: str, log_file) -> bo
         )
 
         new_ver = read_package_version()
-        log_file.write(f"[Prakriyā auto-update] Upgraded cleanly to v{new_ver}.\n")
-        log_file.flush()
+        log_line(log_file, f"[Prakriyā auto-update] Upgraded cleanly to v{new_ver}.")
         notify_macos(f"已自動升級至 v{new_ver}，正在為您開啟！")
         return True
     except Exception as exc:
-        log_file.write(f"[Prakriyā auto-update] Skipped ({exc})\n")
-        log_file.flush()
+        log_line(log_file, f"[Prakriyā auto-update] Skipped ({exc})")
         return False
 
 
@@ -241,6 +281,7 @@ def main() -> None:
     node_dir = str(Path(node_bin).parent)
     env = os.environ.copy()
     env["PATH"] = f"{node_dir}:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:" + env.get("PATH", "")
+    inject_macos_proxy_env(env, log_file)
 
     # 1. Silently check GitHub & auto-update if newer commits exist
     updated = auto_update_if_available(env, node_bin, log_file)
@@ -250,7 +291,8 @@ def main() -> None:
     st = get_health(PREFERRED_PORT)
     if st and st.get("app") == "prakriya":
         if not updated and st.get("version") == required_version:
-            webbrowser.open(f"http://127.0.0.1:{PREFERRED_PORT}")
+            if os.environ.get("PRAKRIYA_NO_OPEN") != "1":
+                webbrowser.open(f"http://127.0.0.1:{PREFERRED_PORT}")
             return
         shutdown_server(PREFERRED_PORT)
 
@@ -287,7 +329,8 @@ def main() -> None:
             break
         time.sleep(0.2)
 
-    webbrowser.open(url)
+    if os.environ.get("PRAKRIYA_NO_OPEN") != "1":
+        webbrowser.open(url)
 
 
 if __name__ == "__main__":
