@@ -1,9 +1,9 @@
 {
   "name": "prakriya",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "private": false,
   "license": "MIT",
-  "description": "Prakriyā (प्रक्रिया) · Interactive Sanskrit & Tibetan Philological Learning Platform (Vyutpatti Ecosystem)",
+  "description": "Prakriyā — Interactive Sanskrit & Tibetan Philological Learning Platform for beginners",
   "scripts": {
     "build": "npm --prefix client run build && npm --prefix server run build",
     "start": "npm --prefix server run start",

@@ -1,6 +1,6 @@
 # Prakriyā · प्रक्रिया
 
-> **Sanskrit & Tibetan Interactive Philological Learning Platform**  
+> **Prakriyā — Interactive Sanskrit & Tibetan Philological Learning Platform for beginners**  
 > Built within the **Vyutpatti** architecture and UI ecosystem (`client/` + `server/` Node.js local workbench, `Obsidian-Glass` / `Ivory` / `Sepia`, Leipzig Interlinear Gloss with 1-click LaTeX `expex` & Typst export).
 
 ## Highlights (v1.1.0)
