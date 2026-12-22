@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
+  ArrowLeft,
+  ArrowRight,
   BookMarked,
   BookOpen,
   Database,
@@ -27,6 +29,30 @@ type ThemeId = 'obsidian' | 'sepia' | 'ivory';
 type ScriptMode = 'both' | 'devanagari' | 'iast';
 type TibetanSection = 'studio' | 'lessons' | 'verbinator';
 
+interface NavSnapshot {
+  view: AppView;
+  lessonUnitId: string;
+  lessonTab: LessonTabKey;
+  devanagariSubTab: 'matrix' | 'cards' | 'quiz';
+  lexiconUnitFilter: string;
+  tablesSubTab: ReferenceTabKey;
+  tibetanSection: TibetanSection;
+  tibetanTrack: TibetanSubMode;
+  tibetanUnitId: string;
+}
+
+const INITIAL_NAV: NavSnapshot = {
+  view: 'home',
+  lessonUnitId: 'sa-u01',
+  lessonTab: 'overview',
+  devanagariSubTab: 'matrix',
+  lexiconUnitFilter: 'all',
+  tablesSubTab: 'paradigms',
+  tibetanSection: 'lessons',
+  tibetanTrack: 'tibetan_classical',
+  tibetanUnitId: 'bo-cl-u01',
+};
+
 const THEME_STORAGE_KEY = 'prakriya_theme_v3';
 const COMPLETED_STORAGE_KEY = 'prakriya_completed_units_v1';
 
@@ -53,20 +79,73 @@ function readInitialCompleted(): string[] {
   return [];
 }
 
+function isSameNav(a: NavSnapshot, b: NavSnapshot): boolean {
+  return (
+    a.view === b.view &&
+    a.lessonUnitId === b.lessonUnitId &&
+    a.lessonTab === b.lessonTab &&
+    a.devanagariSubTab === b.devanagariSubTab &&
+    a.lexiconUnitFilter === b.lexiconUnitFilter &&
+    a.tablesSubTab === b.tablesSubTab &&
+    a.tibetanSection === b.tibetanSection &&
+    a.tibetanTrack === b.tibetanTrack &&
+    a.tibetanUnitId === b.tibetanUnitId
+  );
+}
+
 export default function App() {
-  const [view, setView] = useState<AppView>('home');
+  const [historyState, setHistoryState] = useState<{ stack: NavSnapshot[]; index: number }>({
+    stack: [INITIAL_NAV],
+    index: 0,
+  });
   const [theme, setTheme] = useState<ThemeId>(readInitialTheme);
   const [scriptMode, setScriptMode] = useState<ScriptMode>('both');
   const [completedUnits, setCompletedUnits] = useState<string[]>(readInitialCompleted);
-  const [lessonUnitId, setLessonUnitId] = useState<string>('sa-u01');
-  const [lessonTab, setLessonTab] = useState<LessonTabKey>('overview');
-  const [devanagariSubTab, setDevanagariSubTab] = useState<'matrix' | 'cards' | 'quiz'>('matrix');
-  const [lexiconUnitFilter, setLexiconUnitFilter] = useState<string>('all');
-  const [tablesSubTab, setTablesSubTab] = useState<ReferenceTabKey>('paradigms');
-  const [tibetanSection, setTibetanSection] = useState<TibetanSection>('lessons');
-  const [tibetanTrack, setTibetanTrack] = useState<TibetanSubMode>('tibetan_classical');
-  const [tibetanUnitId, setTibetanUnitId] = useState<string>('bo-cl-u01');
   const [localServerSynced, setLocalServerSynced] = useState(false);
+
+  const current = historyState.stack[historyState.index] || INITIAL_NAV;
+  const {
+    view,
+    lessonUnitId,
+    lessonTab,
+    devanagariSubTab,
+    lexiconUnitFilter,
+    tablesSubTab,
+    tibetanSection,
+    tibetanTrack,
+    tibetanUnitId,
+  } = current;
+
+  const canGoBack = historyState.index > 0;
+  const canGoForward = historyState.index < historyState.stack.length - 1;
+
+  const pushNav = useCallback((patch: Partial<NavSnapshot>) => {
+    setHistoryState((prev) => {
+      const base = prev.stack[prev.index] || INITIAL_NAV;
+      const next: NavSnapshot = { ...base, ...patch };
+      if (isSameNav(base, next)) return prev;
+      const sliced = prev.stack.slice(0, prev.index + 1);
+      sliced.push(next);
+      return { stack: sliced, index: sliced.length - 1 };
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const goBack = useCallback(() => {
+    setHistoryState((prev) => {
+      if (prev.index <= 0) return prev;
+      return { ...prev, index: prev.index - 1 };
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const goForward = useCallback(() => {
+    setHistoryState((prev) => {
+      if (prev.index >= prev.stack.length - 1) return prev;
+      return { ...prev, index: prev.index + 1 };
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
 
   useEffect(() => {
     void fetchLocalState().then((st) => {
@@ -119,62 +198,37 @@ export default function App() {
     [localServerSynced],
   );
 
-  const goHome = () => {
-    setView('home');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const openSanskritSyllabus = () => {
-    setView('sa_syllabus');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const openSanskritLesson = (unitId: string, tab: LessonTabKey = 'overview') => {
-    setLessonUnitId(unitId);
-    setLessonTab(tab);
-    setView('lessons');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const openDevanagari = (subTab: 'matrix' | 'cards' | 'quiz' = 'matrix') => {
-    setDevanagariSubTab(subTab);
-    setView('devanagari');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const openLexicon = (unitId = 'all') => {
-    setLexiconUnitFilter(unitId);
-    setView('lexicon');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const openTables = (subTab: ReferenceTabKey = 'paradigms') => {
-    setTablesSubTab(subTab);
-    setView('tables');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const openTibetanSyllabus = () => {
-    setView('bo_syllabus');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const goHome = () => pushNav({ view: 'home' });
+  const openSanskritSyllabus = () => pushNav({ view: 'sa_syllabus' });
+  const openSanskritLesson = (unitId: string, tab: LessonTabKey = 'overview') =>
+    pushNav({ view: 'lessons', lessonUnitId: unitId, lessonTab: tab });
+  const openDevanagari = (subTab: 'matrix' | 'cards' | 'quiz' = 'matrix') =>
+    pushNav({ view: 'devanagari', devanagariSubTab: subTab });
+  const openLexicon = (unitId = 'all') =>
+    pushNav({ view: 'lexicon', lexiconUnitFilter: unitId });
+  const openTables = (subTab: ReferenceTabKey = 'paradigms') =>
+    pushNav({ view: 'tables', tablesSubTab: subTab });
+  const openTibetanSyllabus = () => pushNav({ view: 'bo_syllabus' });
 
   const openTibetan = (
     section: TibetanSection = 'lessons',
     track?: TibetanSubMode,
     unitId?: string,
   ) => {
-    setTibetanSection(section);
-    if (section === 'verbinator') {
-      setTibetanTrack('verbinator');
-    } else if (track) {
-      setTibetanTrack(track);
-    } else if (tibetanTrack === 'verbinator') {
-      setTibetanTrack('tibetan_classical');
-    }
-    if (unitId) setTibetanUnitId(unitId);
-    setView('tibetan');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const nextTrack: TibetanSubMode =
+      section === 'verbinator'
+        ? 'verbinator'
+        : track
+          ? track
+          : tibetanTrack === 'verbinator'
+            ? 'tibetan_classical'
+            : tibetanTrack;
+    pushNav({
+      view: 'tibetan',
+      tibetanSection: section,
+      tibetanTrack: nextTrack,
+      ...(unitId ? { tibetanUnitId: unitId } : {}),
+    });
   };
 
   const activeSpace: 'home' | 'sanskrit' | 'tibetan' =
@@ -240,30 +294,59 @@ export default function App() {
         style={{ borderColor: 'var(--border-hairline)' }}
       >
         <div className="max-w-7xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-3">
-          {/* Brand */}
-          <button
-            type="button"
-            onClick={goHome}
-            className="flex items-center gap-2.5 cursor-pointer bg-transparent border-0 p-0 text-left shrink-0"
-          >
-            <img
-              src="./prakriya-icon.jpeg"
-              alt="Prakriyā"
-              className="w-7 h-7 rounded-lg object-cover"
-              style={{ border: '1px solid var(--border-accent)' }}
-            />
-            <div className="leading-tight flex items-baseline gap-1.5">
-              <span
-                className="text-[16px] font-semibold tracking-tight"
-                style={{ fontFamily: 'var(--font-editorial)', color: 'var(--text-primary)' }}
+          {/* Left: Brand + Back / Forward History Controls */}
+          <div className="flex items-center gap-2.5 shrink-0">
+            <button
+              type="button"
+              onClick={goHome}
+              className="flex items-center gap-2.5 cursor-pointer bg-transparent border-0 p-0 text-left shrink-0"
+            >
+              <img
+                src="./prakriya-icon.jpeg"
+                alt="Prakriyā"
+                className="w-7 h-7 rounded-lg object-cover"
+                style={{ border: '1px solid var(--border-accent)' }}
+              />
+              <div className="leading-tight flex items-baseline gap-1.5">
+                <span
+                  className="text-[16px] font-semibold tracking-tight"
+                  style={{ fontFamily: 'var(--font-editorial)', color: 'var(--text-primary)' }}
+                >
+                  Prakriyā
+                </span>
+                <span className="devanagari-text text-[14px]" style={{ color: 'var(--accent)' }}>
+                  प्रक्रिया
+                </span>
+              </div>
+            </button>
+
+            {/* In-App Back / Forward Buttons */}
+            <div
+              className="inline-flex items-center gap-0.5 pl-2 ml-0.5 border-l"
+              style={{ borderColor: 'var(--border-hairline)' }}
+            >
+              <button
+                type="button"
+                onClick={goBack}
+                disabled={!canGoBack}
+                className="ghost-btn p-1.5 inline-flex items-center justify-center disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+                title="返回上一頁"
+                aria-label="返回上一頁"
               >
-                Prakriyā
-              </span>
-              <span className="devanagari-text text-[14px]" style={{ color: 'var(--accent)' }}>
-                प्रक्रिया
-              </span>
+                <ArrowLeft className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={goForward}
+                disabled={!canGoForward}
+                className="ghost-btn p-1.5 inline-flex items-center justify-center disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+                title="前進下一頁"
+                aria-label="前進下一頁"
+              >
+                <ArrowRight className="w-4 h-4" />
+              </button>
             </div>
-          </button>
+          </div>
 
           {/* Center: Clean Context-Separated Navigation */}
           <nav className="hidden lg:flex items-center gap-1" aria-label="主導覽列">
@@ -434,7 +517,7 @@ export default function App() {
             initialTab={lessonTab}
             completedUnits={completedUnits}
             onToggleComplete={toggleUnitCompleted}
-            onSelectUnit={(uid) => setLessonUnitId(uid)}
+            onSelectUnit={(uid) => pushNav({ view: 'lessons', lessonUnitId: uid, lessonTab: 'overview' })}
             onBackToSyllabus={openSanskritSyllabus}
             onOpenDevanagariLab={() => openDevanagari('matrix')}
             onOpenMasterLexicon={(uid) => openLexicon(uid)}

@@ -100,15 +100,11 @@ export function HomePortalView({
           </div>
 
           <h1
-            className="text-3xl sm:text-[40px] font-semibold m-0 leading-tight tracking-tight"
+            className="text-2xl sm:text-[34px] font-semibold m-0 leading-snug tracking-tight"
             style={{ fontFamily: 'var(--font-editorial)', color: 'var(--text-primary)' }}
           >
-            Prakriyā · 梵語與藏語系統自學課程
+            Prakriyā — Interactive Sanskrit &amp; Tibetan Philological Learning Platform for beginners
           </h1>
-
-          <p className="text-[14px] sm:text-[14.5px] m-0 leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-            按課編排的循序學習路徑：從字母發音與文字起步，逐課掌握語法、連音、詞彙與原典閱讀。
-          </p>
         </header>
 
         {/* Two Completely Separated Language Spaces: Sanskrit (Left) & Tibetan (Right) */}
