@@ -210,15 +210,21 @@ def auto_update_if_available(env: dict[str, str], node_bin: str, log_file) -> bo
         log_line(log_file, f"[Prakriyā auto-update] Updating {local_sha[:7]} -> {remote_sha[:7]} ({len(changed_files)} files)")
         notify_macos("偵測到新版本，正在背景自動升級並重新編譯⋯")
 
-        # Clear any dirty TypeScript build-info cache so fast-forward pull never fails
-        subprocess.run(
-            [git_bin, "checkout", "--", "client/tsconfig.tsbuildinfo"],
-            cwd=str(PROJECT_ROOT),
-            env=git_env,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-            check=False,
-        )
+        # Clear auto-generated lockfiles & TS build caches so macOS npm lock diffs never block fast-forward pull
+        for rel in (
+            "client/package-lock.json",
+            "server/package-lock.json",
+            "client/tsconfig.tsbuildinfo",
+            "server/tsconfig.tsbuildinfo",
+        ):
+            subprocess.run(
+                [git_bin, "checkout", "--", rel],
+                cwd=str(PROJECT_ROOT),
+                env=git_env,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                check=False,
+            )
 
         pull = subprocess.run(
             [git_bin, "pull", "--ff-only", "origin", "main"],
@@ -237,7 +243,7 @@ def auto_update_if_available(env: dict[str, str], node_bin: str, log_file) -> bo
         npm_bin = find_npm(node_bin)
         if any(f in ("client/package.json", "client/package-lock.json") for f in changed_files):
             subprocess.run(
-                [npm_bin, "--prefix", "client", "install"],
+                [npm_bin, "--prefix", "client", "install", "--no-audit", "--no-fund"],
                 cwd=str(PROJECT_ROOT),
                 env=env,
                 stdout=log_file,
@@ -246,12 +252,23 @@ def auto_update_if_available(env: dict[str, str], node_bin: str, log_file) -> bo
             )
         if any(f in ("server/package.json", "server/package-lock.json") for f in changed_files):
             subprocess.run(
-                [npm_bin, "--prefix", "server", "install"],
+                [npm_bin, "--prefix", "server", "install", "--no-audit", "--no-fund"],
                 cwd=str(PROJECT_ROOT),
                 env=env,
                 stdout=log_file,
                 stderr=log_file,
                 check=True,
+            )
+
+        # Keep working tree clean after platform-specific npm install
+        for lock_rel in ("client/package-lock.json", "server/package-lock.json"):
+            subprocess.run(
+                [git_bin, "checkout", "--", lock_rel],
+                cwd=str(PROJECT_ROOT),
+                env=git_env,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                check=False,
             )
 
         subprocess.run(
