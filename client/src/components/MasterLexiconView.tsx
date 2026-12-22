@@ -162,13 +162,13 @@ export function MasterLexiconView({
       <div className="flex flex-wrap items-end justify-between gap-4 pb-4 border-b" style={{ borderColor: 'var(--border-hairline)' }}>
         <div>
           <div className="text-[11.5px] font-mono uppercase tracking-wider mb-1" style={{ color: 'var(--accent)' }}>
-            Master Lexicon · {lexiconData.total} Lemmas · {lexiconData.withAudioCount} Bandeng MP3 · {lexiconData.withTibetanBridgeCount} 梵藏對譯
+            Sanskrit Lexicon · {lexiconData.total} Lemmas · {lexiconData.withAudioCount} Audio · {lexiconData.withTibetanBridgeCount} Sanskrit–Tibetan
           </div>
           <h1 className="text-2xl sm:text-3xl font-semibold m-0" style={{ fontFamily: 'var(--font-editorial)' }}>
-            全局梵語詞彙庫與 SRS 間隔記憶
+            梵語詞彙表
           </h1>
           <p className="text-[13px] mt-1 mb-0" style={{ color: 'var(--text-secondary)' }}>
-            雙向聯動北塔般燈《梵語入門》L1–24（含真人 MP3）與 Maurer L1–14；支援免變音符號模糊檢索（如打 <code className="font-mono">nrpa</code> 查 <code className="iast-text">nṛpa</code>）
+            收錄第 3–16 課詞彙、發音音檔與梵藏對譯；支援天城體、IAST、Harvard-Kyoto 與 SLP1 檢索。
           </p>
         </div>
 
@@ -180,7 +180,7 @@ export function MasterLexiconView({
             className="apple-segmented-item px-3 py-1.5 font-medium cursor-pointer inline-flex items-center gap-1.5"
           >
             <BookMarked className="w-3.5 h-3.5" />
-            <span>詞庫檢索 ({filtered.length})</span>
+            <span>詞彙檢索 ({filtered.length})</span>
           </button>
           <button
             type="button"
@@ -192,7 +192,7 @@ export function MasterLexiconView({
             className="apple-segmented-item px-3 py-1.5 font-medium cursor-pointer inline-flex items-center gap-1.5"
           >
             <Layers className="w-3.5 h-3.5" />
-            <span>SRS 閃卡 ({masteredCount} 已熟記)</span>
+            <span>間隔複習 ({masteredCount} 已熟記)</span>
           </button>
         </div>
       </div>

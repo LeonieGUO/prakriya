@@ -351,8 +351,8 @@ export default function App() {
             { id: 'sa_syllabus', label: '梵語目錄', icon: ListOrdered, active: view === 'sa_syllabus', onClick: openSanskritSyllabus },
             { id: 'devanagari', label: '字母與發音', icon: Volume2, active: view === 'devanagari', onClick: () => openDevanagari('matrix') },
             { id: 'lessons', label: '梵語課堂', icon: BookOpen, active: view === 'lessons', onClick: () => openSanskritLesson(lessonUnitId, 'overview') },
-            { id: 'lexicon', label: '詞彙與閃卡', icon: BookMarked, active: view === 'lexicon', onClick: () => openLexicon(lexiconUnitFilter) },
-            { id: 'tables', label: '語法總表', icon: Table2, active: view === 'tables', onClick: () => openTables('paradigms') },
+            { id: 'lexicon', label: '詞彙表', icon: BookMarked, active: view === 'lexicon', onClick: () => openLexicon(lexiconUnitFilter) },
+            { id: 'tables', label: '語法參考', icon: Table2, active: view === 'tables', onClick: () => openTables('paradigms') },
           ]
         : activeSpace === 'tibetan_literary'
           ? [
@@ -381,7 +381,7 @@ export default function App() {
               },
               {
                 id: 'bo_verbinator',
-                label: '動詞詞典',
+                label: '動詞表',
                 icon: Database,
                 active: view === 'tibetan' && tibetanSection === 'verbinator',
                 onClick: () => openTibetan('verbinator', 'verbinator'),

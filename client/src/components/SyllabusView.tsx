@@ -117,10 +117,10 @@ export function SanskritSyllabusView({
               className="text-2xl sm:text-[32px] font-semibold m-0 leading-tight"
               style={{ fontFamily: 'var(--font-editorial)', color: 'var(--text-primary)' }}
             >
-              梵語系統課程目錄（第 1–16 課）
+              梵語課程目錄（第 1–16 課）
             </h1>
             <p className="text-[13.5px] m-0" style={{ color: 'var(--text-secondary)' }}>
-              從天城體語音與字母出發，循序完成名詞變格、動詞時態、連音規則、複合詞、詩律分析與 DCS / UD 原典樹庫精讀。
+              從天城體語音與字母出發，依序學習名詞變格、動詞時態、連音規則、複合詞、詩律分析與原典精讀。
             </p>
           </div>
 
@@ -131,7 +131,7 @@ export function SanskritSyllabusView({
               className="soft-cta px-3.5 py-2 text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
             >
               <Volume2 className="w-4 h-4" />
-              <span>字母發音表</span>
+              <span>字母與發音</span>
             </button>
             <button
               type="button"
@@ -162,7 +162,7 @@ export function SanskritSyllabusView({
               />
             </div>
             <div className="text-[12.5px] truncate" style={{ color: 'var(--text-muted)' }}>
-              建議下一步：第 {String(nextUnit.unitNumber).padStart(2, '0')} 課 · {nextUnit.titleZh}
+              下一步：第 {String(nextUnit.unitNumber).padStart(2, '0')} 課 · {nextUnit.titleZh}
             </div>
           </div>
 
@@ -173,7 +173,7 @@ export function SanskritSyllabusView({
               className="ghost-btn px-2.5 py-1.5 text-[12px] font-medium cursor-pointer"
               style={{ border: '1px solid var(--border-hairline)' }}
             >
-              多文字轉寫
+              文字轉寫
             </button>
             <button
               type="button"
@@ -181,7 +181,7 @@ export function SanskritSyllabusView({
               className="ghost-btn px-2.5 py-1.5 text-[12px] font-medium cursor-pointer"
               style={{ border: '1px solid var(--border-hairline)' }}
             >
-              詩律分析 Chandas
+              詩律分析
             </button>
             <button
               type="button"
@@ -190,7 +190,7 @@ export function SanskritSyllabusView({
               style={{ border: '1px solid var(--border-hairline)' }}
             >
               <Database className="w-3.5 h-3.5" style={{ color: 'var(--accent)' }} />
-              <span>DCS / UD 樹庫</span>
+              <span>語料與樹庫</span>
             </button>
             <button
               type="button"
@@ -199,7 +199,7 @@ export function SanskritSyllabusView({
               style={{ border: '1px solid var(--border-hairline)' }}
             >
               <Table2 className="w-3.5 h-3.5" style={{ color: 'var(--accent)' }} />
-              <span>語法總表</span>
+              <span>語法參考</span>
             </button>
             <button
               type="button"
@@ -208,7 +208,7 @@ export function SanskritSyllabusView({
               style={{ border: '1px solid var(--border-hairline)' }}
             >
               <BookMarked className="w-3.5 h-3.5" style={{ color: 'var(--emerald)' }} />
-              <span>詞彙與閃卡</span>
+              <span>詞彙表</span>
             </button>
           </div>
         </div>
@@ -241,7 +241,7 @@ export function SanskritSyllabusView({
                   style={{ backgroundColor: 'var(--accent-soft)', border: '1px solid var(--border-accent)' }}
                 >
                   <div className="text-[13px]" style={{ color: 'var(--text-primary)' }}>
-                    <strong>新手建議：</strong>閱讀第 1–2 課時，先配合真人字母表反覆跟讀，再用卡片練習辨識天城體。
+                    <strong>學習建議：</strong>學習第 1–2 課時，可配合天城體字母發音表與認字測驗鞏固字形。
                   </div>
                   <div className="flex flex-wrap items-center gap-2">
                     <button
@@ -250,7 +250,7 @@ export function SanskritSyllabusView({
                       className="soft-cta px-2.5 py-1 text-[12px] font-medium inline-flex items-center gap-1 cursor-pointer"
                     >
                       <Volume2 className="w-3.5 h-3.5" />
-                      <span>46 字母發音表</span>
+                      <span>字母與發音表</span>
                     </button>
                     <button
                       type="button"
@@ -258,7 +258,7 @@ export function SanskritSyllabusView({
                       className="ghost-btn px-2.5 py-1 text-[12px] font-medium cursor-pointer"
                       style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-hairline)' }}
                     >
-                      盲測認字練習
+                      認字測驗
                     </button>
                     <a
                       href="./docs/devanagari_writing_practice.pdf"
@@ -267,7 +267,7 @@ export function SanskritSyllabusView({
                       className="ghost-btn px-2.5 py-1 text-[12px] font-medium no-underline"
                       style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-hairline)' }}
                     >
-                      手寫描紅帖 PDF
+                      手寫練習帖 PDF
                     </a>
                   </div>
                 </div>
@@ -444,10 +444,10 @@ export function TibetanSyllabusView({
               className="text-2xl sm:text-[32px] font-semibold m-0 leading-tight"
               style={{ fontFamily: 'var(--font-editorial)', color: 'var(--text-primary)' }}
             >
-              書面藏語系統課程目錄（書體工坊 ＋ 14 課）
+              書面藏語課程目錄（第 1–14 課）
             </h1>
             <p className="text-[13.5px] m-0" style={{ color: 'var(--text-secondary)' }}>
-              從三十字母與烏金／烏梅／丘伊多書體識讀起步，涵蓋古典藏語、古藏語文獻、梵藏對勘與四時動詞詞典。
+              涵蓋三十字母與六種藏文書體對照、古典藏語、古藏語文獻、梵藏對勘及古典藏語動詞表。
             </p>
           </div>
 
@@ -458,7 +458,7 @@ export function TibetanSyllabusView({
               className="soft-cta px-3.5 py-2 text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
             >
               <Feather className="w-4 h-4" />
-              <span>書體識讀工坊</span>
+              <span>藏文字母與書體</span>
             </button>
             {nextUnit && (
               <button
@@ -493,7 +493,7 @@ export function TibetanSyllabusView({
             </div>
             {nextUnit && (
               <div className="text-[12.5px] truncate" style={{ color: 'var(--text-muted)' }}>
-                建議下一步：第 {String(nextUnit.unitNumber).padStart(2, '0')} 課 · {nextUnit.titleZh}
+                下一步：第 {String(nextUnit.unitNumber).padStart(2, '0')} 課 · {nextUnit.titleZh}
               </div>
             )}
           </div>
@@ -506,7 +506,7 @@ export function TibetanSyllabusView({
               style={{ border: '1px solid var(--border-hairline)' }}
             >
               <Feather className="w-3.5 h-3.5" style={{ color: 'var(--tibetan)' }} />
-              <span>6 套藏文字體對照</span>
+              <span>六種藏文書體對照</span>
             </button>
             <button
               type="button"
@@ -515,7 +515,7 @@ export function TibetanSyllabusView({
               style={{ border: '1px solid var(--border-hairline)' }}
             >
               <Database className="w-3.5 h-3.5" style={{ color: 'var(--accent)' }} />
-              <span>Verbinator 動詞庫 ({verbinatorData.total.toLocaleString()})</span>
+              <span>動詞表 ({verbinatorData.total.toLocaleString()})</span>
             </button>
           </div>
         </div>
@@ -529,10 +529,10 @@ export function TibetanSyllabusView({
               className="text-[17.5px] font-semibold m-0"
               style={{ fontFamily: 'var(--font-editorial)', color: 'var(--text-primary)' }}
             >
-              起步階段 · 藏文三十字母與多書體識讀（烏金・烏梅・丘伊）
+              基礎階段 · 藏文字母與書體（烏金・烏梅・丘伊）
             </h2>
             <p className="text-[12.5px] m-0 mt-0.5" style={{ color: 'var(--text-muted)' }}>
-              先掌握藏文音節結構、基字判定與烏金／烏梅／丘伊行草體對照，再進入古典與口語課堂
+              掌握藏文音節結構、基字判定與烏金、烏梅、丘伊行草體對照
             </p>
           </div>
           <button
@@ -541,7 +541,7 @@ export function TibetanSyllabusView({
             className="soft-cta px-3 py-1.5 text-[12px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
           >
             <Feather className="w-3.5 h-3.5" />
-            <span>開啟藏文書體工坊</span>
+            <span>藏文字母與書體</span>
           </button>
         </div>
 

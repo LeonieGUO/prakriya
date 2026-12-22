@@ -186,10 +186,10 @@ export function CorpusTreebankView({
               </div>
               <h2 className="text-[18px] font-semibold m-0 mt-0.5 flex items-center gap-2">
                 <Database className="w-5 h-5" style={{ color: 'var(--accent)' }} />
-                <span>DCS 黃金語料與 Universal Dependencies 依存句法樹庫</span>
+                <span>梵語語料與依存句法（DCS / UD）</span>
               </h2>
               <p className="text-[12.5px] m-0 mt-1" style={{ color: 'var(--text-secondary)' }}>
-                點擊任一梵語詞彙，即時檢視人工校驗之連音切分（Unsandhied）、DCS 詞根編號、形態格位標註，並自動高亮它在 UD 樹庫中的句法支配中心詞（Head）。
+                點擊詞彙檢視連音還原（Unsandhied）、DCS 詞根編號、形態標註與 Universal Dependencies 句法依存關係。
               </p>
             </div>
           </div>

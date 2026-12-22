@@ -79,16 +79,16 @@ export function RoadmapAndChartsView({
       <div className="space-y-3 pb-1">
         <div className="space-y-1">
           <div className="text-[11.5px] font-mono uppercase tracking-wider" style={{ color: 'var(--accent)' }}>
-            Reference Tables · Chandas Prosody · DCS &amp; Universal Dependencies Treebank
+            Sanskrit Grammar Reference · Chandas · DCS &amp; UD
           </div>
           <h1
             className="text-2xl sm:text-3xl font-semibold m-0"
             style={{ fontFamily: 'var(--font-editorial)', color: 'var(--text-primary)' }}
           >
-            梵語語法總表、詩律分析與語料樹庫
+            梵語語法參考
           </h1>
           <p className="text-[13.5px] m-0" style={{ color: 'var(--text-secondary)' }}>
-            彙整全部名詞／動詞變化表、連音規則總覽、Chandojñānam 190+ 詩律掃描器、DCS 黃金語料與 UD 依存句法樹庫及經典掛圖。
+            名詞與動詞變化表、連音規則、詩律分析、語料句法標註、語法掛圖與課程索引。
           </p>
         </div>
 
@@ -98,10 +98,10 @@ export function RoadmapAndChartsView({
             [
               { key: 'paradigms', label: `變化表 (${ALL_PARADIGMS.length})`, icon: Table2 },
               { key: 'sandhi', label: `連音規則 (${ALL_SANDHI.length})`, icon: Sparkles },
-              { key: 'chandas', label: `詩律分析 Chandas (${ALL_CHANDA_METERS.length}+)`, icon: Music2 },
-              { key: 'corpus', label: `DCS 與 UD 句法樹庫 (${ALL_TREEBANK_ENTRIES.length})`, icon: Database },
-              { key: 'charts', label: '經典掛圖', icon: ImageIcon },
-              { key: 'syllabus', label: '全套 39 課索引', icon: Map },
+              { key: 'chandas', label: `詩律分析 (${ALL_CHANDA_METERS.length}+)`, icon: Music2 },
+              { key: 'corpus', label: `語料與樹庫 (${ALL_TREEBANK_ENTRIES.length})`, icon: Database },
+              { key: 'charts', label: '語法掛圖', icon: ImageIcon },
+              { key: 'syllabus', label: '課程總目', icon: Map },
             ] as const
           ).map((item) => {
             const Icon = item.icon;
@@ -248,7 +248,7 @@ export function RoadmapAndChartsView({
           {/* Vowel Gradation Table */}
           <div className="paper-card rounded-xl p-5 sm:p-6 overflow-x-auto space-y-3">
             <div>
-              <h2 className="text-[16px] font-semibold m-0">元音三階強化總表（Simple → Guṇa → Vṛddhi）</h2>
+              <h2 className="text-[16px] font-semibold m-0">元音音階變化（Simple → Guṇa → Vṛddhi）</h2>
               <p className="text-[12.5px] m-0 mt-0.5" style={{ color: 'var(--text-muted)' }}>
                 元音連音、動詞變位與構詞派生最常用的基礎音變對應表
               </p>
@@ -283,7 +283,7 @@ export function RoadmapAndChartsView({
           <div className="paper-card rounded-xl p-5 sm:p-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h2 className="text-[16px] font-semibold m-0">連音規則速查（Sandhi Rules）</h2>
+                <h2 className="text-[16px] font-semibold m-0">連音規則（Sandhi）</h2>
                 <p className="text-[12.5px] m-0 mt-0.5" style={{ color: 'var(--text-muted)' }}>
                   依類型篩選元音連音、止聲連音（Visarga）、頂化規則（Retroflexion）與輔音連音
                 </p>

@@ -66,10 +66,10 @@ export function ChandasLab({
             </div>
             <h2 className="text-[18px] font-semibold m-0 mt-0.5 flex items-center gap-2">
               <Music2 className="w-5 h-5" style={{ color: 'var(--accent)' }} />
-              <span>梵語詩律（Chandas）自動掃描與格律辨識器</span>
+              <span>梵語詩律分析（Chandas）</span>
             </h2>
             <p className="text-[12.5px] m-0 mt-1" style={{ color: 'var(--text-secondary)' }}>
-              輸入天城體、IAST、Harvard-Kyoto 或 SLP1 頌詩（以換行或 । ॥ 分句），自動切分音節、標註輕重音（Laghu ⏑ / Guru —）、音步（Gaṇa）與格律名稱。
+              支援天城體、IAST、Harvard-Kyoto 與 SLP1（以換行或 । ॥ 分句），分析音節輕重（Laghu ⏑ / Guru —）、音步（Gaṇa）與格律名稱。
             </p>
           </div>
           <a
@@ -87,7 +87,7 @@ export function ChandasLab({
         {/* Preset Classical & Buddhist Verses */}
         <div className="space-y-1.5">
           <div className="text-[11.5px] font-medium" style={{ color: 'var(--text-muted)' }}>
-            經典名頌快速載入（點擊立即掃描）：
+            典籍例頌：
           </div>
           <div className="flex flex-wrap gap-1.5">
             {CHANDA_PRESET_VERSES.map((p) => {
@@ -331,7 +331,7 @@ export function ChandasLab({
             <div>
               <h3 className="text-[15.5px] font-semibold m-0 flex items-center gap-2">
                 <BookOpen className="w-4 h-4" style={{ color: 'var(--accent)' }} />
-                <span>Chandojñānam 古典梵語格律速查庫（收錄 {ALL_CHANDA_METERS.length} 種）</span>
+                <span>古典梵語格律表（{ALL_CHANDA_METERS.length} 種）</span>
               </h3>
               <p className="text-[12px] m-0 mt-0.5" style={{ color: 'var(--text-muted)' }}>
                 口訣 <span className="iast-text">ya-mā-tā-rā-ja-bhā-na-sa-la-gām</span>：य(LGG) · म(GGG) · त(GGL) · र(GLG) · ज(LGL) · भ(GLL) · न(LLL) · स(LLG)

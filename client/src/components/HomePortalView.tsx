@@ -153,10 +153,10 @@ export function HomePortalView({
                   className="text-[20px] font-semibold m-0"
                   style={{ fontFamily: 'var(--font-editorial)', color: 'var(--text-primary)' }}
                 >
-                  梵語系統課程
+                  梵語課程
                 </h2>
                 <p className="text-[12.5px] m-0 leading-relaxed min-h-[40px]" style={{ color: 'var(--text-secondary)' }}>
-                  從 46 個天城體真人發音起步，循序掌握名詞八格、動詞時態、連音、複合詞與古典原典精讀。
+                  從天城體語音與字母起步，循序學習名詞八格、動詞時態、連音、複合詞與古典原典精讀。
                 </p>
               </div>
 
@@ -209,7 +209,7 @@ export function HomePortalView({
 
             <div className="space-y-2 pt-4 border-t" style={{ borderColor: 'var(--border-hairline)' }}>
               <div className="text-[11px] font-medium" style={{ color: 'var(--text-muted)' }}>
-                梵語常用入口
+                梵語入口
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <button
@@ -220,9 +220,9 @@ export function HomePortalView({
                 >
                   <div className="text-[12px] font-medium inline-flex items-center gap-1.5" style={{ color: 'var(--text-primary)' }}>
                     <Volume2 className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent)' }} />
-                    <span>字母發音表</span>
+                    <span>字母與發音</span>
                   </div>
-                  <div className="text-[10.5px]" style={{ color: 'var(--text-muted)' }}>46 個真人音檔</div>
+                  <div className="text-[10.5px]" style={{ color: 'var(--text-muted)' }}>46 個字母音檔</div>
                 </button>
 
                 <button
@@ -235,7 +235,7 @@ export function HomePortalView({
                     <Languages className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent)' }} />
                     <span>合字與轉寫 ({vrddhiData.total})</span>
                   </div>
-                  <div className="text-[10.5px]" style={{ color: 'var(--text-muted)' }}>認字、盲測、多文字轉寫</div>
+                  <div className="text-[10.5px]" style={{ color: 'var(--text-muted)' }}>合字、測驗、文字轉寫</div>
                 </button>
 
                 <button
@@ -259,7 +259,7 @@ export function HomePortalView({
                 >
                   <div className="text-[12px] font-medium inline-flex items-center gap-1.5" style={{ color: 'var(--text-primary)' }}>
                     <BookMarked className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--emerald)' }} />
-                    <span>詞彙與閃卡</span>
+                    <span>詞彙表</span>
                   </div>
                   <div className="text-[10.5px]" style={{ color: 'var(--text-muted)' }}>
                     {lexiconData.total.toLocaleString()} 詞 · {lexiconData.withAudioCount} 音檔
@@ -274,9 +274,9 @@ export function HomePortalView({
                 >
                   <div className="text-[12px] font-medium inline-flex items-center gap-1.5" style={{ color: 'var(--text-primary)' }}>
                     <Table2 className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent)' }} />
-                    <span>語法・詩律・語料</span>
+                    <span>語法參考</span>
                   </div>
-                  <div className="text-[10.5px]" style={{ color: 'var(--text-muted)' }}>變化表、Chandas、DCS/UD</div>
+                  <div className="text-[10.5px]" style={{ color: 'var(--text-muted)' }}>變化表、詩律、語料</div>
                 </button>
 
                 <a
@@ -288,7 +288,7 @@ export function HomePortalView({
                 >
                   <div className="text-[12px] font-medium inline-flex items-center gap-1.5" style={{ color: 'var(--text-primary)' }}>
                     <Download className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--text-secondary)' }} />
-                    <span>手寫描紅帖</span>
+                    <span>手寫練習帖</span>
                   </div>
                   <div className="text-[10.5px]" style={{ color: 'var(--text-muted)' }}>天城體 PDF 練習</div>
                 </a>
@@ -311,7 +311,7 @@ export function HomePortalView({
                     className="font-mono text-[11px] px-2 py-0.5 rounded whitespace-nowrap"
                     style={{ backgroundColor: 'var(--tibetan-soft)', color: 'var(--tibetan)' }}
                   >
-                    Literary · 書體＋14 課
+                    Literary · 14 課
                   </span>
                 </div>
                 <h2

@@ -163,13 +163,13 @@ export function TibetanWorkbenchView({
             className="soft-cta px-3 py-1.5 text-[12px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
           >
             <Feather className="w-3.5 h-3.5" />
-            <span>烏梅／丘伊手寫盲測工坊</span>
+            <span>藏文字母與書體</span>
           </button>
         </div>
 
         {/* Live Tibetan Calligraphic Font Switcher */}
         <div className="flex flex-wrap items-center gap-2 pt-2 border-t text-[11.5px]" style={{ borderColor: 'var(--border-hairline)' }}>
-          <span style={{ color: 'var(--text-muted)' }}>全站藏文即時書體：</span>
+          <span style={{ color: 'var(--text-muted)' }}>顯示書體：</span>
           {TIBETAN_FONTS.map((f) => (
             <button
               key={f.key}
@@ -201,7 +201,7 @@ export function TibetanWorkbenchView({
                   Nathan W. Hill · Verbinator 2000 · {ALL_VERBS.length} Classical Tibetan Verbs
                 </div>
                 <h1 className="text-xl sm:text-2xl font-semibold m-0 mt-0.5" style={{ fontFamily: 'var(--font-editorial)' }}>
-                  古典藏語四時動詞詞幹與格框架查詢引擎
+                  古典藏語動詞表（Verbinator 2000）
                 </h1>
               </div>
               <span className="text-[12px] font-mono" style={{ color: 'var(--text-muted)' }}>

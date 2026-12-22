@@ -97,10 +97,10 @@ export function TransliteratorLab({ initialText }: { initialText?: string } = {}
             </div>
             <h2 className="text-[18px] font-semibold m-0 mt-0.5 flex items-center gap-2">
               <Languages className="w-5 h-5" style={{ color: 'var(--accent)' }} />
-              <span>梵語多文字與學術轉寫即時轉換器</span>
+              <span>梵語文字轉寫</span>
             </h2>
             <p className="text-[12.5px] m-0 mt-1" style={{ color: 'var(--text-secondary)' }}>
-              離線支援天城體、IAST、ISO-15919、Harvard-Kyoto、SLP1、ITRANS、藏文梵咒體及悉曇／婆羅米／格蘭塔等南亞古文字互轉。
+              支援天城體、IAST、ISO-15919、Harvard-Kyoto、SLP1、ITRANS、藏文轉寫及悉曇、婆羅米、格蘭塔等文字互轉。
             </p>
           </div>
 
@@ -131,7 +131,7 @@ export function TransliteratorLab({ initialText }: { initialText?: string } = {}
         {/* Sample Pills */}
         <div className="flex flex-wrap items-center gap-1.5">
           <span className="text-[11.5px] mr-1" style={{ color: 'var(--text-muted)' }}>
-            快速範例：
+            範例：
           </span>
           {SAMPLES.map((s) => (
             <button
@@ -152,7 +152,7 @@ export function TransliteratorLab({ initialText }: { initialText?: string } = {}
           value={inputText}
           onChange={(e) => setInputText(e.target.value)}
           rows={3}
-          placeholder="貼上或輸入天城體（धर्म）、IAST（dharma）、Harvard-Kyoto（dharmakSetre）或 SLP1（kfzRa）..."
+          placeholder="輸入天城體（धर्म）、IAST（dharma）、Harvard-Kyoto（dharmakSetre）或 SLP1（kfzRa）..."
           className="w-full rounded-xl p-3.5 text-[16px] leading-relaxed resize-y focus:outline-none"
           style={{
             backgroundColor: 'var(--bg-subtle)',
@@ -167,10 +167,10 @@ export function TransliteratorLab({ initialText }: { initialText?: string } = {}
       <div className="space-y-2.5">
         <div className="flex items-center justify-between">
           <h3 className="text-[14px] font-semibold m-0" style={{ color: 'var(--text-primary)' }}>
-            核心學術轉寫系統（Devanāgarī / IAST / ISO-15919 / HK / SLP1 / ITRANS）
+            標準學術轉寫（Devanāgarī / IAST / ISO-15919 / HK / SLP1 / ITRANS）
           </h3>
           <span className="text-[11px] font-mono" style={{ color: 'var(--text-muted)' }}>
-            Powered by @indic-transliteration/sanscript
+            @indic-transliteration/sanscript
           </span>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -234,10 +234,10 @@ export function TransliteratorLab({ initialText }: { initialText?: string } = {}
       <div className="space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="text-[14px] font-semibold m-0" style={{ color: 'var(--text-primary)' }}>
-            佛教寫本與印度古文字系統（藏文梵咒・悉曇・婆羅米・格蘭塔・夏拉達・尼瓦爾）
+            古文字與寫本轉寫（藏文・悉曇・婆羅米・格蘭塔・夏拉達・尼瓦爾）
           </h3>
           <span className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
-            若本機未安裝古文字字體而顯示方框，可點下方 Aksharamukha 網頁字體檢視
+            若本機未安裝古文字字體，可點下方 Aksharamukha 檢視
           </span>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -285,10 +285,10 @@ export function TransliteratorLab({ initialText }: { initialText?: string } = {}
           <div>
             <div className="text-[13.5px] font-semibold flex items-center gap-1.5">
               <Sparkles className="w-4 h-4" style={{ color: 'var(--accent)' }} />
-              <span>Aksharamukha 120 種古文字高解析渲染（含蘭札 Rañjanā / 悉曇 Siddham 雲端字體）</span>
+              <span>Aksharamukha 古文字轉寫（悉曇・蘭札・婆羅米等 120 種書寫系統）</span>
             </div>
             <p className="text-[12px] m-0 mt-0.5" style={{ color: 'var(--text-secondary)' }}>
-              直接將上方輸入的梵文帶入開源項目 <code className="font-mono">virtualvinodh/aksharamukha</code> 檢視完整古寫本字體與連字。
+              將上方梵文帶入 <code className="font-mono">virtualvinodh/aksharamukha</code> 以檢視完整古寫本字體。
             </p>
           </div>
           <a

@@ -78,22 +78,22 @@ export function TibetanScriptStudioView() {
       <div className="flex flex-wrap items-end justify-between gap-4 pb-4 border-b" style={{ borderColor: 'var(--border-hairline)' }}>
         <div>
           <div className="text-[11.5px] font-mono uppercase tracking-wider mb-1" style={{ color: 'var(--amber)' }}>
-            Tibetan Paleography Studio · 6 Bundled Qomolangma Calligraphic Fonts
+            Tibetan Script &amp; Paleography · 6 Qomolangma Fonts
           </div>
           <h1 className="text-2xl sm:text-3xl font-semibold m-0" style={{ fontFamily: 'var(--font-editorial)' }}>
-            藏文烏梅體（Ume）與丘伊行草體（Khyug yig）識讀工坊
+            藏文字母與書體
           </h1>
           <p className="text-[13px] mt-1 mb-0" style={{ color: 'var(--text-secondary)' }}>
-            內建 6 套完整珠穆朗瑪藏文字體（烏金、烏梅白簇、烏梅長腳、丘伊行草、珠擦、敦煌古體），結合 Bialek 2022/2026 與 Bentor 音節解剖
+            提供烏金、烏梅（白簇／長腳）、丘伊行草、珠擦與敦煌古體六種字體對照，含音節結構分析與寫本縮寫表。
           </p>
         </div>
 
         <div className="apple-segmented inline-flex flex-wrap items-center text-[12px]">
           {[
-            { key: 'alphabet' as const, label: '三十字母六體對照' },
-            { key: 'clusters' as const, label: '合字解剖與古藏文' },
-            { key: 'quiz' as const, label: '烏梅／丘伊盲測' },
-            { key: 'passages' as const, label: '寫本縮寫與段落換體' },
+            { key: 'alphabet' as const, label: '字母與六體對照' },
+            { key: 'clusters' as const, label: '音節結構與古藏文' },
+            { key: 'quiz' as const, label: '書體測驗' },
+            { key: 'passages' as const, label: '書體轉換與縮寫表' },
           ].map((m) => (
             <button
               key={m.key}
@@ -326,11 +326,11 @@ export function TibetanScriptStudioView() {
                 className="rounded-lg px-3 py-1.5 text-[12.5px] outline-none"
                 style={{ backgroundColor: 'var(--bg-elevated)', color: 'var(--text-primary)', border: '1px solid var(--border-subtle)' }}
               >
-                <option value="ume_betsu">盲測字體：烏梅·白簇體 (Ume Betsu)</option>
-                <option value="ume_tsuring">盲測字體：烏梅·長腳體 (Tshugs ring)</option>
-                <option value="khyug">盲測字體：丘伊行草體 (Khyug yig)</option>
-                <option value="drutsa">盲測字體：珠擦體 (Drutsa)</option>
-                <option value="dunhuang">盲測字體：敦煌古寫本體</option>
+                <option value="ume_betsu">測驗字體：烏梅·白簇體 (Ume Betsu)</option>
+                <option value="ume_tsuring">測驗字體：烏梅·長腳體 (Tshugs ring)</option>
+                <option value="khyug">測驗字體：丘伊行草體 (Khyug yig)</option>
+                <option value="drutsa">測驗字體：珠擦體 (Drutsa)</option>
+                <option value="dunhuang">測驗字體：敦煌古寫本體</option>
               </select>
 
               <div className="apple-segmented inline-flex text-[12px]">
@@ -505,7 +505,7 @@ export function TibetanScriptStudioView() {
           >
             <div className="flex items-center gap-2 text-[13.5px] font-semibold">
               <Feather className="w-4 h-4" style={{ color: 'var(--accent)' }} />
-              <span>任意藏文即時換體演練沙盒（貼上任何藏文句子，立即切換烏梅體／丘伊體試讀）</span>
+              <span>藏文書體轉換（輸入藏文以對照烏金、烏梅、丘伊行草等字體）</span>
             </div>
             <input
               type="text"
@@ -562,7 +562,7 @@ export function TibetanScriptStudioView() {
             className="rounded-2xl p-5 space-y-3"
             style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-hairline)' }}
           >
-            <h3 className="text-[15px] font-semibold m-0">寫本高頻縮寫字（bskungs yig / བསྐུངས་ཡིག）速查</h3>
+            <h3 className="text-[15px] font-semibold m-0">寫本縮寫字表（bskungs yig / བསྐུངས་ཡིག）</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
               {SCRIBAL_CONTRACTIONS.map((sc) => (
                 <div

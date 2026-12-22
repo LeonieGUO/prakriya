@@ -390,7 +390,7 @@ export function LessonWorkbenchView({
                     配合 46 個天城體真人發音表練習（UBC Sanskrit 錄音）
                   </div>
                   <div className="text-[12.5px]" style={{ color: 'var(--text-secondary)' }}>
-                    包含 13 個獨立元音、33 個五處輔音發音矩陣，以及 471 張合字認字卡片與盲測練習。
+                    包含 13 個元音、33 個輔音發音表，以及 471 張合字與附標卡片和認字測驗。
                   </div>
                 </div>
                 <button
@@ -752,10 +752,10 @@ export function LessonWorkbenchView({
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <h3 className="text-[15.5px] font-semibold m-0">
-                      本課配套 DCS 黃金語料與 UD 依存句法樹庫
+                      本課語料與句法標註（DCS / UD）
                     </h3>
                     <p className="text-[12px] m-0 mt-0.5" style={{ color: 'var(--text-muted)' }}>
-                      來自 OliverHellwig/sanskrit (DCS)、UD_Sanskrit-UFAL《五卷書》與 UD_Sanskrit-Vedic —— 點擊詞彙檢視詞根、連音還原與句法依存關係
+                      來源：OliverHellwig/sanskrit (DCS)、UD_Sanskrit-UFAL《五卷書》與 UD_Sanskrit-Vedic —— 點擊詞彙檢視詞根、連音還原與句法依存關係
                     </p>
                   </div>
                   {onOpenCorpus && (
@@ -764,7 +764,7 @@ export function LessonWorkbenchView({
                       onClick={onOpenCorpus}
                       className="soft-cta px-3 py-1.5 text-[12px] font-medium cursor-pointer"
                     >
-                      瀏覽完整 24 句語料樹庫 →
+                      檢視全部語料 →
                     </button>
                   )}
                 </div>
@@ -782,7 +782,7 @@ export function LessonWorkbenchView({
               <div className="pt-2 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h3 className="text-[15.5px] font-semibold m-0">
-                    第 16 課互動實作：Chandas 詩律自動掃描實驗室
+                    詩律分析練習（Chandas）
                   </h3>
                   {onOpenChandas && (
                     <button
@@ -790,7 +790,7 @@ export function LessonWorkbenchView({
                       onClick={() => onOpenChandas()}
                       className="soft-cta px-3 py-1.5 text-[12px] font-medium cursor-pointer"
                     >
-                      開啟完整 190+ 格律總庫 →
+                      檢視完整格律表 →
                     </button>
                   )}
                 </div>
@@ -799,7 +799,7 @@ export function LessonWorkbenchView({
             )}
 
             <div className="pt-2 space-y-3">
-              <h3 className="text-[15px] font-semibold m-0">精選梵語朗讀與格律跟讀</h3>
+              <h3 className="text-[15px] font-semibold m-0">原典朗讀與格律範例</h3>
               {unitYouTube.map((yt) => (
                 <YouTubeRecitationCard key={yt.id} item={yt} />
               ))}
@@ -812,7 +812,7 @@ export function LessonWorkbenchView({
           <div className="space-y-5">
             {richContent?.drills && richContent.drills.length > 0 && (
               <div className="space-y-3">
-                <h2 className="text-[16px] font-semibold m-0">課後互動練習（即時核對與解析）</h2>
+                <h2 className="text-[16px] font-semibold m-0">課後練習</h2>
                 {richContent.drills.map((d, di) => {
                   const picked = drillAnswers[d.id];
                   const isCorrect = picked === d.answer;

@@ -145,13 +145,13 @@ export function DevanagariLabView({
       <div className="flex flex-wrap items-end justify-between gap-4 pb-4 border-b" style={{ borderColor: 'var(--border-hairline)' }}>
         <div>
           <div className="text-[11.5px] font-mono uppercase tracking-wider mb-1" style={{ color: 'var(--accent)' }}>
-            Varṇamālā &amp; Saṃyuktākṣara Lab · 471 Vr̥ddhi IPA Cards · 46 UBC Audio
+            Devanāgarī Script &amp; Phonology · 46 Audio · 471 Cards
           </div>
           <h1 className="text-2xl sm:text-3xl font-semibold m-0" style={{ fontFamily: 'var(--font-editorial)' }}>
-            天城體音韻矩陣與合字識讀實驗室
+            天城體字母與發音
           </h1>
           <p className="text-[13px] mt-1 mb-0" style={{ color: 'var(--text-secondary)' }}>
-            整合 Vr̥ddhi-Dēvanāgarī 471 張 IPA 卡片、五處發音矩陣、UBC 真人字母發音（46 音）、Sanscript / Aksharamukha 多文字轉寫與手寫描紅帖
+            天城體元音與輔音發音表（46 音）、合字與附標卡片（471 張）、認字測驗及文字轉寫。
           </p>
         </div>
 
@@ -163,7 +163,7 @@ export function DevanagariLabView({
               data-active={subTab === 'matrix'}
               className="apple-segmented-item px-3 py-1.5 font-medium cursor-pointer"
             >
-              五處音韻矩陣
+              字母與發音表
             </button>
             <button
               type="button"
@@ -171,7 +171,7 @@ export function DevanagariLabView({
               data-active={subTab === 'cards'}
               className="apple-segmented-item px-3 py-1.5 font-medium cursor-pointer"
             >
-              471 卡片庫
+              合字與附標
             </button>
             <button
               type="button"
@@ -179,7 +179,7 @@ export function DevanagariLabView({
               data-active={subTab === 'quiz'}
               className="apple-segmented-item px-3 py-1.5 font-medium cursor-pointer"
             >
-              盲測識讀特訓
+              認字測驗
             </button>
             <button
               type="button"
@@ -187,7 +187,7 @@ export function DevanagariLabView({
               data-active={subTab === 'translit'}
               className="apple-segmented-item px-3 py-1.5 font-medium cursor-pointer"
             >
-              多文字轉寫
+              文字轉寫
             </button>
           </div>
 
@@ -198,7 +198,7 @@ export function DevanagariLabView({
             className="soft-cta inline-flex items-center gap-1.5 px-3 py-1.5 text-[12px] font-medium no-underline"
           >
             <Download className="w-3.5 h-3.5" />
-            <span>手寫描紅帖 PDF</span>
+            <span>手寫練習帖 PDF</span>
           </a>
         </div>
       </div>
@@ -213,9 +213,9 @@ export function DevanagariLabView({
           >
             <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
               <div>
-                <h2 className="text-[15.5px] font-semibold m-0">元音發音表（Svara · 13 獨立元音）</h2>
+                <h2 className="text-[15.5px] font-semibold m-0">元音表（Svara · 13 音）</h2>
                 <p className="text-[12px] m-0 mt-0.5" style={{ color: 'var(--text-muted)' }}>
-                  點擊任意元音即刻播放 UBC 真人發音（Prof. Adheesh Sathaye）
+                  點擊任意元音播放發音（UBC Sanskrit · Prof. Adheesh Sathaye）
                 </p>
               </div>
               {activePhoneme?.group === 'vowel' && (
@@ -319,9 +319,9 @@ export function DevanagariLabView({
           >
             <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
               <div>
-                <h2 className="text-[15.5px] font-semibold m-0">波你尼發音部位矩陣（Sthāna × Prayatna）</h2>
+                <h2 className="text-[15.5px] font-semibold m-0">輔音發音部位表（Sthāna × Prayatna）</h2>
                 <p className="text-[12px] m-0 mt-0.5" style={{ color: 'var(--text-muted)' }}>
-                  點擊任意字母格即刻播放發音並查看發音器官、IAST 與 IPA 標音（據 Arṇanidhi p.1、葉少勇《梵語寶典》p.1 · 音檔來源 UBC Sanskrit）
+                  點擊任意字母播放發音並檢視發音部位、IAST 與 IPA 標音（據 Arṇanidhi、葉少勇《梵語寶典》· 音檔來源 UBC Sanskrit）
                 </p>
               </div>
               {activePhoneme?.group === 'consonant' && (
@@ -440,7 +440,7 @@ export function DevanagariLabView({
             className="rounded-2xl p-4 sm:p-5 overflow-x-auto"
             style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-hairline)' }}
           >
-            <h2 className="text-[15.5px] font-semibold m-0 mb-1">元音三階強化總表（Simple → Guṇa → Vṛddhi）</h2>
+            <h2 className="text-[15.5px] font-semibold m-0 mb-1">元音音階變化（Simple → Guṇa → Vṛddhi）</h2>
             <p className="text-[12px] m-0 mb-3" style={{ color: 'var(--text-muted)' }}>
               對應 Arṇanidhi p.2 與 SKT_GRAMMAR_COMPLETE：動詞變位、元音連音與二次派生的核心音變律
             </p>
@@ -572,7 +572,7 @@ export function DevanagariLabView({
           </div>
           {filteredCards.length > 120 && (
             <p className="text-center text-xs" style={{ color: 'var(--text-muted)' }}>
-              已顯示前 120 張（本分類共 {filteredCards.length} 張，可切換細分標籤或進入「盲測識讀特訓」隨機抽考全部卡片）
+              已顯示前 120 張（本分類共 {filteredCards.length} 張，可切換分類標籤或進入「認字測驗」隨機抽考全部卡片）
             </p>
           )}
         </div>
