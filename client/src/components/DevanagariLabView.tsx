@@ -9,6 +9,9 @@ import {
   VOWEL_GRADATION_TABLE,
 } from '../data/sanskrit_lessons_content';
 import { assetUrl } from '../utils/assetUrl';
+import { TransliteratorLab } from './TransliteratorLab';
+
+export type DevanagariSubTab = 'matrix' | 'cards' | 'quiz' | 'translit';
 
 interface VrddhiCard {
   id: string;
@@ -35,9 +38,9 @@ const TAG_FILTERS = [
 export function DevanagariLabView({
   initialSubTab = 'matrix',
 }: {
-  initialSubTab?: 'matrix' | 'cards' | 'quiz';
+  initialSubTab?: DevanagariSubTab;
 } = {}) {
-  const [subTab, setSubTab] = useState<'matrix' | 'cards' | 'quiz'>(initialSubTab);
+  const [subTab, setSubTab] = useState<DevanagariSubTab>(initialSubTab);
   const [selectedTag, setSelectedTag] = useState<string>('independent-vowel');
   const [showAnswers, setShowAnswers] = useState(true);
   const [activePhoneme, setActivePhoneme] = useState<{
@@ -148,7 +151,7 @@ export function DevanagariLabView({
             天城體音韻矩陣與合字識讀實驗室
           </h1>
           <p className="text-[13px] mt-1 mb-0" style={{ color: 'var(--text-secondary)' }}>
-            整合 Vr̥ddhi-Dēvanāgarī 471 張 IPA 卡片、Arṇanidhi 五處發音矩陣、UBC 真人字母發音（46 音）、AVG 字母書與手寫描紅帖
+            整合 Vr̥ddhi-Dēvanāgarī 471 張 IPA 卡片、五處發音矩陣、UBC 真人字母發音（46 音）、Sanscript / Aksharamukha 多文字轉寫與手寫描紅帖
           </p>
         </div>
 
@@ -177,6 +180,14 @@ export function DevanagariLabView({
               className="apple-segmented-item px-3 py-1.5 font-medium cursor-pointer"
             >
               盲測識讀特訓
+            </button>
+            <button
+              type="button"
+              onClick={() => setSubTab('translit')}
+              data-active={subTab === 'translit'}
+              className="apple-segmented-item px-3 py-1.5 font-medium cursor-pointer"
+            >
+              多文字轉寫
             </button>
           </div>
 
@@ -699,6 +710,8 @@ export function DevanagariLabView({
           </div>
         </div>
       )}
+      {/* SubTab 4: Sanscript & Aksharamukha Multi-Script Transliterator */}
+      {subTab === 'translit' && <TransliteratorLab />}
     </div>
   );
 }

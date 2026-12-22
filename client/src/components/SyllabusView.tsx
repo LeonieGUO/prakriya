@@ -13,6 +13,7 @@ import {
 import roadmapData from '../data/curriculum_roadmap.json';
 import lexiconData from '../data/sanskrit_lexicon.json';
 import verbinatorData from '../data/tibetan_verbinator.json';
+import type { DevanagariSubTab } from './DevanagariLabView';
 import type { LessonTabKey } from './HomePortalView';
 import type { ReferenceTabKey } from './RoadmapAndChartsView';
 import type { TibetanSubMode } from './TibetanWorkbenchView';
@@ -78,7 +79,7 @@ export function SanskritSyllabusView({
   onToggleComplete: (unitId: string) => void;
   onBackHome: () => void;
   onOpenSanskritLesson: (unitId: string, tab?: LessonTabKey) => void;
-  onOpenDevanagari: (subTab?: 'matrix' | 'cards' | 'quiz') => void;
+  onOpenDevanagari: (subTab?: DevanagariSubTab) => void;
   onOpenLexicon: (unitId?: string) => void;
   onOpenTables: (subTab?: ReferenceTabKey) => void;
 }) {
@@ -119,7 +120,7 @@ export function SanskritSyllabusView({
               梵語系統課程目錄（第 1–16 課）
             </h1>
             <p className="text-[13.5px] m-0" style={{ color: 'var(--text-secondary)' }}>
-              從天城體語音與字母出發，循序完成名詞變格、動詞時態、連音規則、複合詞與古典原典精讀。
+              從天城體語音與字母出發，循序完成名詞變格、動詞時態、連音規則、複合詞、詩律分析與 DCS / UD 原典樹庫精讀。
             </p>
           </div>
 
@@ -168,11 +169,28 @@ export function SanskritSyllabusView({
           <div className="flex flex-wrap items-center gap-1.5 shrink-0">
             <button
               type="button"
-              onClick={() => onOpenDevanagari('cards')}
+              onClick={() => onOpenDevanagari('translit')}
               className="ghost-btn px-2.5 py-1.5 text-[12px] font-medium cursor-pointer"
               style={{ border: '1px solid var(--border-hairline)' }}
             >
-              合字卡片 (471)
+              多文字轉寫
+            </button>
+            <button
+              type="button"
+              onClick={() => onOpenTables('chandas')}
+              className="ghost-btn px-2.5 py-1.5 text-[12px] font-medium cursor-pointer"
+              style={{ border: '1px solid var(--border-hairline)' }}
+            >
+              詩律分析 Chandas
+            </button>
+            <button
+              type="button"
+              onClick={() => onOpenTables('corpus')}
+              className="ghost-btn px-2.5 py-1.5 text-[12px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
+              style={{ border: '1px solid var(--border-hairline)' }}
+            >
+              <Database className="w-3.5 h-3.5" style={{ color: 'var(--accent)' }} />
+              <span>DCS / UD 樹庫</span>
             </button>
             <button
               type="button"

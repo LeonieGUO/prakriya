@@ -1,0 +1,1718 @@
+{
+  "source": "hrishikeshrt/chanda (Chandojñānam)",
+  "sourceUrl": "https://github.com/hrishikeshrt/chanda",
+  "license": "GPL-3.0 / Open Academic Dataset",
+  "total": 190,
+  "meters": [
+    {
+      "nameDev": "अतिरेखा, सुखेलक, प्रभद्रक",
+      "class": "sama",
+      "ganaDev": "नजभजर",
+      "pattern": "LLLLGLGLLLGLGLG",
+      "syllables": 15,
+      "matras": 20,
+      "yati": "5,10"
+    },
+    {
+      "nameDev": "अतिशायिनी",
+      "class": "sama",
+      "ganaDev": "ससजभजगग",
+      "pattern": "LLGLLGLGLGLLLGLGG",
+      "syllables": 17,
+      "matras": 24,
+      "yati": "10,7"
+    },
+    {
+      "nameDev": "अद्रितनया, अश्वललित",
+      "class": "sama",
+      "ganaDev": "नजभजभजभलग",
+      "pattern": "LLLLGLGLLLGLGLLLGLGLLLG",
+      "syllables": 23,
+      "matras": 30,
+      "yati": "11,12"
+    },
+    {
+      "nameDev": "अपराजिता",
+      "class": "sama",
+      "ganaDev": "ननरसलग",
+      "pattern": "LLLLLLGLGLLGLG",
+      "syllables": 14,
+      "matras": 18,
+      "yati": "7,7"
+    },
+    {
+      "nameDev": "अपवाह",
+      "class": "sama",
+      "ganaDev": "मननननननसगग",
+      "pattern": "GGGLLLLLLLLLLLLLLLLLLLLGGG",
+      "syllables": 26,
+      "matras": 32,
+      "yati": "9,6,6,5"
+    },
+    {
+      "nameDev": "असम्बाधा",
+      "class": "sama",
+      "ganaDev": "मतनसगग",
+      "pattern": "GGGGGLLLLLLGGG",
+      "syllables": 14,
+      "matras": 22,
+      "yati": "5,9"
+    },
+    {
+      "nameDev": "इन्द्रवज्रा",
+      "class": "sama",
+      "ganaDev": "ततजगग",
+      "pattern": "GGLGGLLGLGG",
+      "syllables": 11,
+      "matras": 18,
+      "yati": "5,6"
+    },
+    {
+      "nameDev": "इन्द्रवंशा",
+      "class": "sama",
+      "ganaDev": "ततजर",
+      "pattern": "GGLGGLLGLGLG",
+      "syllables": 12,
+      "matras": 19,
+      "yati": "5,7"
+    },
+    {
+      "nameDev": "उज्ज्वला",
+      "class": "sama",
+      "ganaDev": "ननभर",
+      "pattern": "LLLLLLGLLGLG",
+      "syllables": 12,
+      "matras": 15,
+      "yati": ""
+    },
+    {
+      "nameDev": "उपस्थित, शिखण्डित",
+      "class": "sama",
+      "ganaDev": "जसतगग",
+      "pattern": "LGLLLGGGLGG",
+      "syllables": 11,
+      "matras": 17,
+      "yati": ""
+    },
+    {
+      "nameDev": "उपेन्द्रवज्रा",
+      "class": "sama",
+      "ganaDev": "जतजगग",
+      "pattern": "LGLGGLLGLGG",
+      "syllables": 11,
+      "matras": 17,
+      "yati": "5,6"
+    },
+    {
+      "nameDev": "ऋषभगजविलसित, गजतुरगविलसित",
+      "class": "sama",
+      "ganaDev": "भरनननग",
+      "pattern": "GLLGLGLLLLLLLLLG",
+      "syllables": 16,
+      "matras": 20,
+      "yati": "7,11"
+    },
+    {
+      "nameDev": "कलहंस, कुटजा, सिंहनाद, नन्दिनी",
+      "class": "sama",
+      "ganaDev": "सजससग",
+      "pattern": "LLGLGLLLGLLGG",
+      "syllables": 13,
+      "matras": 18,
+      "yati": "6,7"
+    },
+    {
+      "nameDev": "कुमारललिता",
+      "class": "sama",
+      "ganaDev": "जसग",
+      "pattern": "LGLLLGG",
+      "syllables": 7,
+      "matras": 10,
+      "yati": "3,4"
+    },
+    {
+      "nameDev": "कुसुमविचित्रा",
+      "class": "sama",
+      "ganaDev": "नयनय",
+      "pattern": "LLLLGGLLLLGG",
+      "syllables": 12,
+      "matras": 16,
+      "yati": ""
+    },
+    {
+      "nameDev": "कुसुमितलतावेल्लिता",
+      "class": "sama",
+      "ganaDev": "मतनययय",
+      "pattern": "GGGGGLLLLLGGLGGLGG",
+      "syllables": 18,
+      "matras": 29,
+      "yati": "5,6,7"
+    },
+    {
+      "nameDev": "क्रौञ्चपदा",
+      "class": "sama",
+      "ganaDev": "भमसभननननग",
+      "pattern": "GLLGGGLLGGLLLLLLLLLLLLLLG",
+      "syllables": 25,
+      "matras": 32,
+      "yati": "5,5,8,7"
+    },
+    {
+      "nameDev": "क्षमा, उत्पलिनी, चन्द्रिका",
+      "class": "sama",
+      "ganaDev": "ननततग",
+      "pattern": "LLLLLLGGLGGLG",
+      "syllables": 13,
+      "matras": 18,
+      "yati": "7,6"
+    },
+    {
+      "nameDev": "गजगति",
+      "class": "sama",
+      "ganaDev": "नभलग",
+      "pattern": "LLLGLLLG",
+      "syllables": 8,
+      "matras": 10,
+      "yati": "4,4"
+    },
+    {
+      "nameDev": "गीतिका",
+      "class": "sama",
+      "ganaDev": "सजसभरसलग",
+      "pattern": "LLGLGLLLGGLLGLGLLGLG",
+      "syllables": 20,
+      "matras": 28,
+      "yati": "5,5,5,5"
+    },
+    {
+      "nameDev": "चन्द्रलेखा",
+      "class": "sama",
+      "ganaDev": "मरमयय",
+      "pattern": "GGGGLGGGGLGGLGG",
+      "syllables": 15,
+      "matras": 27,
+      "yati": "7,8"
+    },
+    {
+      "nameDev": "चन्द्रवर्त्म",
+      "class": "sama",
+      "ganaDev": "रनभस",
+      "pattern": "GLGLLLGLLLLG",
+      "syllables": 12,
+      "matras": 16,
+      "yati": "4,8"
+    },
+    {
+      "nameDev": "चित्र",
+      "class": "sama",
+      "ganaDev": "रजरजरग",
+      "pattern": "GLGLGLGLGLGLGLGG",
+      "syllables": 16,
+      "matras": 25,
+      "yati": "8,8"
+    },
+    {
+      "nameDev": "चित्रपदा",
+      "class": "sama",
+      "ganaDev": "भभगग",
+      "pattern": "GLLGLLGG",
+      "syllables": 8,
+      "matras": 12,
+      "yati": ""
+    },
+    {
+      "nameDev": "चित्रलेखा",
+      "class": "sama",
+      "ganaDev": "मभनययय",
+      "pattern": "GGGGLLLLLLGGLGGLGG",
+      "syllables": 18,
+      "matras": 28,
+      "yati": "4,7,7"
+    },
+    {
+      "nameDev": "जलधरमाला",
+      "class": "sama",
+      "ganaDev": "मभसम",
+      "pattern": "GGGGLLLLGGGG",
+      "syllables": 12,
+      "matras": 20,
+      "yati": "4,8"
+    },
+    {
+      "nameDev": "जलोद्धतगति",
+      "class": "sama",
+      "ganaDev": "जसजस",
+      "pattern": "LGLLLGLGLLLG",
+      "syllables": 12,
+      "matras": 16,
+      "yati": "6,6"
+    },
+    {
+      "nameDev": "तन्वी",
+      "class": "sama",
+      "ganaDev": "भतनसभभनय",
+      "pattern": "GLLGGLLLLLLGGLLGLLLLLLGG",
+      "syllables": 24,
+      "matras": 32,
+      "yati": "5,7,12"
+    },
+    {
+      "nameDev": "तामरस",
+      "class": "sama",
+      "ganaDev": "नजजय",
+      "pattern": "LLLLGLLGLLGG",
+      "syllables": 12,
+      "matras": 16,
+      "yati": "5,7"
+    },
+    {
+      "nameDev": "तारका, नाराच",
+      "class": "sama",
+      "ganaDev": "ननरररर",
+      "pattern": "LLLLLLGLGGLGGLGGLG",
+      "syllables": 18,
+      "matras": 26,
+      "yati": "13,5"
+    },
+    {
+      "nameDev": "तूणक, चामर",
+      "class": "sama",
+      "ganaDev": "रजरजर",
+      "pattern": "GLGLGLGLGLGLGLG",
+      "syllables": 15,
+      "matras": 23,
+      "yati": "7,8"
+    },
+    {
+      "nameDev": "तोटक",
+      "class": "sama",
+      "ganaDev": "सससस",
+      "pattern": "LLGLLGLLGLLG",
+      "syllables": 12,
+      "matras": 16,
+      "yati": "6,6"
+    },
+    {
+      "nameDev": "त्वरितगति",
+      "class": "sama",
+      "ganaDev": "नजनग",
+      "pattern": "LLLLGLLLLG",
+      "syllables": 10,
+      "matras": 12,
+      "yati": "5,5"
+    },
+    {
+      "nameDev": "दोधक",
+      "class": "sama",
+      "ganaDev": "भभभगग",
+      "pattern": "GLLGLLGLLGG",
+      "syllables": 11,
+      "matras": 16,
+      "yati": "6,5"
+    },
+    {
+      "nameDev": "द्रुतविलम्बित, हरिणप्लुत",
+      "class": "sama",
+      "ganaDev": "नभभर",
+      "pattern": "LLLGLLGLLGLG",
+      "syllables": 12,
+      "matras": 16,
+      "yati": "4,8"
+    },
+    {
+      "nameDev": "नन्दन",
+      "class": "sama",
+      "ganaDev": "नजभजरर",
+      "pattern": "LLLLGLGLLLGLGLGGLG",
+      "syllables": 18,
+      "matras": 25,
+      "yati": "11,7"
+    },
+    {
+      "nameDev": "नर्दटक, नर्कुटक",
+      "class": "sama",
+      "ganaDev": "नजभजजलग",
+      "pattern": "LLLLGLGLLLGLLGLLG",
+      "syllables": 17,
+      "matras": 22,
+      "yati": "8,9"
+    },
+    {
+      "nameDev": "नवमालिनी, नवमालिका",
+      "class": "sama",
+      "ganaDev": "नजभय",
+      "pattern": "LLLLGLGLLLGG",
+      "syllables": 12,
+      "matras": 16,
+      "yati": "8,4"
+    },
+    {
+      "nameDev": "पञ्चकावली, धृतश्री, सरसी",
+      "class": "sama",
+      "ganaDev": "नजभजजजर",
+      "pattern": "LLLLGLGLLLGLLGLLGLGLG",
+      "syllables": 21,
+      "matras": 28,
+      "yati": "7,7,7"
+    },
+    {
+      "nameDev": "पञ्चचामर",
+      "class": "sama",
+      "ganaDev": "जरजरजग",
+      "pattern": "LGLGLGLGLGLGLGLG",
+      "syllables": 16,
+      "matras": 24,
+      "yati": "8,8"
+    },
+    {
+      "nameDev": "पणव",
+      "class": "sama",
+      "ganaDev": "मनयग",
+      "pattern": "GGGLLLLGGG",
+      "syllables": 10,
+      "matras": 16,
+      "yati": "5,5"
+    },
+    {
+      "nameDev": "पथ्या,मञ्जरी",
+      "class": "sama",
+      "ganaDev": "सजसयलग",
+      "pattern": "LLGLGLLLGLGGLG",
+      "syllables": 14,
+      "matras": 20,
+      "yati": "5,9"
+    },
+    {
+      "nameDev": "पुट",
+      "class": "sama",
+      "ganaDev": "ननमय",
+      "pattern": "LLLLLLGGGLGG",
+      "syllables": 12,
+      "matras": 17,
+      "yati": "8,4"
+    },
+    {
+      "nameDev": "पृथ्वी",
+      "class": "sama",
+      "ganaDev": "जसजसयलग",
+      "pattern": "LGLLLGLGLLLGLGGLG",
+      "syllables": 17,
+      "matras": 24,
+      "yati": "8,9"
+    },
+    {
+      "nameDev": "प्रभा, मन्दाकिनी, प्रमुदितवदना",
+      "class": "sama",
+      "ganaDev": "ननरर",
+      "pattern": "LLLLLLGLGGLG",
+      "syllables": 12,
+      "matras": 16,
+      "yati": "7,5"
+    },
+    {
+      "nameDev": "प्रमदा, कुररीरुता",
+      "class": "sama",
+      "ganaDev": "नजभजलग",
+      "pattern": "LLLLGLGLLLGLLG",
+      "syllables": 14,
+      "matras": 18,
+      "yati": "6,8"
+    },
+    {
+      "nameDev": "प्रमाणिका, नगस्वरूपिणी",
+      "class": "sama",
+      "ganaDev": "जरलग",
+      "pattern": "LGLGLGLG",
+      "syllables": 8,
+      "matras": 12,
+      "yati": "4,4"
+    },
+    {
+      "nameDev": "प्रमिताक्षरा",
+      "class": "sama",
+      "ganaDev": "सजसस",
+      "pattern": "LLGLGLLLGLLG",
+      "syllables": 12,
+      "matras": 16,
+      "yati": "5,7"
+    },
+    {
+      "nameDev": "प्रहरणकलिका",
+      "class": "sama",
+      "ganaDev": "ननभनलग",
+      "pattern": "LLLLLLGLLLLLLG",
+      "syllables": 14,
+      "matras": 16,
+      "yati": "7,7"
+    },
+    {
+      "nameDev": "प्रहर्षिणी",
+      "class": "sama",
+      "ganaDev": "मनजरग",
+      "pattern": "GGGLLLLGLGLGG",
+      "syllables": 13,
+      "matras": 20,
+      "yati": "3,10"
+    },
+    {
+      "nameDev": "भद्रिका २",
+      "class": "sama",
+      "ganaDev": "ननरलग",
+      "pattern": "LLLLLLGLGLG",
+      "syllables": 11,
+      "matras": 14,
+      "yati": ""
+    },
+    {
+      "nameDev": "भुजगशिशुभृता",
+      "class": "sama",
+      "ganaDev": "ननम",
+      "pattern": "LLLLLLGGG",
+      "syllables": 9,
+      "matras": 12,
+      "yati": "7,2"
+    },
+    {
+      "nameDev": "भुजङ्गप्रयात",
+      "class": "sama",
+      "ganaDev": "यययय",
+      "pattern": "LGGLGGLGGLGG",
+      "syllables": 12,
+      "matras": 20,
+      "yati": "6,6"
+    },
+    {
+      "nameDev": "भुजङ्गविजृम्भित, भुजङ्गविलसित",
+      "class": "sama",
+      "ganaDev": "ममतनननरसलग",
+      "pattern": "GGGGGGGGLLLLLLLLLLGLGLLGLG",
+      "syllables": 26,
+      "matras": 38,
+      "yati": "8,11,7"
+    },
+    {
+      "nameDev": "भुजङ्गसङ्गता",
+      "class": "sama",
+      "ganaDev": "सजर",
+      "pattern": "LLGLGLGLG",
+      "syllables": 9,
+      "matras": 13,
+      "yati": "3,6"
+    },
+    {
+      "nameDev": "भ्रमरविलसित,भ्रमरविलसिता",
+      "class": "sama",
+      "ganaDev": "मभनलग",
+      "pattern": "GGGGLLLLLLG",
+      "syllables": 11,
+      "matras": 16,
+      "yati": "4,7"
+    },
+    {
+      "nameDev": "मञ्जुभाषिणी, प्रबोधिता, सुनन्दिनी",
+      "class": "sama",
+      "ganaDev": "सजसजग",
+      "pattern": "LLGLGLLLGLGLG",
+      "syllables": 13,
+      "matras": 18,
+      "yati": "6,7"
+    },
+    {
+      "nameDev": "मणिमध्य",
+      "class": "sama",
+      "ganaDev": "भमस",
+      "pattern": "GLLGGGLLG",
+      "syllables": 9,
+      "matras": 14,
+      "yati": "5,4"
+    },
+    {
+      "nameDev": "मणिमाला",
+      "class": "sama",
+      "ganaDev": "तयतय",
+      "pattern": "GGLLGGGGLLGG",
+      "syllables": 12,
+      "matras": 20,
+      "yati": "6,3"
+    },
+    {
+      "nameDev": "मत्तमयूर",
+      "class": "sama",
+      "ganaDev": "मतयसग",
+      "pattern": "GGGGGLLGGLLGG",
+      "syllables": 13,
+      "matras": 22,
+      "yati": "4,9"
+    },
+    {
+      "nameDev": "मत्तविलासिनी",
+      "class": "sama",
+      "ganaDev": "भभभभभभर",
+      "pattern": "GLLGLLGLLGLLGLLGLLGLG",
+      "syllables": 21,
+      "matras": 29,
+      "yati": ""
+    },
+    {
+      "nameDev": "मत्ता",
+      "class": "sama",
+      "ganaDev": "मभसग",
+      "pattern": "GGGGLLLLGG",
+      "syllables": 10,
+      "matras": 16,
+      "yati": "4,6"
+    },
+    {
+      "nameDev": "मत्ताक्रीडा",
+      "class": "sama",
+      "ganaDev": "ममतननननलग",
+      "pattern": "GGGGGGGGLLLLLLLLLLLLLLG",
+      "syllables": 23,
+      "matras": 32,
+      "yati": "8,15"
+    },
+    {
+      "nameDev": "मत्तेभविक्रीडित",
+      "class": "sama",
+      "ganaDev": "सभरनमयलग",
+      "pattern": "LLGGLLGLGLLLGGGLGGLG",
+      "syllables": 20,
+      "matras": 30,
+      "yati": "13,7"
+    },
+    {
+      "nameDev": "मदलेखा",
+      "class": "sama",
+      "ganaDev": "मसग",
+      "pattern": "GGGLLGG",
+      "syllables": 7,
+      "matras": 12,
+      "yati": ""
+    },
+    {
+      "nameDev": "मदिरा, मानिनी",
+      "class": "sama",
+      "ganaDev": "भभभभभभभग",
+      "pattern": "GLLGLLGLLGLLGLLGLLGLLG",
+      "syllables": 22,
+      "matras": 30,
+      "yati": ""
+    },
+    {
+      "nameDev": "मधुमती, मधु",
+      "class": "sama",
+      "ganaDev": "ननग",
+      "pattern": "LLLLLLG",
+      "syllables": 7,
+      "matras": 8,
+      "yati": ""
+    },
+    {
+      "nameDev": "मध्यक्षामा, कुटिला, हंसश्येनी",
+      "class": "sama",
+      "ganaDev": "मभनयगग",
+      "pattern": "GGGGLLLLLLGGGG",
+      "syllables": 14,
+      "matras": 22,
+      "yati": "4,10"
+    },
+    {
+      "nameDev": "मनोरमा",
+      "class": "sama",
+      "ganaDev": "नरजग",
+      "pattern": "LLLGLGLGLG",
+      "syllables": 10,
+      "matras": 14,
+      "yati": ""
+    },
+    {
+      "nameDev": "मन्दाक्रान्ता",
+      "class": "sama",
+      "ganaDev": "मभनततगग",
+      "pattern": "GGGGLLLLLGGLGGLGG",
+      "syllables": 17,
+      "matras": 27,
+      "yati": "4,6,7"
+    },
+    {
+      "nameDev": "मन्दारमाला",
+      "class": "sama",
+      "ganaDev": "तततततततग",
+      "pattern": "GGLGGLGGLGGLGGLGGLGGLG",
+      "syllables": 22,
+      "matras": 37,
+      "yati": "4,6,6,6"
+    },
+    {
+      "nameDev": "मयूरसारिणी",
+      "class": "sama",
+      "ganaDev": "रजरग",
+      "pattern": "GLGLGLGLGG",
+      "syllables": 10,
+      "matras": 16,
+      "yati": ""
+    },
+    {
+      "nameDev": "माणवक, माणवकक्रीड",
+      "class": "sama",
+      "ganaDev": "भतलग",
+      "pattern": "GLLGGLLG",
+      "syllables": 8,
+      "matras": 12,
+      "yati": "4,4"
+    },
+    {
+      "nameDev": "मालती, यमुना",
+      "class": "sama",
+      "ganaDev": "नजजर",
+      "pattern": "LLLLGLLGLGLG",
+      "syllables": 12,
+      "matras": 16,
+      "yati": "5,7"
+    },
+    {
+      "nameDev": "मालिनी",
+      "class": "sama",
+      "ganaDev": "ननमयय",
+      "pattern": "LLLLLLGGGLGGLGG",
+      "syllables": 15,
+      "matras": 22,
+      "yati": "8,7"
+    },
+    {
+      "nameDev": "मेघविस्फूर्जिता",
+      "class": "sama",
+      "ganaDev": "यमनसररग",
+      "pattern": "LGGGGGLLLLLGGLGGLGG",
+      "syllables": 19,
+      "matras": 30,
+      "yati": "6,6,7"
+    },
+    {
+      "nameDev": "रथोद्धता",
+      "class": "sama",
+      "ganaDev": "रनरलग",
+      "pattern": "GLGLLLGLGLG",
+      "syllables": 11,
+      "matras": 16,
+      "yati": "3,8"
+    },
+    {
+      "nameDev": "रुक्मवती, चम्पकमाला",
+      "class": "sama",
+      "ganaDev": "भमसग",
+      "pattern": "GLLGGGLLGG",
+      "syllables": 10,
+      "matras": 16,
+      "yati": "5,5"
+    },
+    {
+      "nameDev": "रुचिरा, प्रभावती",
+      "class": "sama",
+      "ganaDev": "जभसजग",
+      "pattern": "LGLGLLLLGLGLG",
+      "syllables": 13,
+      "matras": 18,
+      "yati": "4,9"
+    },
+    {
+      "nameDev": "ललिता",
+      "class": "sama",
+      "ganaDev": "तभजर",
+      "pattern": "GGLGLLLGLGLG",
+      "syllables": 12,
+      "matras": 18,
+      "yati": ""
+    },
+    {
+      "nameDev": "कामक्रीडा, लीलाखेल",
+      "class": "sama",
+      "ganaDev": "ममममम",
+      "pattern": "GGGGGGGGGGGGGGG",
+      "syllables": 15,
+      "matras": 30,
+      "yati": "8,7"
+    },
+    {
+      "nameDev": "वंशपत्रपतित",
+      "class": "sama",
+      "ganaDev": "भरनभनलग",
+      "pattern": "GLLGLGLLLGLLLLLLG",
+      "syllables": 17,
+      "matras": 22,
+      "yati": "10,7"
+    },
+    {
+      "nameDev": "वंशस्थ, वंशस्थविल, वंशस्तनित",
+      "class": "sama",
+      "ganaDev": "जतजर",
+      "pattern": "LGLGGLLGLGLG",
+      "syllables": 12,
+      "matras": 18,
+      "yati": "5,7"
+    },
+    {
+      "nameDev": "वसन्ततिलका, सिंहोन्नता, सिंहोद्धता, उद्धर्षिणी",
+      "class": "sama",
+      "ganaDev": "तभजजगग",
+      "pattern": "GGLGLLLGLLGLGG",
+      "syllables": 14,
+      "matras": 21,
+      "yati": "8,6"
+    },
+    {
+      "nameDev": "वाणिनी",
+      "class": "sama",
+      "ganaDev": "नजभजरग",
+      "pattern": "LLLLGLGLLLGLGLGG",
+      "syllables": 16,
+      "matras": 22,
+      "yati": ""
+    },
+    {
+      "nameDev": "वातोर्मी",
+      "class": "sama",
+      "ganaDev": "मभतगग",
+      "pattern": "GGGGLLGGLGG",
+      "syllables": 11,
+      "matras": 19,
+      "yati": "4,7"
+    },
+    {
+      "nameDev": "वासन्ती",
+      "class": "sama",
+      "ganaDev": "मतनमगग",
+      "pattern": "GGGGGLLLLGGGGG",
+      "syllables": 14,
+      "matras": 24,
+      "yati": "4,6,4"
+    },
+    {
+      "nameDev": "विद्युन्माला",
+      "class": "sama",
+      "ganaDev": "ममगग",
+      "pattern": "GGGGGGGG",
+      "syllables": 8,
+      "matras": 16,
+      "yati": "4,4"
+    },
+    {
+      "nameDev": "वृत्ता",
+      "class": "sama",
+      "ganaDev": "ननसगग",
+      "pattern": "LLLLLLLLGGG",
+      "syllables": 11,
+      "matras": 14,
+      "yati": "4,7"
+    },
+    {
+      "nameDev": "वैश्वदेवी",
+      "class": "sama",
+      "ganaDev": "ममयय",
+      "pattern": "GGGGGGLGGLGG",
+      "syllables": 12,
+      "matras": 22,
+      "yati": "5,7"
+    },
+    {
+      "nameDev": "शशिकला",
+      "class": "sama",
+      "ganaDev": "ननननस",
+      "pattern": "LLLLLLLLLLLLLLG",
+      "syllables": 15,
+      "matras": 16,
+      "yati": "7,8"
+    },
+    {
+      "nameDev": "शार्दूलललित",
+      "class": "sama",
+      "ganaDev": "मसजसतस",
+      "pattern": "GGGLLGLGLLLGGGLLLG",
+      "syllables": 18,
+      "matras": 27,
+      "yati": "12,6"
+    },
+    {
+      "nameDev": "शार्दूलविक्रीडित",
+      "class": "sama",
+      "ganaDev": "मसजसततग",
+      "pattern": "GGGLLGLGLLLGGGLGGLG",
+      "syllables": 19,
+      "matras": 30,
+      "yati": "12,7"
+    },
+    {
+      "nameDev": "शालिनी",
+      "class": "sama",
+      "ganaDev": "मततगग",
+      "pattern": "GGGGGLGGLGG",
+      "syllables": 11,
+      "matras": 20,
+      "yati": "4,7"
+    },
+    {
+      "nameDev": "शिखरिणी",
+      "class": "sama",
+      "ganaDev": "यमनसभलग",
+      "pattern": "LGGGGGLLLLLGGLLLG",
+      "syllables": 17,
+      "matras": 25,
+      "yati": "6,11"
+    },
+    {
+      "nameDev": "शुद्धविराट्",
+      "class": "sama",
+      "ganaDev": "मसजग",
+      "pattern": "GGGLLGLGLG",
+      "syllables": 10,
+      "matras": 16,
+      "yati": ""
+    },
+    {
+      "nameDev": "श्येनी, श्येनिका",
+      "class": "sama",
+      "ganaDev": "रजरलग",
+      "pattern": "GLGLGLGLGLG",
+      "syllables": 11,
+      "matras": 17,
+      "yati": ""
+    },
+    {
+      "nameDev": "सुमधुरा",
+      "class": "sama",
+      "ganaDev": "मरभरमनग",
+      "pattern": "GGGGLGGLLGLGGGGLLLG",
+      "syllables": 19,
+      "matras": 31,
+      "yati": "7,6,6"
+    },
+    {
+      "nameDev": "सुमन्दारमाला",
+      "class": "sama",
+      "ganaDev": "यययययययलग",
+      "pattern": "LGGLGGLGGLGGLGGLGGLGGLG",
+      "syllables": 23,
+      "matras": 38,
+      "yati": "5,6,6,6"
+    },
+    {
+      "nameDev": "सुमुखी",
+      "class": "sama",
+      "ganaDev": "नजजलग",
+      "pattern": "LLLLGLLGLLG",
+      "syllables": 11,
+      "matras": 14,
+      "yati": "5,6"
+    },
+    {
+      "nameDev": "सुरसा",
+      "class": "sama",
+      "ganaDev": "मरभरयनग",
+      "pattern": "GGGGLGGLLGLGLGGLLLG",
+      "syllables": 19,
+      "matras": 30,
+      "yati": "7,7,5"
+    },
+    {
+      "nameDev": "सुवदना",
+      "class": "sama",
+      "ganaDev": "मरभनयभलग",
+      "pattern": "GGGGLGGLLLLLLGGGLLLG",
+      "syllables": 20,
+      "matras": 30,
+      "yati": "7,7,6"
+    },
+    {
+      "nameDev": "स्रग्धरा",
+      "class": "sama",
+      "ganaDev": "मरभनययय",
+      "pattern": "GGGGLGGLLLLLLGGLGGLGG",
+      "syllables": 21,
+      "matras": 33,
+      "yati": "7,7,7"
+    },
+    {
+      "nameDev": "स्रग्विणी",
+      "class": "sama",
+      "ganaDev": "रररर",
+      "pattern": "GLGGLGGLGGLG",
+      "syllables": 12,
+      "matras": 20,
+      "yati": "6,6"
+    },
+    {
+      "nameDev": "स्वागता",
+      "class": "sama",
+      "ganaDev": "रनभगग",
+      "pattern": "GLGLLLGLLGG",
+      "syllables": 11,
+      "matras": 16,
+      "yati": "3,8"
+    },
+    {
+      "nameDev": "हरिणी",
+      "class": "sama",
+      "ganaDev": "नसमरसलग",
+      "pattern": "LLLLLGGGGGLGLLGLG",
+      "syllables": 17,
+      "matras": 25,
+      "yati": "6,4,7"
+    },
+    {
+      "nameDev": "हंसरुत",
+      "class": "sama",
+      "ganaDev": "मनगग",
+      "pattern": "GGGLLLGG",
+      "syllables": 8,
+      "matras": 13,
+      "yati": ""
+    },
+    {
+      "nameDev": "हंसी १",
+      "class": "sama",
+      "ganaDev": "ममतनननसग",
+      "pattern": "GGGGGGGGLLLLLLLLLLLLGG",
+      "syllables": 22,
+      "matras": 32,
+      "yati": "8,14"
+    },
+    {
+      "nameDev": "नदी १",
+      "class": "sama",
+      "ganaDev": "मर",
+      "pattern": "GGGGLG",
+      "syllables": 6,
+      "matras": 11,
+      "yati": ""
+    },
+    {
+      "nameDev": "पङ्क्ति",
+      "class": "sama",
+      "ganaDev": "भगग",
+      "pattern": "GLLGG",
+      "syllables": 5,
+      "matras": 8,
+      "yati": ""
+    },
+    {
+      "nameDev": "कन्या",
+      "class": "sama",
+      "ganaDev": "मग",
+      "pattern": "GGGG",
+      "syllables": 4,
+      "matras": 8,
+      "yati": ""
+    },
+    {
+      "nameDev": "सती",
+      "class": "sama",
+      "ganaDev": "नग",
+      "pattern": "LLLG",
+      "syllables": 4,
+      "matras": 5,
+      "yati": ""
+    },
+    {
+      "nameDev": "तनुमध्या",
+      "class": "sama",
+      "ganaDev": "तय",
+      "pattern": "GGLLGG",
+      "syllables": 6,
+      "matras": 10,
+      "yati": ""
+    },
+    {
+      "nameDev": "रमणी",
+      "class": "sama",
+      "ganaDev": "सस",
+      "pattern": "LLGLLG",
+      "syllables": 6,
+      "matras": 8,
+      "yati": ""
+    },
+    {
+      "nameDev": "लासिनी",
+      "class": "sama",
+      "ganaDev": "जग",
+      "pattern": "LGLG",
+      "syllables": 4,
+      "matras": 6,
+      "yati": ""
+    },
+    {
+      "nameDev": "वसुमती",
+      "class": "sama",
+      "ganaDev": "तस",
+      "pattern": "GGLLLG",
+      "syllables": 6,
+      "matras": 9,
+      "yati": ""
+    },
+    {
+      "nameDev": "मणिराग",
+      "class": "sama",
+      "ganaDev": "रससग",
+      "pattern": "GLGLLGLLGG",
+      "syllables": 10,
+      "matras": 15,
+      "yati": ""
+    },
+    {
+      "nameDev": "मन्दा",
+      "class": "sama",
+      "ganaDev": "तलग",
+      "pattern": "GGLLG",
+      "syllables": 5,
+      "matras": 8,
+      "yati": ""
+    },
+    {
+      "nameDev": "प्रिया",
+      "class": "sama",
+      "ganaDev": "सलग",
+      "pattern": "LLGLG",
+      "syllables": 5,
+      "matras": 7,
+      "yati": ""
+    },
+    {
+      "nameDev": "मुकुल",
+      "class": "sama",
+      "ganaDev": "मस",
+      "pattern": "GGGLLG",
+      "syllables": 6,
+      "matras": 10,
+      "yati": ""
+    },
+    {
+      "nameDev": "मेघवितान",
+      "class": "sama",
+      "ganaDev": "सससग",
+      "pattern": "LLGLLGLLGG",
+      "syllables": 10,
+      "matras": 14,
+      "yati": ""
+    },
+    {
+      "nameDev": "मौक्तिकदाम",
+      "class": "sama",
+      "ganaDev": "जजजज",
+      "pattern": "LGLLGLLGLLGL",
+      "syllables": 12,
+      "matras": 16,
+      "yati": "6,6"
+    },
+    {
+      "nameDev": "शशिवदना",
+      "class": "sama",
+      "ganaDev": "नय",
+      "pattern": "LLLLGG",
+      "syllables": 6,
+      "matras": 8,
+      "yati": ""
+    },
+    {
+      "nameDev": "मौक्तिकमाला, श्री, अनुकूला",
+      "class": "sama",
+      "ganaDev": "भतनगग",
+      "pattern": "GLLGGLLLLGG",
+      "syllables": 11,
+      "matras": 16,
+      "yati": "5,6"
+    },
+    {
+      "nameDev": "सावित्री, विद्युल्लेखा",
+      "class": "sama",
+      "ganaDev": "मम",
+      "pattern": "GGGGGG",
+      "syllables": 6,
+      "matras": 12,
+      "yati": ""
+    },
+    {
+      "nameDev": "हंसमाला",
+      "class": "sama",
+      "ganaDev": "सरग",
+      "pattern": "LLGGLGG",
+      "syllables": 7,
+      "matras": 11,
+      "yati": ""
+    },
+    {
+      "nameDev": "हरनर्तक, मत्तकोकिल",
+      "class": "sama",
+      "ganaDev": "रसजजभर",
+      "pattern": "GLGLLGLGLLGLGLLGLG",
+      "syllables": 18,
+      "matras": 26,
+      "yati": ""
+    },
+    {
+      "nameDev": "हलमुखी",
+      "class": "sama",
+      "ganaDev": "रनस",
+      "pattern": "GLGLLLLLG",
+      "syllables": 9,
+      "matras": 12,
+      "yati": ""
+    },
+    {
+      "nameDev": "सोमराजी",
+      "class": "sama",
+      "ganaDev": "यय",
+      "pattern": "LGGLGG",
+      "syllables": 6,
+      "matras": 10,
+      "yati": ""
+    },
+    {
+      "nameDev": "समृद्धि",
+      "class": "sama",
+      "ganaDev": "रग",
+      "pattern": "GLGG",
+      "syllables": 4,
+      "matras": 7,
+      "yati": ""
+    },
+    {
+      "nameDev": "प्रीति",
+      "class": "sama",
+      "ganaDev": "रगग",
+      "pattern": "GLGGG",
+      "syllables": 5,
+      "matras": 9,
+      "yati": ""
+    },
+    {
+      "nameDev": "बृहती",
+      "class": "sama",
+      "ganaDev": "ननन",
+      "pattern": "LLLLLLLLL",
+      "syllables": 9,
+      "matras": 9,
+      "yati": ""
+    },
+    {
+      "nameDev": "भद्रक",
+      "class": "sama",
+      "ganaDev": "भरनरनरनग",
+      "pattern": "GLLGLGLLLGLGLLLGLGLLLG",
+      "syllables": 22,
+      "matras": 30,
+      "yati": "4,6,6,6"
+    },
+    {
+      "nameDev": "कुसुममालिका, शुद्धकामदा",
+      "class": "sama",
+      "ganaDev": "नररलग",
+      "pattern": "LLLGLGGLGLG",
+      "syllables": 11,
+      "matras": 16,
+      "yati": ""
+    },
+    {
+      "nameDev": "हंसी २",
+      "class": "sama",
+      "ganaDev": "मभनग",
+      "pattern": "GGGGLLLLLG",
+      "syllables": 10,
+      "matras": 15,
+      "yati": ""
+    },
+    {
+      "nameDev": "दीपकमाला",
+      "class": "sama",
+      "ganaDev": "भमजग",
+      "pattern": "GLLGGGLGLG",
+      "syllables": 10,
+      "matras": 16,
+      "yati": ""
+    },
+    {
+      "nameDev": "उपस्थिता",
+      "class": "sama",
+      "ganaDev": "तजजग",
+      "pattern": "GGLLGLLGLG",
+      "syllables": 10,
+      "matras": 15,
+      "yati": ""
+    },
+    {
+      "nameDev": "भद्रिका १",
+      "class": "sama",
+      "ganaDev": "रनर",
+      "pattern": "GLGLLLGLG",
+      "syllables": 9,
+      "matras": 13,
+      "yati": ""
+    },
+    {
+      "nameDev": "मदनललिता",
+      "class": "sama",
+      "ganaDev": "मभनमनग",
+      "pattern": "GGGGLLLLLGGGLLLG",
+      "syllables": 16,
+      "matras": 24,
+      "yati": "4,6,6"
+    },
+    {
+      "nameDev": "प्रवरललित",
+      "class": "sama",
+      "ganaDev": "यमनसरग",
+      "pattern": "LGGGGGLLLLLGGLGG",
+      "syllables": 16,
+      "matras": 25,
+      "yati": ""
+    },
+    {
+      "nameDev": "चकिता",
+      "class": "sama",
+      "ganaDev": "भसमतनग",
+      "pattern": "GLLLLGGGGGGLLLLG",
+      "syllables": 16,
+      "matras": 24,
+      "yati": "8,8"
+    },
+    {
+      "nameDev": "निशिपालक",
+      "class": "sama",
+      "ganaDev": "भजसनर",
+      "pattern": "GLLLGLLLGLLLGLG",
+      "syllables": 15,
+      "matras": 20,
+      "yati": ""
+    },
+    {
+      "nameDev": "नलिनी",
+      "class": "sama",
+      "ganaDev": "ससससस",
+      "pattern": "LLGLLGLLGLLGLLG",
+      "syllables": 15,
+      "matras": 20,
+      "yati": ""
+    },
+    {
+      "nameDev": "मानसहंस",
+      "class": "sama",
+      "ganaDev": "सजजभर",
+      "pattern": "LLGLGLLGLGLLGLG",
+      "syllables": 15,
+      "matras": 21,
+      "yati": ""
+    },
+    {
+      "nameDev": "ऋषभ",
+      "class": "sama",
+      "ganaDev": "सजससय",
+      "pattern": "LLGLGLLLGLLGLGG",
+      "syllables": 15,
+      "matras": 21,
+      "yati": ""
+    },
+    {
+      "nameDev": "उपमालिनी",
+      "class": "sama",
+      "ganaDev": "ननतभर",
+      "pattern": "LLLLLLGGLGLLGLG",
+      "syllables": 15,
+      "matras": 20,
+      "yati": "8,7"
+    },
+    {
+      "nameDev": "चन्द्रकान्ता",
+      "class": "sama",
+      "ganaDev": "ररमसय",
+      "pattern": "GLGGLGGGGLLGLGG",
+      "syllables": 15,
+      "matras": 25,
+      "yati": "7,8"
+    },
+    {
+      "nameDev": "एला",
+      "class": "sama",
+      "ganaDev": "सजननय",
+      "pattern": "LLGLGLLLLLLLLGG",
+      "syllables": 15,
+      "matras": 19,
+      "yati": "5,10"
+    },
+    {
+      "nameDev": "समानिका",
+      "class": "sama",
+      "ganaDev": "रजगल",
+      "pattern": "GLGLGLGL",
+      "syllables": 8,
+      "matras": 12,
+      "yati": ""
+    },
+    {
+      "nameDev": "नाराचिका",
+      "class": "sama",
+      "ganaDev": "तरलग",
+      "pattern": "GGLGLGLG",
+      "syllables": 8,
+      "matras": 13,
+      "yati": ""
+    },
+    {
+      "nameDev": "मोटनक",
+      "class": "sama",
+      "ganaDev": "तजजलग",
+      "pattern": "GGLLGLLGLLG",
+      "syllables": 11,
+      "matras": 16,
+      "yati": ""
+    },
+    {
+      "nameDev": "उपचित्र",
+      "class": "sama",
+      "ganaDev": "सससलग",
+      "pattern": "LLGLLGLLGLG",
+      "syllables": 11,
+      "matras": 15,
+      "yati": ""
+    },
+    {
+      "nameDev": "कुपुरुषजनिता",
+      "class": "sama",
+      "ganaDev": "ननरगग",
+      "pattern": "LLLLLLGLGGG",
+      "syllables": 11,
+      "matras": 15,
+      "yati": ""
+    },
+    {
+      "nameDev": "अनवसिता",
+      "class": "sama",
+      "ganaDev": "नयभगग",
+      "pattern": "LLLLGGGLLGG",
+      "syllables": 11,
+      "matras": 16,
+      "yati": ""
+    },
+    {
+      "nameDev": "विध्वङ्कमाला",
+      "class": "sama",
+      "ganaDev": "तततगग",
+      "pattern": "GGLGGLGGLGG",
+      "syllables": 11,
+      "matras": 19,
+      "yati": ""
+    },
+    {
+      "nameDev": "सान्द्रपद",
+      "class": "sama",
+      "ganaDev": "भतनगल",
+      "pattern": "GLLGGLLLLGL",
+      "syllables": 11,
+      "matras": 15,
+      "yati": ""
+    },
+    {
+      "nameDev": "प्रियंवदा",
+      "class": "sama",
+      "ganaDev": "नभजर",
+      "pattern": "LLLGLLLGLGLG",
+      "syllables": 12,
+      "matras": 16,
+      "yati": ""
+    },
+    {
+      "nameDev": "ललना",
+      "class": "sama",
+      "ganaDev": "भमसस",
+      "pattern": "GLLGGGLLGLLG",
+      "syllables": 12,
+      "matras": 18,
+      "yati": "5,7"
+    },
+    {
+      "nameDev": "ललित",
+      "class": "sama",
+      "ganaDev": "ननमर",
+      "pattern": "LLLLLLGGGGLG",
+      "syllables": 12,
+      "matras": 17,
+      "yati": ""
+    },
+    {
+      "nameDev": "द्रुतपद",
+      "class": "sama",
+      "ganaDev": "नभनय",
+      "pattern": "LLLGLLLLLLGG",
+      "syllables": 12,
+      "matras": 15,
+      "yati": ""
+    },
+    {
+      "nameDev": "विद्याधार",
+      "class": "sama",
+      "ganaDev": "मममम",
+      "pattern": "GGGGGGGGGGGG",
+      "syllables": 12,
+      "matras": 24,
+      "yati": ""
+    },
+    {
+      "nameDev": "सारङ्ग",
+      "class": "sama",
+      "ganaDev": "तततत",
+      "pattern": "GGLGGLGGLGGL",
+      "syllables": 12,
+      "matras": 20,
+      "yati": ""
+    },
+    {
+      "nameDev": "मोटक",
+      "class": "sama",
+      "ganaDev": "भभभभ",
+      "pattern": "GLLGLLGLLGLL",
+      "syllables": 12,
+      "matras": 16,
+      "yati": ""
+    },
+    {
+      "nameDev": "तरलनयन",
+      "class": "sama",
+      "ganaDev": "नननन",
+      "pattern": "LLLLLLLLLLLL",
+      "syllables": 12,
+      "matras": 12,
+      "yati": ""
+    },
+    {
+      "nameDev": "चण्डी",
+      "class": "sama",
+      "ganaDev": "ननससग",
+      "pattern": "LLLLLLLLGLLGG",
+      "syllables": 13,
+      "matras": 16,
+      "yati": ""
+    },
+    {
+      "nameDev": "मृगेन्द्रमुख",
+      "class": "sama",
+      "ganaDev": "नजजरग",
+      "pattern": "LLLLGLLGLGLGG",
+      "syllables": 13,
+      "matras": 18,
+      "yati": ""
+    },
+    {
+      "nameDev": "मञ्जुहासिनी",
+      "class": "sama",
+      "ganaDev": "जतसजग",
+      "pattern": "LGLGGLLLGLGLG",
+      "syllables": 13,
+      "matras": 19,
+      "yati": ""
+    },
+    {
+      "nameDev": "कुटजगति",
+      "class": "sama",
+      "ganaDev": "नजमतग",
+      "pattern": "LLLLGLGGGGGLG",
+      "syllables": 13,
+      "matras": 20,
+      "yati": "7,6"
+    },
+    {
+      "nameDev": "लोला",
+      "class": "sama",
+      "ganaDev": "मसमभगग",
+      "pattern": "GGGLLGGGGGLLGG",
+      "syllables": 14,
+      "matras": 24,
+      "yati": "7,7"
+    },
+    {
+      "nameDev": "नान्दीमुखी",
+      "class": "sama",
+      "ganaDev": "ननततगग",
+      "pattern": "LLLLLLGGLGGLGG",
+      "syllables": 14,
+      "matras": 20,
+      "yati": "7,7"
+    },
+    {
+      "nameDev": "नदी २",
+      "class": "sama",
+      "ganaDev": "ननतजगग",
+      "pattern": "LLLLLLGGLLGLGG",
+      "syllables": 14,
+      "matras": 19,
+      "yati": "7,7"
+    },
+    {
+      "nameDev": "इन्दुवदना, वनमयूर",
+      "class": "sama",
+      "ganaDev": "भजसनगग",
+      "pattern": "GLLLGLLLGLLLGG",
+      "syllables": 14,
+      "matras": 19,
+      "yati": "9,5"
+    },
+    {
+      "nameDev": "लक्ष्मी",
+      "class": "sama",
+      "ganaDev": "मसतभगग",
+      "pattern": "GGGLLGGGLGLLGG",
+      "syllables": 14,
+      "matras": 23,
+      "yati": ""
+    },
+    {
+      "nameDev": "सुपवित्र",
+      "class": "sama",
+      "ganaDev": "ननननगग",
+      "pattern": "LLLLLLLLLLLLGG",
+      "syllables": 14,
+      "matras": 16,
+      "yati": ""
+    },
+    {
+      "nameDev": "कुटिल",
+      "class": "sama",
+      "ganaDev": "सभनयगग",
+      "pattern": "LLGGLLLLLLGGGG",
+      "syllables": 14,
+      "matras": 20,
+      "yati": "4,10"
+    },
+    {
+      "nameDev": "कुमारी",
+      "class": "sama",
+      "ganaDev": "नजभजगग",
+      "pattern": "LLLLGLGLLLGLGG",
+      "syllables": 14,
+      "matras": 19,
+      "yati": "8,6"
+    },
+    {
+      "nameDev": "सुकेसर",
+      "class": "sama",
+      "ganaDev": "नरनरलग",
+      "pattern": "LLLGLGLLLGLGLG",
+      "syllables": 14,
+      "matras": 19,
+      "yati": ""
+    },
+    {
+      "nameDev": "चन्द्रौरस",
+      "class": "sama",
+      "ganaDev": "मभनयलग",
+      "pattern": "GGGGLLLLLLGGLG",
+      "syllables": 14,
+      "matras": 21,
+      "yati": ""
+    },
+    {
+      "nameDev": "चक्रपद",
+      "class": "sama",
+      "ganaDev": "भनननलग",
+      "pattern": "GLLLLLLLLLLLLG",
+      "syllables": 14,
+      "matras": 16,
+      "yati": ""
+    },
+    {
+      "nameDev": "वासन्ती (श)",
+      "class": "sama",
+      "ganaDev": "मतनयगग",
+      "pattern": "GGGGGLLLLLGGGG",
+      "syllables": 14,
+      "matras": 23,
+      "yati": ""
+    },
+    {
+      "nameDev": "स्रक्",
+      "class": "sama",
+      "ganaDev": "ननननस",
+      "pattern": "LLLLLLLLLLLLLLG",
+      "syllables": 15,
+      "matras": 16,
+      "yati": "6,9"
+    },
+    {
+      "nameDev": "मणिगुणनिकर",
+      "class": "sama",
+      "ganaDev": "ननननस",
+      "pattern": "LLLLLLLLLLLLLLG",
+      "syllables": 15,
+      "matras": 16,
+      "yati": "8,7"
+    },
+    {
+      "nameDev": "विपिनतिलक",
+      "class": "sama",
+      "ganaDev": "नसनरर",
+      "pattern": "LLLLLGLLLGLGGLG",
+      "syllables": 15,
+      "matras": 20,
+      "yati": ""
+    },
+    {
+      "nameDev": "चित्रा",
+      "class": "sama",
+      "ganaDev": "मममयय",
+      "pattern": "GGGGGGGGGLGGLGG",
+      "syllables": 15,
+      "matras": 28,
+      "yati": ""
+    },
+    {
+      "nameDev": "तरलि",
+      "class": "sama",
+      "ganaDev": "भसनजनर",
+      "pattern": "GLLLLGLLLLGLLLLGLG",
+      "syllables": 18,
+      "matras": 23,
+      "yati": "11,7"
+    },
+    {
+      "nameDev": "हंसगति, कविराजविराजित",
+      "class": "sama",
+      "ganaDev": "नजजजजजजलग",
+      "pattern": "LLLLGLLGLLGLLGLLGLLGLLG",
+      "syllables": 23,
+      "matras": 30,
+      "yati": "8,6,6,3"
+    },
+    {
+      "nameDev": "मङ्गलमहश्री",
+      "class": "sama",
+      "ganaDev": "भजसनभजसनगग",
+      "pattern": "GLLLGLLLGLLLGLLLGLLLGLLLGG",
+      "syllables": 26,
+      "matras": 34,
+      "yati": "9,8,9"
+    },
+    {
+      "nameDev": "महास्रग्धरा",
+      "class": "sama",
+      "ganaDev": "सततनसररग",
+      "pattern": "LLGGGLGGLLLLLLGGLGGLGG",
+      "syllables": 22,
+      "matras": 33,
+      "yati": "9,7,6"
+    },
+    {
+      "nameDev": "लयविभाति",
+      "class": "sama",
+      "ganaDev": "नससनसननसनननग",
+      "pattern": "LLLLLGLLGLLLLLGLLLLLLLLGLLLLLLLLLG",
+      "syllables": 34,
+      "matras": 39,
+      "yati": "2,9,9,9,5"
+    },
+    {
+      "nameDev": "लयग्राहि",
+      "class": "sama",
+      "ganaDev": "भजसनभजसनभय",
+      "pattern": "GLLLGLLLGLLLGLLLGLLLGLLLGLLLGG",
+      "syllables": 30,
+      "matras": 39,
+      "yati": "2,8,8,8,4"
+    }
+  ]
+}

@@ -1,5 +1,15 @@
-import { useMemo, useState } from 'react';
-import { ArrowRight, ArrowUpRight, ExternalLink, Image as ImageIcon, Map, Sparkles, Table2 } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Database,
+  ExternalLink,
+  Image as ImageIcon,
+  Map,
+  Music2,
+  Sparkles,
+  Table2,
+} from 'lucide-react';
 import roadmapData from '../data/curriculum_roadmap.json';
 import {
   PARADIGM_TABLES,
@@ -10,9 +20,12 @@ import {
   PARADIGM_TABLES_ADVANCED,
   SANDHI_LAB_RULES_ADVANCED,
 } from '../data/sanskrit_lessons_advanced';
+import { ALL_CHANDA_METERS } from '../utils/chandaAnalyzer';
+import { ChandasLab } from './ChandasLab';
+import { ALL_TREEBANK_ENTRIES, CorpusTreebankView } from './CorpusTreebankView';
 import type { TibetanSubMode } from './TibetanWorkbenchView';
 
-export type ReferenceTabKey = 'paradigms' | 'sandhi' | 'charts' | 'syllabus';
+export type ReferenceTabKey = 'paradigms' | 'sandhi' | 'chandas' | 'corpus' | 'charts' | 'syllabus';
 
 const ALL_PARADIGMS = [...PARADIGM_TABLES, ...PARADIGM_TABLES_ADVANCED];
 const ALL_SANDHI = [...SANDHI_LAB_RULES, ...SANDHI_LAB_RULES_ADVANCED];
@@ -20,21 +33,32 @@ const ALL_SANDHI = [...SANDHI_LAB_RULES, ...SANDHI_LAB_RULES_ADVANCED];
 export function RoadmapAndChartsView({
   scriptMode = 'both',
   initialTab = 'paradigms',
+  initialChandasVerse,
   onJumpSanskritUnit,
   onJumpTibetanStudio,
   onJumpTibetanUnit,
 }: {
   scriptMode?: 'devanagari' | 'iast' | 'both';
   initialTab?: ReferenceTabKey;
+  initialChandasVerse?: string;
   onJumpSanskritUnit: (unitId: string) => void;
   onJumpTibetanStudio: () => void;
   onJumpTibetanUnit: (track: TibetanSubMode, unitId: string) => void;
 }) {
   const [tab, setTab] = useState<ReferenceTabKey>(initialTab);
+  const [chandasVerse, setChandasVerse] = useState<string | undefined>(initialChandasVerse);
   const [selectedParadigmId, setSelectedParadigmId] = useState<string>(ALL_PARADIGMS[0]?.id || '');
   const [selectedCell, setSelectedCell] = useState<{ label: string; dev: string; iast: string; stem?: string; ending?: string } | null>(null);
   const [sandhiCat, setSandhiCat] = useState<string>('all');
   const [selectedTrack, setSelectedTrack] = useState<string>('all');
+
+  useEffect(() => {
+    setTab(initialTab);
+  }, [initialTab]);
+
+  useEffect(() => {
+    if (initialChandasVerse) setChandasVerse(initialChandasVerse);
+  }, [initialChandasVerse]);
 
   const activeParadigm = useMemo(
     () => ALL_PARADIGMS.find((p) => p.id === selectedParadigmId) || ALL_PARADIGMS[0],
@@ -55,16 +79,16 @@ export function RoadmapAndChartsView({
       <div className="space-y-3 pb-1">
         <div className="space-y-1">
           <div className="text-[11.5px] font-mono uppercase tracking-wider" style={{ color: 'var(--accent)' }}>
-            Reference Tables &amp; Grammar Charts
+            Reference Tables · Chandas Prosody · DCS &amp; Universal Dependencies Treebank
           </div>
           <h1
             className="text-2xl sm:text-3xl font-semibold m-0"
             style={{ fontFamily: 'var(--font-editorial)', color: 'var(--text-primary)' }}
           >
-            梵語語法總表與速查手冊
+            梵語語法總表、詩律分析與語料樹庫
           </h1>
           <p className="text-[13.5px] m-0" style={{ color: 'var(--text-secondary)' }}>
-            學習課文與做題時的隨手速查工具：彙整全部名詞／動詞變化表、連音規則總覽、元音強化表與經典掛圖。
+            彙整全部名詞／動詞變化表、連音規則總覽、Chandojñānam 190+ 詩律掃描器、DCS 黃金語料與 UD 依存句法樹庫及經典掛圖。
           </p>
         </div>
 
@@ -72,10 +96,12 @@ export function RoadmapAndChartsView({
         <div className="flex items-center gap-2 sm:gap-4 overflow-x-auto border-b" style={{ borderColor: 'var(--border-hairline)' }}>
           {(
             [
-              { key: 'paradigms', label: `名詞與動詞變化表 (${ALL_PARADIGMS.length})`, icon: Table2 },
-              { key: 'sandhi', label: `連音與元音強化 (${ALL_SANDHI.length})`, icon: Sparkles },
-              { key: 'charts', label: '經典語法掛圖', icon: ImageIcon },
-              { key: 'syllabus', label: '全套 39 課總索引', icon: Map },
+              { key: 'paradigms', label: `變化表 (${ALL_PARADIGMS.length})`, icon: Table2 },
+              { key: 'sandhi', label: `連音規則 (${ALL_SANDHI.length})`, icon: Sparkles },
+              { key: 'chandas', label: `詩律分析 Chandas (${ALL_CHANDA_METERS.length}+)`, icon: Music2 },
+              { key: 'corpus', label: `DCS 與 UD 句法樹庫 (${ALL_TREEBANK_ENTRIES.length})`, icon: Database },
+              { key: 'charts', label: '經典掛圖', icon: ImageIcon },
+              { key: 'syllabus', label: '全套 39 課索引', icon: Map },
             ] as const
           ).map((item) => {
             const Icon = item.icon;
@@ -85,7 +111,7 @@ export function RoadmapAndChartsView({
                 type="button"
                 onClick={() => setTab(item.key)}
                 data-active={tab === item.key}
-                className="underline-tab inline-flex items-center gap-1.5 px-2.5 py-2.5 text-[13.5px] font-medium cursor-pointer whitespace-nowrap bg-transparent border-x-0 border-t-0"
+                className="underline-tab inline-flex items-center gap-1.5 px-2.5 py-2.5 text-[13px] font-medium cursor-pointer whitespace-nowrap bg-transparent border-x-0 border-t-0"
               >
                 <Icon className="w-4 h-4" />
                 <span>{item.label}</span>
@@ -463,6 +489,21 @@ export function RoadmapAndChartsView({
             </section>
           ))}
         </div>
+      )}
+      {/* TAB: Chandas Meter & Prosody Analyzer (hrishikeshrt/chanda) */}
+      {tab === 'chandas' && <ChandasLab initialVerse={chandasVerse} />}
+
+      {/* TAB: DCS Gold Corpus & Universal Dependencies Treebank */}
+      {tab === 'corpus' && (
+        <CorpusTreebankView
+          scriptMode={scriptMode}
+          onJumpUnit={onJumpSanskritUnit}
+          onSendToChandas={(verse) => {
+            setChandasVerse(verse);
+            setTab('chandas');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }}
+        />
       )}
     </div>
   );

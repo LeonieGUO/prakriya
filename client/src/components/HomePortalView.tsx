@@ -17,6 +17,7 @@ import roadmapData from '../data/curriculum_roadmap.json';
 import lexiconData from '../data/sanskrit_lexicon.json';
 import verbinatorData from '../data/tibetan_verbinator.json';
 import vrddhiData from '../data/devanagari_cards.json';
+import type { DevanagariSubTab } from './DevanagariLabView';
 import type { ReferenceTabKey } from './RoadmapAndChartsView';
 import type { TibetanSubMode } from './TibetanWorkbenchView';
 
@@ -56,7 +57,7 @@ export function HomePortalView({
   completedUnits: string[];
   onOpenSanskritSyllabus: () => void;
   onOpenSanskritLesson: (unitId: string, tab?: LessonTabKey) => void;
-  onOpenDevanagari: (subTab?: 'matrix' | 'cards' | 'quiz') => void;
+  onOpenDevanagari: (subTab?: DevanagariSubTab) => void;
   onOpenLexicon: (unitId?: string) => void;
   onOpenTables: (subTab?: ReferenceTabKey) => void;
   onOpenTibetanSyllabus: () => void;
@@ -232,9 +233,9 @@ export function HomePortalView({
                 >
                   <div className="text-[12px] font-medium inline-flex items-center gap-1.5" style={{ color: 'var(--text-primary)' }}>
                     <Languages className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent)' }} />
-                    <span>合字卡片 ({vrddhiData.total})</span>
+                    <span>合字與轉寫 ({vrddhiData.total})</span>
                   </div>
-                  <div className="text-[10.5px]" style={{ color: 'var(--text-muted)' }}>認字與盲測練習</div>
+                  <div className="text-[10.5px]" style={{ color: 'var(--text-muted)' }}>認字、盲測、多文字轉寫</div>
                 </button>
 
                 <button
@@ -273,9 +274,9 @@ export function HomePortalView({
                 >
                   <div className="text-[12px] font-medium inline-flex items-center gap-1.5" style={{ color: 'var(--text-primary)' }}>
                     <Table2 className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent)' }} />
-                    <span>語法總表</span>
+                    <span>語法・詩律・語料</span>
                   </div>
-                  <div className="text-[10.5px]" style={{ color: 'var(--text-muted)' }}>變化表、連音、掛圖</div>
+                  <div className="text-[10.5px]" style={{ color: 'var(--text-muted)' }}>變化表、Chandas、DCS/UD</div>
                 </button>
 
                 <a

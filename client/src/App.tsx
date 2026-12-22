@@ -17,7 +17,7 @@ import {
   Table2,
   Volume2,
 } from 'lucide-react';
-import { DevanagariLabView } from './components/DevanagariLabView';
+import { DevanagariLabView, type DevanagariSubTab } from './components/DevanagariLabView';
 import { HomePortalView, type AppView, type LessonTabKey } from './components/HomePortalView';
 import { LessonWorkbenchView } from './components/LessonWorkbenchView';
 import { MasterLexiconView } from './components/MasterLexiconView';
@@ -39,7 +39,7 @@ interface NavSnapshot {
   view: AppView;
   lessonUnitId: string;
   lessonTab: LessonTabKey;
-  devanagariSubTab: 'matrix' | 'cards' | 'quiz';
+  devanagariSubTab: DevanagariSubTab;
   lexiconUnitFilter: string;
   tablesSubTab: ReferenceTabKey;
   tibetanSection: TibetanSection;
@@ -118,6 +118,7 @@ export default function App() {
   } | null>(null);
   const [checkingUpdate, setCheckingUpdate] = useState(false);
   const [updatingApp, setUpdatingApp] = useState(false);
+  const [chandasVerse, setChandasVerse] = useState<string | undefined>(undefined);
 
   const checkForUpdates = useCallback(async () => {
     setCheckingUpdate(true);
@@ -279,12 +280,16 @@ export default function App() {
   const openSanskritSyllabus = () => pushNav({ view: 'sa_syllabus' });
   const openSanskritLesson = (unitId: string, tab: LessonTabKey = 'overview') =>
     pushNav({ view: 'lessons', lessonUnitId: unitId, lessonTab: tab });
-  const openDevanagari = (subTab: 'matrix' | 'cards' | 'quiz' = 'matrix') =>
+  const openDevanagari = (subTab: DevanagariSubTab = 'matrix') =>
     pushNav({ view: 'devanagari', devanagariSubTab: subTab });
   const openLexicon = (unitId = 'all') =>
     pushNav({ view: 'lexicon', lexiconUnitFilter: unitId });
   const openTables = (subTab: ReferenceTabKey = 'paradigms') =>
     pushNav({ view: 'tables', tablesSubTab: subTab });
+  const openChandas = (verse?: string) => {
+    if (verse) setChandasVerse(verse);
+    pushNav({ view: 'tables', tablesSubTab: 'chandas' });
+  };
 
   const openTibetanSyllabus = () => pushNav({ view: 'bo_syllabus' });
   const openTibetan = (
@@ -644,6 +649,8 @@ export default function App() {
             onOpenDevanagariLab={() => openDevanagari('matrix')}
             onOpenMasterLexicon={(uid) => openLexicon(uid)}
             onOpenReferenceTables={() => openTables('paradigms')}
+            onOpenChandas={openChandas}
+            onOpenCorpus={() => openTables('corpus')}
           />
         )}
 
@@ -656,6 +663,7 @@ export default function App() {
             key={tablesSubTab}
             scriptMode={scriptMode}
             initialTab={tablesSubTab}
+            initialChandasVerse={chandasVerse}
             onJumpSanskritUnit={(uid) => openSanskritLesson(uid, 'overview')}
             onJumpTibetanStudio={() => openTibetan('studio')}
             onJumpTibetanUnit={(track, uid) =>

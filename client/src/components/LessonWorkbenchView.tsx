@@ -28,6 +28,8 @@ import {
   YOUTUBE_RECITATIONS_ADVANCED,
 } from '../data/sanskrit_lessons_advanced';
 import { AcademicShadowPlayer, InlineAudioButton, YouTubeRecitationCard } from './AudioShadowPlayer';
+import { ChandasLab } from './ChandasLab';
+import { ALL_TREEBANK_ENTRIES, CorpusTreebankView } from './CorpusTreebankView';
 import { GlossBlock } from './GlossBlock';
 import type { LessonTabKey } from './HomePortalView';
 import { InlineRichText } from './InlineRichText';
@@ -57,6 +59,8 @@ export function LessonWorkbenchView({
   onOpenDevanagariLab,
   onOpenMasterLexicon,
   onOpenReferenceTables,
+  onOpenChandas,
+  onOpenCorpus,
 }: {
   scriptMode: 'devanagari' | 'iast' | 'both';
   initialUnitId?: string;
@@ -68,6 +72,8 @@ export function LessonWorkbenchView({
   onOpenDevanagariLab: () => void;
   onOpenMasterLexicon: (unitId: string) => void;
   onOpenReferenceTables: () => void;
+  onOpenChandas?: (verse?: string) => void;
+  onOpenCorpus?: () => void;
 }) {
   const [selectedUnitId, setSelectedUnitId] = useState(initialUnitId);
   const [activeTab, setActiveTab] = useState<LessonTabKey>(initialTab);
@@ -739,6 +745,58 @@ export function LessonWorkbenchView({
                 )}
               </div>
             ))}
+
+            {/* Unit-matched DCS & Universal Dependencies Treebank Sentences */}
+            {ALL_TREEBANK_ENTRIES.some((e) => e.unitId === unit.id) && (
+              <div className="pt-2 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h3 className="text-[15.5px] font-semibold m-0">
+                      本課配套 DCS 黃金語料與 UD 依存句法樹庫
+                    </h3>
+                    <p className="text-[12px] m-0 mt-0.5" style={{ color: 'var(--text-muted)' }}>
+                      來自 OliverHellwig/sanskrit (DCS)、UD_Sanskrit-UFAL《五卷書》與 UD_Sanskrit-Vedic —— 點擊詞彙檢視詞根、連音還原與句法依存關係
+                    </p>
+                  </div>
+                  {onOpenCorpus && (
+                    <button
+                      type="button"
+                      onClick={onOpenCorpus}
+                      className="soft-cta px-3 py-1.5 text-[12px] font-medium cursor-pointer"
+                    >
+                      瀏覽完整 24 句語料樹庫 →
+                    </button>
+                  )}
+                </div>
+                <CorpusTreebankView
+                  unitId={unit.id}
+                  scriptMode={scriptMode}
+                  compact
+                  onSendToChandas={onOpenChandas}
+                />
+              </div>
+            )}
+
+            {/* Embedded Interactive Chandas Meter Lab inside Lesson 16 (Classical Meter & Readings) */}
+            {unit.id === 'sa-u16' && (
+              <div className="pt-2 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="text-[15.5px] font-semibold m-0">
+                    第 16 課互動實作：Chandas 詩律自動掃描實驗室
+                  </h3>
+                  {onOpenChandas && (
+                    <button
+                      type="button"
+                      onClick={() => onOpenChandas()}
+                      className="soft-cta px-3 py-1.5 text-[12px] font-medium cursor-pointer"
+                    >
+                      開啟完整 190+ 格律總庫 →
+                    </button>
+                  )}
+                </div>
+                <ChandasLab compact />
+              </div>
+            )}
 
             <div className="pt-2 space-y-3">
               <h3 className="text-[15px] font-semibold m-0">精選梵語朗讀與格律跟讀</h3>

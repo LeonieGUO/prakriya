@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { BookMarked, Layers, RotateCw, Search, Sparkles, Volume2 } from 'lucide-react';
 import lexiconData from '../data/sanskrit_lexicon.json';
+import { expandSanskritSearchQueries } from '../utils/sanskritScript';
 import { fetchLocalState, saveLocalState } from '../utils/stateApi';
 import { AcademicShadowPlayer, InlineAudioButton } from './AudioShadowPlayer';
 
@@ -86,16 +87,16 @@ export function MasterLexiconView({
   }, []);
 
   const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    const queryVariants = expandSanskritSearchQueries(query);
     return ALL_SANSKRIT_LEXICON.filter((item) => {
       if (unitFilter !== 'all' && !item.unitIds.includes(unitFilter)) return false;
       if (posFilter !== 'all' && item.pos !== posFilter) return false;
       if (sourceFilter !== 'all' && !item.sourceTags.some((t) => t.book === sourceFilter)) return false;
       if (onlyAudio && item.audio.length === 0) return false;
       if (onlyBridge && !item.tibetanBridge) return false;
-      if (q) {
+      if (queryVariants.length > 0) {
         const hay = `${item.searchKey} ${item.devanagari} ${item.iast} ${item.glossZh} ${item.glossEn} ${item.tibetanBridge?.tibetan || ''} ${item.tibetanBridge?.wylie || ''}`.toLowerCase();
-        return hay.includes(q);
+        return queryVariants.some((qv) => hay.includes(qv));
       }
       return true;
     });
@@ -210,7 +211,7 @@ export function MasterLexiconView({
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="搜尋天城體、IAST（可免變音符）、中英文釋義或藏譯..."
+            placeholder="搜尋天城體、IAST、Harvard-Kyoto (kRSNa)、SLP1、中英文釋義或藏譯..."
             className="w-full bg-transparent border-0 outline-none text-[13px]"
             style={{ color: 'var(--text-primary)' }}
           />
