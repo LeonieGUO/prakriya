@@ -45,11 +45,11 @@ export type TibetanSubMode =
   | 'verbinator';
 
 const TRACK_TABS: Array<{ id: TibetanSubMode; label: string; color: string }> = [
-  { id: 'tibetan_classical', label: '古典藏語 (8)', color: '#15803d' },
-  { id: 'tibetan_old', label: '古藏語 Bialek 2026 (4)', color: '#6d28d9' },
-  { id: 'tibetan_lhasa', label: '拉薩口語與示證 (5)', color: '#1e4e68' },
-  { id: 'sa_bo_bridge', label: '梵藏對勘橋樑 (2)', color: '#9a3412' },
-  { id: 'verbinator', label: `Verbinator 動詞庫 (${ALL_VERBS.length})`, color: '#b45309' },
+  { id: 'tibetan_classical', label: '古典藏語 (8)', color: '#34d399' },
+  { id: 'tibetan_old', label: '古藏語 Bialek 2026 (4)', color: '#a78bfa' },
+  { id: 'tibetan_lhasa', label: '拉薩口語與示證 (5)', color: '#38bdf8' },
+  { id: 'sa_bo_bridge', label: '梵藏對勘橋樑 (2)', color: '#f59e0b' },
+  { id: 'verbinator', label: `Verbinator 動詞庫 (${ALL_VERBS.length})`, color: '#e7c98a' },
 ];
 
 export function TibetanWorkbenchView({

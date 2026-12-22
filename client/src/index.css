@@ -172,52 +172,53 @@
 }
 
 /* =========================================================================
-   Default Theme: University Press Ivory Paper (Warm, High-Legibility Study Mode)
-   Inspired by Columbia Introductory Sanskrit & UBC Sanskrit Learning Tools
+   Default Theme: Obsidian Manuscript Backdrop (#09090B + Antique Gold #E7C98A)
    ========================================================================= */
 :root,
-[data-theme="ivory"] {
-  --bg-app: #f7f5f0;
-  --bg-chrome: rgba(255, 254, 251, 0.94);
-  --bg-surface: #ffffff;
-  --bg-elevated: #ffffff;
-  --bg-card: #ffffff;
-  --bg-subtle: #f2eee6;
-  --bg-hover: #ebe5da;
-  --bg-selected: #ece4d6;
-  --bg-active: #e7dfd0;
-  --border-hairline: #e6e0d4;
-  --border-subtle: #dad2c3;
-  --border-strong: #c4b9a6;
-  --border-accent: rgba(154, 52, 18, 0.30);
-  --text-primary: #1c1917;
-  --text-secondary: #524b43;
-  --text-muted: #787066;
-  --accent: #9a3412;
-  --accent-soft: rgba(154, 52, 18, 0.08);
-  --accent-hover: #7c2d12;
-  --tibetan: #1e4e68;
-  --tibetan-soft: rgba(30, 78, 104, 0.09);
-  --vermilion: #b91c1c;
-  --vermilion-soft: rgba(185, 28, 28, 0.09);
-  --success-soft: rgba(21, 128, 61, 0.10);
-  --success-border: rgba(21, 128, 61, 0.35);
-  --primary-bg: #9a3412;
-  --primary-bg-hover: #7c2d12;
-  --primary-fg: #ffffff;
-  --cta-bg: rgba(154, 52, 18, 0.10);
-  --cta-bg-hover: rgba(154, 52, 18, 0.17);
-  --cta-fg: #9a3412;
-  --seg-track: #ece7dc;
-  --seg-thumb: #ffffff;
-  --seg-shadow: 0 1px 2px rgba(28, 25, 23, 0.10);
-  --gold: #9a6b2f;
-  --gold-soft: #f6ecd9;
-  --emerald: #15803d;
-  --sky: #1e4e68;
-  --amber: #b45309;
-  --shadow-card: 0 1px 3px rgba(28, 25, 23, 0.05), 0 1px 2px rgba(28, 25, 23, 0.03);
-  --shadow-float: 0 12px 32px rgba(28, 25, 23, 0.10);
+[data-theme="obsidian"] {
+  --bg-app: #09090b;
+  --bg-chrome: rgba(14, 14, 17, 0.84);
+  --bg-surface: rgba(16, 16, 20, 0.80);
+  --bg-elevated: rgba(22, 22, 27, 0.94);
+  --bg-card: rgba(18, 18, 22, 0.72);
+  --bg-subtle: rgba(255, 255, 255, 0.048);
+  --bg-hover: rgba(255, 255, 255, 0.075);
+  --bg-selected: rgba(255, 255, 255, 0.11);
+  --bg-active: rgba(255, 255, 255, 0.10);
+  --border-hairline: rgba(255, 255, 255, 0.08);
+  --border-subtle: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --border-accent: rgba(231, 201, 138, 0.30);
+  --text-primary: #f4f4f5;
+  --text-secondary: #b4b4bd;
+  --text-muted: #82828d;
+  --accent: #e7c98a;
+  --accent-soft: rgba(231, 201, 138, 0.12);
+  --accent-hover: #f2dab0;
+  --tibetan: #67b2d6;
+  --tibetan-soft: rgba(103, 178, 214, 0.13);
+  --vermilion: #df5b3c;
+  --vermilion-soft: rgba(223, 91, 60, 0.15);
+  --success-soft: rgba(52, 211, 153, 0.14);
+  --success-border: rgba(52, 211, 153, 0.42);
+  --primary-bg: #e7c98a;
+  --primary-bg-hover: #f2dab0;
+  --primary-fg: #14120e;
+  --cta-bg: rgba(231, 201, 138, 0.14);
+  --cta-bg-hover: rgba(231, 201, 138, 0.22);
+  --cta-fg: #f3dfb3;
+  --seg-track: rgba(255, 255, 255, 0.055);
+  --seg-thumb: rgba(255, 255, 255, 0.13);
+  --seg-shadow: 0 1px 2px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --gold: #e7c98a;
+  --gold-soft: rgba(231, 201, 138, 0.10);
+  --emerald: #34d399;
+  --sky: #38bdf8;
+  --amber: #f59e0b;
+  --shadow-card: 0 16px 40px -16px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --shadow-float: 0 24px 64px -12px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  --card-blur: 12px;
+  --show-atmosphere: 1;
 }
 
 /* Warm Sepia Manuscript Reading Theme */
@@ -263,51 +264,55 @@
   --amber: #9a5b0c;
   --shadow-card: 0 1px 3px rgba(41, 32, 23, 0.06);
   --shadow-float: 0 12px 32px rgba(41, 32, 23, 0.14);
+  --card-blur: 0px;
+  --show-atmosphere: 0;
 }
 
-/* Calm Matte Night Study Theme (Clean, Zero Neon/Wallpaper Noise) */
-[data-theme="obsidian"] {
-  --bg-app: #141518;
-  --bg-chrome: rgba(22, 23, 27, 0.94);
-  --bg-surface: #1b1d22;
-  --bg-elevated: #22252c;
-  --bg-card: #1b1d22;
-  --bg-subtle: #24272f;
-  --bg-hover: #2c303a;
-  --bg-selected: #313542;
-  --bg-active: #363b48;
-  --border-hairline: #2a2e38;
-  --border-subtle: #353a46;
-  --border-strong: #484f5e;
-  --border-accent: rgba(227, 193, 122, 0.34);
-  --text-primary: #f0f0f2;
-  --text-secondary: #b4b7c2;
-  --text-muted: #848894;
-  --accent: #e3c17a;
-  --accent-soft: rgba(227, 193, 122, 0.12);
-  --accent-hover: #eed399;
-  --tibetan: #67b2d6;
-  --tibetan-soft: rgba(103, 178, 214, 0.12);
-  --vermilion: #e06c53;
-  --vermilion-soft: rgba(224, 108, 83, 0.14);
-  --success-soft: rgba(52, 211, 153, 0.14);
-  --success-border: rgba(52, 211, 153, 0.42);
-  --primary-bg: #e3c17a;
-  --primary-bg-hover: #eed399;
-  --primary-fg: #181612;
-  --cta-bg: rgba(227, 193, 122, 0.14);
-  --cta-bg-hover: rgba(227, 193, 122, 0.22);
-  --cta-fg: #e3c17a;
-  --seg-track: #24272f;
-  --seg-thumb: #313542;
-  --seg-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --gold: #e3c17a;
-  --gold-soft: rgba(227, 193, 122, 0.12);
-  --emerald: #34d399;
-  --sky: #67b2d6;
-  --amber: #f0b354;
-  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.28);
-  --shadow-float: 0 14px 36px rgba(0, 0, 0, 0.45);
+/* Optional Daytime Ivory Paper Theme */
+[data-theme="ivory"] {
+  --bg-app: #f7f5f0;
+  --bg-chrome: rgba(255, 254, 251, 0.94);
+  --bg-surface: #ffffff;
+  --bg-elevated: #ffffff;
+  --bg-card: #ffffff;
+  --bg-subtle: #f2eee6;
+  --bg-hover: #ebe5da;
+  --bg-selected: #ece4d6;
+  --bg-active: #e7dfd0;
+  --border-hairline: #e6e0d4;
+  --border-subtle: #dad2c3;
+  --border-strong: #c4b9a6;
+  --border-accent: rgba(154, 52, 18, 0.30);
+  --text-primary: #1c1917;
+  --text-secondary: #524b43;
+  --text-muted: #787066;
+  --accent: #9a3412;
+  --accent-soft: rgba(154, 52, 18, 0.08);
+  --accent-hover: #7c2d12;
+  --tibetan: #1e4e68;
+  --tibetan-soft: rgba(30, 78, 104, 0.09);
+  --vermilion: #b91c1c;
+  --vermilion-soft: rgba(185, 28, 28, 0.09);
+  --success-soft: rgba(21, 128, 61, 0.10);
+  --success-border: rgba(21, 128, 61, 0.35);
+  --primary-bg: #9a3412;
+  --primary-bg-hover: #7c2d12;
+  --primary-fg: #ffffff;
+  --cta-bg: rgba(154, 52, 18, 0.10);
+  --cta-bg-hover: rgba(154, 52, 18, 0.17);
+  --cta-fg: #9a3412;
+  --seg-track: #ece7dc;
+  --seg-thumb: #ffffff;
+  --seg-shadow: 0 1px 2px rgba(28, 25, 23, 0.10);
+  --gold: #9a6b2f;
+  --gold-soft: #f6ecd9;
+  --emerald: #15803d;
+  --sky: #1e4e68;
+  --amber: #b45309;
+  --shadow-card: 0 1px 3px rgba(28, 25, 23, 0.05), 0 1px 2px rgba(28, 25, 23, 0.03);
+  --shadow-float: 0 12px 32px rgba(28, 25, 23, 0.10);
+  --card-blur: 0px;
+  --show-atmosphere: 0;
 }
 
 :root {
@@ -337,18 +342,79 @@ body,
 }
 
 /* =========================================================================
-   Clean Academic Controls & Paper Surfaces
+   Layered Obsidian Manuscript Backdrop
+   ========================================================================= */
+.bg-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: var(--bg-app);
+  opacity: var(--show-atmosphere);
+  transition: opacity 0.35s ease;
+}
+
+.bg-manuscript {
+  position: absolute;
+  inset: 0;
+  background-image: url("../manuscript-bg.jpg");
+  background-size: cover;
+  background-position: center 56%;
+  opacity: 0.24;
+  mix-blend-mode: lighten;
+  filter: saturate(0.55) contrast(1.22) brightness(0.78);
+  -webkit-mask-image: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.78) 0%,
+    rgba(0, 0, 0, 0.9) 34%,
+    rgba(0, 0, 0, 0.5) 64%,
+    rgba(0, 0, 0, 0.1) 84%,
+    transparent 96%
+  );
+  mask-image: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.78) 0%,
+    rgba(0, 0, 0, 0.9) 34%,
+    rgba(0, 0, 0, 0.5) 64%,
+    rgba(0, 0, 0, 0.1) 84%,
+    transparent 96%
+  );
+  transform: scale(1.04);
+}
+
+.bg-aurora {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 84% 78% at 52% 58%, transparent 36%, rgba(9, 9, 11, 0.88) 100%),
+    radial-gradient(ellipse 68% 48% at 18% 105%, rgba(30, 27, 75, 0.42), transparent 68%),
+    radial-gradient(ellipse 62% 46% at 82% 106%, rgba(120, 53, 15, 0.28), transparent 66%),
+    radial-gradient(ellipse 52% 38% at 50% 102%, rgba(154, 52, 18, 0.22), transparent 64%),
+    linear-gradient(
+      to bottom,
+      #09090b 0%,
+      rgba(9, 9, 11, 0.76) 22%,
+      rgba(9, 9, 11, 0.30) 56%,
+      rgba(9, 9, 11, 0.58) 100%
+    );
+}
+
+/* =========================================================================
+   Clean Academic Controls & Smoked-Glass Surfaces
    ========================================================================= */
 .chrome-surface {
   background-color: var(--bg-chrome);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
 }
 
 .paper-card {
   background-color: var(--bg-card);
   border: 1px solid var(--border-hairline);
   box-shadow: var(--shadow-card);
+  backdrop-filter: blur(var(--card-blur));
+  -webkit-backdrop-filter: blur(var(--card-blur));
 }
 
 .ghost-btn {
@@ -449,10 +515,13 @@ body,
 .syllabus-row {
   background-color: var(--bg-card);
   border: 1px solid var(--border-hairline);
+  backdrop-filter: blur(var(--card-blur));
+  -webkit-backdrop-filter: blur(var(--card-blur));
   transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
 }
 
 .syllabus-row:hover {
+  background-color: var(--bg-hover);
   border-color: var(--border-accent);
   box-shadow: var(--shadow-card);
 }

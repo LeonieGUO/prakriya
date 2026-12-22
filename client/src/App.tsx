@@ -23,17 +23,17 @@ type ThemeId = 'ivory' | 'sepia' | 'obsidian';
 type ScriptMode = 'both' | 'devanagari' | 'iast';
 type TibetanSection = 'studio' | 'lessons' | 'verbinator';
 
-const THEME_STORAGE_KEY = 'prakriya_theme_v2';
+const THEME_STORAGE_KEY = 'prakriya_theme_v3';
 const COMPLETED_STORAGE_KEY = 'prakriya_completed_units_v1';
 
 function readInitialTheme(): ThemeId {
   try {
     const saved = localStorage.getItem(THEME_STORAGE_KEY);
-    if (saved === 'ivory' || saved === 'sepia' || saved === 'obsidian') return saved;
+    if (saved === 'obsidian' || saved === 'sepia' || saved === 'ivory') return saved;
   } catch {
     // ignore
   }
-  return 'ivory';
+  return 'obsidian';
 }
 
 function readInitialCompleted(): string[] {
@@ -169,7 +169,13 @@ export default function App() {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ backgroundColor: 'var(--bg-app)' }}>
+    <div className="min-h-screen relative flex flex-col">
+      {/* Layered Obsidian Manuscript Backdrop */}
+      <div className="bg-stage" aria-hidden="true">
+        <div className="bg-manuscript" />
+        <div className="bg-aurora" />
+      </div>
+
       {/* Clean Academic Top Navigation Bar */}
       <header
         className="chrome-surface sticky top-0 z-30 border-b"
@@ -189,7 +195,7 @@ export default function App() {
               src="./prakriya-icon.jpeg"
               alt="Prakriyā"
               className="w-7 h-7 rounded-lg object-cover"
-              style={{ border: '1px solid var(--border-subtle)' }}
+              style={{ border: '1px solid var(--border-accent)' }}
             />
             <div className="leading-tight flex items-baseline gap-1.5">
               <span
@@ -224,7 +230,7 @@ export default function App() {
             })}
           </nav>
 
-          {/* Right: Script Display Toggle + Paper/Sepia/Night Theme Switcher */}
+          {/* Right: Script Display Toggle + Theme Switcher */}
           <div className="flex items-center gap-2 shrink-0">
             <div className="apple-segmented hidden sm:inline-flex items-center text-[11.5px]" title="切換梵語文字顯示方式">
               {(
@@ -246,16 +252,16 @@ export default function App() {
               ))}
             </div>
 
-            <div className="apple-segmented inline-flex items-center text-[11px]" title="切換閱讀主題（象牙紙本／羊皮紙／夜間深色）">
+            <div className="apple-segmented inline-flex items-center text-[11px]" title="切換閱讀主題（黑曜石寫本／暖色羊皮紙／象牙紙本）">
               <button
                 type="button"
-                onClick={() => setTheme('ivory')}
-                data-active={theme === 'ivory'}
+                onClick={() => setTheme('obsidian')}
+                data-active={theme === 'obsidian'}
                 className="apple-segmented-item p-1.5 cursor-pointer"
-                title="象牙紙本（日間推薦）"
-                aria-label="象牙紙本主題"
+                title="黑曜石寫本（預設）"
+                aria-label="黑曜石寫本主題"
               >
-                <Sun className="w-3.5 h-3.5" />
+                <Moon className="w-3.5 h-3.5" />
               </button>
               <button
                 type="button"
@@ -269,13 +275,13 @@ export default function App() {
               </button>
               <button
                 type="button"
-                onClick={() => setTheme('obsidian')}
-                data-active={theme === 'obsidian'}
+                onClick={() => setTheme('ivory')}
+                data-active={theme === 'ivory'}
                 className="apple-segmented-item p-1.5 cursor-pointer"
-                title="夜間深色閱讀"
-                aria-label="夜間深色主題"
+                title="象牙紙本"
+                aria-label="象牙紙本主題"
               >
-                <Moon className="w-3.5 h-3.5" />
+                <Sun className="w-3.5 h-3.5" />
               </button>
             </div>
           </div>
@@ -304,7 +310,7 @@ export default function App() {
       </header>
 
       {/* Main Content Area */}
-      <div className="flex-1">
+      <div className="relative z-10 flex-1">
         {view === 'home' && (
           <HomePortalView
             completedUnits={completedUnits}
@@ -358,8 +364,8 @@ export default function App() {
           <div>
             {/* Unified Tibetan Section Switcher */}
             <div
-              className="border-b"
-              style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-hairline)' }}
+              className="chrome-surface border-b"
+              style={{ borderColor: 'var(--border-hairline)' }}
             >
               <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center gap-4 overflow-x-auto">
                 <button
