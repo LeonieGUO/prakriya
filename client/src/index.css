@@ -44,10 +44,10 @@
   font-display: swap;
 }
 
-/* Full Tibetan Multi-Script Calligraphic Suite */
+/* Full Tibetan Multi-Script Calligraphic Suite (All WOFF2 compressed) */
 @font-face {
   font-family: "QomolangmaUchen";
-  src: url("../fonts/Qomolangma-UchenSarchen.ttf") format("truetype");
+  src: url("../fonts/Qomolangma-UchenSarchen.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -63,7 +63,7 @@
 
 @font-face {
   font-family: "QomolangmaTsuring";
-  src: url("../fonts/Qomolangma-Tsuring.ttf") format("truetype");
+  src: url("../fonts/Qomolangma-Tsuring.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -71,7 +71,7 @@
 
 @font-face {
   font-family: "QomolangmaChuyig";
-  src: url("../fonts/Qomolangma-Chuyig.ttf") format("truetype");
+  src: url("../fonts/Qomolangma-Chuyig.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -79,7 +79,7 @@
 
 @font-face {
   font-family: "QomolangmaDrutsa";
-  src: url("../fonts/Qomolangma-Drutsa.ttf") format("truetype");
+  src: url("../fonts/Qomolangma-Drutsa.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -87,7 +87,7 @@
 
 @font-face {
   font-family: "QomolangmaDunhuang";
-  src: url("../fonts/Qomolangma-Dunhuang.ttf") format("truetype");
+  src: url("../fonts/Qomolangma-Dunhuang.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -96,7 +96,7 @@
 @font-face {
   font-family: "PrakriyaTibetan";
   src:
-    url("../fonts/Qomolangma-UchenSarchen.ttf") format("truetype"),
+    url("../fonts/Qomolangma-UchenSarchen.woff2") format("woff2"),
     local("Kailasa"),
     url("../fonts/Qomolangma-Betsu.woff2") format("woff2");
   unicode-range: U+0F00-0FFF;
@@ -111,7 +111,7 @@
 .tib-uchen {
   font-family: "QomolangmaUchen", "Kailasa", "Noto Serif Tibetan", serif !important;
   letter-spacing: 0 !important;
-  line-height: 1.95;
+  line-height: 2.15;
   font-variant-ligatures: normal;
   text-rendering: optimizeLegibility;
 }

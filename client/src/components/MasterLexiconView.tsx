@@ -222,15 +222,21 @@ export function MasterLexiconView({
           className="rounded-lg px-2.5 py-1.5 text-[12px] outline-none"
           style={{ backgroundColor: 'var(--bg-elevated)', color: 'var(--text-primary)', border: '1px solid var(--border-subtle)' }}
         >
-          <option value="all">全部單元</option>
-          <option value="sa-u03">U03（Maurer L1–2 / 北塔 L1–2）</option>
-          <option value="sa-u04">U04（Maurer L3–4 / 北塔 L3）</option>
-          <option value="sa-u05">U05（Maurer L5–6 / 北塔 L4–5）</option>
-          <option value="sa-u06">U06（Maurer L7–8 / 北塔 L6–10）</option>
-          <option value="sa-u07">U07（北塔 L11–12）</option>
-          <option value="sa-u08">U08（Maurer L9–10 / 北塔 L13–16）</option>
-          <option value="sa-u09">U09（Maurer L11–12 / 北塔 L17–21）</option>
-          <option value="sa-u10">U10（Maurer L13–14 / 北塔 L22–24）</option>
+          <option value="all">全部單元 (U03–U16)</option>
+          <option value="sa-u03">U03 · 第 1 類動詞與 -a 詞幹</option>
+          <option value="sa-u04">U04 · 八格全覽與 Cl.4/6/10</option>
+          <option value="sa-u05">U05 · 止聲連音與 -ā 詞幹</option>
+          <option value="sa-u06">U06 · 過去／祈使／願望與前綴</option>
+          <option value="sa-u07">U07 · 為自言、代詞與 -ī/-ū</option>
+          <option value="sa-u08">U08 · -i/-u/-ṛ 與輔音連音</option>
+          <option value="sa-u09">U09 · 被動態、獨立式與不定式</option>
+          <option value="sa-u10">U10 · 分詞與獨立位格</option>
+          <option value="sa-u11">U11 · 輔音尾名詞變格</option>
+          <option value="sa-u12">U12 · 複合詞 Samāsa</option>
+          <option value="sa-u13">U13 · 無主題動詞與將來時</option>
+          <option value="sa-u14">U14 · 完成時與不定過去時</option>
+          <option value="sa-u15">U15 · 派生態與構詞後綴</option>
+          <option value="sa-u16">U16 · 格律與原典精讀</option>
         </select>
 
         <select
@@ -246,6 +252,7 @@ export function MasterLexiconView({
           <option value="adverb">副詞 Adv.</option>
           <option value="pronoun">代詞 Pron.</option>
           <option value="indeclinable">不變詞 Indecl.</option>
+          <option value="preverb">前綴 Preverb</option>
         </select>
 
         <select
@@ -255,8 +262,9 @@ export function MasterLexiconView({
           style={{ backgroundColor: 'var(--bg-elevated)', color: 'var(--text-primary)', border: '1px solid var(--border-subtle)' }}
         >
           <option value="all">全部教材來源</option>
-          <option value="北塔般燈">北塔般燈 L1–24</option>
+          <option value="北塔般燈">初級有聲詞表 L1–24</option>
           <option value="Maurer">Maurer L1–14</option>
+          <option value="核心總詞表">進階總詞彙表</option>
         </select>
 
         <button

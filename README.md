@@ -3,12 +3,18 @@
 > **Sanskrit & Tibetan Interactive Philological Learning Platform**  
 > Built within the **Vyutpatti** architecture and UI ecosystem (`client/` + `server/` Node.js local workbench, `Obsidian-Glass` / `Ivory` / `Sepia`, Leipzig Interlinear Gloss with 1-click LaTeX `expex` & Typst export).
 
-## Highlights
-- **Sanskrit Spiral Curriculum (16 Units, U01–U05 Complete)**: Synthesizes Maurer, Goldman, Medhā Michika (AVG), 葉少勇《梵語寶典》, McComas Taylor (*Little Red Book*), UBC, Columbia, and collapsible **Speijer *Sanskrit Syntax*** deep-dives.
+## Highlights (v1.1.0)
+- **Sanskrit Spiral Curriculum (16/16 Units Complete, U01–U16)**: Synthesizes Maurer, Goldman, Medhā Michika (AVG), 葉少勇《梵語寶典》, McComas Taylor (*Little Red Book*), UBC, Columbia, and collapsible **Speijer *Sanskrit Syntax*** deep-dives — with 6 interactive tabs per unit, Consonant/Visarga/Vowel Sandhi labs, clickable declension & conjugation paradigms, Leipzig Interlinear Gloss blocks, and curated YouTube recitations.
 - **Devanāgarī & Phonology Lab**: 5-*Sthāna* × *Prayatna* interactive matrix, *Guṇa/Vṛddhi* gradation, **471 Vr̥ddhi IPA flashcards**, blind recognition drills, and downloadable writing practice PDF.
-- **Master Lexicon & SM-2 SRS**: **857 unified lemmas** (including Maurer L1–14 and structured introductory wordlists), **722 native `.mp3` pronunciations** with `0.5x–1.25x` slow shadowing & loop player, diacritic-insensitive fuzzy search, and **51 Sanskrit–Tibetan Mahāvyutpatti cross-links**.
+- **Master Lexicon & SM-2 SRS**: **1,750 unified lemmas** across U03–U16, **722 native `.mp3` pronunciations** with `0.5x–1.25x` slow shadowing & loop player, diacritic-insensitive fuzzy search, and **115 Sanskrit–Tibetan *Mahāvyutpatti* cross-links**.
 - **Tibetan Ume (`dbu med`) & Khyug yig (`ʼkhyug yig`) Studio**: Powered by **6 bundled Qomolangma Tibetan Unicode fonts** (`Uchen`, `Ume Betsu`, `Ume Tshugs ring`, `Khyug yig`, `Drutsa`, `Dunhuang`), 30-letter 6-script comparison matrix, 7-part syllable anatomy, Old Tibetan features (*da drag*, *myi/myed*), *bskungs yig* scribal contractions, blind calligraphic quiz, and live custom-text sandbox.
-- **Full 39-Unit Bilingual Roadmap & Wall Charts**: Complete cross-referenced syllabus across Sanskrit (16) + Tibetan Scripts (4) + Classical Tibetan (8, Bialek 2022/Hahn/Bentor/Hill Verbinator) + Old Tibetan (4, Bialek 2026) + Modern Lhasa Spoken & Evidentiality (5, Tournadre/周季文/Gawne & Hill) + Sanskrit–Tibetan Bridge (2).
+- **Tibetan Three-Track Workbench & Verbinator 2000 (19/19 Units Complete)**:
+  - **Classical Tibetan (8 Units)** — Joanna Bialek (2022), Michael Hahn, Yael Bentor (2013)
+  - **Old Literary Tibetan (4 Units)** — Joanna Bialek (2026) with live *Dunhuang* script toggle
+  - **Modern Lhasa Spoken & Evidentiality (5 Units)** — Tournadre & Dorje (2005), 周季文, Gawne & Hill (2017)
+  - **Sanskrit–Tibetan Comparative Philology Bridge (2 Units)** — *Mahāvyutpatti* / *sGra sbyor bam po gnyis pa*
+  - **Interactive Verbinator 2000 Engine**: Full-text Wylie & Tibetan search across **1,383 Classical Tibetan verbs** (Present / Past / Future / Imperative stems, volitionality, transitivity, and argument frames).
+- **Full 39-Unit Interactive Roadmap & Wall Charts**: Every unit across all 6 tracks clicks directly into its workbench, alongside high-resolution grammar & Stenzler §45–47 retroflexion wall charts.
 
 ## Quick Start (Same Local Architecture as Vyutpatti)
 
@@ -20,6 +26,11 @@ npm --prefix server install
 npm run build
 python3 install_macos_app.py
 python3 start_prakriya.py
+```
+
+To upgrade an existing installation to the latest version:
+```bash
+cd ~/Prakriya && git pull && npm run build && python3 start_prakriya.py
 ```
 
 - Opens `http://127.0.0.1:3199` (never collides with Vyutpatti on `3188`).

@@ -19,13 +19,24 @@ import {
   SANDHI_LAB_RULES,
   YOUTUBE_RECITATIONS,
 } from '../data/sanskrit_lessons_content';
+import {
+  PARADIGM_TABLES_ADVANCED,
+  RICH_SANSKRIT_UNITS_ADVANCED,
+  SANDHI_LAB_RULES_ADVANCED,
+  YOUTUBE_RECITATIONS_ADVANCED,
+} from '../data/sanskrit_lessons_advanced';
 import { AcademicShadowPlayer, InlineAudioButton, YouTubeRecitationCard } from './AudioShadowPlayer';
 import { GlossBlock } from './GlossBlock';
+import { InlineRichText } from './InlineRichText';
 import { ALL_SANSKRIT_LEXICON } from './MasterLexiconView';
 
 type TabKey = 'overview' | 'phonetics' | 'grammar' | 'vocab' | 'readings' | 'drills';
 
 const SANSKRIT_UNITS = roadmapData.tracks.find((t) => t.id === 'sanskrit_core')?.units || [];
+const ALL_RICH_UNITS = { ...RICH_SANSKRIT_UNITS, ...RICH_SANSKRIT_UNITS_ADVANCED };
+const ALL_SANDHI_RULES = [...SANDHI_LAB_RULES, ...SANDHI_LAB_RULES_ADVANCED];
+const ALL_PARADIGM_TABLES = [...PARADIGM_TABLES, ...PARADIGM_TABLES_ADVANCED];
+const ALL_YOUTUBE = [...YOUTUBE_RECITATIONS, ...YOUTUBE_RECITATIONS_ADVANCED];
 
 export function LessonWorkbenchView({
   scriptMode,
@@ -50,14 +61,14 @@ export function LessonWorkbenchView({
     [selectedUnitId],
   );
 
-  const richContent = RICH_SANSKRIT_UNITS[unit.id];
+  const richContent = ALL_RICH_UNITS[unit.id];
   const unitSandhi = useMemo(() => {
-    const exact = SANDHI_LAB_RULES.filter((r) => r.unitId === unit.id);
-    return exact.length > 0 ? exact : SANDHI_LAB_RULES.slice(0, 5);
+    const exact = ALL_SANDHI_RULES.filter((r) => r.unitId === unit.id);
+    return exact.length > 0 ? exact : ALL_SANDHI_RULES.slice(0, 6);
   }, [unit.id]);
 
   const unitParadigms = useMemo(
-    () => PARADIGM_TABLES.filter((p) => p.unitId === unit.id),
+    () => ALL_PARADIGM_TABLES.filter((p) => p.unitId === unit.id),
     [unit.id],
   );
 
@@ -72,8 +83,8 @@ export function LessonWorkbenchView({
   );
 
   const unitYouTube = useMemo(() => {
-    const exact = YOUTUBE_RECITATIONS.filter((y) => y.unitId === unit.id);
-    return exact.length > 0 ? exact : YOUTUBE_RECITATIONS;
+    const exact = ALL_YOUTUBE.filter((y) => y.unitId === unit.id);
+    return exact.length > 0 ? exact : ALL_YOUTUBE;
   }, [unit.id]);
 
   const tabs: Array<{ key: TabKey; label: string; icon: typeof Compass; count?: number }> = [
@@ -110,7 +121,7 @@ export function LessonWorkbenchView({
 
         {SANSKRIT_UNITS.map((u) => {
           const isSelected = u.id === unit.id;
-          const isRich = Boolean(RICH_SANSKRIT_UNITS[u.id]);
+          const isRich = Boolean(ALL_RICH_UNITS[u.id]);
           return (
             <button
               key={u.id}
@@ -366,7 +377,7 @@ export function LessonWorkbenchView({
                       </span>
                     </div>
                     <p className="text-[13.5px] leading-relaxed whitespace-pre-line m-0" style={{ color: 'var(--text-secondary)' }}>
-                      {gb.bodyZh}
+                      <InlineRichText text={gb.bodyZh} />
                     </p>
                     {gb.formula && (
                       <div className="flex flex-wrap gap-2 pt-1.5">
@@ -420,7 +431,7 @@ export function LessonWorkbenchView({
                       ⇒ {flow.result}
                     </div>
                     <p className="text-[12.5px] m-0" style={{ color: 'var(--text-secondary)' }}>
-                      {flow.captionZh}
+                      <InlineRichText text={flow.captionZh} />
                     </p>
                   </div>
                 ))}
@@ -591,7 +602,7 @@ export function LessonWorkbenchView({
                     style={{ backgroundColor: 'var(--bg-subtle)', color: 'var(--text-secondary)' }}
                   >
                     <strong style={{ color: 'var(--accent)' }}>連音與詞法註記：</strong>
-                    {r.sandhiNoteZh}
+                    <InlineRichText text={r.sandhiNoteZh} />
                   </div>
                 )}
                 {r.tibetanParallel && (
@@ -639,7 +650,7 @@ export function LessonWorkbenchView({
                         <span className="font-mono mr-2" style={{ color: 'var(--accent)' }}>
                           Q{di + 1}.
                         </span>
-                        {d.promptZh}
+                        <InlineRichText text={d.promptZh} />
                       </div>
                       {d.stimulus && (
                         <div className="devanagari-text text-[26px] px-3 py-1.5 rounded-lg inline-block" style={{ backgroundColor: 'var(--bg-subtle)' }}>
@@ -680,7 +691,7 @@ export function LessonWorkbenchView({
                           <strong style={{ color: isCorrect ? 'var(--emerald)' : 'var(--vermilion)' }}>
                             {isCorrect ? '✓ 正確！' : `✗ 正解為：${d.answer}`}
                           </strong>{' '}
-                          — {d.explanationZh}
+                          — <InlineRichText text={d.explanationZh} />
                         </div>
                       )}
                     </div>
@@ -723,7 +734,7 @@ export function LessonWorkbenchView({
                       {expanded && (
                         <div className="px-5 pb-5 pt-1 space-y-3 border-t" style={{ borderColor: 'var(--border-hairline)' }}>
                           <p className="text-[13px] leading-relaxed m-0 pt-2" style={{ color: 'var(--text-secondary)' }}>
-                            {card.summaryZh}
+                            <InlineRichText text={card.summaryZh} />
                           </p>
                           {card.examples.map((ex, ei) => (
                             <div

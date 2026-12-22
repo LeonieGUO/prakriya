@@ -8,6 +8,7 @@ import {
   Map,
   Moon,
   Scroll,
+  ScrollText,
   Sun,
 } from 'lucide-react';
 import { DevanagariLabView } from './components/DevanagariLabView';
@@ -16,6 +17,7 @@ import { LessonWorkbenchView } from './components/LessonWorkbenchView';
 import { MasterLexiconView } from './components/MasterLexiconView';
 import { RoadmapAndChartsView } from './components/RoadmapAndChartsView';
 import { TibetanScriptStudioView } from './components/TibetanScriptStudioView';
+import { TibetanWorkbenchView, type TibetanSubMode } from './components/TibetanWorkbenchView';
 import { fetchLocalState, saveLocalState } from './utils/stateApi';
 
 type ThemeId = 'obsidian' | 'ivory' | 'sepia';
@@ -39,6 +41,8 @@ export default function App() {
   const [scriptMode, setScriptMode] = useState<ScriptMode>('both');
   const [lessonUnitId, setLessonUnitId] = useState<string>('sa-u03');
   const [lexiconUnitFilter, setLexiconUnitFilter] = useState<string>('all');
+  const [tibetanTrack, setTibetanTrack] = useState<TibetanSubMode>('tibetan_classical');
+  const [tibetanUnitId, setTibetanUnitId] = useState<string>('bo-cl-u01');
   const [localServerSynced, setLocalServerSynced] = useState(false);
 
   useEffect(() => {
@@ -66,9 +70,13 @@ export default function App() {
     }
   }, [theme, scriptMode, localServerSynced]);
 
-  const navigate = (nextView: AppView, unitId?: string) => {
+  const navigate = (nextView: AppView, unitId?: string, nextTibetanTrack?: TibetanSubMode) => {
     if (nextView === 'lessons' && unitId) setLessonUnitId(unitId);
     if (nextView === 'lexicon') setLexiconUnitFilter(unitId || 'all');
+    if (nextView === 'tibetan_workbench') {
+      if (nextTibetanTrack) setTibetanTrack(nextTibetanTrack);
+      if (unitId) setTibetanUnitId(unitId);
+    }
     setView(nextView);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -79,6 +87,7 @@ export default function App() {
     { key: 'devanagari', label: '天城體實驗室', icon: Languages },
     { key: 'lexicon', label: '詞彙與 SRS', icon: BookMarked },
     { key: 'tibetan_studio', label: '烏梅／丘伊工坊', icon: Feather },
+    { key: 'tibetan_workbench', label: '藏語課程', icon: ScrollText },
     { key: 'roadmap', label: '課綱與掛圖', icon: Map },
   ];
 
@@ -119,7 +128,7 @@ export default function App() {
           </button>
 
           {/* Center: Navigation */}
-          <nav className="hidden md:flex items-center gap-1">
+          <nav className="hidden lg:flex items-center gap-1">
             {navItems.map((item) => {
               const Icon = item.icon;
               const active = view === item.key;
@@ -129,7 +138,7 @@ export default function App() {
                   type="button"
                   onClick={() => navigate(item.key)}
                   data-active={active}
-                  className="ghost-btn px-2.5 py-1.5 text-[12.5px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
+                  className="ghost-btn px-2.5 py-1.5 text-[12.5px] font-medium inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
                 >
                   <Icon className="w-3.5 h-3.5" style={{ color: active ? 'var(--accent)' : undefined }} />
                   <span>{item.label}</span>
@@ -192,9 +201,9 @@ export default function App() {
           </div>
         </div>
 
-        {/* Mobile Compact Nav Row */}
+        {/* Tablet / Mobile Compact Nav Row */}
         <div
-          className="md:hidden flex items-center gap-1 overflow-x-auto px-3 py-1.5 border-t"
+          className="lg:hidden flex items-center gap-1 overflow-x-auto px-3 py-1.5 border-t"
           style={{ borderColor: 'var(--border-hairline)' }}
         >
           {navItems.map((item) => {
@@ -230,10 +239,19 @@ export default function App() {
           <MasterLexiconView scriptMode={scriptMode} initialUnitFilter={lexiconUnitFilter} />
         )}
         {view === 'tibetan_studio' && <TibetanScriptStudioView />}
+        {view === 'tibetan_workbench' && (
+          <TibetanWorkbenchView
+            key={`${tibetanTrack}-${tibetanUnitId}`}
+            initialTrack={tibetanTrack}
+            initialUnitId={tibetanUnitId}
+            onOpenScriptStudio={() => navigate('tibetan_studio')}
+          />
+        )}
         {view === 'roadmap' && (
           <RoadmapAndChartsView
             onJumpSanskritUnit={(uid) => navigate('lessons', uid)}
             onJumpTibetanStudio={() => navigate('tibetan_studio')}
+            onJumpTibetanUnit={(track, uid) => navigate('tibetan_workbench', uid, track)}
           />
         )}
       </div>

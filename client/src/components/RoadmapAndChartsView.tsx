@@ -1,13 +1,16 @@
 import { useState } from 'react';
 import { ArrowUpRight, ExternalLink, Image as ImageIcon, Map } from 'lucide-react';
 import roadmapData from '../data/curriculum_roadmap.json';
+import type { TibetanSubMode } from './TibetanWorkbenchView';
 
 export function RoadmapAndChartsView({
   onJumpSanskritUnit,
   onJumpTibetanStudio,
+  onJumpTibetanUnit,
 }: {
   onJumpSanskritUnit: (unitId: string) => void;
   onJumpTibetanStudio: () => void;
+  onJumpTibetanUnit: (track: TibetanSubMode, unitId: string) => void;
 }) {
   const [tab, setTab] = useState<'roadmap' | 'charts'>('roadmap');
   const [selectedTrack, setSelectedTrack] = useState<string>('all');
@@ -20,13 +23,13 @@ export function RoadmapAndChartsView({
       <div className="flex flex-wrap items-end justify-between gap-4 pb-4 border-b" style={{ borderColor: 'var(--border-hairline)' }}>
         <div>
           <div className="text-[11.5px] font-mono uppercase tracking-wider mb-1" style={{ color: 'var(--accent)' }}>
-            Master Syllabus (39 Units) &amp; Philological Wall Charts
+            Master Syllabus (39/39 Live Interactive Units) &amp; Philological Wall Charts
           </div>
           <h1 className="text-2xl sm:text-3xl font-semibold m-0" style={{ fontFamily: 'var(--font-editorial)' }}>
             梵藏全套 39 單元課綱藍圖與經典語法總表
           </h1>
           <p className="text-[13px] mt-1 mb-0" style={{ color: 'var(--text-secondary)' }}>
-            橫跨 23 冊原典教材：梵語 16 單元 ＋ 藏文烏梅／丘伊識讀 4 單元 ＋ 古典／古藏語／拉薩口語／梵藏橋樑 19 單元
+            橫跨 23 冊原典教材：梵語 16 單元 ＋ 藏文烏梅／丘伊識讀 4 單元 ＋ 古典／古藏語／拉薩口語／梵藏橋樑 19 單元（點擊任一單元卡片直接進入學習）
           </p>
         </div>
 
@@ -95,7 +98,7 @@ export function RoadmapAndChartsView({
                   <h2 className="text-[17px] font-semibold m-0">{tr.titleZh}</h2>
                 </div>
                 <span className="font-mono text-[11.5px]" style={{ color: 'var(--text-muted)' }}>
-                  {tr.units.length} Units
+                  {tr.units.length} Units · 全部已上線
                 </span>
               </div>
               <p className="text-[12.5px] m-0" style={{ color: 'var(--text-secondary)' }}>
@@ -103,47 +106,52 @@ export function RoadmapAndChartsView({
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                {tr.units.map((u) => {
-                  const clickable = tr.id === 'sanskrit_core' || tr.id === 'tibetan_scripts';
-                  return (
-                    <div
-                      key={u.id}
-                      onClick={() => {
-                        if (tr.id === 'sanskrit_core') onJumpSanskritUnit(u.id);
-                        else if (tr.id === 'tibetan_scripts') onJumpTibetanStudio();
-                      }}
-                      className={`rounded-xl p-4 space-y-2 transition-all ${clickable ? 'cursor-pointer hover:border-[var(--border-accent)]' : ''}`}
-                      style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-hairline)' }}
-                    >
-                      <div className="flex items-start justify-between gap-2">
-                        <div className="flex items-center gap-2">
-                          <span
-                            className="font-mono text-[11px] font-semibold px-1.5 py-0.5 rounded"
-                            style={{ backgroundColor: 'var(--bg-subtle)', color: tr.accentColor }}
-                          >
-                            U{String(u.unitNumber).padStart(2, '0')}
-                          </span>
-                          <h3 className="text-[14px] font-semibold m-0 leading-snug">{u.titleZh}</h3>
-                        </div>
-                        {clickable && <ArrowUpRight className="w-4 h-4 shrink-0 opacity-50" style={{ color: 'var(--accent)' }} />}
+                {tr.units.map((u) => (
+                  <div
+                    key={u.id}
+                    onClick={() => {
+                      if (tr.id === 'sanskrit_core') onJumpSanskritUnit(u.id);
+                      else if (tr.id === 'tibetan_scripts') onJumpTibetanStudio();
+                      else if (
+                        tr.id === 'tibetan_classical' ||
+                        tr.id === 'tibetan_old' ||
+                        tr.id === 'tibetan_lhasa' ||
+                        tr.id === 'sa_bo_bridge'
+                      ) {
+                        onJumpTibetanUnit(tr.id, u.id);
+                      }
+                    }}
+                    className="rounded-xl p-4 space-y-2 transition-all cursor-pointer hover:border-[var(--border-accent)]"
+                    style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-hairline)' }}
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <span
+                          className="font-mono text-[11px] font-semibold px-1.5 py-0.5 rounded"
+                          style={{ backgroundColor: 'var(--bg-subtle)', color: tr.accentColor }}
+                        >
+                          U{String(u.unitNumber).padStart(2, '0')}
+                        </span>
+                        <h3 className="text-[14px] font-semibold m-0 leading-snug">{u.titleZh}</h3>
                       </div>
-                      <p className="text-[12px] m-0" style={{ color: 'var(--text-secondary)' }}>
-                        {u.subtitleZh}
-                      </p>
-                      <div className="flex flex-wrap gap-1 pt-1">
-                        {u.sourceMappings.slice(0, 4).map((sm, idx) => (
-                          <span
-                            key={idx}
-                            className="font-mono text-[10px] px-1.5 py-0.5 rounded"
-                            style={{ backgroundColor: 'var(--bg-subtle)', color: 'var(--text-muted)' }}
-                          >
-                            {sm.source}: {sm.label}
-                          </span>
-                        ))}
-                      </div>
+                      <ArrowUpRight className="w-4 h-4 shrink-0 opacity-60" style={{ color: 'var(--accent)' }} />
                     </div>
-                  );
-                })}
+                    <p className="text-[12px] m-0" style={{ color: 'var(--text-secondary)' }}>
+                      {u.subtitleZh}
+                    </p>
+                    <div className="flex flex-wrap gap-1 pt-1">
+                      {u.sourceMappings.slice(0, 4).map((sm, idx) => (
+                        <span
+                          key={idx}
+                          className="font-mono text-[10px] px-1.5 py-0.5 rounded"
+                          style={{ backgroundColor: 'var(--bg-subtle)', color: 'var(--text-muted)' }}
+                        >
+                          {sm.source}: {sm.label}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
               </div>
             </section>
           ))}

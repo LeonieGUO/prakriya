@@ -8,7 +8,9 @@ import {
   ScrollText,
 } from 'lucide-react';
 import lexiconData from '../data/sanskrit_lexicon.json';
+import verbinatorData from '../data/tibetan_verbinator.json';
 import vrddhiData from '../data/devanagari_cards.json';
+import type { TibetanSubMode } from './TibetanWorkbenchView';
 
 export type AppView =
   | 'home'
@@ -16,22 +18,23 @@ export type AppView =
   | 'devanagari'
   | 'lexicon'
   | 'tibetan_studio'
+  | 'tibetan_workbench'
   | 'roadmap';
 
 export function HomePortalView({
   onNavigate,
 }: {
-  onNavigate: (view: AppView, unitId?: string) => void;
+  onNavigate: (view: AppView, unitId?: string, tibetanTrack?: TibetanSubMode) => void;
 }) {
   const cards = [
     {
       id: 'lessons',
       title: '梵語核心主線工作台',
-      subtitle: 'Sanskrit Spiral Curriculum · 16 Units',
+      subtitle: 'Sanskrit Spiral Curriculum · U01–U16 Complete',
       description:
-        '整合 Maurer、Goldman、北塔般燈《梵語入門》、羅鴻《雅言拾級》、AVG 波你尼視覺語法、葉少勇《梵語寶典》與 Speijer 進階句法深潛，每課 6 大互動頁籤。',
+        '整合 Maurer、Goldman、北塔般燈《梵語入門》、羅鴻《雅言拾級》、AVG 波你尼視覺語法、葉少勇《梵語寶典》與 Speijer 進階句法深潛，16 單元全精做 6 大互動頁籤。',
       icon: BookOpen,
-      metric: '16 單元課綱 · U01–U05 完整精做 · 含萊比錫標注與測驗',
+      metric: '16 單元全精做（U01–U16）· 萊比錫標注與 Speijer 句法',
       badge: '6-Tab Workbench · LaTeX / Typst',
       accentDot: '#e7c98a',
       onClick: () => onNavigate('lessons', 'sa-u03'),
@@ -51,11 +54,11 @@ export function HomePortalView({
     {
       id: 'lexicon',
       title: '全局梵語詞彙庫與 SRS 閃卡',
-      subtitle: 'Master Lexicon · Bandeng MP3 · SM-2 SRS',
+      subtitle: 'Master Lexicon · Audio MP3 · SM-2 SRS',
       description:
-        '打通北塔般燈 L1–24 與 Maurer L1–14 詞彙表，內建 722 條真人 MP3 慢速／循環跟讀播放器、免變音符號模糊檢索與 51 條梵藏對譯橋樑。',
+        '橫跨 U03–U16 螺旋課綱與原典詞表，內建 722 條真人 MP3 慢速／循環跟讀播放器、免變音符號模糊檢索與 115 條《翻譯名義大集》梵藏對譯橋樑。',
       icon: BookMarked,
-      metric: `${lexiconData.total} 條詞彙 · ${lexiconData.withAudioCount} 條真人 MP3 · 本機 SRS`,
+      metric: `${lexiconData.total.toLocaleString()} 條詞彙 · ${lexiconData.withAudioCount} 條 MP3 · ${lexiconData.withTibetanBridgeCount} 條梵藏對譯`,
       badge: '0.5x–1.25x Shadowing · 梵藏對照',
       accentDot: '#34d399',
       onClick: () => onNavigate('lexicon'),
@@ -73,25 +76,25 @@ export function HomePortalView({
       onClick: () => onNavigate('tibetan_studio'),
     },
     {
-      id: 'sandhi-u05',
-      title: '止聲連音、頂化律與變格總覽',
-      subtitle: 'Sandhi Lab, Retroflexion & Little Red Book',
+      id: 'tibetan_workbench',
+      title: '藏語三軌課程與 Verbinator 2000',
+      subtitle: 'Classical · Old Tibetan · Lhasa · Verb Engine',
       description:
-        '直達止聲連音（Visarga Sandhi）決策樹、Stenzler §45–47 頂化規則（ṇatva / RUKI ṣatva）與 McComas Taylor 標準變格點擊拆解表。',
+        '完整收錄古典藏語（8 課）、古藏語 Bialek 2026（4 課）、現代拉薩口語與示證系統（5 課）、梵藏對勘橋樑（2 課），內建 Nathan Hill 四時態藏語動詞檢索引擎。',
       icon: ScrollText,
-      metric: '12 條核心連音互動推導 · 陽陰中點擊變格表',
-      badge: 'Stenzler §45–47 · Little Red Book',
+      metric: `19 單元全精做 · ${verbinatorData.total.toLocaleString()} 條四時動詞詞典`,
+      badge: 'Bialek · Tournadre · Hill Verbinator',
       accentDot: '#38bdf8',
-      onClick: () => onNavigate('lessons', 'sa-u05'),
+      onClick: () => onNavigate('tibetan_workbench', 'bo-cl-u01', 'tibetan_classical'),
     },
     {
       id: 'roadmap',
       title: '全站 39 單元課綱與經典掛圖',
       subtitle: '6-Track Roadmap & Philological Wall Charts',
       description:
-        '縱覽梵語 16 單元與藏語 23 單元（含 Bialek 2022 古典藏語、Bialek 2026 古藏語、Tournadre 拉薩口語與示證系統、梵藏橋樑）與高清語法全圖。',
+        '縱覽梵語 16 單元與藏語 23 單元全互動路線圖（點擊任一單元直達課程），附德國印度學一頁式梵語語法全圖與 Stenzler §45–47 頂化律原件。',
       icon: Map,
-      metric: '6 大軌道 · 39 單元 · 23 冊原典交叉索引',
+      metric: '6 大軌道 · 39/39 全單元直達 · 23 冊原典索引',
       badge: 'Sanskrit · Old / Classical / Lhasa Tib',
       accentDot: '#a78bfa',
       onClick: () => onNavigate('roadmap'),
@@ -207,7 +210,7 @@ export function HomePortalView({
         className="flex flex-wrap items-center justify-between gap-2 pt-4 border-t text-[11.5px]"
         style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-muted)' }}
       >
-        <span>Prakriyā v1.0 · Vyutpatti Ecosystem · Local-First Philological Platform</span>
+        <span>Prakriyā v1.1 · Vyutpatti Ecosystem · Local-First Philological Platform</span>
         <span className="font-mono">Tiro Devanāgarī · Charis SIL · Qomolangma 6-Script Suite</span>
       </footer>
     </div>
