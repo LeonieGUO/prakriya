@@ -165,14 +165,14 @@ export function SanskritSyllabusView({
             type="button"
             onClick={() =>
               doneCount === 0
-                ? onOpenDevanagari('matrix')
+                ? onOpenDevanagari('bootcamp')
                 : onOpenSanskritLesson(nextUnit.id, 'overview')
             }
             className="primary-cta px-5 py-2.5 text-[13.5px] font-medium inline-flex items-center justify-center gap-2 cursor-pointer shrink-0"
           >
             <span>
               {doneCount === 0
-                ? '開始第 0 步：字母發音'
+                ? '開始第 0 步：7 關字母訓練營'
                 : `繼續第 ${nextUnit.unitNumber} 課`}
             </span>
             <ArrowRight className="w-4 h-4" />
@@ -209,13 +209,13 @@ export function SanskritSyllabusView({
             課前熱身 · 第 0 步
           </h2>
           <span className="text-[12px]" style={{ color: 'var(--text-muted)' }}>
-            零基礎建議先看
+            零基礎建議先闖這 7 關
           </span>
         </div>
 
         <div className="apple-group-list">
           <div
-            onClick={() => onOpenDevanagari('matrix')}
+            onClick={() => onOpenDevanagari('bootcamp')}
             className="apple-list-row px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer"
           >
             <div className="flex items-start gap-3.5 min-w-0">
@@ -227,10 +227,10 @@ export function SanskritSyllabusView({
               </div>
               <div className="space-y-0.5 min-w-0">
                 <div className="text-[15px] font-semibold" style={{ color: 'var(--text-primary)' }}>
-                  天城體 46 字母發音、合字與認字測驗
+                  天城體 7 關記憶訓練營（發音口訣、易混淆排雷、合體字 4 法則）
                 </div>
                 <p className="text-[13px] m-0" style={{ color: 'var(--text-secondary)' }}>
-                  先點讀聽熟元音與輔音，再照著 ① → ② → ③ 進入第 1 課。
+                  分批聽讀 46 字母、互動附標變身台，再實戰拼讀 धर्म、बुद्ध、प्रज्ञा、निर्वाण 等 12 個經典詞。
                 </p>
               </div>
             </div>
@@ -239,11 +239,11 @@ export function SanskritSyllabusView({
               type="button"
               onClick={(e) => {
                 e.stopPropagation();
-                onOpenDevanagari('matrix');
+                onOpenDevanagari('bootcamp');
               }}
               className={`${doneCount === 0 ? 'primary-cta' : 'soft-cta'} px-4 py-2 text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer shrink-0`}
             >
-              <span>進入字母教室</span>
+              <span>開始 7 關訓練營</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>

@@ -250,14 +250,14 @@ export function HomePortalView({
                 type="button"
                 onClick={() =>
                   sanskritDoneCount === 0
-                    ? onOpenDevanagari('matrix')
+                    ? onOpenDevanagari('bootcamp')
                     : onOpenSanskritLesson(nextSanskritUnit.id, 'overview')
                 }
                 className="primary-cta w-full px-5 py-3 text-[14px] font-medium inline-flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>
                   {sanskritDoneCount === 0
-                    ? '從字母發音開始'
+                    ? '從 7 關字母訓練營開始'
                     : `繼續第 ${nextSanskritUnit.unitNumber} 課`}
                 </span>
                 <ArrowRight className="w-4 h-4 shrink-0" />

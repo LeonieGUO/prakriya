@@ -52,7 +52,7 @@ const INITIAL_NAV: NavSnapshot = {
   view: 'home',
   lessonUnitId: 'sa-u01',
   lessonTab: 'overview',
-  devanagariSubTab: 'matrix',
+  devanagariSubTab: 'bootcamp',
   lexiconUnitFilter: 'all',
   tablesSubTab: 'paradigms',
   tibetanSection: 'lessons',
@@ -280,7 +280,7 @@ export default function App() {
   const openSanskritSyllabus = () => pushNav({ view: 'sa_syllabus' });
   const openSanskritLesson = (unitId: string, tab: LessonTabKey = 'overview') =>
     pushNav({ view: 'lessons', lessonUnitId: unitId, lessonTab: tab });
-  const openDevanagari = (subTab: DevanagariSubTab = 'matrix') =>
+  const openDevanagari = (subTab: DevanagariSubTab = 'bootcamp') =>
     pushNav({ view: 'devanagari', devanagariSubTab: subTab });
   const openLexicon = (unitId = 'all') =>
     pushNav({ view: 'lexicon', lexiconUnitFilter: unitId });
@@ -349,7 +349,7 @@ export default function App() {
         ? [
             { id: 'home', label: '首頁', icon: Home, active: false, onClick: goHome },
             { id: 'sa_syllabus', label: '學習路線', icon: ListOrdered, active: view === 'sa_syllabus', onClick: openSanskritSyllabus },
-            { id: 'devanagari', label: '0. 字母發音', icon: Volume2, active: view === 'devanagari', onClick: () => openDevanagari('matrix') },
+            { id: 'devanagari', label: '0. 字母發音', icon: Volume2, active: view === 'devanagari', onClick: () => openDevanagari('bootcamp') },
             { id: 'lessons', label: '1–16 課堂', icon: BookOpen, active: view === 'lessons', onClick: () => openSanskritLesson(lessonUnitId, 'overview') },
             { id: 'lexicon', label: '詞彙閃卡', icon: BookMarked, active: view === 'lexicon', isTool: true, onClick: () => openLexicon(lexiconUnitFilter) },
             { id: 'tables', label: '語法查詢', icon: Table2, active: view === 'tables', isTool: true, onClick: () => openTables('paradigms') },

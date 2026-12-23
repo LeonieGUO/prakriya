@@ -9,9 +9,10 @@ import {
   VOWEL_GRADATION_TABLE,
 } from '../data/sanskrit_lessons_content';
 import { assetUrl } from '../utils/assetUrl';
+import { DevanagariBootcamp } from './DevanagariBootcamp';
 import { TransliteratorLab } from './TransliteratorLab';
 
-export type DevanagariSubTab = 'matrix' | 'cards' | 'quiz' | 'translit';
+export type DevanagariSubTab = 'bootcamp' | 'matrix' | 'cards' | 'quiz' | 'translit';
 
 interface VrddhiCard {
   id: string;
@@ -36,7 +37,7 @@ const TAG_FILTERS = [
 ];
 
 export function DevanagariLabView({
-  initialSubTab = 'matrix',
+  initialSubTab = 'bootcamp',
   onBackToSyllabus,
   onStartLesson1,
 }: {
@@ -173,7 +174,7 @@ export function DevanagariLabView({
               天城體字母與發音
             </h1>
             <p className="text-[13.5px] mt-1 mb-0 prose-measure" style={{ color: 'var(--text-secondary)' }}>
-              照著 ① → ② → ③ 聽熟 46 個字母並做完小測驗，就能輕鬆進入第 1 課。
+              記不住 46 字母和合體字？從「7 關記憶訓練營」分批闖關，學會 4 條合字法則就不用死背！
             </p>
           </div>
 
@@ -188,14 +189,15 @@ export function DevanagariLabView({
           </a>
         </div>
 
-        {/* Apple Segmented Step Rail + Separate Tool */}
+        {/* Apple Segmented Step Rail + Reference Tools */}
         <div className="flex flex-wrap items-center gap-2.5 pt-1">
           <div className="apple-segmented inline-flex items-center gap-0.5 max-w-full overflow-x-auto">
             {(
               [
-                { key: 'matrix', label: '① 聽 46 字母發音' },
-                { key: 'cards', label: '② 看合字與附標' },
-                { key: 'quiz', label: '③ 做認字測驗' },
+                { key: 'bootcamp', label: '① 7 關記憶訓練營（推薦）' },
+                { key: 'matrix', label: '② 46 字母總表' },
+                { key: 'cards', label: '③ 合字字卡 (471)' },
+                { key: 'quiz', label: '④ 綜合盲測' },
               ] as const
             ).map((step) => (
               <button
@@ -224,6 +226,16 @@ export function DevanagariLabView({
           </button>
         </div>
       </div>
+
+      {/* SubTab 0 (Default): 7-Stage Guided Memory & Conjunct Bootcamp */}
+      {subTab === 'bootcamp' && (
+        <DevanagariBootcamp
+          playingDev={playingDev}
+          onPlayAudio={playDevanagari}
+          onStartLesson1={onStartLesson1}
+          onOpenFullMatrix={() => switchSubTab('matrix')}
+        />
+      )}
 
       {/* SubTab 1: Svara Vowel Chart + 5-Sthāna × Prayatna Consonant Matrix + Vowel Gradation */}
       {subTab === 'matrix' && (
@@ -735,87 +747,58 @@ export function DevanagariLabView({
       {/* SubTab 4: Sanscript & Aksharamukha Multi-Script Transliterator */}
       {subTab === 'translit' && <TransliteratorLab />}
 
-      {/* Foolproof Guided Next-Step Footer */}
-      <footer className="paper-card rounded-[20px] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          {subTab === 'cards' ? (
+      {/* Guided Next-Step Footer for Reference Tabs (Bootcamp renders its own stage-aware footer) */}
+      {subTab !== 'bootcamp' && (
+        <footer className="paper-card rounded-[20px] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
+          <div>
             <button
               type="button"
-              onClick={() => switchSubTab('matrix')}
+              onClick={() => switchSubTab('bootcamp')}
               className="soft-cta px-4 py-2 text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
-              <span>上一步：① 字母發音</span>
+              <span>回到 ① 7 關記憶訓練營</span>
             </button>
-          ) : subTab === 'quiz' ? (
-            <button
-              type="button"
-              onClick={() => switchSubTab('cards')}
-              className="soft-cta px-4 py-2 text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              <span>上一步：② 合字與附標</span>
-            </button>
-          ) : onBackToSyllabus ? (
-            <button
-              type="button"
-              onClick={onBackToSyllabus}
-              className="soft-cta px-4 py-2 text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              <span>返回路線</span>
-            </button>
-          ) : null}
-        </div>
+          </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
-          {subTab === 'matrix' && (
-            <>
-              {onStartLesson1 && (
-                <button
-                  type="button"
-                  onClick={onStartLesson1}
-                  className="ghost-btn px-3.5 py-2 text-[12.5px] font-medium cursor-pointer"
-                >
-                  已熟悉字母，直接進第 1 課
-                </button>
-              )}
+          <div className="flex flex-wrap items-center gap-2.5">
+            {subTab === 'matrix' && (
               <button
                 type="button"
                 onClick={() => switchSubTab('cards')}
                 className="primary-cta px-5 py-2.5 text-[13.5px] font-medium inline-flex items-center gap-2 cursor-pointer"
               >
-                <span>下一步：② 看合字與附標</span>
+                <span>下一步：③ 合字字卡 (471)</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
-            </>
-          )}
+            )}
 
-          {subTab === 'cards' && (
-            <button
-              type="button"
-              onClick={() => switchSubTab('quiz')}
-              className="primary-cta px-5 py-2.5 text-[13.5px] font-medium inline-flex items-center gap-2 cursor-pointer"
-            >
-              <span>下一步：③ 做認字測驗</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          )}
+            {subTab === 'cards' && (
+              <button
+                type="button"
+                onClick={() => switchSubTab('quiz')}
+                className="primary-cta px-5 py-2.5 text-[13.5px] font-medium inline-flex items-center gap-2 cursor-pointer"
+              >
+                <span>下一步：④ 綜合盲測</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            )}
 
-          {(subTab === 'quiz' || subTab === 'translit') && onStartLesson1 && (
-            <button
-              type="button"
-              onClick={onStartLesson1}
-              className="pressable px-5 py-2.5 rounded-full text-[13.5px] font-semibold inline-flex items-center gap-2 cursor-pointer"
-              style={{ backgroundColor: 'var(--emerald)', color: 'var(--success-fg)', border: '1px solid transparent' }}
-            >
-              <CheckCircle2 className="w-4 h-4" />
-              <span>學完字母了！開始梵語第 01 課</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          )}
-        </div>
-      </footer>
+            {(subTab === 'quiz' || subTab === 'translit') && onStartLesson1 && (
+              <button
+                type="button"
+                onClick={onStartLesson1}
+                className="pressable px-5 py-2.5 rounded-full text-[13.5px] font-semibold inline-flex items-center gap-2 cursor-pointer"
+                style={{ backgroundColor: 'var(--emerald)', color: 'var(--success-fg)', border: '1px solid transparent' }}
+              >
+                <CheckCircle2 className="w-4 h-4" />
+                <span>學完字母了！開始梵語第 01 課</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            )}
+          </div>
+        </footer>
+      )}
     </div>
   );
 }
