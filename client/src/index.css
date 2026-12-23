@@ -29,6 +29,15 @@
 }
 
 @font-face {
+  font-family: "PrakriyaBrahmi";
+  src: url("../fonts/NotoSansBrahmi-Regular.ttf") format("truetype");
+  unicode-range: U+11000-1107F;
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "CharisSIL";
   src: url("../fonts/CharisSIL-Regular.woff2") format("woff2");
   font-weight: 400;
@@ -169,6 +178,11 @@
   letter-spacing: 0 !important;
   font-feature-settings: "ccmp" 1, "mark" 1, "mkmk" 1;
   text-rendering: optimizeLegibility;
+}
+
+.brahmi-glyph {
+  font-family: "PrakriyaBrahmi", "Noto Sans Brahmi", -apple-system, BlinkMacSystemFont, "PingFang TC", sans-serif;
+  letter-spacing: 0 !important;
 }
 
 /* =========================================================================
@@ -350,13 +364,13 @@
 }
 
 :root {
-  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang TC", "Inter", "Noto Sans TC", sans-serif;
-  --font-editorial: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang TC", "Noto Sans TC", "Inter", sans-serif;
+  --font-display: "PrakriyaBrahmi", -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang TC", "Inter", "Noto Sans TC", sans-serif;
+  --font-editorial: "PrakriyaBrahmi", -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang TC", "Noto Sans TC", "Inter", sans-serif;
   --font-serif-accent: "Cormorant Garamond", "Baskerville", "Georgia", "Noto Serif TC", "Songti TC", serif;
-  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Inter", "Noto Sans TC", sans-serif;
-  --font-mono: "PrakriyaTibetan", "PrakriyaDevanagari", "CharisSIL", "SF Mono", "JetBrains Mono", ui-monospace, monospace;
-  --font-source-stack: "PrakriyaTibetan", "PrakriyaDevanagari", "CharisSIL", "Gentium Plus", "Tiro Devanagari Sanskrit", "PingFang TC", "Noto Sans TC", sans-serif;
-  --font-zh-stack: "PrakriyaTibetan", "PrakriyaDevanagari", -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "CharisSIL", sans-serif;
+  --font-ui: "PrakriyaBrahmi", -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Inter", "Noto Sans TC", sans-serif;
+  --font-mono: "PrakriyaBrahmi", "PrakriyaTibetan", "PrakriyaDevanagari", "CharisSIL", "SF Mono", "JetBrains Mono", ui-monospace, monospace;
+  --font-source-stack: "PrakriyaBrahmi", "PrakriyaTibetan", "PrakriyaDevanagari", "CharisSIL", "Gentium Plus", "Tiro Devanagari Sanskrit", "PingFang TC", "Noto Sans TC", sans-serif;
+  --font-zh-stack: "PrakriyaBrahmi", "PrakriyaTibetan", "PrakriyaDevanagari", -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "CharisSIL", sans-serif;
 }
 
 * {

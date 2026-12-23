@@ -98,7 +98,7 @@ export const LINGUISTIC_PRIMER = {
     { nameZh: '天城體', nameEn: 'Devanāgarī', era: '10–13 世紀定型', noteZh: '頂端短橫連成貫穿整詞的頂線 Śirorekhā 與方正右直柱 daṇḍa' },
   ],
   semiticCognates: [
-    { dev: 'ब', iast: 'ba', brahmi: '𑀩', semitic: 'bēt（房子）', noteZh: '婆羅米封閉方框 → 天城體為與 व 區別而在腹中加斜線' },
+    { dev: 'ब', iast: 'ba', brahmi: '𑀩', semitic: 'bēt（房子）', noteZh: '婆羅米 ba 的字形本身就是一個封閉方框（非缺字／亂碼！）→ 天城體為與 व 區別而在腹中加斜線' },
     { dev: 'ग', iast: 'ga', brahmi: '𑀕', semitic: 'gīmel（投擲棒／駱駝）', noteZh: '婆羅米倒 V 銳角 → 頂線壓平後變為雙足垂立的 ग' },
     { dev: 'अ', iast: 'a', brahmi: '𑀅', semitic: 'ʾālep（牛頭）', noteZh: '婆羅米左側分叉＋右豎 → 圓化連筆成 अ，加豎柱成長音 आ' },
     { dev: 'त', iast: 'ta', brahmi: '𑀢', semitic: 'tāw（十字記號）', noteZh: '婆羅米人字分叉 → 右側強化為立柱 daṇḍa、左支垂弧成 त' },
@@ -107,7 +107,7 @@ export const LINGUISTIC_PRIMER = {
     { pair: '𑀢 (ta) ↔ 𑀝 (ṭa)', devPair: 'त ↔ ट', logicZh: '捲舌音由齒音幾何變形／鏡像派生，故捲舌系字形多保留圓弧而無右直柱' },
     { pair: '𑀤 (da) ↔ 𑀟 (ḍa)', devPair: 'द ↔ ड', logicZh: '婆羅米文中齒濁音與捲舌濁音呈左右鏡像對稱（開口方向相反）' },
     { pair: '𑀧 (pa) → 𑀨 (pha)', devPair: 'प → फ', logicZh: '在清不送氣 pa 基礎上末端加捲鉤，系統性標記送氣（mahāprāṇa）' },
-    { pair: '𑀩 (ba) → 𑀪 (bha)', devPair: 'ब → भ', logicZh: '濁送氣與鼻音常在起筆繞出左小圈，使平頭筆頂線自然斷開' },
+    { pair: '𑀩 (ba) → 𑀪 (bha)', devPair: 'ब → भ', logicZh: '婆羅米 ba 原形為方框 𑀩（非缺字）；濁送氣與鼻音常在起筆繞出左小圈，使平頭筆頂線自然斷開' },
   ],
   materialityPoints: [
     {
@@ -698,7 +698,7 @@ export const BOOTCAMP_STAGES: BootcampStageSpec[] = [
         letters: [
           { dev: 'प', brahmi: '𑀧', sanskritName: 'pa-kāra', iast: 'pa', ipa: 'pɐ', groupTag: '1 唇音清', soundCueZh: '雙唇清不送氣塞音', paleoNoteZh: '婆羅米 U 形左短右長 𑀧，右臂挺立為直柱 daṇḍa 而成 प', hasRightDanda: true },
           { dev: 'फ', brahmi: '𑀨', sanskritName: 'pha-kāra', iast: 'pha', ipa: 'pʰɐ', groupTag: '2 唇音清送氣', soundCueZh: '雙唇清送氣（非英文唇齒音 f）', paleoNoteZh: '婆羅米 𑀨 在 𑀧 右臂向內加鉤標記送氣；天城體演變為右側伸出弧環', hasRightDanda: false },
-          { dev: 'ब', brahmi: '𑀩', sanskritName: 'ba-kāra', iast: 'ba', ipa: 'bɐ', groupTag: '3 唇音濁', soundCueZh: '雙唇濁塞音 b', paleoNoteZh: '古文字學公認遠親：婆羅米封閉方框 𑀩 ← 阿拉姆 bēt（房子）；天城體加腹中斜線以區別 व', hasRightDanda: true },
+          { dev: 'ब', brahmi: '𑀩', sanskritName: 'ba-kāra', iast: 'ba', ipa: 'bɐ', groupTag: '3 唇音濁', soundCueZh: '雙唇濁塞音 b', paleoNoteZh: '古文字學公認遠親：婆羅米 𑀩 本身就是正方框（非缺字！）← 阿拉姆 bēt（房子）；天城體加腹中斜線以區別 व', hasRightDanda: true },
           { dev: 'भ', brahmi: '𑀪', sanskritName: 'bha-kāra', iast: 'bha', ipa: 'bʱɐ', groupTag: '4 唇音濁送氣', soundCueZh: '雙唇濁送氣 b＋氣流', paleoNoteZh: '起筆繞左上小圈導致頂線斷開——正是平頭筆書法區分 भ 與封頂 म 的關鍵！', hasRightDanda: true },
           { dev: 'म', brahmi: '𑀫', sanskritName: 'ma-kāra', iast: 'ma', ipa: 'mɐ', groupTag: '5 唇鼻音', soundCueZh: '雙唇鼻音 m', paleoNoteZh: '婆羅米 𑀫 為底圓上開叉（像 X 置於圓上），演化為頂線完全封閉的方正字形', hasRightDanda: true },
         ],

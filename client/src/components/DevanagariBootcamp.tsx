@@ -204,7 +204,13 @@ export function DevanagariBootcamp({
                           {c.dev}
                         </span>
                         <span className="text-[11px] opacity-50">←</span>
-                        <span className="text-[17px] leading-none" title="Brāhmī">{c.brahmi}</span>
+                        <span
+                          className="brahmi-glyph text-[18px] leading-none px-1.5 py-0.5 rounded-md"
+                          style={{ backgroundColor: 'var(--bg-elevated)', border: '1px solid var(--border-hairline)', color: 'var(--text-primary)' }}
+                          title={c.brahmi === '𑀩' ? 'Brāhmī ba（U+11029）：字形本身即為封閉方框，非缺字！' : `婆羅米古形 Brāhmī: ${c.brahmi}`}
+                        >
+                          {c.brahmi}
+                        </span>
                       </div>
                       <div className="min-w-0 text-[12px] leading-relaxed">
                         <div className="font-medium" style={{ color: 'var(--text-primary)' }}>
@@ -229,7 +235,7 @@ export function DevanagariBootcamp({
                       style={{ backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-hairline)' }}
                     >
                       <div className="flex items-center justify-between gap-2 text-[12.5px]">
-                        <span className="font-medium" style={{ color: 'var(--text-primary)' }}>{gd.pair}</span>
+                        <span className="brahmi-glyph font-medium" style={{ color: 'var(--text-primary)' }}>{gd.pair}</span>
                         <span className="devanagari-text text-[17px]" style={{ color: 'var(--accent)' }} lang="sa">
                           {gd.devPair}
                         </span>
@@ -482,8 +488,8 @@ export function DevanagariBootcamp({
                               {item.dev}
                             </span>
                             <span
-                              className="text-[12px] leading-none opacity-75"
-                              title={`婆羅米古形 Brāhmī: ${item.brahmi}`}
+                              className="brahmi-glyph text-[13px] leading-none opacity-80"
+                              title={item.brahmi === '𑀩' ? 'Brāhmī ba（U+11029）：字形本身即為封閉方框，非缺字！' : `婆羅米古形 Brāhmī: ${item.brahmi}`}
                               style={{ color: 'var(--text-muted)' }}
                             >
                               ← {item.brahmi}
