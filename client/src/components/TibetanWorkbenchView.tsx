@@ -178,7 +178,6 @@ export function TibetanWorkbenchView({
 
   const accentVar = scope === 'spoken' ? 'var(--emerald)' : 'var(--tibetan)';
   const accentSoftVar = scope === 'spoken' ? 'var(--success-soft)' : 'var(--tibetan-soft)';
-  const accentFg = scope === 'spoken' ? '#071a12' : '#0b141a';
 
   const selectUnit = (uid: string, nextTrack?: TibetanSubMode) => {
     if (nextTrack && nextTrack !== subMode) {
@@ -539,11 +538,11 @@ export function TibetanWorkbenchView({
 
           {/* Right Guided Lesson Column */}
           <main className="flex-1 min-w-0 space-y-5">
-            {/* Unit Header + Numbered Stepper */}
-            <div className="paper-card rounded-xl p-5 sm:p-6 space-y-3">
+            {/* Unit Header + Apple Pill Stepper */}
+            <div className="paper-card rounded-[22px] p-5 sm:p-7 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <span
-                  className="font-mono text-[11.5px] font-semibold px-2 py-0.5 rounded-md"
+                  className="text-[12px] font-semibold px-2.5 py-0.5 rounded-full tabular-nums"
                   style={{ backgroundColor: accentSoftVar, color: accentVar }}
                 >
                   {activeTrackData?.titleZh.split('（')[0]} · 第 {String(activeUnit.unitNumber).padStart(2, '0')} 課
@@ -553,17 +552,17 @@ export function TibetanWorkbenchView({
                     <button
                       type="button"
                       onClick={() => setSubMode('verbinator')}
-                      className="soft-cta px-3 py-1 text-[12px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
+                      className="soft-cta px-3.5 py-1.5 text-[12px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
                     >
                       <Database className="w-3.5 h-3.5" />
-                      <span>開啟 Verbinator 動詞庫</span>
+                      <span>Verbinator 動詞庫</span>
                     </button>
                   )}
                   {onToggleComplete && (
                     <button
                       type="button"
                       onClick={() => onToggleComplete(activeUnit.id)}
-                      className="px-3 py-1 rounded-lg text-[12px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
+                      className="pressable px-3.5 py-1.5 rounded-full text-[12px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
                       style={{
                         backgroundColor: isCompleted ? 'var(--success-soft)' : 'var(--bg-subtle)',
                         color: isCompleted ? 'var(--emerald)' : 'var(--text-secondary)',
@@ -577,29 +576,31 @@ export function TibetanWorkbenchView({
                 </div>
               </div>
 
-              <h1 className="text-xl sm:text-2xl font-semibold m-0 leading-snug" style={{ fontFamily: 'var(--font-editorial)' }}>
-                {activeUnit.titleZh}
-              </h1>
-              <div className="iast-text text-[13.5px]" style={{ color: accentVar }}>
-                {activeUnit.titleEn}
+              <div className="space-y-1.5">
+                <h1 className="apple-display text-[22px] sm:text-[28px] font-semibold m-0" style={{ color: 'var(--text-primary)' }}>
+                  {activeUnit.titleZh}
+                </h1>
+                <div className="iast-text text-[13.5px]" style={{ color: accentVar }}>
+                  {activeUnit.titleEn}
+                </div>
+                <p className="text-[14px] m-0 leading-relaxed prose-measure" style={{ color: 'var(--text-secondary)' }}>
+                  {activeUnit.subtitleZh}
+                </p>
               </div>
-              <p className="text-[13px] m-0" style={{ color: 'var(--text-secondary)' }}>
-                {activeUnit.subtitleZh}
-              </p>
 
-              {/* Guided Numbered Stepper */}
+              {/* Apple Segmented Pill Stepper */}
               {steps.length > 1 && (
-                <div className="pt-3 border-t space-y-2.5" style={{ borderColor: 'var(--border-hairline)' }}>
+                <div className="pt-4 border-t space-y-2.5" style={{ borderColor: 'var(--border-hairline)' }}>
                   <div className="flex flex-wrap items-center justify-between gap-2 text-[12px]">
-                    <span style={{ color: 'var(--text-secondary)' }}>
-                      本課步驟：<strong style={{ color: accentVar }}>第 {activeStepIndex + 1} / {steps.length} 步</strong>（{currentStep?.label}）
+                    <span className="tabular-nums" style={{ color: 'var(--text-secondary)' }}>
+                      步驟 <strong style={{ color: 'var(--text-primary)' }}>{activeStepIndex + 1} / {steps.length}</strong> · {currentStep?.label}
                     </span>
                     <span className="text-[11.5px]" style={{ color: 'var(--text-muted)' }}>
-                      照順序從 1 走到 {steps.length}，看完每頁點底部「下一步」即可
+                      看完每頁點底部「下一步」即可
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+                  <div className="apple-segmented inline-flex items-center gap-0.5 max-w-full overflow-x-auto">
                     {steps.map((s, idx) => {
                       const active = currentStep?.key === s.key;
                       const stepDone = Boolean(visitedSteps[s.key]) || idx < activeStepIndex;
@@ -608,43 +609,29 @@ export function TibetanWorkbenchView({
                           key={s.key}
                           type="button"
                           onClick={() => switchStep(s.key)}
-                          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-[12.5px] font-medium cursor-pointer whitespace-nowrap transition-all"
-                          style={{
-                            backgroundColor: active
-                              ? accentSoftVar
-                              : stepDone
-                                ? 'var(--success-soft)'
-                                : 'var(--bg-subtle)',
-                            color: active
-                              ? accentVar
-                              : stepDone
-                                ? 'var(--emerald)'
-                                : 'var(--text-secondary)',
-                            border: `1px solid ${
-                              active
-                                ? accentVar
-                                : stepDone
-                                  ? 'var(--success-border)'
-                                  : 'var(--border-hairline)'
-                            }`,
-                          }}
+                          data-active={active}
+                          className="apple-segmented-item inline-flex items-center gap-1.5 px-3 py-1.5 text-[12.5px] font-medium cursor-pointer whitespace-nowrap"
                         >
                           <span
-                            className="w-5 h-5 rounded-full inline-flex items-center justify-center font-mono text-[11px] font-bold shrink-0"
+                            className="w-4 h-4 rounded-full inline-flex items-center justify-center text-[10px] font-semibold tabular-nums shrink-0"
                             style={{
                               backgroundColor: active
-                                ? accentVar
+                                ? 'var(--primary-bg)'
+                                : stepDone
+                                  ? 'var(--success-soft)'
+                                  : 'var(--bg-subtle)',
+                              color: active
+                                ? 'var(--primary-fg)'
                                 : stepDone
                                   ? 'var(--emerald)'
-                                  : 'var(--bg-card)',
-                              color: active ? accentFg : stepDone ? '#071a12' : 'var(--text-muted)',
+                                  : 'var(--text-muted)',
                             }}
                           >
                             {stepDone && !active ? '✓' : idx + 1}
                           </span>
                           <span>{s.label}</span>
                           {typeof s.count === 'number' && s.count > 0 && (
-                            <span className="font-mono text-[11px] opacity-75">({s.count})</span>
+                            <span className="text-[11px] tabular-nums opacity-60">{s.count}</span>
                           )}
                         </button>
                       );
@@ -856,18 +843,14 @@ export function TibetanWorkbenchView({
             )}
 
             {/* Foolproof Guided Step Footer */}
-            <footer
-              className="paper-card rounded-xl p-4 sm:p-5 space-y-3"
-              style={{ borderColor: nextStep ? accentVar : 'var(--success-border)' }}
-            >
+            <footer className="paper-card rounded-[20px] p-4 sm:p-5 space-y-3">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   {prevStep ? (
                     <button
                       type="button"
                       onClick={() => switchStep(prevStep.key)}
-                      className="ghost-btn px-3.5 py-2 text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
-                      style={{ border: '1px solid var(--border-hairline)' }}
+                      className="soft-cta px-4 py-2 text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
                     >
                       <ArrowLeft className="w-4 h-4" />
                       <span>上一步：{prevStep.label}</span>
@@ -876,25 +859,24 @@ export function TibetanWorkbenchView({
                     <button
                       type="button"
                       onClick={onBackToSyllabus}
-                      className="ghost-btn px-3.5 py-2 text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
-                      style={{ border: '1px solid var(--border-hairline)' }}
+                      className="soft-cta px-4 py-2 text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
                     >
                       <ArrowLeft className="w-4 h-4" />
-                      <span>返回課程目錄</span>
+                      <span>返回路線</span>
                     </button>
                   ) : null}
                 </div>
 
-                <div className="text-[12px] text-center" style={{ color: 'var(--text-muted)' }}>
+                <div className="text-[12px] text-center tabular-nums" style={{ color: 'var(--text-muted)' }}>
                   {nextStep ? (
                     <span>
-                      第 {activeStepIndex + 1} / {steps.length} 步 · 看完這頁就點右邊「下一步」
+                      步驟 {activeStepIndex + 1} / {steps.length}
                     </span>
                   ) : (
                     <span>
                       {drillsTotal > 0
-                        ? `本課最後一步（已作答 ${drillsAnswered} / ${drillsTotal} 題）`
-                        : '已是本課最後一步'}
+                        ? `已作答 ${drillsAnswered} / ${drillsTotal} 題`
+                        : '本課最後一步'}
                     </span>
                   )}
                 </div>
@@ -904,26 +886,23 @@ export function TibetanWorkbenchView({
                     <button
                       type="button"
                       onClick={() => switchStep(nextStep.key)}
-                      className="px-5 py-2.5 rounded-lg text-[13.5px] font-semibold inline-flex items-center gap-2 cursor-pointer transition-opacity hover:opacity-90"
-                      style={{ backgroundColor: accentVar, color: accentFg, border: '1px solid transparent' }}
+                      className="primary-cta px-5 py-2.5 text-[13.5px] font-medium inline-flex items-center gap-2 cursor-pointer"
                     >
-                      <span>
-                        下一步（{activeStepIndex + 2}/{steps.length}）：{nextStep.label}
-                      </span>
+                      <span>下一步：{nextStep.label}</span>
                       <ArrowRight className="w-4 h-4" />
                     </button>
                   ) : (
                     <button
                       type="button"
                       onClick={handleFinishLesson}
-                      className="px-5 py-2.5 rounded-lg text-[13.5px] font-semibold inline-flex items-center gap-2 cursor-pointer transition-opacity hover:opacity-90"
-                      style={{ backgroundColor: 'var(--emerald)', color: '#071a12', border: '1px solid transparent' }}
+                      className="pressable px-5 py-2.5 rounded-full text-[13.5px] font-semibold inline-flex items-center gap-2 cursor-pointer"
+                      style={{ backgroundColor: 'var(--emerald)', color: 'var(--success-fg)', border: '1px solid transparent' }}
                     >
                       <CheckCircle2 className="w-4 h-4" />
                       <span>
                         {nextTarget
                           ? `完成本課，前往 ${nextTarget.label}`
-                          : '完成本階段課程，返回目錄'}
+                          : '完成本階段課程，返回路線'}
                       </span>
                       <ArrowRight className="w-4 h-4" />
                     </button>
@@ -932,39 +911,39 @@ export function TibetanWorkbenchView({
               </div>
 
               {/* Subtle Secondary Lesson Switcher */}
-              <div
-                className="pt-2.5 border-t flex flex-wrap items-center justify-between gap-2 text-[11.5px]"
-                style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-muted)' }}
-              >
-                <div>
-                  {prevUnit ? (
-                    <button
-                      type="button"
-                      onClick={() => selectUnit(prevUnit.id)}
-                      className="bg-transparent border-0 p-0 cursor-pointer hover:underline inline-flex items-center gap-1"
-                      style={{ color: 'var(--text-muted)' }}
-                    >
-                      <ArrowLeft className="w-3 h-3" />
-                      <span>跳轉上一課：第 {String(prevUnit.unitNumber).padStart(2, '0')} 課</span>
-                    </button>
-                  ) : (
-                    <span>目前為本階段第 01 課</span>
-                  )}
+              {(prevUnit || (nextStep && nextTarget)) && (
+                <div
+                  className="pt-2.5 border-t flex flex-wrap items-center justify-between gap-2 text-[11.5px] tabular-nums"
+                  style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-muted)' }}
+                >
+                  <div>
+                    {prevUnit && (
+                      <button
+                        type="button"
+                        onClick={() => selectUnit(prevUnit.id)}
+                        className="bg-transparent border-0 p-0 cursor-pointer hover:underline inline-flex items-center gap-1"
+                        style={{ color: 'var(--text-muted)' }}
+                      >
+                        <ArrowLeft className="w-3 h-3" />
+                        <span>上一課：第 {String(prevUnit.unitNumber).padStart(2, '0')} 課</span>
+                      </button>
+                    )}
+                  </div>
+                  <div>
+                    {nextStep && nextTarget && (
+                      <button
+                        type="button"
+                        onClick={() => selectUnit(nextTarget.unitId, nextTarget.track)}
+                        className="bg-transparent border-0 p-0 cursor-pointer hover:underline inline-flex items-center gap-1"
+                        style={{ color: 'var(--text-muted)' }}
+                      >
+                        <span>直接跳到 {nextTarget.label}</span>
+                        <ArrowRight className="w-3 h-3" />
+                      </button>
+                    )}
+                  </div>
                 </div>
-                <div>
-                  {nextStep && nextTarget && (
-                    <button
-                      type="button"
-                      onClick={() => selectUnit(nextTarget.unitId, nextTarget.track)}
-                      className="bg-transparent border-0 p-0 cursor-pointer hover:underline inline-flex items-center gap-1"
-                      style={{ color: 'var(--text-muted)' }}
-                    >
-                      <span>直接跳到 {nextTarget.label}</span>
-                      <ArrowRight className="w-3 h-3" />
-                    </button>
-                  )}
-                </div>
-              </div>
+              )}
             </footer>
           </main>
         </div>

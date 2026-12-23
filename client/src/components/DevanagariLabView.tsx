@@ -151,29 +151,29 @@ export function DevanagariLabView({
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-6">
       {/* Header */}
-      <div className="space-y-3 pb-4 border-b" style={{ borderColor: 'var(--border-hairline)' }}>
+      <div className="space-y-4 pb-5 border-b" style={{ borderColor: 'var(--border-hairline)' }}>
         {onBackToSyllabus && (
           <button
             type="button"
             onClick={onBackToSyllabus}
-            className="text-[12.5px] font-medium inline-flex items-center gap-1.5 cursor-pointer bg-transparent border-0 p-0 hover:underline"
+            className="text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer bg-transparent border-0 p-0 hover:underline"
             style={{ color: 'var(--text-muted)' }}
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>返回梵語學習路線</span>
+            <span>梵語學習路線</span>
           </button>
         )}
 
         <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <div className="text-[11.5px] font-mono uppercase tracking-wider mb-1" style={{ color: 'var(--accent)' }}>
-              課前熱身（第 0 步）· 照著 ① → ② → ③ 學完就能進第 1 課
+          <div className="space-y-1">
+            <div className="text-[12px] font-medium" style={{ color: 'var(--accent)' }}>
+              課前熱身 · 第 0 步
             </div>
-            <h1 className="text-2xl sm:text-3xl font-semibold m-0" style={{ fontFamily: 'var(--font-editorial)' }}>
-              天城體字母與發音教室
+            <h1 className="apple-display text-[26px] sm:text-[32px] font-semibold m-0" style={{ color: 'var(--text-primary)' }}>
+              天城體字母與發音
             </h1>
-            <p className="text-[13px] mt-1 mb-0" style={{ color: 'var(--text-secondary)' }}>
-              先點讀聽熟 46 個字母，再認識合字，做完小測驗就能輕鬆開始梵語第 1 課。
+            <p className="text-[13.5px] mt-1 mb-0 prose-measure" style={{ color: 'var(--text-secondary)' }}>
+              照著 ① → ② → ③ 聽熟 46 個字母並做完小測驗，就能輕鬆進入第 1 課。
             </p>
           </div>
 
@@ -181,51 +181,44 @@ export function DevanagariLabView({
             href="./docs/devanagari_writing_practice.pdf"
             target="_blank"
             rel="noreferrer"
-            className="soft-cta inline-flex items-center gap-1.5 px-3 py-1.5 text-[12px] font-medium no-underline"
+            className="soft-cta inline-flex items-center gap-1.5 px-3.5 py-1.5 text-[12.5px] font-medium no-underline"
           >
             <Download className="w-3.5 h-3.5" />
-            <span>下載手寫練習帖 PDF</span>
+            <span>手寫練習帖 PDF</span>
           </a>
         </div>
 
-        {/* Numbered 1 -> 2 -> 3 Learning Steps + Separate Tool */}
-        <div className="flex flex-wrap items-center gap-2 pt-1">
-          {(
-            [
-              { key: 'matrix', label: '① 聽 46 字母發音' },
-              { key: 'cards', label: '② 看合字與附標' },
-              { key: 'quiz', label: '③ 做認字測驗' },
-            ] as const
-          ).map((step) => {
-            const active = subTab === step.key;
-            return (
+        {/* Apple Segmented Step Rail + Separate Tool */}
+        <div className="flex flex-wrap items-center gap-2.5 pt-1">
+          <div className="apple-segmented inline-flex items-center gap-0.5 max-w-full overflow-x-auto">
+            {(
+              [
+                { key: 'matrix', label: '① 聽 46 字母發音' },
+                { key: 'cards', label: '② 看合字與附標' },
+                { key: 'quiz', label: '③ 做認字測驗' },
+              ] as const
+            ).map((step) => (
               <button
                 key={step.key}
                 type="button"
                 onClick={() => switchSubTab(step.key)}
-                className="px-3.5 py-2 rounded-lg text-[13px] font-semibold cursor-pointer transition-all"
-                style={{
-                  backgroundColor: active ? 'var(--accent-soft)' : 'var(--bg-subtle)',
-                  color: active ? 'var(--accent)' : 'var(--text-secondary)',
-                  border: `1px solid ${active ? 'var(--accent)' : 'var(--border-hairline)'}`,
-                }}
+                data-active={subTab === step.key}
+                className="apple-segmented-item px-3.5 py-1.5 text-[12.5px] font-medium cursor-pointer whitespace-nowrap"
               >
                 {step.label}
               </button>
-            );
-          })}
-
-          <span className="h-5 w-px mx-1 hidden sm:inline-block" style={{ backgroundColor: 'var(--border-hairline)' }} />
+            ))}
+          </div>
 
           <button
             type="button"
             onClick={() => switchSubTab('translit')}
-            className="px-3 py-2 rounded-lg text-[12.5px] font-medium cursor-pointer transition-all"
-            style={{
-              backgroundColor: subTab === 'translit' ? 'var(--accent-soft)' : 'transparent',
-              color: subTab === 'translit' ? 'var(--accent)' : 'var(--text-muted)',
-              border: `1px solid ${subTab === 'translit' ? 'var(--border-accent)' : 'var(--border-hairline)'}`,
-            }}
+            className="soft-cta px-3.5 py-1.5 text-[12.5px] font-medium cursor-pointer"
+            style={
+              subTab === 'translit'
+                ? { backgroundColor: 'var(--seg-thumb)', color: 'var(--text-primary)' }
+                : { color: 'var(--text-muted)' }
+            }
           >
             工具：文字轉寫
           </button>
@@ -743,45 +736,39 @@ export function DevanagariLabView({
       {subTab === 'translit' && <TransliteratorLab />}
 
       {/* Foolproof Guided Next-Step Footer */}
-      <footer
-        className="paper-card rounded-xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3"
-        style={{ borderColor: subTab === 'quiz' ? 'var(--success-border)' : 'var(--border-accent)' }}
-      >
+      <footer className="paper-card rounded-[20px] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
         <div>
           {subTab === 'cards' ? (
             <button
               type="button"
               onClick={() => switchSubTab('matrix')}
-              className="ghost-btn px-3.5 py-2 text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
-              style={{ border: '1px solid var(--border-hairline)' }}
+              className="soft-cta px-4 py-2 text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
-              <span>上一步：① 聽 46 字母發音</span>
+              <span>上一步：① 字母發音</span>
             </button>
           ) : subTab === 'quiz' ? (
             <button
               type="button"
               onClick={() => switchSubTab('cards')}
-              className="ghost-btn px-3.5 py-2 text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
-              style={{ border: '1px solid var(--border-hairline)' }}
+              className="soft-cta px-4 py-2 text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
-              <span>上一步：② 看合字與附標</span>
+              <span>上一步：② 合字與附標</span>
             </button>
           ) : onBackToSyllabus ? (
             <button
               type="button"
               onClick={onBackToSyllabus}
-              className="ghost-btn px-3.5 py-2 text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
-              style={{ border: '1px solid var(--border-hairline)' }}
+              className="soft-cta px-4 py-2 text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
-              <span>返回梵語學習路線</span>
+              <span>返回路線</span>
             </button>
           ) : null}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2.5">
           {subTab === 'matrix' && (
             <>
               {onStartLesson1 && (
@@ -789,7 +776,6 @@ export function DevanagariLabView({
                   type="button"
                   onClick={onStartLesson1}
                   className="ghost-btn px-3.5 py-2 text-[12.5px] font-medium cursor-pointer"
-                  style={{ border: '1px solid var(--border-hairline)' }}
                 >
                   已熟悉字母，直接進第 1 課
                 </button>
@@ -797,7 +783,7 @@ export function DevanagariLabView({
               <button
                 type="button"
                 onClick={() => switchSubTab('cards')}
-                className="primary-cta px-5 py-2.5 text-[13.5px] font-semibold inline-flex items-center gap-2 cursor-pointer"
+                className="primary-cta px-5 py-2.5 text-[13.5px] font-medium inline-flex items-center gap-2 cursor-pointer"
               >
                 <span>下一步：② 看合字與附標</span>
                 <ArrowRight className="w-4 h-4" />
@@ -809,7 +795,7 @@ export function DevanagariLabView({
             <button
               type="button"
               onClick={() => switchSubTab('quiz')}
-              className="primary-cta px-5 py-2.5 text-[13.5px] font-semibold inline-flex items-center gap-2 cursor-pointer"
+              className="primary-cta px-5 py-2.5 text-[13.5px] font-medium inline-flex items-center gap-2 cursor-pointer"
             >
               <span>下一步：③ 做認字測驗</span>
               <ArrowRight className="w-4 h-4" />
@@ -820,8 +806,8 @@ export function DevanagariLabView({
             <button
               type="button"
               onClick={onStartLesson1}
-              className="px-5 py-2.5 rounded-lg text-[13.5px] font-semibold inline-flex items-center gap-2 cursor-pointer transition-opacity hover:opacity-90"
-              style={{ backgroundColor: 'var(--emerald)', color: '#071a12', border: '1px solid transparent' }}
+              className="pressable px-5 py-2.5 rounded-full text-[13.5px] font-semibold inline-flex items-center gap-2 cursor-pointer"
+              style={{ backgroundColor: 'var(--emerald)', color: 'var(--success-fg)', border: '1px solid transparent' }}
             >
               <CheckCircle2 className="w-4 h-4" />
               <span>學完字母了！開始梵語第 01 課</span>

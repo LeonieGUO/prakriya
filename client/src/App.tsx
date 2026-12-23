@@ -416,33 +416,33 @@ export default function App() {
         <div className="bg-aurora" />
       </div>
 
-      {/* Clean Academic Top Navigation Bar */}
+      {/* macOS-Inspired Translucent Frosted Top Bar */}
       <header
         className="chrome-surface sticky top-0 z-30 border-b"
         style={{ borderColor: 'var(--border-hairline)' }}
       >
-        <div className="max-w-7xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-3">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
           {/* Left: Brand + Back / Forward History Controls */}
           <div className="flex items-center gap-2.5 shrink-0">
             <button
               type="button"
               onClick={goHome}
-              className="flex items-center gap-2.5 cursor-pointer bg-transparent border-0 p-0 text-left shrink-0"
+              className="pressable flex items-center gap-2.5 cursor-pointer bg-transparent border-0 p-0 text-left shrink-0"
             >
               <img
                 src="./prakriya-icon.jpeg"
                 alt="Prakriyā"
-                className="w-7 h-7 rounded-lg object-cover"
-                style={{ border: '1px solid var(--border-accent)' }}
+                className="w-7 h-7 rounded-[9px] object-cover shrink-0"
+                style={{ border: '1px solid var(--border-subtle)' }}
               />
               <div className="leading-tight flex items-baseline gap-1.5">
                 <span
-                  className="text-[16px] font-semibold tracking-tight"
-                  style={{ fontFamily: 'var(--font-editorial)', color: 'var(--text-primary)' }}
+                  className="apple-heading text-[15.5px] font-semibold"
+                  style={{ color: 'var(--text-primary)' }}
                 >
                   Prakriyā
                 </span>
-                <span className="devanagari-text text-[14px]" style={{ color: 'var(--accent)' }}>
+                <span className="devanagari-text text-[13.5px]" style={{ color: 'var(--accent)' }}>
                   प्रक्रिया
                 </span>
               </div>
@@ -450,14 +450,14 @@ export default function App() {
 
             {/* In-App Back / Forward Buttons */}
             <div
-              className="inline-flex items-center gap-0.5 pl-2 ml-0.5 border-l"
+              className="inline-flex items-center gap-0.5 pl-2.5 ml-0.5 border-l"
               style={{ borderColor: 'var(--border-hairline)' }}
             >
               <button
                 type="button"
                 onClick={goBack}
                 disabled={!canGoBack}
-                className="ghost-btn p-1.5 inline-flex items-center justify-center disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+                className="ghost-btn p-1.5 inline-flex items-center justify-center disabled:opacity-25 disabled:cursor-not-allowed cursor-pointer"
                 title="返回上一頁"
                 aria-label="返回上一頁"
               >
@@ -467,7 +467,7 @@ export default function App() {
                 type="button"
                 onClick={goForward}
                 disabled={!canGoForward}
-                className="ghost-btn p-1.5 inline-flex items-center justify-center disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
+                className="ghost-btn p-1.5 inline-flex items-center justify-center disabled:opacity-25 disabled:cursor-not-allowed cursor-pointer"
                 title="前進下一頁"
                 aria-label="前進下一頁"
               >
@@ -476,16 +476,20 @@ export default function App() {
             </div>
           </div>
 
-          {/* Center: Clean Context-Separated Navigation (Learning Path | Reference Tools) */}
-          <nav className="hidden lg:flex items-center gap-1" aria-label="主導覽列">
+          {/* Center: Clean Apple Segmented-Feel Pill Navigation */}
+          <nav
+            className="hidden lg:flex items-center gap-0.5 px-1.5 py-1 rounded-full"
+            style={{ backgroundColor: 'var(--seg-track)', border: '1px solid var(--border-hairline)' }}
+            aria-label="主導覽列"
+          >
             {navItems.map((item, idx) => {
               const Icon = item.icon;
               const showToolDivider = item.isTool && idx > 0 && !navItems[idx - 1].isTool;
               return (
-                <div key={item.id} className="inline-flex items-center gap-1">
+                <div key={item.id} className="inline-flex items-center gap-0.5">
                   {showToolDivider && (
                     <span
-                      className="h-4 w-px mx-1.5"
+                      className="h-3.5 w-px mx-1.5"
                       style={{ backgroundColor: 'var(--border-strong)' }}
                       aria-hidden="true"
                     />
@@ -494,8 +498,8 @@ export default function App() {
                     type="button"
                     onClick={item.onClick}
                     data-active={item.active}
-                    className="ghost-btn px-3 py-1.5 text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
-                    style={item.isTool && !item.active ? { opacity: 0.78 } : undefined}
+                    className="ghost-btn px-3 py-1 text-[12.5px] font-medium inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+                    style={item.isTool && !item.active ? { opacity: 0.72 } : undefined}
                   >
                     <Icon
                       className="w-3.5 h-3.5"
