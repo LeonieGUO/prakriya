@@ -172,7 +172,7 @@ export function SanskritSyllabusView({
           >
             <span>
               {doneCount === 0
-                ? '開始第 0 步：7 關字母訓練營'
+                ? '開始第 0 步：天城體入門'
                 : `繼續第 ${nextUnit.unitNumber} 課`}
             </span>
             <ArrowRight className="w-4 h-4" />
@@ -206,10 +206,10 @@ export function SanskritSyllabusView({
       <section className="space-y-3">
         <div className="px-1 flex items-baseline justify-between gap-2">
           <h2 className="apple-heading text-[16px] font-semibold m-0" style={{ color: 'var(--text-primary)' }}>
-            課前熱身 · 第 0 步
+            入門準備 · 第 0 步
           </h2>
           <span className="text-[12px]" style={{ color: 'var(--text-muted)' }}>
-            零基礎建議先闖這 7 關
+            初學者建議先完成此 7 個基礎單元
           </span>
         </div>
 
@@ -227,10 +227,10 @@ export function SanskritSyllabusView({
               </div>
               <div className="space-y-0.5 min-w-0">
                 <div className="text-[15px] font-semibold" style={{ color: 'var(--text-primary)' }}>
-                  天城體 7 關記憶訓練營（發音口訣、易混淆排雷、合體字 4 法則）
+                  天城體文字與語音系統入門（字母、附標、易混辨析與合體字）
                 </div>
                 <p className="text-[13px] m-0" style={{ color: 'var(--text-secondary)' }}>
-                  分批聽讀 46 字母、互動附標變身台，再實戰拼讀 धर्म、बुद्ध、प्रज्ञा、निर्वाण 等 12 個經典詞。
+                  分單元聽讀 46 個基本字母、練習元音附標組合與四項合體字規律，並拆解 धर्म、बुद्ध、प्रज्ञा、निर्वाण 等 12 個常見詞彙。
                 </p>
               </div>
             </div>
@@ -243,7 +243,7 @@ export function SanskritSyllabusView({
               }}
               className={`${doneCount === 0 ? 'primary-cta' : 'soft-cta'} px-4 py-2 text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer shrink-0`}
             >
-              <span>開始 7 關訓練營</span>
+              <span>開始文字與語音入門</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
@@ -536,7 +536,7 @@ export function TibetanSyllabusView({
       <section className="space-y-3">
         <div className="px-1 flex items-baseline justify-between gap-2">
           <h2 className="apple-heading text-[16px] font-semibold m-0" style={{ color: 'var(--text-primary)' }}>
-            課前熱身 · 第 0 步
+            入門準備 · 第 0 步
           </h2>
           <span className="text-[12px]" style={{ color: 'var(--text-muted)' }}>
             涵蓋 {TIBETAN_SCRIPT_UNITS.length} 個書體單元

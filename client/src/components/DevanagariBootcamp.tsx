@@ -137,10 +137,10 @@ export function DevanagariBootcamp({
             </div>
             <div className="space-y-0.5 min-w-0">
               <div className="text-[14.5px] font-semibold" style={{ color: 'var(--text-primary)' }}>
-                語言學與古文字學總綱：天城體從哪來？為什麼長這樣？
+                文字學與語音學概說：天城體的起源、演變與結構
               </div>
               <div className="text-[12.5px]" style={{ color: 'var(--text-muted)' }}>
-                婆羅米文演化鏈 · 阿拉姆文遠親與 Śikṣā 幾何派生 · 平頭蘆葦筆頂線（Śirorekhā）與「北直南圓」材質學
+                婆羅米文演化譜系 · 阿拉姆文幾何淵源與語音派生 · 平頭蘆葦筆頂線（śirorekhā）與書寫載體
               </div>
             </div>
           </div>
@@ -162,7 +162,7 @@ export function DevanagariBootcamp({
             {/* 1. Evolution Chain */}
             <div className="space-y-2.5">
               <div className="text-[12px] font-semibold" style={{ color: 'var(--accent)' }}>
-                一、千年演化鏈（非象形造字，而是婆羅米文的系統性語音再造）
+                一、文字演變譜系（非象形造字，而承自婆羅米文之系統再造）
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
                 {LINGUISTIC_PRIMER.evolutionChain.map((ev, i) => (
@@ -190,7 +190,7 @@ export function DevanagariBootcamp({
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
               <div className="space-y-2.5">
                 <div className="text-[12px] font-semibold" style={{ color: 'var(--accent)' }}>
-                  二、極少數學界公認的閃米特幾何遠親（Bühler / Salomon / Falk）
+                  二、學界公認度較高之西北閃米特幾何遠親（Bühler / Salomon / Falk）
                 </div>
                 <div className="space-y-2">
                   {LINGUISTIC_PRIMER.semiticCognates.map((c) => (
@@ -207,7 +207,7 @@ export function DevanagariBootcamp({
                         <span
                           className="brahmi-glyph text-[18px] leading-none px-1.5 py-0.5 rounded-md"
                           style={{ backgroundColor: 'var(--bg-elevated)', border: '1px solid var(--border-hairline)', color: 'var(--text-primary)' }}
-                          title={c.brahmi === '𑀩' ? 'Brāhmī ba（U+11029）：字形本身即為封閉方框，非缺字！' : `婆羅米古形 Brāhmī: ${c.brahmi}`}
+                          title={c.brahmi === '𑀩' ? 'Brāhmī ba（U+11029）：字形本身即為封閉正方框，非缺字' : `婆羅米古形 Brāhmī: ${c.brahmi}`}
                         >
                           {c.brahmi}
                         </span>
@@ -225,7 +225,7 @@ export function DevanagariBootcamp({
 
               <div className="space-y-2.5">
                 <div className="text-[12px] font-semibold" style={{ color: 'var(--accent)' }}>
-                  三、印度本土語音學的幾何派生（旋轉・鏡像・加筆）
+                  三、婆羅米文的幾何派生規律（鏡像、閉合與加筆）
                 </div>
                 <div className="space-y-2">
                   {LINGUISTIC_PRIMER.geometricDerivations.map((gd) => (
@@ -275,10 +275,10 @@ export function DevanagariBootcamp({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="space-y-0.5">
             <div className="text-[12px] font-medium" style={{ color: 'var(--accent)' }}>
-              天城體 7 關語言學記憶訓練營 · 婆羅米演化 × Śikṣā 語音 × 筆法結構
+              天城體文字與語音入門（共 7 單元）· 婆羅米字源 · 傳統語音學 · 構字規律
             </div>
             <div className="text-[13.5px] tabular-nums" style={{ color: 'var(--text-secondary)' }}>
-              目前進度：<strong style={{ color: 'var(--text-primary)' }}>{clearedStages.length} / {BOOTCAMP_STAGES.length} 關</strong>（{progressPct}%）
+              目前進度：<strong style={{ color: 'var(--text-primary)' }}>{clearedStages.length} / {BOOTCAMP_STAGES.length} 單元</strong>（{progressPct}%）
             </div>
           </div>
           {onOpenFullMatrix && (
@@ -287,7 +287,7 @@ export function DevanagariBootcamp({
               onClick={onOpenFullMatrix}
               className="ghost-btn px-3 py-1.5 text-[12px] font-medium cursor-pointer"
             >
-              想查全部 46 字母總表 →
+              查閱 46 字母總表 →
             </button>
           )}
         </div>
@@ -349,7 +349,7 @@ export function DevanagariBootcamp({
               className="font-semibold px-2.5 py-0.5 rounded-full"
               style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }}
             >
-              第 {stage.num} / {BOOTCAMP_STAGES.length} 關
+              第 {stage.num} / {BOOTCAMP_STAGES.length} 單元
             </span>
             <span style={{ color: 'var(--text-muted)' }}>約 {stage.estimatedMin} 分鐘</span>
             {clearedSet.has(stage.id) && (
@@ -358,7 +358,7 @@ export function DevanagariBootcamp({
                 style={{ backgroundColor: 'var(--success-soft)', color: 'var(--emerald)' }}
               >
                 <CheckCircle2 className="w-3 h-3" />
-                <span>已通關</span>
+                <span>已完成</span>
               </span>
             )}
           </div>
@@ -370,7 +370,7 @@ export function DevanagariBootcamp({
               data-active={phase === 'learn'}
               className="apple-segmented-item px-3.5 py-1 font-medium cursor-pointer"
             >
-              A. 語音與字源學習
+              A. 講解與發音
             </button>
             <button
               type="button"
@@ -378,7 +378,7 @@ export function DevanagariBootcamp({
               data-active={phase === 'quiz'}
               className="apple-segmented-item px-3.5 py-1 font-medium cursor-pointer tabular-nums"
             >
-              B. 過關小測（{stageQuizAnswered}/{stageQuizTotal}）
+              B. 單元練習（{stageQuizAnswered}/{stageQuizTotal}）
             </button>
           </div>
         </div>
@@ -415,10 +415,10 @@ export function DevanagariBootcamp({
             <section className="paper-card rounded-[20px] p-5 space-y-3">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 className="apple-heading text-[15.5px] font-semibold m-0" style={{ color: 'var(--text-primary)' }}>
-                  Śikṣā 五處口腔發音地圖（由喉嚨深處 → 嘴唇外部）
+                  傳統語音學（Śikṣā）五處發音部位（由喉至唇）
                 </h3>
                 <span className="text-[12px]" style={{ color: 'var(--text-muted)' }}>
-                  字母表五行的物理順序就是氣流往外走的路徑
+                  塞音五組的排列次序，即對應發音部位由口腔後部依次前移
                 </span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
@@ -595,7 +595,7 @@ export function DevanagariBootcamp({
                   <div className="px-1 flex items-center gap-2">
                     <AlertTriangle className="w-4 h-4" style={{ color: 'var(--amber)' }} />
                     <h3 className="apple-heading text-[16.5px] font-semibold m-0" style={{ color: 'var(--text-primary)' }}>
-                      五大易混淆字形排雷（一眼揪出雙胞胎差異）
+                      常見易混字形對照辨析
                     </h3>
                   </div>
 
@@ -653,10 +653,10 @@ export function DevanagariBootcamp({
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <h3 className="apple-heading text-[16px] font-semibold m-0" style={{ color: 'var(--text-primary)' }}>
-                      互動附標變身台：任選一個輔音，看它戴上 12 頂元音帽
+                      元音附標組合示範：任選一輔音，觀察各附標與止音符形態
                     </h3>
                     <p className="text-[12.5px] m-0 mt-0.5" style={{ color: 'var(--text-muted)' }}>
-                      點下面不同輔音，所有 14 張卡片都會即時套用同樣規則
+                      點選下方不同輔音，全部 14 張附標卡片將同步示範對應的拼寫與轉寫
                     </p>
                   </div>
                   <button
@@ -808,7 +808,7 @@ export function DevanagariBootcamp({
             <section className="space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2 px-1">
                 <div className="text-[13px]" style={{ color: 'var(--text-secondary)' }}>
-                  先看著大字在心裡自己拼讀，再點卡片展開「逐音節 X 光拆解」：
+                  請先嘗試自行拼讀，再點擊卡片展開逐音節拆解：
                 </div>
                 <button
                   type="button"
@@ -816,7 +816,7 @@ export function DevanagariBootcamp({
                   className="soft-cta px-3.5 py-1.5 text-[12px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   {allWordsRevealed ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-                  <span>{allWordsRevealed ? '全部遮住測盲讀' : '全部展開拆解'}</span>
+                  <span>{allWordsRevealed ? '隱藏拆解（供拼讀練習）' : '展開全部拆解'}</span>
                 </button>
               </div>
 
@@ -839,7 +839,7 @@ export function DevanagariBootcamp({
                           {w.ruleTag}
                         </span>
                         <span className="text-[11.5px]" style={{ color: 'var(--accent)' }}>
-                          {open ? '收合' : '點我驗證 →'}
+                          {open ? '收合' : '展開拆解'}
                         </span>
                       </div>
 
@@ -881,7 +881,7 @@ export function DevanagariBootcamp({
                         </div>
                       ) : (
                         <div className="text-center text-[12px] pt-1" style={{ color: 'var(--text-muted)' }}>
-                          試著唸唸看，點擊揭曉讀音與拆解
+                          請先嘗試拼讀，點擊核對音節分析
                         </div>
                       )}
                     </button>
@@ -898,7 +898,7 @@ export function DevanagariBootcamp({
         <div key={`${stage.id}-quiz`} className="space-y-4 step-reveal">
           <div className="flex flex-wrap items-center justify-between gap-2 px-1">
             <div className="text-[13.5px] tabular-nums" style={{ color: 'var(--text-secondary)' }}>
-              本關小測驗：已答 <strong style={{ color: 'var(--text-primary)' }}>{stageQuizAnswered} / {stageQuizTotal}</strong> 題
+              本單元練習：已答 <strong style={{ color: 'var(--text-primary)' }}>{stageQuizAnswered} / {stageQuizTotal}</strong> 題
               {stageQuizAnswered > 0 && (
                 <span className="ml-2" style={{ color: 'var(--emerald)' }}>
                   （答對 {stageQuizCorrect} 題）
@@ -912,7 +912,7 @@ export function DevanagariBootcamp({
                 className="soft-cta px-3 py-1 text-[12px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
-                <span>重測本關</span>
+                <span>重新作答</span>
               </button>
             )}
           </div>
@@ -935,7 +935,7 @@ export function DevanagariBootcamp({
                       style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }}
                     >
                       <Headphones className="w-3 h-3" />
-                      <span>聽音題</span>
+                      <span>聽辨題</span>
                     </span>
                   )}
                 </div>
@@ -958,7 +958,7 @@ export function DevanagariBootcamp({
                       className="primary-cta px-5 py-2.5 text-[13.5px] font-medium inline-flex items-center gap-2 cursor-pointer"
                     >
                       <Volume2 className={`w-4 h-4 ${playingDev === q.audioDev ? 'animate-pulse' : ''}`} />
-                      <span>{playingDev === q.audioDev ? '正在播放發音⋯' : '點擊播放發音'}</span>
+                      <span>{playingDev === q.audioDev ? '正在播放發音⋯' : '播放發音'}</span>
                     </button>
                   </div>
                 )}
@@ -999,7 +999,7 @@ export function DevanagariBootcamp({
                     style={{ backgroundColor: 'var(--bg-subtle)', color: 'var(--text-secondary)' }}
                   >
                     <strong style={{ color: isCorrect ? 'var(--emerald)' : 'var(--vermilion)' }}>
-                      {isCorrect ? '✓ 正確！' : `✗ 正解為 ${q.answer}`}
+                      {isCorrect ? '✓ 正確' : `✗ 正解為 ${q.answer}`}
                     </strong>{' '}
                     — {q.explanationZh}
                   </div>
@@ -1017,12 +1017,12 @@ export function DevanagariBootcamp({
                 <Sparkles className="w-5 h-5 shrink-0" style={{ color: 'var(--emerald)' }} />
                 <div>
                   <div className="text-[14.5px] font-semibold" style={{ color: 'var(--text-primary)' }}>
-                    第 {stage.num} 關測驗完成！（答對 {stageQuizCorrect} / {stageQuizTotal} 題）
+                    第 {stage.num} 單元練習完成（答對 {stageQuizCorrect} / {stageQuizTotal} 題）
                   </div>
                   <div className="text-[12.5px]" style={{ color: 'var(--text-secondary)' }}>
                     {stageQuizCorrect === stageQuizTotal
-                      ? '全對通關！馬上進入下一關吧。'
-                      : '答錯的題目可以看上方解析再重測一次，或直接往下走！'}
+                      ? '全數答對，可進入下一單元。'
+                      : '答錯之題可參閱上方解析並重新作答，或繼續下一單元。'}
                   </div>
                 </div>
               </div>
@@ -1032,7 +1032,7 @@ export function DevanagariBootcamp({
                   onClick={() => goToStage(stageIndex + 1)}
                   className="primary-cta px-5 py-2.5 text-[13.5px] font-medium inline-flex items-center gap-2 cursor-pointer"
                 >
-                  <span>進入第 {nextStage.num} 關：{nextStage.shortTitle}</span>
+                  <span>進入第 {nextStage.num} 單元：{nextStage.shortTitle}</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               ) : onStartLesson1 ? (
@@ -1043,7 +1043,7 @@ export function DevanagariBootcamp({
                   style={{ backgroundColor: 'var(--emerald)', color: 'var(--success-fg)' }}
                 >
                   <CheckCircle2 className="w-4 h-4" />
-                  <span>7 關全通！開始梵語第 01 課</span>
+                  <span>完成全部 7 單元，開始梵語第 01 課</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               ) : null}
@@ -1065,7 +1065,7 @@ export function DevanagariBootcamp({
               className="soft-cta px-4 py-2 text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
-              <span>回頭複習本關口訣</span>
+              <span>返回本單元講解</span>
             </button>
           ) : prevStage ? (
             <button
@@ -1074,11 +1074,11 @@ export function DevanagariBootcamp({
               className="soft-cta px-4 py-2 text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
-              <span>上一關：{prevStage.shortTitle}</span>
+              <span>上一單元：{prevStage.shortTitle}</span>
             </button>
           ) : (
             <span className="text-[12.5px]" style={{ color: 'var(--text-muted)' }}>
-              第 1 關（共 7 關）
+              第 1 單元（共 7 單元）
             </span>
           )}
         </div>
@@ -1093,7 +1093,7 @@ export function DevanagariBootcamp({
               }}
               className="primary-cta px-5 py-2.5 text-[13.5px] font-medium inline-flex items-center gap-2 cursor-pointer"
             >
-              <span>記差不多了！做本關過關小測</span>
+              <span>進入本單元練習</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           ) : nextStage ? (
@@ -1105,7 +1105,7 @@ export function DevanagariBootcamp({
               }}
               className="primary-cta px-5 py-2.5 text-[13.5px] font-medium inline-flex items-center gap-2 cursor-pointer"
             >
-              <span>前往第 {nextStage.num} 關：{nextStage.shortTitle}</span>
+              <span>前往第 {nextStage.num} 單元：{nextStage.shortTitle}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           ) : onStartLesson1 ? (
@@ -1119,7 +1119,7 @@ export function DevanagariBootcamp({
               style={{ backgroundColor: 'var(--emerald)', color: 'var(--success-fg)' }}
             >
               <CheckCircle2 className="w-4 h-4" />
-              <span>恭喜完成 7 關！開始梵語第 01 課</span>
+              <span>完成全部 7 單元，開始梵語第 01 課</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           ) : null}

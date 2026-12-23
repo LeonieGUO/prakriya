@@ -488,16 +488,16 @@ export const TIBETAN_UNITS_CONTENT: Record<string, TibetanLessonContent> = {
     unitId: 'bo-lh-u02',
     grammarBlocks: [
       {
-        titleZh: '拉薩話靈魂語法：核心繫詞與示證範疇（Evidentiality）',
+        titleZh: '拉薩藏語核心語法：繫詞與示證範疇（Evidentiality）',
         badge: 'Tournadre L1–6 · Gawne & Hill 2017 Ch. 1, 3, 7',
         bodyZh:
-          '現代拉薩藏語說「是」或「有」時，**必須強制標明說話者「怎麼知道這件事的」（證據來源）**！\n• **判斷繫詞（「是…」）**：\n  - `ཡིན (yin)`：**自知（Egophoric）** — 用於第一人稱「我是…」或與自身切身相關之事。\n  - `རེད (red)`：**客觀事實（Factual）** — 用於第二／三人稱陳述與常識。\n• **存在／所有繫詞（「在…／有…」）**：\n  - `ཡོད (yod)`：**自知（Egophoric）** — 「我有錢／我住在拉薩」。\n  - `འདུག (ʼdug)`：**親見感官（Testimonial / Sensory）** — 說話者親眼看見／親耳聽見（「桌上有一本書！」「外面在下雨！」）。\n  - `ཡོད་རེད (yod red)`：**普遍事實（Factual）** — 並非此刻親眼所見，而是客觀常識（「西藏有很多犛牛」）。\n• **黃金疑問律（Anticipation Rule 預期規則）**：問對方「你是學生嗎？」時，要預先替對方選用對方回答時會用的自知詞 **`ཡིན་པས (yin pas)`**，絕不用 `red pas`！',
-        pills: ['yin 自知是 vs. red 客觀是', 'yod 自知有 vs. ʼdug 親見有 vs. yod red 事實有', '疑問句套用預期規則 (Anticipation Rule)'],
+          '現代拉薩藏語表達「是」或「有」時，**必須以不同繫詞標示說話者的資訊來源（示證範疇）**：\n• **判斷繫詞（「是…」）**：\n  - `ཡིན (yin)`：**自知（Egophoric）** — 用於第一人稱「我是…」或與自身直接相關之陳述。\n  - `རེད (red)`：**客觀事實（Factual）** — 用於第二、三人稱陳述與一般常識。\n• **存在／領屬繫詞（「在…／有…」）**：\n  - `ཡོད (yod)`：**自知（Egophoric）** — 如「我有錢／我住在拉薩」。\n  - `འདུག (ʼdug)`：**親見感官（Testimonial / Sensory）** — 說話者當下親眼所見或親耳所聞（如「桌上有一本書」「外面在下雨」）。\n  - `ཡོད་རེད (yod red)`：**普遍事實（Factual）** — 非當下直接感官所見之客觀常識（如「西藏有很多犛牛」）。\n• **疑問句預期規則（Anticipation Rule）**：詢問對方「你是學生嗎？」時，須預先選用對方回答時將使用的自知繫詞 **`ཡིན་པས (yin pas)`**，而不使用 `red pas`。',
+        pills: ['yin 自知是 vs. red 客觀是', 'yod 自知有 vs. ʼdug 親見有 vs. yod red 事實有', '疑問句預期規則（Anticipation Rule）'],
       },
     ],
     tables: [
       {
-        titleZh: '拉薩話五大核心示證繫詞矩陣（Tournadre & Gawne/Hill 2017）',
+        titleZh: '拉薩藏語核心示證繫詞對照表（Tournadre & Gawne/Hill 2017）',
         sourceRef: 'Tournadre L1–6 · Gawne & Hill 2017 Ch. 7',
         headers: ['類別', '自知 Egophoric', '親見感官 Testimonial', '客觀事實 Factual', '否定形'],
         rows: [

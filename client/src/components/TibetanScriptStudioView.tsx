@@ -103,13 +103,13 @@ export function TibetanScriptStudioView({
 
         <div className="space-y-1">
           <div className="text-[12px] font-medium" style={{ color: 'var(--tibetan)' }}>
-            課前熱身 · 第 0 步
+            入門準備 · 第 0 步
           </div>
           <h1 className="apple-display text-[26px] sm:text-[32px] font-semibold m-0" style={{ color: 'var(--text-primary)' }}>
             藏文字母與書體
           </h1>
           <p className="text-[13.5px] mt-1 mb-0 prose-measure" style={{ color: 'var(--text-secondary)' }}>
-            照著 ① → ② → ③ 認識 30 個字母與音節拼讀規則，再輕鬆進入藏文第 1 課。
+            依序掌握 30 個基本輔音、六種傳統書體與音節拼讀規則，為藏語正課奠定基礎。
           </p>
         </div>
 

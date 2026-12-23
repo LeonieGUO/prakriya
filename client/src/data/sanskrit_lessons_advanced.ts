@@ -440,18 +440,18 @@ export const RICH_SANSKRIT_UNITS_ADVANCED: Record<string, RichUnitContent> = {
           '① 陽性 -i/-u（muni「牟尼」, guru「師」）：從／屬格單數行 Guṇa（muneḥ, guroḥ），位格單數一律作 -au（munau, gurau），複數主格 munayaḥ / guravaḥ。\n② 中性 -i/-u（vāri「水」, madhu「蜜」）：具格單數起插入 -n-（vāriṇā, madhunā），複數主／賓格拉長元音加 -ni（vārīṇi, madhūni）。\n③ -ṛ 詞幹分兩類：親屬類（pitṛ 父、mātṛ 母）強格短 a（pitaram, pitaraḥ）；施事類（dātṛ 施者、kartṛ 作者）強格長 ā（dātāram, dātāraḥ）。',
       },
       {
-        titleZh: '輔音外連音（Hal Sandhi）與詞界切分（Padaccheda）實戰心法',
+        titleZh: '輔音外連音（Hal Sandhi）與詞界切分（Padaccheda）分析要點',
         badge: '葉少勇 p.2 · Arṇanidhi p.7 · Columbia L13',
         bodyZh:
-          '遇到連成一串的天城體句子別慌！從後往前辨識四大高頻信號：① 看到雙寫腭音/邊音（-cc-, -jj-, -ll-）或 -cch- → 幾乎必是詞尾 -t（tat + ca → tac ca, tat + śrutvā → tac chrutvā）；② 看到 -g/-d/-b 接元音 → 還原清塞音 -k/-t/-p；③ 看到 -ddh- → 拆回 -t + h-；④ 看到短元音後的 -nn- 接元音 → 拆回單個詞尾 -n（tasminn araṇye → tasmin araṇye）。',
+          '閱讀連寫的天城體句子時，可由後往前辨識四項常見連音線索：① 出現雙寫硬腭音或邊音（-cc-、-jj-、-ll-）或 -cch-，多由詞尾 -t 同化而來（tat + ca → tac ca，tat + śrutvā → tac chrutvā）；② 詞尾濁塞音 -g、-d、-b 接元音時，須還原為清塞音 -k、-t、-p；③ 出現 -ddh- 時，常須拆回 -t + h-；④ 短元音後出現雙寫 -nn- 接元音，須還原為單個詞尾 -n（tasminn araṇye → tasmin araṇye）。',
       },
     ],
     readings: [
       {
         id: 'u08-r1',
-        title: 'Padaccheda 輔音連音切分實戰：父語其子',
+        title: '輔音連音與詞界切分（Padaccheda）例句：父語其子',
         rawGloss: `\\num (8.1)
-\\ex -ṛ 詞幹與多重輔音外連音實戰
+\\ex -ṛ 詞幹與多重輔音外連音例句
 \\gla तस्मिन्नरण्ये पिता गुरवे तच्छ्रुत्वा धर्मम् अवदत् ।
 \\glb tasminn araṇye pitā gurave tac chrutvā dharmam avadat |
 \\glc 彼.LOC.SG 森林.LOC.SG 父.NOM.SG 師.DAT.SG 彼.ACC.SG 聽聞.CVB 正法.ACC.SG 說.IPFV.3SG |
@@ -531,7 +531,7 @@ export const RICH_SANSKRIT_UNITS_ADVANCED: Record<string, RichUnitContent> = {
     readings: [
       {
         id: 'u09-r1',
-        title: '獨立式連鎖句＋被動態實戰（Hitopadeśa 風格）',
+        title: '獨立式連鎖句與被動態例句（Hitopadeśa 風格）',
         rawGloss: `\\num (9.1)
 \\ex 獨立式串聯＋被動態句法
 \\gla वनं गत्वा फलं खादित्वा मुनिना शास्त्रं पठ्यते ।
@@ -922,7 +922,7 @@ export const RICH_SANSKRIT_UNITS_ADVANCED: Record<string, RichUnitContent> = {
     readings: [
       {
         id: 'u15-r1',
-        title: '致使動詞＋佛學抽象後綴（-tā / -tva）實戰句',
+        title: '致使動詞與佛學抽象名詞後綴（-tā / -tva）例句',
         rawGloss: `\\num (15.1)
 \\ex 致使動詞（Causative）＋抽象派生詞（Taddhita）
 \\gla गुरुः शिष्यं शून्यतां भावयति धर्मं च श्रावयति ।

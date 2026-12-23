@@ -168,13 +168,13 @@ export function DevanagariLabView({
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="space-y-1">
             <div className="text-[12px] font-medium" style={{ color: 'var(--accent)' }}>
-              課前熱身 · 第 0 步
+              入門準備 · 第 0 步
             </div>
             <h1 className="apple-display text-[26px] sm:text-[32px] font-semibold m-0" style={{ color: 'var(--text-primary)' }}>
               天城體字母與發音
             </h1>
             <p className="text-[13.5px] mt-1 mb-0 prose-measure" style={{ color: 'var(--text-secondary)' }}>
-              記不住 46 字母和合體字？從「7 關記憶訓練營」分批闖關，學會 4 條合字法則就不用死背！
+              依印度傳統語音學（Śikṣā）與婆羅米字源脈絡，分 7 個單元系統掌握 46 個基本字母、元音附標與合體字構字規律。
             </p>
           </div>
 
@@ -194,10 +194,10 @@ export function DevanagariLabView({
           <div className="apple-segmented inline-flex items-center gap-0.5 max-w-full overflow-x-auto">
             {(
               [
-                { key: 'bootcamp', label: '① 7 關記憶訓練營（推薦）' },
+                { key: 'bootcamp', label: '① 七單元系統學習（推薦）' },
                 { key: 'matrix', label: '② 46 字母總表' },
                 { key: 'cards', label: '③ 合字字卡 (471)' },
-                { key: 'quiz', label: '④ 綜合盲測' },
+                { key: 'quiz', label: '④ 綜合測驗' },
               ] as const
             ).map((step) => (
               <button
@@ -757,7 +757,7 @@ export function DevanagariLabView({
               className="soft-cta px-4 py-2 text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
-              <span>回到 ① 7 關記憶訓練營</span>
+              <span>返回 ① 七單元系統學習</span>
             </button>
           </div>
 
@@ -779,7 +779,7 @@ export function DevanagariLabView({
                 onClick={() => switchSubTab('quiz')}
                 className="primary-cta px-5 py-2.5 text-[13.5px] font-medium inline-flex items-center gap-2 cursor-pointer"
               >
-                <span>下一步：④ 綜合盲測</span>
+                <span>下一步：④ 綜合測驗</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             )}
@@ -792,7 +792,7 @@ export function DevanagariLabView({
                 style={{ backgroundColor: 'var(--emerald)', color: 'var(--success-fg)', border: '1px solid transparent' }}
               >
                 <CheckCircle2 className="w-4 h-4" />
-                <span>學完字母了！開始梵語第 01 課</span>
+                <span>完成文字入門，進入梵語第 01 課</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             )}

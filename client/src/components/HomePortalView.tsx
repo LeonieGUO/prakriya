@@ -257,7 +257,7 @@ export function HomePortalView({
               >
                 <span>
                   {sanskritDoneCount === 0
-                    ? '從 7 關字母訓練營開始'
+                    ? '從天城體入門單元開始'
                     : `繼續第 ${nextSanskritUnit.unitNumber} 課`}
                 </span>
                 <ArrowRight className="w-4 h-4 shrink-0" />

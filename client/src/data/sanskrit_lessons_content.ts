@@ -1034,9 +1034,9 @@ export const RICH_SANSKRIT_UNITS: Record<string, RichUnitContent> = {
     readings: [
       {
         id: 'u05-r1',
-        title: '02.zip Visarga Sandhi 實戰例句：羅摩言說',
+        title: '止聲連音（Visarga Sandhi）例句：羅摩言說',
         rawGloss: `\\num (5.1)
-\\ex Visarga Sandhi 兩大黃金規則對照
+\\ex 止聲連音（Visarga Sandhi）主要規律對照
 \\gla रामोऽवदत् नृपश्च वनं गच्छति ।
 \\glb rāmo ’vadat nṛpaś ca vanaṃ gacchati |
 \\glc 羅摩.NOM.SG 說.IPFV.ACT.3SG 王.NOM.SG 而.CONJ 森林.ACC.SG 前往.PRS.ACT.3SG |
