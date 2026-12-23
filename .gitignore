@@ -1,11 +1,24 @@
-# Exclude large raw textbook PDFs, dependencies, build artifacts, and local user state
+# Exclude large raw textbook PDFs, private audits, dependencies, build artifacts, and local user state
 raw_materials/
+data/raw_outlines/
+scripts/sync_and_audit_*.py
 client/node_modules/
 client/dist/
 server/node_modules/
 server/dist/
 data/prakriya_server.log
 data/prakriya_state.json
+
+# Secrets & credentials (NEVER COMMIT)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*credentials*
+*secret*
+
+# OS & logs
 .DS_Store
 *.log
 *.tsbuildinfo
