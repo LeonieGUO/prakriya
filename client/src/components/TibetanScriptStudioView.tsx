@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { BookOpen, CheckCircle2, Eye, EyeOff, Feather, Shuffle, Sparkles } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Eye, EyeOff, Feather, Shuffle, Sparkles } from 'lucide-react';
 import {
   SCRIBAL_CONTRACTIONS,
   TIBETAN_30_LETTERS,
@@ -9,7 +9,15 @@ import {
   type TibetanFontKey,
 } from '../data/tibetan_script_studio';
 
-export function TibetanScriptStudioView() {
+export function TibetanScriptStudioView({
+  onBackToSyllabus,
+  onStartClassicalLesson1,
+  onStartSpokenLesson1,
+}: {
+  onBackToSyllabus?: () => void;
+  onStartClassicalLesson1?: () => void;
+  onStartSpokenLesson1?: () => void;
+} = {}) {
   const [mode, setMode] = useState<'alphabet' | 'clusters' | 'quiz' | 'passages'>('alphabet');
   const [activeFont, setActiveFont] = useState<TibetanFontKey>('ume_betsu');
   const [selectedLetter, setSelectedLetter] = useState(TIBETAN_30_LETTERS[0]);
@@ -25,6 +33,11 @@ export function TibetanScriptStudioView() {
   const [quizSeed, setQuizSeed] = useState(1);
   const [picked, setPicked] = useState<string | null>(null);
   const [score, setScore] = useState({ ok: 0, total: 0 });
+
+  const switchMode = (next: 'alphabet' | 'clusters' | 'quiz' | 'passages') => {
+    setMode(next);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   const fontSpec = TIBETAN_FONTS.find((f) => f.key === activeFont) || TIBETAN_FONTS[1];
   const quizFontSpec = TIBETAN_FONTS.find((f) => f.key === quizTargetFont) || TIBETAN_FONTS[3];
@@ -75,36 +88,69 @@ export function TibetanScriptStudioView() {
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-6">
       {/* Header */}
-      <div className="flex flex-wrap items-end justify-between gap-4 pb-4 border-b" style={{ borderColor: 'var(--border-hairline)' }}>
+      <div className="space-y-3 pb-4 border-b" style={{ borderColor: 'var(--border-hairline)' }}>
+        {onBackToSyllabus && (
+          <button
+            type="button"
+            onClick={onBackToSyllabus}
+            className="text-[12.5px] font-medium inline-flex items-center gap-1.5 cursor-pointer bg-transparent border-0 p-0 hover:underline"
+            style={{ color: 'var(--text-muted)' }}
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>返回藏語學習路線</span>
+          </button>
+        )}
+
         <div>
-          <div className="text-[11.5px] font-mono uppercase tracking-wider mb-1" style={{ color: 'var(--amber)' }}>
-            Tibetan Script &amp; Paleography · 6 Qomolangma Fonts
+          <div className="text-[11.5px] font-mono uppercase tracking-wider mb-1" style={{ color: 'var(--tibetan)' }}>
+            課前熱身（第 0 步）· 照著 ① → ② → ③ 學完就能進第 1 課
           </div>
           <h1 className="text-2xl sm:text-3xl font-semibold m-0" style={{ fontFamily: 'var(--font-editorial)' }}>
-            藏文字母與書體
+            藏文字母與書體教室
           </h1>
           <p className="text-[13px] mt-1 mb-0" style={{ color: 'var(--text-secondary)' }}>
-            提供烏金、烏梅（白簇／長腳）、丘伊行草、珠擦與敦煌古體六種字體對照，含音節結構分析與寫本縮寫表。
+            先點 30 個字母認識字形與拉薩讀音，再看音節拼合規則，做完小測驗就能開始讀藏文課文。
           </p>
         </div>
 
-        <div className="apple-segmented inline-flex flex-wrap items-center text-[12px]">
+        <div className="flex flex-wrap items-center gap-2 pt-1">
           {[
-            { key: 'alphabet' as const, label: '字母與六體對照' },
-            { key: 'clusters' as const, label: '音節結構與古藏文' },
-            { key: 'quiz' as const, label: '書體測驗' },
-            { key: 'passages' as const, label: '書體轉換與縮寫表' },
-          ].map((m) => (
-            <button
-              key={m.key}
-              type="button"
-              onClick={() => setMode(m.key)}
-              data-active={mode === m.key}
-              className="apple-segmented-item px-3 py-1.5 font-medium cursor-pointer"
-            >
-              {m.label}
-            </button>
-          ))}
+            { key: 'alphabet' as const, label: '① 認 30 個字母與六體' },
+            { key: 'clusters' as const, label: '② 學音節拼讀結構' },
+            { key: 'quiz' as const, label: '③ 做書體認字測驗' },
+          ].map((m) => {
+            const active = mode === m.key;
+            return (
+              <button
+                key={m.key}
+                type="button"
+                onClick={() => switchMode(m.key)}
+                className="px-3.5 py-2 rounded-lg text-[13px] font-semibold cursor-pointer transition-all"
+                style={{
+                  backgroundColor: active ? 'var(--tibetan-soft)' : 'var(--bg-subtle)',
+                  color: active ? 'var(--tibetan)' : 'var(--text-secondary)',
+                  border: `1px solid ${active ? 'var(--tibetan)' : 'var(--border-hairline)'}`,
+                }}
+              >
+                {m.label}
+              </button>
+            );
+          })}
+
+          <span className="h-5 w-px mx-1 hidden sm:inline-block" style={{ backgroundColor: 'var(--border-hairline)' }} />
+
+          <button
+            type="button"
+            onClick={() => switchMode('passages')}
+            className="px-3 py-2 rounded-lg text-[12.5px] font-medium cursor-pointer transition-all"
+            style={{
+              backgroundColor: mode === 'passages' ? 'var(--tibetan-soft)' : 'transparent',
+              color: mode === 'passages' ? 'var(--tibetan)' : 'var(--text-muted)',
+              border: `1px solid ${mode === 'passages' ? 'var(--tibetan)' : 'var(--border-hairline)'}`,
+            }}
+          >
+            工具：書體轉換與縮寫表
+          </button>
         </div>
       </div>
 
@@ -590,6 +636,111 @@ export function TibetanScriptStudioView() {
           </div>
         </div>
       )}
+
+      {/* Foolproof Guided Next-Step Footer */}
+      <footer
+        className="paper-card rounded-xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3"
+        style={{ borderColor: mode === 'quiz' ? 'var(--success-border)' : 'rgba(103, 178, 214, 0.45)' }}
+      >
+        <div>
+          {mode === 'clusters' ? (
+            <button
+              type="button"
+              onClick={() => switchMode('alphabet')}
+              className="ghost-btn px-3.5 py-2 text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
+              style={{ border: '1px solid var(--border-hairline)' }}
+            >
+              <ArrowLeft className="w-4 h-4" />
+              <span>上一步：① 認 30 個字母</span>
+            </button>
+          ) : mode === 'quiz' ? (
+            <button
+              type="button"
+              onClick={() => switchMode('clusters')}
+              className="ghost-btn px-3.5 py-2 text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
+              style={{ border: '1px solid var(--border-hairline)' }}
+            >
+              <ArrowLeft className="w-4 h-4" />
+              <span>上一步：② 學音節拼讀結構</span>
+            </button>
+          ) : onBackToSyllabus ? (
+            <button
+              type="button"
+              onClick={onBackToSyllabus}
+              className="ghost-btn px-3.5 py-2 text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
+              style={{ border: '1px solid var(--border-hairline)' }}
+            >
+              <ArrowLeft className="w-4 h-4" />
+              <span>返回藏語學習路線</span>
+            </button>
+          ) : null}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          {mode === 'alphabet' && (
+            <>
+              {onStartClassicalLesson1 && (
+                <button
+                  type="button"
+                  onClick={onStartClassicalLesson1}
+                  className="ghost-btn px-3.5 py-2 text-[12.5px] font-medium cursor-pointer"
+                  style={{ border: '1px solid var(--border-hairline)' }}
+                >
+                  已認得字母，直接進古典第 1 課
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => switchMode('clusters')}
+                className="px-5 py-2.5 rounded-lg text-[13.5px] font-semibold inline-flex items-center gap-2 cursor-pointer transition-opacity hover:opacity-90"
+                style={{ backgroundColor: 'var(--tibetan)', color: '#0b141a', border: '1px solid transparent' }}
+              >
+                <span>下一步：② 學音節拼讀結構</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </>
+          )}
+
+          {mode === 'clusters' && (
+            <button
+              type="button"
+              onClick={() => switchMode('quiz')}
+              className="px-5 py-2.5 rounded-lg text-[13.5px] font-semibold inline-flex items-center gap-2 cursor-pointer transition-opacity hover:opacity-90"
+              style={{ backgroundColor: 'var(--tibetan)', color: '#0b141a', border: '1px solid transparent' }}
+            >
+              <span>下一步：③ 做書體認字測驗</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          )}
+
+          {(mode === 'quiz' || mode === 'passages') && (
+            <>
+              {onStartSpokenLesson1 && (
+                <button
+                  type="button"
+                  onClick={onStartSpokenLesson1}
+                  className="ghost-btn px-3.5 py-2 text-[12.5px] font-medium cursor-pointer"
+                  style={{ border: '1px solid var(--success-border)', color: 'var(--emerald)' }}
+                >
+                  或學拉薩口語第 1 課 →
+                </button>
+              )}
+              {onStartClassicalLesson1 && (
+                <button
+                  type="button"
+                  onClick={onStartClassicalLesson1}
+                  className="px-5 py-2.5 rounded-lg text-[13.5px] font-semibold inline-flex items-center gap-2 cursor-pointer transition-opacity hover:opacity-90"
+                  style={{ backgroundColor: 'var(--emerald)', color: '#071a12', border: '1px solid transparent' }}
+                >
+                  <CheckCircle2 className="w-4 h-4" />
+                  <span>學完字母了！開始古典藏語第 01 課</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              )}
+            </>
+          )}
+        </div>
+      </footer>
     </div>
   );
 }

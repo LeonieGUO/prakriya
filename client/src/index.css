@@ -177,7 +177,7 @@
 :root,
 [data-theme="obsidian"] {
   --bg-app: #09090b;
-  --bg-chrome: rgba(14, 14, 17, 0.84);
+  --bg-chrome: rgba(11, 11, 14, 0.95);
   --bg-surface: rgba(16, 16, 20, 0.80);
   --bg-elevated: rgba(22, 22, 27, 0.94);
   --bg-card: rgba(18, 18, 22, 0.72);

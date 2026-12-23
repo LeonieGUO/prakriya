@@ -337,37 +337,37 @@ export default function App() {
         ? 'var(--tibetan)'
         : 'var(--accent)';
 
-  const navItems: Array<{ id: string; label: string; icon: typeof Home; active: boolean; onClick: () => void }> =
+  const navItems: Array<{ id: string; label: string; icon: typeof Home; active: boolean; isTool?: boolean; onClick: () => void }> =
     activeSpace === 'home'
       ? [
           { id: 'home', label: '首頁', icon: Home, active: true, onClick: goHome },
-          { id: 'sa', label: '梵語課程', icon: BookOpen, active: false, onClick: openSanskritSyllabus },
-          { id: 'bo', label: '書面藏語', icon: Feather, active: false, onClick: openTibetanSyllabus },
-          { id: 'bo_spoken', label: '藏語口語', icon: MessageCircle, active: false, onClick: openSpokenSyllabus },
+          { id: 'sa', label: '梵語路線', icon: BookOpen, active: false, onClick: openSanskritSyllabus },
+          { id: 'bo', label: '書面藏語路線', icon: Feather, active: false, onClick: openTibetanSyllabus },
+          { id: 'bo_spoken', label: '藏語口語路線', icon: MessageCircle, active: false, onClick: openSpokenSyllabus },
         ]
       : activeSpace === 'sanskrit'
         ? [
             { id: 'home', label: '首頁', icon: Home, active: false, onClick: goHome },
-            { id: 'sa_syllabus', label: '梵語目錄', icon: ListOrdered, active: view === 'sa_syllabus', onClick: openSanskritSyllabus },
-            { id: 'devanagari', label: '字母與發音', icon: Volume2, active: view === 'devanagari', onClick: () => openDevanagari('matrix') },
-            { id: 'lessons', label: '梵語課堂', icon: BookOpen, active: view === 'lessons', onClick: () => openSanskritLesson(lessonUnitId, 'overview') },
-            { id: 'lexicon', label: '詞彙表', icon: BookMarked, active: view === 'lexicon', onClick: () => openLexicon(lexiconUnitFilter) },
-            { id: 'tables', label: '語法參考', icon: Table2, active: view === 'tables', onClick: () => openTables('paradigms') },
+            { id: 'sa_syllabus', label: '學習路線', icon: ListOrdered, active: view === 'sa_syllabus', onClick: openSanskritSyllabus },
+            { id: 'devanagari', label: '0. 字母發音', icon: Volume2, active: view === 'devanagari', onClick: () => openDevanagari('matrix') },
+            { id: 'lessons', label: '1–16 課堂', icon: BookOpen, active: view === 'lessons', onClick: () => openSanskritLesson(lessonUnitId, 'overview') },
+            { id: 'lexicon', label: '詞彙閃卡', icon: BookMarked, active: view === 'lexicon', isTool: true, onClick: () => openLexicon(lexiconUnitFilter) },
+            { id: 'tables', label: '語法查詢', icon: Table2, active: view === 'tables', isTool: true, onClick: () => openTables('paradigms') },
           ]
         : activeSpace === 'tibetan_literary'
           ? [
               { id: 'home', label: '首頁', icon: Home, active: false, onClick: goHome },
-              { id: 'bo_syllabus', label: '書面藏語目錄', icon: ListOrdered, active: view === 'bo_syllabus', onClick: openTibetanSyllabus },
+              { id: 'bo_syllabus', label: '學習路線', icon: ListOrdered, active: view === 'bo_syllabus', onClick: openTibetanSyllabus },
               {
                 id: 'bo_studio',
-                label: '字母與書體',
+                label: '0. 字母書體',
                 icon: Feather,
                 active: view === 'tibetan' && tibetanSection === 'studio',
                 onClick: () => openTibetan('studio'),
               },
               {
                 id: 'bo_lessons',
-                label: '書面藏語課堂',
+                label: '1–14 課堂',
                 icon: ScrollText,
                 active: view === 'tibetan' && tibetanSection === 'lessons',
                 onClick: () =>
@@ -381,27 +381,29 @@ export default function App() {
               },
               {
                 id: 'bo_verbinator',
-                label: '動詞表',
+                label: '動詞查詢',
                 icon: Database,
                 active: view === 'tibetan' && tibetanSection === 'verbinator',
+                isTool: true,
                 onClick: () => openTibetan('verbinator', 'verbinator'),
               },
             ]
           : [
               { id: 'home', label: '首頁', icon: Home, active: false, onClick: goHome },
-              { id: 'bo_spoken_syllabus', label: '口語目錄', icon: ListOrdered, active: view === 'bo_spoken_syllabus', onClick: openSpokenSyllabus },
+              { id: 'bo_spoken_syllabus', label: '口語路線', icon: ListOrdered, active: view === 'bo_spoken_syllabus', onClick: openSpokenSyllabus },
               {
                 id: 'bo_spoken_lessons',
-                label: '拉薩口語課堂 (5 課)',
+                label: '1–5 口語課堂',
                 icon: MessageCircle,
                 active: view === 'tibetan_spoken',
                 onClick: () => openSpokenLesson(spokenUnitId),
               },
               {
                 id: 'bo_studio_ref',
-                label: '書體對照',
+                label: '藏文字母表',
                 icon: Feather,
                 active: false,
+                isTool: true,
                 onClick: () => openTibetan('studio'),
               },
             ];
@@ -474,24 +476,34 @@ export default function App() {
             </div>
           </div>
 
-          {/* Center: Clean Context-Separated Navigation */}
+          {/* Center: Clean Context-Separated Navigation (Learning Path | Reference Tools) */}
           <nav className="hidden lg:flex items-center gap-1" aria-label="主導覽列">
-            {navItems.map((item) => {
+            {navItems.map((item, idx) => {
               const Icon = item.icon;
+              const showToolDivider = item.isTool && idx > 0 && !navItems[idx - 1].isTool;
               return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={item.onClick}
-                  data-active={item.active}
-                  className="ghost-btn px-3 py-1.5 text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
-                >
-                  <Icon
-                    className="w-3.5 h-3.5"
-                    style={{ color: item.active ? activeAccent : undefined }}
-                  />
-                  <span>{item.label}</span>
-                </button>
+                <div key={item.id} className="inline-flex items-center gap-1">
+                  {showToolDivider && (
+                    <span
+                      className="h-4 w-px mx-1.5"
+                      style={{ backgroundColor: 'var(--border-strong)' }}
+                      aria-hidden="true"
+                    />
+                  )}
+                  <button
+                    type="button"
+                    onClick={item.onClick}
+                    data-active={item.active}
+                    className="ghost-btn px-3 py-1.5 text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+                    style={item.isTool && !item.active ? { opacity: 0.78 } : undefined}
+                  >
+                    <Icon
+                      className="w-3.5 h-3.5"
+                      style={{ color: item.active ? activeAccent : undefined }}
+                    />
+                    <span>{item.label}</span>
+                  </button>
+                </div>
               );
             })}
           </nav>
@@ -634,7 +646,12 @@ export default function App() {
         )}
 
         {view === 'devanagari' && (
-          <DevanagariLabView key={devanagariSubTab} initialSubTab={devanagariSubTab} />
+          <DevanagariLabView
+            key={devanagariSubTab}
+            initialSubTab={devanagariSubTab}
+            onBackToSyllabus={openSanskritSyllabus}
+            onStartLesson1={() => openSanskritLesson('sa-u01', 'overview')}
+          />
         )}
 
         {view === 'lessons' && (
@@ -683,7 +700,11 @@ export default function App() {
 
         {view === 'tibetan' &&
           (tibetanSection === 'studio' ? (
-            <TibetanScriptStudioView />
+            <TibetanScriptStudioView
+              onBackToSyllabus={openTibetanSyllabus}
+              onStartClassicalLesson1={() => openTibetan('lessons', 'tibetan_classical', 'bo-cl-u01')}
+              onStartSpokenLesson1={() => openSpokenLesson('bo-lh-u01')}
+            />
           ) : (
             <TibetanWorkbenchView
               key={`${tibetanSection}-${tibetanTrack}-${tibetanUnitId}`}
@@ -692,6 +713,7 @@ export default function App() {
               initialUnitId={tibetanUnitId}
               completedUnits={completedUnits}
               onToggleComplete={toggleUnitCompleted}
+              onBackToSyllabus={openTibetanSyllabus}
               onOpenScriptStudio={() => openTibetan('studio')}
             />
           ))}
@@ -714,6 +736,7 @@ export default function App() {
             initialUnitId={spokenUnitId}
             completedUnits={completedUnits}
             onToggleComplete={toggleUnitCompleted}
+            onBackToSyllabus={openSpokenSyllabus}
             onOpenScriptStudio={() => openTibetan('studio')}
           />
         )}

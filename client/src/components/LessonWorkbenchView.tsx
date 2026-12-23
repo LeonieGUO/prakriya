@@ -77,6 +77,7 @@ export function LessonWorkbenchView({
 }) {
   const [selectedUnitId, setSelectedUnitId] = useState(initialUnitId);
   const [activeTab, setActiveTab] = useState<LessonTabKey>(initialTab);
+  const [visitedSteps, setVisitedSteps] = useState<Record<string, boolean>>({});
   const [revealedSandhi, setRevealedSandhi] = useState<Record<string, boolean>>({});
   const [drillAnswers, setDrillAnswers] = useState<Record<string, string>>({});
   const [openSpeijer, setOpenSpeijer] = useState<Record<number, boolean>>({});
@@ -84,6 +85,7 @@ export function LessonWorkbenchView({
 
   useEffect(() => {
     setSelectedUnitId(initialUnitId);
+    setVisitedSteps({});
   }, [initialUnitId]);
 
   useEffect(() => {
@@ -105,6 +107,7 @@ export function LessonWorkbenchView({
   const goToUnit = (uid: string, tab: LessonTabKey = 'overview') => {
     setSelectedUnitId(uid);
     setActiveTab(tab);
+    setVisitedSteps({});
     setSelectedCell(null);
     setOpenSpeijer({});
     onSelectUnit?.(uid);
@@ -137,14 +140,51 @@ export function LessonWorkbenchView({
     return exact.length > 0 ? exact : ALL_YOUTUBE;
   }, [unit.id]);
 
-  const tabs: Array<{ key: LessonTabKey; label: string; icon: typeof Compass; count?: number }> = [
-    { key: 'overview', label: '本課導覽', icon: Compass },
-    { key: 'phonetics', label: '語音連音', icon: Volume2, count: unitSandhi.length },
-    { key: 'grammar', label: '語法變化表', icon: Layers, count: unitParadigms.length || undefined },
-    { key: 'vocab', label: '本課詞彙', icon: BookOpen, count: unitVocab.length || undefined },
-    { key: 'readings', label: '原典精讀', icon: FileText, count: richContent?.readings.length },
-    { key: 'drills', label: '課後練習', icon: GraduationCap, count: richContent?.drills.length },
-  ];
+  const tabs = useMemo(() => {
+    const all: Array<{ key: LessonTabKey; label: string; icon: typeof Compass; count?: number }> = [
+      { key: 'overview', label: '本課目標', icon: Compass },
+      { key: 'phonetics', label: '語音連音', icon: Volume2, count: unitSandhi.length },
+      { key: 'grammar', label: '語法詳解', icon: Layers, count: unitParadigms.length || undefined },
+      ...(unitVocab.length > 0
+        ? [{ key: 'vocab' as LessonTabKey, label: '本課詞彙', icon: BookOpen, count: unitVocab.length }]
+        : []),
+      { key: 'readings', label: '原典精讀', icon: FileText, count: richContent?.readings.length },
+      { key: 'drills', label: '課後測驗', icon: GraduationCap, count: richContent?.drills.length },
+    ];
+    return all;
+  }, [unitSandhi.length, unitParadigms.length, unitVocab.length, richContent?.readings.length, richContent?.drills.length]);
+
+  const activeStepIndex = useMemo(() => {
+    const idx = tabs.findIndex((t) => t.key === activeTab);
+    return idx >= 0 ? idx : 0;
+  }, [tabs, activeTab]);
+
+  const currentTab = tabs[activeStepIndex] || tabs[0];
+  const prevStep = activeStepIndex > 0 ? tabs[activeStepIndex - 1] : null;
+  const nextStep = activeStepIndex < tabs.length - 1 ? tabs[activeStepIndex + 1] : null;
+
+  const switchStep = (key: LessonTabKey) => {
+    setVisitedSteps((prev) => ({ ...prev, [currentTab.key]: true }));
+    setActiveTab(key);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleFinishLesson = () => {
+    if (!isCompleted) {
+      onToggleComplete(unit.id);
+    }
+    if (nextUnit) {
+      goToUnit(nextUnit.id, 'overview');
+    } else {
+      onBackToSyllabus();
+    }
+  };
+
+  const drillsTotal = richContent?.drills.length || 0;
+  const drillsAnswered = useMemo(
+    () => (richContent?.drills || []).filter((d) => Boolean(drillAnswers[d.id])).length,
+    [richContent?.drills, drillAnswers],
+  );
 
   const stageLabel: Record<string, string> = {
     foundation: '基礎入門',
@@ -283,44 +323,87 @@ export function LessonWorkbenchView({
             </p>
           </div>
 
-          {/* Clean Underline Academic Tabs */}
-          <div className="flex items-center gap-1 sm:gap-2 overflow-x-auto pt-2 border-t" style={{ borderColor: 'var(--border-hairline)' }}>
-            {tabs.map((t) => {
-              const Icon = t.icon;
-              const active = activeTab === t.key;
-              return (
-                <button
-                  key={t.key}
-                  type="button"
-                  onClick={() => setActiveTab(t.key)}
-                  data-active={active}
-                  className="underline-tab inline-flex items-center gap-1.5 px-3 py-2.5 text-[13px] font-medium cursor-pointer whitespace-nowrap bg-transparent border-x-0 border-t-0"
-                >
-                  <Icon className="w-3.5 h-3.5" />
-                  <span>{t.label}</span>
-                  {typeof t.count === 'number' && t.count > 0 && (
-                    <span className="font-mono text-[11px] opacity-70">({t.count})</span>
-                  )}
-                </button>
-              );
-            })}
+          {/* Guided Numbered Stepper Bar */}
+          <div className="pt-3 pb-3 border-t space-y-2.5" style={{ borderColor: 'var(--border-hairline)' }}>
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[12px]">
+              <span style={{ color: 'var(--text-secondary)' }}>
+                本課步驟：<strong style={{ color: 'var(--accent)' }}>第 {activeStepIndex + 1} / {tabs.length} 步</strong>（{currentTab.label}）
+              </span>
+              <span className="text-[11.5px]" style={{ color: 'var(--text-muted)' }}>
+                依序從 1 走到 {tabs.length}，看完每頁點底部「下一步」即可
+              </span>
+            </div>
+
+            <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+              {tabs.map((t, idx) => {
+                const active = currentTab.key === t.key;
+                const stepDone = Boolean(visitedSteps[t.key]) || idx < activeStepIndex;
+                return (
+                  <button
+                    key={t.key}
+                    type="button"
+                    onClick={() => switchStep(t.key)}
+                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-[12.5px] font-medium cursor-pointer whitespace-nowrap transition-all"
+                    style={{
+                      backgroundColor: active
+                        ? 'var(--accent-soft)'
+                        : stepDone
+                          ? 'var(--success-soft)'
+                          : 'var(--bg-subtle)',
+                      color: active
+                        ? 'var(--accent)'
+                        : stepDone
+                          ? 'var(--emerald)'
+                          : 'var(--text-secondary)',
+                      border: `1px solid ${
+                        active
+                          ? 'var(--accent)'
+                          : stepDone
+                            ? 'var(--success-border)'
+                            : 'var(--border-hairline)'
+                      }`,
+                    }}
+                  >
+                    <span
+                      className="w-5 h-5 rounded-full inline-flex items-center justify-center font-mono text-[11px] font-bold shrink-0"
+                      style={{
+                        backgroundColor: active
+                          ? 'var(--accent)'
+                          : stepDone
+                            ? 'var(--emerald)'
+                            : 'var(--bg-card)',
+                        color: active || stepDone ? '#14120e' : 'var(--text-muted)',
+                      }}
+                    >
+                      {stepDone && !active ? '✓' : idx + 1}
+                    </span>
+                    <span>{t.label}</span>
+                    {typeof t.count === 'number' && t.count > 0 && (
+                      <span className="font-mono text-[11px] opacity-75">({t.count})</span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
 
         {/* TAB 1: Overview & Multi-Textbook Cross-Reference */}
-        {activeTab === 'overview' && (
+        {currentTab.key === 'overview' && (
           <div className="space-y-4">
             <div className="paper-card rounded-xl p-5 sm:p-6 space-y-3.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h2 className="text-[16px] font-semibold m-0">本課學習目標</h2>
-                <button
-                  type="button"
-                  onClick={() => setActiveTab(unit.id === 'sa-u01' ? 'phonetics' : 'grammar')}
-                  className="soft-cta px-3 py-1 text-[12px] font-medium inline-flex items-center gap-1 cursor-pointer"
-                >
-                  <span>開始本課正文</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
+                {nextStep && (
+                  <button
+                    type="button"
+                    onClick={() => switchStep(nextStep.key)}
+                    className="soft-cta px-3 py-1 text-[12px] font-medium inline-flex items-center gap-1 cursor-pointer"
+                  >
+                    <span>直接開始第 2 步：{nextStep.label}</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                )}
               </div>
               <ul className="space-y-2.5 m-0 pl-0 list-none">
                 {unit.objectivesZh.map((obj, idx) => (
@@ -378,7 +461,7 @@ export function LessonWorkbenchView({
         )}
 
         {/* TAB 2: Phonetics & Sandhi Lab */}
-        {activeTab === 'phonetics' && (
+        {currentTab.key === 'phonetics' && (
           <div className="space-y-4">
             {(unit.id === 'sa-u01' || unit.id === 'sa-u02') && (
               <div
@@ -485,7 +568,7 @@ export function LessonWorkbenchView({
         )}
 
         {/* TAB 3: Core Grammar, Flow Diagrams & Interactive Paradigms */}
-        {activeTab === 'grammar' && (
+        {currentTab.key === 'grammar' && (
           <div className="space-y-4">
             {richContent && (
               <>
@@ -636,7 +719,7 @@ export function LessonWorkbenchView({
         )}
 
         {/* TAB 4: Unit Vocabulary synced with Master Lexicon */}
-        {activeTab === 'vocab' && (
+        {currentTab.key === 'vocab' && (
           <div className="space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="text-[13.5px]" style={{ color: 'var(--text-secondary)' }}>
@@ -717,7 +800,7 @@ export function LessonWorkbenchView({
         )}
 
         {/* TAB 5: Annotated Readings & Recitations */}
-        {activeTab === 'readings' && (
+        {currentTab.key === 'readings' && (
           <div className="space-y-4">
             {richContent?.readings.map((r) => (
               <div key={r.id} className="space-y-2.5">
@@ -808,7 +891,7 @@ export function LessonWorkbenchView({
         )}
 
         {/* TAB 6: Interactive Drills & Optional Speijer Reference */}
-        {activeTab === 'drills' && (
+        {currentTab.key === 'drills' && (
           <div className="space-y-5">
             {richContent?.drills && richContent.drills.length > 0 && (
               <div className="space-y-3">
@@ -934,57 +1017,117 @@ export function LessonWorkbenchView({
           </div>
         )}
 
-        {/* Textbook Footer: Previous Lesson / Mark Complete / Next Lesson */}
+        {/* Foolproof Guided Step Footer: Always tells the student the exact next click */}
         <footer
-          className="paper-card rounded-xl px-4 py-3.5 flex flex-wrap items-center justify-between gap-3"
+          className="paper-card rounded-xl p-4 sm:p-5 space-y-3"
+          style={{ borderColor: nextStep ? 'var(--border-accent)' : 'var(--success-border)' }}
         >
-          <div>
-            {prevUnit ? (
-              <button
-                type="button"
-                onClick={() => goToUnit(prevUnit.id, 'overview')}
-                className="ghost-btn px-3 py-1.5 text-[12.5px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
-              >
-                <ArrowLeft className="w-3.5 h-3.5" />
-                <span>上一課：第 {String(prevUnit.unitNumber).padStart(2, '0')} 課</span>
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={onBackToSyllabus}
-                className="ghost-btn px-3 py-1.5 text-[12.5px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
-              >
-                <ArrowLeft className="w-3.5 h-3.5" />
-                <span>返回課程目錄</span>
-              </button>
-            )}
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            {/* Left: Previous Step or Back to Syllabus */}
+            <div>
+              {prevStep ? (
+                <button
+                  type="button"
+                  onClick={() => switchStep(prevStep.key)}
+                  className="ghost-btn px-3.5 py-2 text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
+                  style={{ border: '1px solid var(--border-hairline)' }}
+                >
+                  <ArrowLeft className="w-4 h-4" />
+                  <span>上一步：{prevStep.label}</span>
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={onBackToSyllabus}
+                  className="ghost-btn px-3.5 py-2 text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
+                  style={{ border: '1px solid var(--border-hairline)' }}
+                >
+                  <ArrowLeft className="w-4 h-4" />
+                  <span>返回課程目錄</span>
+                </button>
+              )}
+            </div>
+
+            {/* Center: Friendly progress cue */}
+            <div className="text-[12px] text-center" style={{ color: 'var(--text-muted)' }}>
+              {nextStep ? (
+                <span>
+                  第 {activeStepIndex + 1} / {tabs.length} 步 · 看完這頁就點右邊「下一步」
+                </span>
+              ) : (
+                <span>
+                  {drillsTotal > 0
+                    ? `本課最後一步（已作答 ${drillsAnswered} / ${drillsTotal} 題）`
+                    : '已是本課最後一步'}
+                </span>
+              )}
+            </div>
+
+            {/* Right: ONE Unmistakable Primary Action */}
+            <div>
+              {nextStep ? (
+                <button
+                  type="button"
+                  onClick={() => switchStep(nextStep.key)}
+                  className="primary-cta px-5 py-2.5 text-[13.5px] font-semibold inline-flex items-center gap-2 cursor-pointer"
+                >
+                  <span>
+                    下一步（{activeStepIndex + 2}/{tabs.length}）：{nextStep.label}
+                  </span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={handleFinishLesson}
+                  className="px-5 py-2.5 rounded-lg text-[13.5px] font-semibold inline-flex items-center gap-2 cursor-pointer transition-opacity hover:opacity-90"
+                  style={{ backgroundColor: 'var(--emerald)', color: '#071a12', border: '1px solid transparent' }}
+                >
+                  <CheckCircle2 className="w-4 h-4" />
+                  <span>
+                    {nextUnit
+                      ? `完成本課，前往第 ${String(nextUnit.unitNumber).padStart(2, '0')} 課`
+                      : '完成全部梵語課程，返回目錄'}
+                  </span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              )}
+            </div>
           </div>
 
-          <button
-            type="button"
-            onClick={() => onToggleComplete(unit.id)}
-            className="px-3.5 py-1.5 rounded-lg text-[12.5px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
-            style={{
-              backgroundColor: isCompleted ? 'var(--success-soft)' : 'var(--bg-subtle)',
-              color: isCompleted ? 'var(--emerald)' : 'var(--text-primary)',
-              border: `1px solid ${isCompleted ? 'var(--success-border)' : 'var(--border-hairline)'}`,
-            }}
+          {/* Subtle Secondary Lesson Switcher (Does not steal focus from the step flow) */}
+          <div
+            className="pt-2.5 border-t flex flex-wrap items-center justify-between gap-2 text-[11.5px]"
+            style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-muted)' }}
           >
-            {isCompleted ? <CheckCircle2 className="w-4 h-4" /> : <Circle className="w-4 h-4" />}
-            <span>{isCompleted ? '已完成本課' : '標記本課已完成'}</span>
-          </button>
-
-          <div>
-            {nextUnit && (
-              <button
-                type="button"
-                onClick={() => goToUnit(nextUnit.id, 'overview')}
-                className="primary-cta px-4 py-1.5 text-[12.5px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
-              >
-                <span>下一課：第 {String(nextUnit.unitNumber).padStart(2, '0')} 課</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            )}
+            <div>
+              {prevUnit ? (
+                <button
+                  type="button"
+                  onClick={() => goToUnit(prevUnit.id, 'overview')}
+                  className="bg-transparent border-0 p-0 cursor-pointer hover:underline inline-flex items-center gap-1"
+                  style={{ color: 'var(--text-muted)' }}
+                >
+                  <ArrowLeft className="w-3 h-3" />
+                  <span>跳轉上一課：第 {String(prevUnit.unitNumber).padStart(2, '0')} 課</span>
+                </button>
+              ) : (
+                <span>目前為第 01 課</span>
+              )}
+            </div>
+            <div>
+              {nextStep && nextUnit && (
+                <button
+                  type="button"
+                  onClick={() => goToUnit(nextUnit.id, 'overview')}
+                  className="bg-transparent border-0 p-0 cursor-pointer hover:underline inline-flex items-center gap-1"
+                  style={{ color: 'var(--text-muted)' }}
+                >
+                  <span>直接跳到第 {String(nextUnit.unitNumber).padStart(2, '0')} 課</span>
+                  <ArrowRight className="w-3 h-3" />
+                </button>
+              )}
+            </div>
           </div>
         </footer>
       </main>

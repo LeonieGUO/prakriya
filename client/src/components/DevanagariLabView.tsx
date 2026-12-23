@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { CheckCircle2, Download, Eye, EyeOff, RotateCcw, Shuffle, Sparkles, Volume2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, CheckCircle2, Download, Eye, EyeOff, RotateCcw, Shuffle, Sparkles, Volume2 } from 'lucide-react';
 import vrddhiData from '../data/devanagari_cards.json';
 import {
   DEVANAGARI_AUDIO_MAP,
@@ -37,8 +37,12 @@ const TAG_FILTERS = [
 
 export function DevanagariLabView({
   initialSubTab = 'matrix',
+  onBackToSyllabus,
+  onStartLesson1,
 }: {
   initialSubTab?: DevanagariSubTab;
+  onBackToSyllabus?: () => void;
+  onStartLesson1?: () => void;
 } = {}) {
   const [subTab, setSubTab] = useState<DevanagariSubTab>(initialSubTab);
   const [selectedTag, setSelectedTag] = useState<string>('independent-vowel');
@@ -60,6 +64,11 @@ export function DevanagariLabView({
   const [selectedChoice, setSelectedChoice] = useState<string | null>(null);
   const [stats, setStats] = useState({ correct: 0, total: 0 });
   const [shuffleSeed, setShuffleSeed] = useState(1);
+
+  const switchSubTab = (next: DevanagariSubTab) => {
+    setSubTab(next);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   useEffect(() => {
     return () => {
@@ -142,53 +151,30 @@ export function DevanagariLabView({
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6 space-y-6">
       {/* Header */}
-      <div className="flex flex-wrap items-end justify-between gap-4 pb-4 border-b" style={{ borderColor: 'var(--border-hairline)' }}>
-        <div>
-          <div className="text-[11.5px] font-mono uppercase tracking-wider mb-1" style={{ color: 'var(--accent)' }}>
-            Devanāgarī Script &amp; Phonology · 46 Audio · 471 Cards
-          </div>
-          <h1 className="text-2xl sm:text-3xl font-semibold m-0" style={{ fontFamily: 'var(--font-editorial)' }}>
-            天城體字母與發音
-          </h1>
-          <p className="text-[13px] mt-1 mb-0" style={{ color: 'var(--text-secondary)' }}>
-            天城體元音與輔音發音表（46 音）、合字與附標卡片（471 張）、認字測驗及文字轉寫。
-          </p>
-        </div>
+      <div className="space-y-3 pb-4 border-b" style={{ borderColor: 'var(--border-hairline)' }}>
+        {onBackToSyllabus && (
+          <button
+            type="button"
+            onClick={onBackToSyllabus}
+            className="text-[12.5px] font-medium inline-flex items-center gap-1.5 cursor-pointer bg-transparent border-0 p-0 hover:underline"
+            style={{ color: 'var(--text-muted)' }}
+          >
+            <ArrowLeft className="w-3.5 h-3.5" />
+            <span>返回梵語學習路線</span>
+          </button>
+        )}
 
-        <div className="flex flex-wrap items-center gap-2">
-          <div className="apple-segmented inline-flex items-center text-[12px]">
-            <button
-              type="button"
-              onClick={() => setSubTab('matrix')}
-              data-active={subTab === 'matrix'}
-              className="apple-segmented-item px-3 py-1.5 font-medium cursor-pointer"
-            >
-              字母與發音表
-            </button>
-            <button
-              type="button"
-              onClick={() => setSubTab('cards')}
-              data-active={subTab === 'cards'}
-              className="apple-segmented-item px-3 py-1.5 font-medium cursor-pointer"
-            >
-              合字與附標
-            </button>
-            <button
-              type="button"
-              onClick={() => setSubTab('quiz')}
-              data-active={subTab === 'quiz'}
-              className="apple-segmented-item px-3 py-1.5 font-medium cursor-pointer"
-            >
-              認字測驗
-            </button>
-            <button
-              type="button"
-              onClick={() => setSubTab('translit')}
-              data-active={subTab === 'translit'}
-              className="apple-segmented-item px-3 py-1.5 font-medium cursor-pointer"
-            >
-              文字轉寫
-            </button>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <div className="text-[11.5px] font-mono uppercase tracking-wider mb-1" style={{ color: 'var(--accent)' }}>
+              課前熱身（第 0 步）· 照著 ① → ② → ③ 學完就能進第 1 課
+            </div>
+            <h1 className="text-2xl sm:text-3xl font-semibold m-0" style={{ fontFamily: 'var(--font-editorial)' }}>
+              天城體字母與發音教室
+            </h1>
+            <p className="text-[13px] mt-1 mb-0" style={{ color: 'var(--text-secondary)' }}>
+              先點讀聽熟 46 個字母，再認識合字，做完小測驗就能輕鬆開始梵語第 1 課。
+            </p>
           </div>
 
           <a
@@ -198,8 +184,51 @@ export function DevanagariLabView({
             className="soft-cta inline-flex items-center gap-1.5 px-3 py-1.5 text-[12px] font-medium no-underline"
           >
             <Download className="w-3.5 h-3.5" />
-            <span>手寫練習帖 PDF</span>
+            <span>下載手寫練習帖 PDF</span>
           </a>
+        </div>
+
+        {/* Numbered 1 -> 2 -> 3 Learning Steps + Separate Tool */}
+        <div className="flex flex-wrap items-center gap-2 pt-1">
+          {(
+            [
+              { key: 'matrix', label: '① 聽 46 字母發音' },
+              { key: 'cards', label: '② 看合字與附標' },
+              { key: 'quiz', label: '③ 做認字測驗' },
+            ] as const
+          ).map((step) => {
+            const active = subTab === step.key;
+            return (
+              <button
+                key={step.key}
+                type="button"
+                onClick={() => switchSubTab(step.key)}
+                className="px-3.5 py-2 rounded-lg text-[13px] font-semibold cursor-pointer transition-all"
+                style={{
+                  backgroundColor: active ? 'var(--accent-soft)' : 'var(--bg-subtle)',
+                  color: active ? 'var(--accent)' : 'var(--text-secondary)',
+                  border: `1px solid ${active ? 'var(--accent)' : 'var(--border-hairline)'}`,
+                }}
+              >
+                {step.label}
+              </button>
+            );
+          })}
+
+          <span className="h-5 w-px mx-1 hidden sm:inline-block" style={{ backgroundColor: 'var(--border-hairline)' }} />
+
+          <button
+            type="button"
+            onClick={() => switchSubTab('translit')}
+            className="px-3 py-2 rounded-lg text-[12.5px] font-medium cursor-pointer transition-all"
+            style={{
+              backgroundColor: subTab === 'translit' ? 'var(--accent-soft)' : 'transparent',
+              color: subTab === 'translit' ? 'var(--accent)' : 'var(--text-muted)',
+              border: `1px solid ${subTab === 'translit' ? 'var(--border-accent)' : 'var(--border-hairline)'}`,
+            }}
+          >
+            工具：文字轉寫
+          </button>
         </div>
       </div>
 
@@ -712,6 +741,95 @@ export function DevanagariLabView({
       )}
       {/* SubTab 4: Sanscript & Aksharamukha Multi-Script Transliterator */}
       {subTab === 'translit' && <TransliteratorLab />}
+
+      {/* Foolproof Guided Next-Step Footer */}
+      <footer
+        className="paper-card rounded-xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3"
+        style={{ borderColor: subTab === 'quiz' ? 'var(--success-border)' : 'var(--border-accent)' }}
+      >
+        <div>
+          {subTab === 'cards' ? (
+            <button
+              type="button"
+              onClick={() => switchSubTab('matrix')}
+              className="ghost-btn px-3.5 py-2 text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
+              style={{ border: '1px solid var(--border-hairline)' }}
+            >
+              <ArrowLeft className="w-4 h-4" />
+              <span>上一步：① 聽 46 字母發音</span>
+            </button>
+          ) : subTab === 'quiz' ? (
+            <button
+              type="button"
+              onClick={() => switchSubTab('cards')}
+              className="ghost-btn px-3.5 py-2 text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
+              style={{ border: '1px solid var(--border-hairline)' }}
+            >
+              <ArrowLeft className="w-4 h-4" />
+              <span>上一步：② 看合字與附標</span>
+            </button>
+          ) : onBackToSyllabus ? (
+            <button
+              type="button"
+              onClick={onBackToSyllabus}
+              className="ghost-btn px-3.5 py-2 text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
+              style={{ border: '1px solid var(--border-hairline)' }}
+            >
+              <ArrowLeft className="w-4 h-4" />
+              <span>返回梵語學習路線</span>
+            </button>
+          ) : null}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          {subTab === 'matrix' && (
+            <>
+              {onStartLesson1 && (
+                <button
+                  type="button"
+                  onClick={onStartLesson1}
+                  className="ghost-btn px-3.5 py-2 text-[12.5px] font-medium cursor-pointer"
+                  style={{ border: '1px solid var(--border-hairline)' }}
+                >
+                  已熟悉字母，直接進第 1 課
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => switchSubTab('cards')}
+                className="primary-cta px-5 py-2.5 text-[13.5px] font-semibold inline-flex items-center gap-2 cursor-pointer"
+              >
+                <span>下一步：② 看合字與附標</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </>
+          )}
+
+          {subTab === 'cards' && (
+            <button
+              type="button"
+              onClick={() => switchSubTab('quiz')}
+              className="primary-cta px-5 py-2.5 text-[13.5px] font-semibold inline-flex items-center gap-2 cursor-pointer"
+            >
+              <span>下一步：③ 做認字測驗</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          )}
+
+          {(subTab === 'quiz' || subTab === 'translit') && onStartLesson1 && (
+            <button
+              type="button"
+              onClick={onStartLesson1}
+              className="px-5 py-2.5 rounded-lg text-[13.5px] font-semibold inline-flex items-center gap-2 cursor-pointer transition-opacity hover:opacity-90"
+              style={{ backgroundColor: 'var(--emerald)', color: '#071a12', border: '1px solid transparent' }}
+            >
+              <CheckCircle2 className="w-4 h-4" />
+              <span>學完字母了！開始梵語第 01 課</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          )}
+        </div>
+      </footer>
     </div>
   );
 }
