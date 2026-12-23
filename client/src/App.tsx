@@ -4,6 +4,7 @@ import {
   ArrowRight,
   BookMarked,
   BookOpen,
+  BookOpenText,
   Database,
   Feather,
   Home,
@@ -29,6 +30,7 @@ import {
 } from './components/SyllabusView';
 import { TibetanScriptStudioView } from './components/TibetanScriptStudioView';
 import { TibetanWorkbenchView, type TibetanSubMode } from './components/TibetanWorkbenchView';
+import { TextbookReaderView } from './components/reader/TextbookReaderView';
 import { fetchLocalState, saveLocalState } from './utils/stateApi';
 
 type ThemeId = 'obsidian' | 'sepia' | 'ivory';
@@ -46,6 +48,7 @@ interface NavSnapshot {
   tibetanTrack: TibetanSubMode;
   tibetanUnitId: string;
   spokenUnitId: string;
+  readerDocId?: string;
 }
 
 const INITIAL_NAV: NavSnapshot = {
@@ -59,6 +62,7 @@ const INITIAL_NAV: NavSnapshot = {
   tibetanTrack: 'tibetan_classical',
   tibetanUnitId: 'bo-cl-u01',
   spokenUnitId: 'bo-lh-u01',
+  readerDocId: undefined,
 };
 
 const THEME_STORAGE_KEY = 'prakriya_theme_v3';
@@ -98,7 +102,8 @@ function isSameNav(a: NavSnapshot, b: NavSnapshot): boolean {
     a.tibetanSection === b.tibetanSection &&
     a.tibetanTrack === b.tibetanTrack &&
     a.tibetanUnitId === b.tibetanUnitId &&
-    a.spokenUnitId === b.spokenUnitId
+    a.spokenUnitId === b.spokenUnitId &&
+    a.readerDocId === b.readerDocId
   );
 }
 
@@ -192,6 +197,7 @@ export default function App() {
     tibetanTrack,
     tibetanUnitId,
     spokenUnitId,
+    readerDocId,
   } = current;
 
   const canGoBack = historyState.index > 0;
@@ -320,15 +326,19 @@ export default function App() {
   const openSpokenSyllabus = () => pushNav({ view: 'bo_spoken_syllabus' });
   const openSpokenLesson = (unitId?: string) =>
     pushNav({ view: 'tibetan_spoken', ...(unitId ? { spokenUnitId: unitId } : {}) });
+  const openReader = (docId?: string) =>
+    pushNav({ view: 'reader', ...(docId !== undefined ? { readerDocId: docId } : {}) });
 
-  const activeSpace: 'home' | 'sanskrit' | 'tibetan_literary' | 'tibetan_spoken' =
+  const activeSpace: 'home' | 'reader' | 'sanskrit' | 'tibetan_literary' | 'tibetan_spoken' =
     view === 'home'
       ? 'home'
-      : view === 'bo_spoken_syllabus' || view === 'tibetan_spoken'
-        ? 'tibetan_spoken'
-        : view === 'bo_syllabus' || view === 'tibetan'
-          ? 'tibetan_literary'
-          : 'sanskrit';
+      : view === 'reader'
+        ? 'reader'
+        : view === 'bo_spoken_syllabus' || view === 'tibetan_spoken'
+          ? 'tibetan_spoken'
+          : view === 'bo_syllabus' || view === 'tibetan'
+            ? 'tibetan_literary'
+            : 'sanskrit';
 
   const activeAccent =
     activeSpace === 'tibetan_spoken'
@@ -338,12 +348,13 @@ export default function App() {
         : 'var(--accent)';
 
   const navItems: Array<{ id: string; label: string; icon: typeof Home; active: boolean; isTool?: boolean; onClick: () => void }> =
-    activeSpace === 'home'
+    activeSpace === 'home' || activeSpace === 'reader'
       ? [
-          { id: 'home', label: '首頁', icon: Home, active: true, onClick: goHome },
+          { id: 'home', label: '首頁', icon: Home, active: view === 'home', onClick: goHome },
           { id: 'sa', label: '梵語路線', icon: BookOpen, active: false, onClick: openSanskritSyllabus },
           { id: 'bo', label: '書面藏語路線', icon: Feather, active: false, onClick: openTibetanSyllabus },
           { id: 'bo_spoken', label: '藏語口語路線', icon: MessageCircle, active: false, onClick: openSpokenSyllabus },
+          { id: 'reader', label: '教材閱讀器', icon: BookOpenText, active: view === 'reader', isTool: true, onClick: () => openReader() },
         ]
       : activeSpace === 'sanskrit'
         ? [
@@ -353,6 +364,7 @@ export default function App() {
             { id: 'lessons', label: '1–16 課堂', icon: BookOpen, active: view === 'lessons', onClick: () => openSanskritLesson(lessonUnitId, 'overview') },
             { id: 'lexicon', label: '詞彙閃卡', icon: BookMarked, active: view === 'lexicon', isTool: true, onClick: () => openLexicon(lexiconUnitFilter) },
             { id: 'tables', label: '語法查詢', icon: Table2, active: view === 'tables', isTool: true, onClick: () => openTables('paradigms') },
+            { id: 'reader', label: '教材閱讀器', icon: BookOpenText, active: false, isTool: true, onClick: () => openReader() },
           ]
         : activeSpace === 'tibetan_literary'
           ? [
@@ -387,6 +399,7 @@ export default function App() {
                 isTool: true,
                 onClick: () => openTibetan('verbinator', 'verbinator'),
               },
+              { id: 'reader', label: '教材閱讀器', icon: BookOpenText, active: false, isTool: true, onClick: () => openReader() },
             ]
           : [
               { id: 'home', label: '首頁', icon: Home, active: false, onClick: goHome },
@@ -406,6 +419,7 @@ export default function App() {
                 isTool: true,
                 onClick: () => openTibetan('studio'),
               },
+              { id: 'reader', label: '教材閱讀器', icon: BookOpenText, active: false, isTool: true, onClick: () => openReader() },
             ];
 
   return (
@@ -634,7 +648,12 @@ export default function App() {
             onOpenTibetan={openTibetan}
             onOpenSpokenSyllabus={openSpokenSyllabus}
             onOpenSpokenLesson={openSpokenLesson}
+            onOpenReader={openReader}
           />
+        )}
+
+        {view === 'reader' && (
+          <TextbookReaderView key={readerDocId || 'default'} initialDocId={readerDocId} />
         )}
 
         {view === 'sa_syllabus' && (

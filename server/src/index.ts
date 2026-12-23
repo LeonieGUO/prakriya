@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
+import { createReaderRouter } from './readerRoutes.js';
 
 const execFileAsync = promisify(execFile);
 
@@ -279,6 +280,9 @@ app.put('/api/state', (req, res) => {
     res.status(500).json({ error: String(err) });
   }
 });
+
+// Migrated Vyutpatti Textbook & Online Resources Reader API
+app.use('/api/reader', createReaderRouter());
 
 // Serve built client static files
 if (fs.existsSync(CLIENT_DIST)) {

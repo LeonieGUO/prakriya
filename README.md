@@ -57,6 +57,11 @@
 ### 4. Philological Glossing & Export
 - **Publication-Grade Leipzig Interlinear Gloss Blocks**: Aligned Devanāgarī / Tibetan, IAST / EWTS transliteration, morpheme-by-morpheme small-caps grammatical tags, and free translation, with 1-click copy to **LaTeX (`expex`)** and **Typst**.
 
+### 5. Bilingual Textbook & Online Resources Reader (`教材閱讀器`)
+- **Migrated Vyutpatti 3-Pane Academic Reader**: Resizable Library & multi-level Outline TOC sidebar with Scroll-Spy, 4-mode bilingual layout switcher (`上下雙語` / `左右對照` / `僅原文` / `僅譯文`), synchronized right-side Footnotes panel, personal paragraph notes & bookmarks, adjustable typography, focus mode, and `⌘K` diacritic-insensitive & Traditional/Simplified full-text search.
+- **Original PDF + Split Side-by-Side Mode**: Import any local PDF / Markdown / TXT textbook (zero-token offline extraction via `unpdf`) and view extracted searchable text alongside the original PDF with page-synced jumping.
+- **Curated Online Resources Built In**: Pre-loaded bilingual study guides and live embedded web previews for **Columbia Introductory Sanskrit** (43 lessons), **UBC Sanskrit Learning Tools** (18 lessons), **LearnSanskrit.org**, plus an open Tibetan & Buddhist philological directory (**DharmaMitra**, **BDRC**, **THL**, **Rangjung Yeshe Wiki**, **OTDO**, **Verbinator 2000**, **Lotsawa House**) and high-resolution grammar wall charts.
+
 ---
 
 ## Quick Start (Local-First macOS App)

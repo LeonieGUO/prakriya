@@ -912,3 +912,197 @@ body,
 ::-webkit-scrollbar-thumb:hover {
   background: var(--text-muted);
 }
+
+/* =========================================================================
+   Migrated Vyutpatti Textbook Reader Styles
+   ========================================================================= */
+:root {
+  --reader-font-size: 16.5px;
+  --reader-line-height: 1.82;
+}
+
+.glass-panel {
+  background-color: var(--bg-surface);
+  backdrop-filter: blur(var(--glass-blur, 16px));
+  -webkit-backdrop-filter: blur(var(--glass-blur, 16px));
+}
+
+.pane-resizer {
+  width: 5px;
+  margin-left: -2px;
+  margin-right: -3px;
+  cursor: col-resize;
+  position: relative;
+  z-index: 15;
+  flex-shrink: 0;
+  background: transparent;
+  transition: background-color 150ms ease;
+}
+
+.pane-resizer:hover,
+.pane-resizer[data-dragging="true"] {
+  background-color: var(--border-accent);
+}
+
+.nav-row {
+  border-radius: 10px;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.nav-row:hover {
+  background-color: var(--bg-hover);
+}
+
+.nav-row[data-active="true"] {
+  background-color: var(--bg-selected);
+  color: var(--text-primary);
+}
+
+.reader-source-text {
+  font-family: var(--font-source-stack);
+  font-size: var(--reader-font-size);
+  line-height: var(--reader-line-height);
+  color: var(--text-primary);
+  letter-spacing: 0 !important;
+  font-variant-ligatures: normal;
+  text-rendering: optimizeLegibility;
+  overflow-wrap: anywhere;
+}
+
+.reader-zh-text {
+  font-family: var(--font-zh-stack);
+  font-size: calc(var(--reader-font-size) * 0.96);
+  line-height: calc(var(--reader-line-height) * 1.04);
+  color: var(--text-secondary);
+  letter-spacing: 0 !important;
+  font-variant-ligatures: normal;
+  text-rendering: optimizeLegibility;
+  overflow-wrap: anywhere;
+}
+
+.prose-scholar {
+  letter-spacing: 0 !important;
+  font-variant-ligatures: normal;
+  text-rendering: optimizeLegibility;
+}
+
+.prose-scholar p {
+  margin: 0 0 0.65em 0;
+}
+.prose-scholar p:last-child {
+  margin-bottom: 0;
+}
+
+.prose-scholar em {
+  font-style: italic;
+}
+
+.prose-scholar strong {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.prose-scholar blockquote {
+  margin: 0.45em 0;
+  padding: 0.45em 1em;
+  border-left: 2.5px solid var(--accent);
+  background: var(--bg-subtle);
+  border-radius: 0 10px 10px 0;
+}
+
+.prose-scholar ul,
+.prose-scholar ol {
+  margin: 0.45em 0 0.65em 0;
+  padding-left: 1.45em;
+}
+
+.prose-scholar li {
+  margin: 0.34em 0;
+  line-height: 1.75;
+}
+
+.prose-scholar code:not(pre code) {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  padding: 0.1em 0.38em;
+  border-radius: 5px;
+  background: var(--bg-subtle);
+  color: var(--accent);
+}
+
+.prose-scholar pre {
+  margin: 0.6em 0;
+  padding: 0.85em 1em;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--border-subtle);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+}
+
+[data-theme="ivory"] .prose-scholar pre,
+[data-theme="sepia"] .prose-scholar pre {
+  background: var(--bg-subtle);
+}
+
+.scholar-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 0.8em 0;
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+}
+
+.prose-scholar table {
+  width: 100%;
+  min-width: max-content;
+  border-collapse: collapse;
+  margin: 0;
+  font-size: 0.9em;
+  line-height: 1.6;
+  font-family: var(--font-source-stack);
+  letter-spacing: 0 !important;
+}
+
+.prose-scholar thead {
+  background: var(--bg-subtle);
+  border-bottom: 1.5px solid var(--border-strong);
+}
+
+.prose-scholar th,
+.prose-scholar td {
+  border-bottom: 1px solid var(--border-hairline);
+  border-right: 1px solid var(--border-hairline);
+  padding: 0.55em 0.85em;
+  vertical-align: top;
+}
+
+.prose-scholar th:last-child,
+.prose-scholar td:last-child {
+  border-right: none;
+}
+
+.prose-scholar th {
+  font-weight: 600;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.prose-scholar h1,
+.prose-scholar h2,
+.prose-scholar h3,
+.prose-scholar h4 {
+  font-family: var(--font-zh-stack);
+  color: var(--text-primary);
+  margin: 0.6em 0 0.35em 0;
+  line-height: 1.4;
+  letter-spacing: 0 !important;
+}
+
+.prose-scholar a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}

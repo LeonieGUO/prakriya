@@ -1,7 +1,9 @@
 # Exclude large raw textbook PDFs, private audits, dependencies, build artifacts, and local user state
 raw_materials/
 data/raw_outlines/
+data/reader_library/
 scripts/sync_and_audit_*.py
+scripts/ingest_local_textbooks.*
 client/node_modules/
 client/dist/
 server/node_modules/

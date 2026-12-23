@@ -2,12 +2,14 @@ import { useMemo, useState } from 'react';
 import {
   ArrowRight,
   BookMarked,
+  BookOpenText,
   Check,
   ChevronDown,
   ChevronRight,
   Database,
   Download,
   Feather,
+  Globe,
   Languages,
   MessageCircle,
   Table2,
@@ -23,6 +25,7 @@ import type { TibetanSubMode } from './TibetanWorkbenchView';
 
 export type AppView =
   | 'home'
+  | 'reader'
   | 'sa_syllabus'
   | 'devanagari'
   | 'lessons'
@@ -97,6 +100,7 @@ export function HomePortalView({
   onOpenTibetan,
   onOpenSpokenSyllabus,
   onOpenSpokenLesson,
+  onOpenReader,
 }: {
   completedUnits: string[];
   onOpenSanskritSyllabus: () => void;
@@ -108,6 +112,7 @@ export function HomePortalView({
   onOpenTibetan: (section: 'studio' | 'lessons' | 'verbinator', track?: TibetanSubMode, unitId?: string) => void;
   onOpenSpokenSyllabus: () => void;
   onOpenSpokenLesson: (unitId?: string) => void;
+  onOpenReader: (docId?: string) => void;
 }) {
   const [toolsOpen, setToolsOpen] = useState(false);
   const completedSet = useMemo(() => new Set(completedUnits), [completedUnits]);
@@ -494,6 +499,74 @@ export function HomePortalView({
             </div>
           </section>
         </div>
+
+        {/* Prominent Vyutpatti-Powered Textbook & Online Resources Reader Card */}
+        <section
+          className="paper-card rounded-[24px] p-6 sm:p-7 flex flex-col lg:flex-row lg:items-center justify-between gap-6"
+          style={{ border: '1px solid var(--border-accent)' }}
+        >
+          <div className="space-y-2.5 max-w-2xl">
+            <div className="flex flex-wrap items-center gap-2 text-[12px]">
+              <span
+                className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-semibold"
+                style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }}
+              >
+                <BookOpenText className="w-3.5 h-3.5" />
+                <span>教材閱讀器 · Vyutpatti 雙語精讀引擎</span>
+              </span>
+              <span style={{ color: 'var(--text-muted)' }}>
+                原書 PDF 雙欄對照 · 多層目錄樹 · 連動腳註 · 全書庫 ⌘K 搜尋
+              </span>
+            </div>
+            <h2
+              className="apple-heading text-[20px] sm:text-[22px] font-semibold m-0"
+              style={{ color: 'var(--text-primary)' }}
+            >
+              雲端原典教材與哥倫比亞／UBC 線上課程，一站精讀
+            </h2>
+            <p className="text-[13.5px] m-0 leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+              直接翻閱完整梵語與藏語原版 PDF 教材（Goldman、Maurer、Speijer、Bialek、Hahn、Tournadre、周季文等），並內嵌哥倫比亞大學 Introductory Sanskrit、UBC Sanskrit 與 LearnSanskrit 線上課程，支援段落筆記與書籤。
+            </p>
+            <div className="flex flex-wrap items-center gap-2 pt-1">
+              <button
+                type="button"
+                onClick={() => onOpenReader('online-columbia-sanskrit')}
+                className="soft-cta px-3 py-1 text-[12px] inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <Globe className="w-3 h-3" style={{ color: 'var(--emerald)' }} />
+                <span>哥倫比亞梵語 43 課</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => onOpenReader('online-ubc-sanskrit')}
+                className="soft-cta px-3 py-1 text-[12px] inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <Globe className="w-3 h-3" style={{ color: 'var(--emerald)' }} />
+                <span>UBC 梵語 18 課</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => onOpenReader('online-tibetan-philology-hub')}
+                className="soft-cta px-3 py-1 text-[12px] inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <Globe className="w-3 h-3" style={{ color: 'var(--tibetan)' }} />
+                <span>藏語線上語料與辭書</span>
+              </button>
+            </div>
+          </div>
+
+          <div className="shrink-0 flex flex-col sm:flex-row lg:flex-col gap-2.5">
+            <button
+              type="button"
+              onClick={() => onOpenReader()}
+              className="primary-cta px-6 py-3 text-[14px] font-semibold inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
+            >
+              <BookOpenText className="w-4 h-4" />
+              <span>開啟教材閱讀器</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </div>
+        </section>
 
         {/* Quiet, Refined Collapsible Reference Drawer */}
         <div className="apple-group-list">

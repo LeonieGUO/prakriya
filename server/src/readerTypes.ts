@@ -1,0 +1,182 @@
+export type ParagraphKind =
+  | 'heading'
+  | 'paragraph'
+  | 'blockquote'
+  | 'gloss'
+  | 'footnote'
+  | 'list';
+
+export type ReaderCategory =
+  | 'sanskrit'
+  | 'tibetan_classical'
+  | 'tibetan_spoken'
+  | 'online_resource'
+  | 'chart'
+  | 'custom';
+
+export type ReaderOriginType = 'pdf' | 'online' | 'markdown' | 'image';
+
+export interface ReaderParagraphItem {
+  id: string;
+  index: number;
+  kind: ParagraphKind;
+  headingLevel?: number;
+  source: string;
+  translation: string;
+  bookmarked?: boolean;
+  userNote?: string;
+  userNoteUpdatedAt?: string;
+  tags?: string[];
+  glossMarkdown?: string;
+  pageRange?: string;
+  pageNumber?: number;
+  noteId?: string;
+  noteType?: 'footnote' | 'endnote';
+  webUrl?: string;
+}
+
+export interface ReaderOutlineItem {
+  id: string;
+  paragraphId: string;
+  paragraphIndex: number;
+  title: string;
+  sourceTitle?: string;
+  level: 1 | 2 | 3 | 4;
+  page?: number;
+  webUrl?: string;
+  source?: 'heuristic' | 'pdf_toc' | 'manual' | 'curated';
+}
+
+export interface ReaderReadingProgress {
+  paragraphId: string;
+  paragraphIndex: number;
+  scrollRatio?: number;
+  pdfPage?: number;
+  updatedAt: string;
+}
+
+export interface ReaderPdfMeta {
+  filename: string;
+  /** Relative path under PROJECT_ROOT/raw_materials or data/reader_library/uploads */
+  relPath: string;
+  totalPages: number;
+  needsOcr?: boolean;
+  sizeMb?: number;
+}
+
+export interface ReaderBookmarkLink {
+  id: string;
+  title: string;
+  url: string;
+  note?: string;
+  embeddable?: boolean;
+  createdAt: string;
+}
+
+export interface ReaderFolderRecord {
+  id: string;
+  name: string;
+  description?: string;
+  icon?: string;
+  links: ReaderBookmarkLink[];
+  createdAt: string;
+}
+
+export interface ReaderTagRecord {
+  id: string;
+  name: string;
+  color?: string;
+  createdAt: string;
+}
+
+export interface ReaderDocumentRecord {
+  id: string;
+  title: string;
+  authors?: string;
+  citation?: string;
+  sourceLang: string;
+  category: ReaderCategory;
+  originType: ReaderOriginType;
+  folderId?: string;
+  sortOrder?: number;
+  tags: string[];
+  sourceUrl?: string;
+  embeddableUrl?: string;
+  imageUrl?: string;
+  pdfMeta?: ReaderPdfMeta;
+  paragraphs: ReaderParagraphItem[];
+  outline?: ReaderOutlineItem[];
+  outlineManuallyEdited?: boolean;
+  readingProgress?: ReaderReadingProgress;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface ReaderDocumentSummary {
+  id: string;
+  title: string;
+  authors?: string;
+  citation?: string;
+  sourceLang: string;
+  category: ReaderCategory;
+  originType: ReaderOriginType;
+  folderId?: string;
+  sortOrder?: number;
+  tags: string[];
+  sourceUrl?: string;
+  embeddableUrl?: string;
+  imageUrl?: string;
+  hasPdf: boolean;
+  pdfMeta?: ReaderPdfMeta;
+  paragraphCount: number;
+  userNoteCount: number;
+  bookmarkCount: number;
+  readingProgress?: ReaderReadingProgress;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface ReaderDocMetaHit {
+  docId: string;
+  title: string;
+  authors?: string;
+  citation?: string;
+  folderId?: string;
+  tags: string[];
+  matchedFields: Array<'authors' | 'title' | 'citation' | 'tags' | 'outline'>;
+  matchedHeadings: Array<{
+    title: string;
+    paragraphId: string;
+    paragraphIndex: number;
+  }>;
+  score: number;
+}
+
+export interface ReaderPassageHit {
+  paragraphId: string;
+  paragraphIndex: number;
+  pageRange?: string;
+  matchIn: 'source' | 'translation' | 'gloss' | 'user_note';
+  snippet: string;
+  score: number;
+}
+
+export interface ReaderDocPassageGroup {
+  docId: string;
+  title: string;
+  authors?: string;
+  folderId?: string;
+  totalMatches: number;
+  matches: ReaderPassageHit[];
+  bestScore: number;
+}
+
+export interface ReaderSearchResult {
+  query: string;
+  normalizedTerms: string[];
+  metadataHits: ReaderDocMetaHit[];
+  passageGroups: ReaderDocPassageGroup[];
+  totalMetadataHits: number;
+  totalPassageMatches: number;
+  scannedDocs: number;
+}
