@@ -3,8 +3,10 @@ import {
   AlertTriangle,
   ArrowLeft,
   ArrowRight,
+  BookOpen,
   Check,
   CheckCircle2,
+  ChevronDown,
   Eye,
   EyeOff,
   Headphones,
@@ -16,6 +18,7 @@ import {
 import {
   BOOTCAMP_STAGES,
   CONJUNCT_RULES,
+  LINGUISTIC_PRIMER,
   MATRA_BASE_CONSONANTS,
   MATRA_SPECS,
   WORD_DECODE_DECK,
@@ -48,6 +51,7 @@ export function DevanagariBootcamp({
   onOpenFullMatrix?: () => void;
 }) {
   const [clearedStages, setClearedStages] = useState<string[]>(readClearedStages);
+  const [primerOpen, setPrimerOpen] = useState<boolean>(() => readClearedStages().length === 0);
   const [stageIndex, setStageIndex] = useState<number>(() => {
     const cleared = new Set(readClearedStages());
     const nextIdx = BOOTCAMP_STAGES.findIndex((s) => !cleared.has(s.id));
@@ -117,12 +121,155 @@ export function DevanagariBootcamp({
 
   return (
     <div className="space-y-6 apple-enter">
+      {/* Collapsible Linguistic & Paleographic Foundation Primer */}
+      <div className="apple-group-list">
+        <button
+          type="button"
+          onClick={() => setPrimerOpen((v) => !v)}
+          className="w-full px-5 sm:px-6 py-4 flex items-center justify-between gap-3 text-left cursor-pointer bg-transparent border-0 pressable"
+        >
+          <div className="flex items-start gap-3 min-w-0">
+            <div
+              className="w-8 h-8 rounded-full inline-flex items-center justify-center shrink-0 mt-0.5"
+              style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }}
+            >
+              <BookOpen className="w-4 h-4" />
+            </div>
+            <div className="space-y-0.5 min-w-0">
+              <div className="text-[14.5px] font-semibold" style={{ color: 'var(--text-primary)' }}>
+                語言學與古文字學總綱：天城體從哪來？為什麼長這樣？
+              </div>
+              <div className="text-[12.5px]" style={{ color: 'var(--text-muted)' }}>
+                婆羅米文演化鏈 · 阿拉姆文遠親與 Śikṣā 幾何派生 · 平頭蘆葦筆頂線（Śirorekhā）與「北直南圓」材質學
+              </div>
+            </div>
+          </div>
+          <ChevronDown
+            className="w-4 h-4 shrink-0"
+            style={{
+              color: 'var(--text-muted)',
+              transform: primerOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+              transition: 'transform 200ms var(--ease-out)',
+            }}
+          />
+        </button>
+
+        {primerOpen && (
+          <div
+            className="step-reveal px-5 sm:px-6 pb-6 pt-4 border-t space-y-6"
+            style={{ borderColor: 'var(--border-hairline)' }}
+          >
+            {/* 1. Evolution Chain */}
+            <div className="space-y-2.5">
+              <div className="text-[12px] font-semibold" style={{ color: 'var(--accent)' }}>
+                一、千年演化鏈（非象形造字，而是婆羅米文的系統性語音再造）
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                {LINGUISTIC_PRIMER.evolutionChain.map((ev, i) => (
+                  <div
+                    key={ev.nameEn}
+                    className="rounded-2xl p-3.5 space-y-1"
+                    style={{ backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-hairline)' }}
+                  >
+                    <div className="flex items-center justify-between gap-2 text-[11px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
+                      <span>0{i + 1} · {ev.nameEn}</span>
+                      <span>{ev.era}</span>
+                    </div>
+                    <div className="text-[14px] font-semibold" style={{ color: 'var(--text-primary)' }}>
+                      {ev.nameZh}
+                    </div>
+                    <div className="text-[12px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                      {ev.noteZh}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* 2. Rare Semitic Geometric Cognates & Brahmi Geometric Derivations */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div className="space-y-2.5">
+                <div className="text-[12px] font-semibold" style={{ color: 'var(--accent)' }}>
+                  二、極少數學界公認的閃米特幾何遠親（Bühler / Salomon / Falk）
+                </div>
+                <div className="space-y-2">
+                  {LINGUISTIC_PRIMER.semiticCognates.map((c) => (
+                    <div
+                      key={c.dev}
+                      className="rounded-2xl px-3.5 py-2.5 flex items-start gap-3"
+                      style={{ backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-hairline)' }}
+                    >
+                      <div className="flex items-center gap-1.5 shrink-0 pt-0.5">
+                        <span className="devanagari-text text-[22px] leading-none" style={{ color: 'var(--accent)' }} lang="sa">
+                          {c.dev}
+                        </span>
+                        <span className="text-[11px] opacity-50">←</span>
+                        <span className="text-[17px] leading-none" title="Brāhmī">{c.brahmi}</span>
+                      </div>
+                      <div className="min-w-0 text-[12px] leading-relaxed">
+                        <div className="font-medium" style={{ color: 'var(--text-primary)' }}>
+                          {c.iast} ← 阿拉姆／腓尼基 <span className="iast-text">{c.semitic}</span>
+                        </div>
+                        <div style={{ color: 'var(--text-secondary)' }}>{c.noteZh}</div>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="space-y-2.5">
+                <div className="text-[12px] font-semibold" style={{ color: 'var(--accent)' }}>
+                  三、印度本土語音學的幾何派生（旋轉・鏡像・加筆）
+                </div>
+                <div className="space-y-2">
+                  {LINGUISTIC_PRIMER.geometricDerivations.map((gd) => (
+                    <div
+                      key={gd.pair}
+                      className="rounded-2xl px-3.5 py-2.5 space-y-1"
+                      style={{ backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-hairline)' }}
+                    >
+                      <div className="flex items-center justify-between gap-2 text-[12.5px]">
+                        <span className="font-medium" style={{ color: 'var(--text-primary)' }}>{gd.pair}</span>
+                        <span className="devanagari-text text-[17px]" style={{ color: 'var(--accent)' }} lang="sa">
+                          {gd.devPair}
+                        </span>
+                      </div>
+                      <div className="text-[12px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                        {gd.logicZh}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* 3. Materiality & Ductus */}
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              {LINGUISTIC_PRIMER.materialityPoints.map((mp) => (
+                <div
+                  key={mp.titleZh}
+                  className="rounded-2xl p-4 space-y-1.5"
+                  style={{ backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-hairline)' }}
+                >
+                  <div className="text-[13px] font-semibold" style={{ color: 'var(--text-primary)' }}>
+                    {mp.titleZh}
+                  </div>
+                  <p className="text-[12px] m-0 leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                    {mp.bodyZh}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+
       {/* Top 7-Stage Progress Tracker */}
       <div className="paper-card rounded-[22px] p-5 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="space-y-0.5">
             <div className="text-[12px] font-medium" style={{ color: 'var(--accent)' }}>
-              天城體 7 關記憶訓練營 · 每天 1–2 關，不用死背
+              天城體 7 關語言學記憶訓練營 · 婆羅米演化 × Śikṣā 語音 × 筆法結構
             </div>
             <div className="text-[13.5px] tabular-nums" style={{ color: 'var(--text-secondary)' }}>
               目前進度：<strong style={{ color: 'var(--text-primary)' }}>{clearedStages.length} / {BOOTCAMP_STAGES.length} 關</strong>（{progressPct}%）
@@ -217,7 +364,7 @@ export function DevanagariBootcamp({
               data-active={phase === 'learn'}
               className="apple-segmented-item px-3.5 py-1 font-medium cursor-pointer"
             >
-              A. 先看口訣與聽音
+              A. 語音與字源學習
             </button>
             <button
               type="button"
@@ -257,7 +404,43 @@ export function DevanagariBootcamp({
       {/* ===================== PHASE A: LEARN ===================== */}
       {phase === 'learn' && (
         <div key={`${stage.id}-learn`} className="space-y-6 step-reveal">
-          {/* KIND 1: LETTER CHUNKS WITH AUDIO & MNEMONICS */}
+          {/* Oral Anatomy Map (Stage 2) */}
+          {stage.showAnatomyMap && (
+            <section className="paper-card rounded-[20px] p-5 space-y-3">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 className="apple-heading text-[15.5px] font-semibold m-0" style={{ color: 'var(--text-primary)' }}>
+                  Śikṣā 五處口腔發音地圖（由喉嚨深處 → 嘴唇外部）
+                </h3>
+                <span className="text-[12px]" style={{ color: 'var(--text-muted)' }}>
+                  字母表五行的物理順序就是氣流往外走的路徑
+                </span>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+                {LINGUISTIC_PRIMER.oralAnatomyOrder.map((a) => (
+                  <div
+                    key={a.skt}
+                    className="rounded-2xl p-3 space-y-1"
+                    style={{ backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-hairline)' }}
+                  >
+                    <div className="flex items-center justify-between text-[11px] tabular-nums">
+                      <span className="font-semibold" style={{ color: 'var(--accent)' }}>{a.idx}. {a.zh}</span>
+                    </div>
+                    <div className="iast-text text-[11.5px]" style={{ color: 'var(--text-muted)' }}>
+                      {a.skt}
+                    </div>
+                    <div className="devanagari-text text-[14px]" style={{ color: 'var(--text-primary)' }} lang="sa">
+                      {a.range}
+                    </div>
+                    <div className="text-[11px]" style={{ color: 'var(--text-secondary)' }}>
+                      {a.cue}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {/* KIND 1: LETTER CHUNKS WITH AUDIO, BRĀHMĪ ANCESTOR & DUCTUS NOTES */}
           {stage.kind === 'letters' && stage.letterGroups && (
             <>
               {stage.letterGroups.map((group) => (
@@ -280,7 +463,7 @@ export function DevanagariBootcamp({
                           key={item.dev}
                           type="button"
                           onClick={() => hasAudio && onPlayAudio(item.dev)}
-                          className="pressable paper-card rounded-[18px] p-4 text-left cursor-pointer flex items-start gap-4"
+                          className="pressable paper-card rounded-[18px] p-4 text-left cursor-pointer flex items-start gap-3.5"
                           style={
                             isPlaying
                               ? { borderColor: 'var(--accent)', backgroundColor: 'var(--accent-soft)' }
@@ -288,26 +471,36 @@ export function DevanagariBootcamp({
                           }
                         >
                           <div
-                            className="w-16 h-16 rounded-2xl flex flex-col items-center justify-center shrink-0"
+                            className="w-16 rounded-2xl py-2.5 flex flex-col items-center justify-center gap-1 shrink-0"
                             style={{ backgroundColor: 'var(--bg-subtle)' }}
                           >
                             <span
-                              className="devanagari-text text-[36px] leading-none"
+                              className="devanagari-text text-[34px] leading-none"
                               style={{ color: isPlaying ? 'var(--accent)' : 'var(--text-primary)' }}
                               lang="sa"
                             >
                               {item.dev}
                             </span>
+                            <span
+                              className="text-[12px] leading-none opacity-75"
+                              title={`婆羅米古形 Brāhmī: ${item.brahmi}`}
+                              style={{ color: 'var(--text-muted)' }}
+                            >
+                              ← {item.brahmi}
+                            </span>
                           </div>
 
                           <div className="min-w-0 flex-1 space-y-1">
                             <div className="flex items-center justify-between gap-2">
-                              <div className="flex items-baseline gap-2">
+                              <div className="flex items-baseline gap-1.5 flex-wrap">
                                 <span className="iast-text text-[17px] font-semibold" style={{ color: 'var(--accent)' }}>
                                   {item.iast}
                                 </span>
                                 <span className="font-mono text-[11px]" style={{ color: 'var(--text-muted)' }}>
                                   /{item.ipa}/
+                                </span>
+                                <span className="iast-text text-[11px]" style={{ color: 'var(--text-muted)' }}>
+                                  · {item.sanskritName}
                                 </span>
                               </div>
                               {hasAudio && (
@@ -318,12 +511,26 @@ export function DevanagariBootcamp({
                               )}
                             </div>
 
-                            <div className="text-[12px] font-medium" style={{ color: 'var(--text-primary)' }}>
-                              <span className="opacity-70 mr-1.5">{item.groupTag}</span>· {item.soundCueZh}
+                            <div className="flex flex-wrap items-center gap-1.5 text-[11.5px]">
+                              <span className="font-medium" style={{ color: 'var(--text-primary)' }}>
+                                {item.groupTag} · {item.soundCueZh}
+                              </span>
                             </div>
 
-                            <div className="text-[12px] leading-snug" style={{ color: 'var(--text-secondary)' }}>
-                              記憶法：{item.mnemonicZh}
+                            <div className="text-[12px] leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                              {item.paleoNoteZh}
+                            </div>
+
+                            <div className="pt-0.5">
+                              <span
+                                className="inline-block text-[10.5px] px-2 py-0.5 rounded-full"
+                                style={{
+                                  backgroundColor: item.hasRightDanda ? 'var(--bg-subtle)' : 'var(--accent-soft)',
+                                  color: item.hasRightDanda ? 'var(--text-muted)' : 'var(--accent)',
+                                }}
+                              >
+                                {item.hasRightDanda ? '有右直柱（合字去柱橫接）' : '無右直柱（合字上下疊／特形）'}
+                              </span>
                             </div>
                           </div>
                         </button>

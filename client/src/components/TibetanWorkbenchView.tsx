@@ -18,6 +18,7 @@ import { TIBETAN_FONTS, type TibetanFontKey } from '../data/tibetan_script_studi
 import verbinatorData from '../data/tibetan_verbinator.json';
 import { GlossBlock } from './GlossBlock';
 import { InlineRichText } from './InlineRichText';
+import { SourceMappingPanel } from './SourceMappingPanel';
 
 interface VerbinatorEntry {
   id: string;
@@ -721,6 +722,16 @@ export function TibetanWorkbenchView({
                     </table>
                   </div>
                 ))}
+                {activeUnit.sourceMappings && activeUnit.sourceMappings.length > 0 && (
+                  <SourceMappingPanel
+                    unitId={activeUnit.id}
+                    unitTitleZh={activeUnit.titleZh}
+                    unitTitleEn={activeUnit.titleEn}
+                    objectivesZh={activeUnit.objectivesZh}
+                    objectivesEn={activeUnit.objectivesEn}
+                    sourceMappings={activeUnit.sourceMappings}
+                  />
+                )}
               </div>
             )}
 

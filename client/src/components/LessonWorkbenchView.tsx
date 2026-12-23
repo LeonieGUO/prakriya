@@ -34,6 +34,7 @@ import { GlossBlock } from './GlossBlock';
 import type { LessonTabKey } from './HomePortalView';
 import { InlineRichText } from './InlineRichText';
 import { ALL_SANSKRIT_LEXICON } from './MasterLexiconView';
+import { SourceMappingPanel } from './SourceMappingPanel';
 
 const SANSKRIT_UNITS = roadmapData.tracks.find((t) => t.id === 'sanskrit_core')?.units || [];
 const ALL_RICH_UNITS = { ...RICH_SANSKRIT_UNITS, ...RICH_SANSKRIT_UNITS_ADVANCED };
@@ -408,41 +409,24 @@ export function LessonWorkbenchView({
               </ul>
             </div>
 
-            <div className="paper-card rounded-xl p-5 sm:p-6 space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <h2 className="text-[15.5px] font-semibold m-0">對應經典教材章節</h2>
-                  <p className="text-[12.5px] m-0 mt-0.5" style={{ color: 'var(--text-muted)' }}>
-                    方便你搭配手邊的紙本教材（Maurer、Goldman、北塔般燈、雅言拾級等）同步查閱：
-                  </p>
-                </div>
+            <SourceMappingPanel
+              unitId={unit.id}
+              unitTitleZh={unit.titleZh}
+              unitTitleEn={unit.titleEn}
+              objectivesZh={unit.objectivesZh}
+              objectivesEn={unit.objectivesEn}
+              sourceMappings={unit.sourceMappings}
+              rightAction={
                 <button
                   type="button"
                   onClick={onOpenReferenceTables}
-                  className="ghost-btn px-2.5 py-1 text-[12px] inline-flex items-center gap-1 cursor-pointer"
-                  style={{ border: '1px solid var(--border-hairline)' }}
+                  className="soft-cta px-3 py-1.5 text-[12px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <Table2 className="w-3.5 h-3.5" />
                   <span>查閱語法總表</span>
                 </button>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-                {unit.sourceMappings.map((m, i) => (
-                  <div
-                    key={i}
-                    className="rounded-lg px-3.5 py-2.5 flex items-center justify-between gap-2"
-                    style={{ backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-hairline)' }}
-                  >
-                    <span className="font-mono text-[12px] font-semibold" style={{ color: 'var(--accent)' }}>
-                      {m.source}
-                    </span>
-                    <span className="text-[12.5px] text-right" style={{ color: 'var(--text-primary)' }}>
-                      {m.label}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
+              }
+            />
           </div>
         )}
 
