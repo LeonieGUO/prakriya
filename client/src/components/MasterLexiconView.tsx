@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
-import { BookMarked, Layers, RotateCw, Search, Sparkles, Volume2 } from 'lucide-react';
+import { BookMarked, GitBranch, Layers, RotateCw, Search, Sparkles, Volume2 } from 'lucide-react';
 import lexiconData from '../data/sanskrit_lexicon.json';
+import { ALL_IE_ENTRIES, type IEComparativeEntry } from './IEComparativeLab';
 import { expandSanskritSearchQueries } from '../utils/sanskritScript';
 import { fetchLocalState, saveLocalState } from '../utils/stateApi';
 import { AcademicShadowPlayer, InlineAudioButton } from './AudioShadowPlayer';
@@ -27,6 +28,15 @@ export interface LexiconItem {
 
 export const ALL_SANSKRIT_LEXICON = lexiconData.entries as LexiconItem[];
 
+const LEXICON_TO_IE_MAP = new Map<string, IEComparativeEntry>();
+for (const ieEntry of ALL_IE_ENTRIES) {
+  for (const lid of ieEntry.lexiconIds) {
+    if (!LEXICON_TO_IE_MAP.has(lid)) {
+      LEXICON_TO_IE_MAP.set(lid, ieEntry);
+    }
+  }
+}
+
 interface SrsRecord {
   ease: number;
   intervalDays: number;
@@ -47,9 +57,11 @@ function loadSrs(): Record<string, SrsRecord> {
 export function MasterLexiconView({
   scriptMode,
   initialUnitFilter = 'all',
+  onOpenIeEntry,
 }: {
   scriptMode: 'devanagari' | 'iast' | 'both';
   initialUnitFilter?: string;
+  onOpenIeEntry?: (ieEntryId: string) => void;
 }) {
   const [mode, setMode] = useState<'browse' | 'srs'>('browse');
   const [query, setQuery] = useState('');
@@ -58,6 +70,7 @@ export function MasterLexiconView({
   const [sourceFilter, setSourceFilter] = useState('all');
   const [onlyAudio, setOnlyAudio] = useState(false);
   const [onlyBridge, setOnlyBridge] = useState(false);
+  const [onlyIeCognate, setOnlyIeCognate] = useState(false);
   const [shadowEntry, setShadowEntry] = useState<LexiconItem | null>(null);
   const [pageSize, setPageSize] = useState(40);
 
@@ -94,13 +107,15 @@ export function MasterLexiconView({
       if (sourceFilter !== 'all' && !item.sourceTags.some((t) => t.book === sourceFilter)) return false;
       if (onlyAudio && item.audio.length === 0) return false;
       if (onlyBridge && !item.tibetanBridge) return false;
+      const ieLink = LEXICON_TO_IE_MAP.get(item.id);
+      if (onlyIeCognate && !ieLink) return false;
       if (queryVariants.length > 0) {
-        const hay = `${item.searchKey} ${item.devanagari} ${item.iast} ${item.glossZh} ${item.glossEn} ${item.tibetanBridge?.tibetan || ''} ${item.tibetanBridge?.wylie || ''}`.toLowerCase();
+        const hay = `${item.searchKey} ${item.devanagari} ${item.iast} ${item.glossZh} ${item.glossEn} ${item.tibetanBridge?.tibetan || ''} ${item.tibetanBridge?.wylie || ''} ${ieLink?.protoRoot || ''}`.toLowerCase();
         return queryVariants.some((qv) => hay.includes(qv));
       }
       return true;
     });
-  }, [query, unitFilter, posFilter, sourceFilter, onlyAudio, onlyBridge]);
+  }, [query, unitFilter, posFilter, sourceFilter, onlyAudio, onlyBridge, onlyIeCognate]);
 
   const srsQueue = useMemo(() => {
     const now = Date.now();
@@ -287,6 +302,16 @@ export function MasterLexiconView({
           <Sparkles className="w-3.5 h-3.5" style={{ color: onlyBridge ? 'var(--accent)' : undefined }} />
           <span>含梵藏對譯</span>
         </button>
+
+        <button
+          type="button"
+          onClick={() => setOnlyIeCognate((v) => !v)}
+          data-active={onlyIeCognate}
+          className="ghost-btn px-2.5 py-1.5 text-[12px] inline-flex items-center gap-1 cursor-pointer"
+        >
+          <GitBranch className="w-3.5 h-3.5" style={{ color: onlyIeCognate ? 'var(--emerald)' : undefined }} />
+          <span>含印歐同源 ({LEXICON_TO_IE_MAP.size})</span>
+        </button>
       </div>
 
       {/* Active Shadowing Player (if user clicked a word for slow shadowing) */}
@@ -382,6 +407,45 @@ export function MasterLexiconView({
                     </span>
                   </div>
                 )}
+
+                {(() => {
+                  const ieEntry = LEXICON_TO_IE_MAP.get(item.id);
+                  if (!ieEntry) return null;
+                  const sampleCogs = ieEntry.cognates
+                    .filter((c) => ['Hellenic', 'Italic', 'Germanic', 'Anatolian', 'Tocharian'].includes(c.branch))
+                    .slice(0, 3);
+                  return (
+                    <div
+                      className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t text-[12px]"
+                      style={{ borderColor: 'var(--border-hairline)' }}
+                    >
+                      <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+                        <span
+                          className="text-[10.5px] font-mono px-1.5 py-0.5 rounded inline-flex items-center gap-1 shrink-0"
+                          style={{ backgroundColor: 'var(--success-soft)', color: 'var(--emerald)' }}
+                        >
+                          <GitBranch className="w-3 h-3" />
+                          <span>PIE {ieEntry.protoRoot}</span>
+                        </span>
+                        {sampleCogs.map((c) => (
+                          <span key={`${c.language}-${c.form}`} className="text-[11.5px]" style={{ color: 'var(--text-muted)' }}>
+                            {c.language} <strong style={{ color: 'var(--text-secondary)' }}>{c.form}</strong>
+                          </span>
+                        ))}
+                      </div>
+                      {onOpenIeEntry && (
+                        <button
+                          type="button"
+                          onClick={() => onOpenIeEntry(ieEntry.id)}
+                          className="text-[11.5px] font-medium bg-transparent border-0 p-0 cursor-pointer hover:underline shrink-0"
+                          style={{ color: 'var(--emerald)' }}
+                        >
+                          IE-CoR 同源 →
+                        </button>
+                      )}
+                    </div>
+                  );
+                })()}
               </div>
             ))}
           </div>
@@ -447,6 +511,21 @@ export function MasterLexiconView({
                     藏譯：<span className="tib-uchen text-[16px]">{currentSrsCard.tibetanBridge.tibetan}</span> ({currentSrsCard.tibetanBridge.wylie})
                   </div>
                 )}
+                {(() => {
+                  const ieEntry = LEXICON_TO_IE_MAP.get(currentSrsCard.id);
+                  if (!ieEntry) return null;
+                  const sampleCogs = ieEntry.cognates
+                    .filter((c) => c.branch !== 'Indo-Iranic')
+                    .slice(0, 3)
+                    .map((c) => `${c.language} ${c.form}`)
+                    .join(' · ');
+                  return (
+                    <div className="text-[12.5px] pt-1 font-mono" style={{ color: 'var(--emerald)' }}>
+                      PIE {ieEntry.protoRoot}
+                      {sampleCogs ? ` · ${sampleCogs}` : ''}
+                    </div>
+                  );
+                })()}
                 <div className="text-[11px] font-mono pt-1" style={{ color: 'var(--text-muted)' }}>
                   {currentSrsCard.sourceTags.map((t) => `${t.book} ${t.location}`).join(' · ')}
                 </div>
