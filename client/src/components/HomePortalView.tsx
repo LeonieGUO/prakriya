@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowRight,
   BookMarked,
@@ -20,6 +20,7 @@ import roadmapData from '../data/curriculum_roadmap.json';
 import lexiconData from '../data/sanskrit_lexicon.json';
 import verbinatorData from '../data/tibetan_verbinator.json';
 import vrddhiData from '../data/devanagari_cards.json';
+import { readClearedBootcampStages, resolveSanskritNextAction } from '../utils/sanskritProgress';
 import type { DevanagariSubTab } from './DevanagariLabView';
 import type { ReferenceTabKey } from './RoadmapAndChartsView';
 import type { TibetanSubMode } from './TibetanWorkbenchView';
@@ -106,7 +107,7 @@ export function HomePortalView({
   completedUnits: string[];
   onOpenSanskritSyllabus: () => void;
   onOpenSanskritLesson: (unitId: string, tab?: LessonTabKey) => void;
-  onOpenDevanagari: (subTab?: DevanagariSubTab) => void;
+  onOpenDevanagari: (subTab?: DevanagariSubTab, stageIndex?: number) => void;
   onOpenLexicon: (unitId?: string) => void;
   onOpenTables: (subTab?: ReferenceTabKey) => void;
   onOpenTibetanSyllabus: () => void;
@@ -116,18 +117,26 @@ export function HomePortalView({
   onOpenReader: (docId?: string) => void;
 }) {
   const [toolsOpen, setToolsOpen] = useState(false);
+  const [clearedBootcamp, setClearedBootcamp] = useState<string[]>(readClearedBootcampStages);
   const completedSet = useMemo(() => new Set(completedUnits), [completedUnits]);
 
-  // 1. Sanskrit Progress
-  const sanskritDoneCount = useMemo(
-    () => SANSKRIT_UNITS.filter((u) => completedSet.has(u.id)).length,
-    [completedSet],
+  useEffect(() => {
+    const sync = () => setClearedBootcamp(readClearedBootcampStages());
+    window.addEventListener('prakriya-bootcamp-progress', sync);
+    window.addEventListener('storage', sync);
+    return () => {
+      window.removeEventListener('prakriya-bootcamp-progress', sync);
+      window.removeEventListener('storage', sync);
+    };
+  }, []);
+
+  // 1. Unified Sanskrit Progress (7 Devanāgarī Bootcamp + 16 Core Lessons = 23 linear steps)
+  const sanskritAction = useMemo(
+    () => resolveSanskritNextAction(completedUnits, clearedBootcamp),
+    [completedUnits, clearedBootcamp],
   );
-  const nextSanskritUnit = useMemo(
-    () => SANSKRIT_UNITS.find((u) => !completedSet.has(u.id)) || SANSKRIT_UNITS[0],
-    [completedSet],
-  );
-  const sanskritPct = Math.round((sanskritDoneCount / Math.max(1, SANSKRIT_UNITS.length)) * 100);
+  const sanskritDoneCount = sanskritAction.lessonDoneCount;
+  const sanskritPct = sanskritAction.overallPct;
 
   // 2. Literary Tibetan Progress (Classical 8 + Old 4 + Bridge 2 = 14)
   const literaryDoneCount = useMemo(
@@ -201,7 +210,7 @@ export function HomePortalView({
                     className="text-[12px] font-medium tabular-nums"
                     style={{ color: 'var(--text-muted)' }}
                   >
-                    {sanskritDoneCount} / {SANSKRIT_UNITS.length} 課
+                    {sanskritAction.overallDoneCount} / {sanskritAction.totalSteps} 步
                   </span>
                 </div>
 
@@ -210,7 +219,7 @@ export function HomePortalView({
                   <div
                     className="h-full rounded-full"
                     style={{
-                      width: `${Math.max(sanskritPct, sanskritDoneCount > 0 ? 4 : 0)}%`,
+                      width: `${Math.max(sanskritPct, sanskritAction.overallDoneCount > 0 ? 4 : 0)}%`,
                       backgroundColor: 'var(--accent)',
                       transition: 'width 320ms var(--ease-out)',
                     }}
@@ -224,28 +233,36 @@ export function HomePortalView({
                   梵語
                 </h2>
                 <p className="text-[13.5px] m-0 leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                  從 46 個天城體真人發音起步，循序學會名詞八格、動詞變化與古典原典精讀。
+                  一條單線到底：先花 7 步聽熟天城體與合體字發音，再依序學完第 1–16 課語法與原典。
                 </p>
               </div>
 
               <div className="pt-4 border-t" style={{ borderColor: 'var(--border-hairline)' }}>
                 <div className="text-[11px] font-medium tracking-wide uppercase" style={{ color: 'var(--text-muted)' }}>
-                  學習順序
+                  學習順序（點下方按鈕自動接續）
                 </div>
                 <GuidedSteps
                   accentColor="var(--accent)"
                   steps={[
-                    { num: '1', text: '聽 46 個天城體字母發音', done: sanskritDoneCount > 0, current: sanskritDoneCount === 0 },
+                    {
+                      num: '1',
+                      text:
+                        sanskritAction.kind === 'bootcamp'
+                          ? `先學字母與發音（進度 ${sanskritAction.bootcampDoneCount}/7 · 下一站：${sanskritAction.bootcampStageTitle}）`
+                          : `字母與發音入門 7 單元（已完成 ${sanskritAction.bootcampDoneCount}/7）`,
+                      done: sanskritAction.bootcampDoneCount === sanskritAction.bootcampTotal,
+                      current: sanskritAction.kind === 'bootcamp',
+                    },
                     {
                       num: '2',
                       text:
-                        sanskritDoneCount === 0
-                          ? '依序完成第 1–16 課正文與測驗'
-                          : `繼續第 ${nextSanskritUnit.unitNumber} 課 · ${nextSanskritUnit.titleZh}`,
+                        sanskritAction.kind === 'lesson'
+                          ? `正課第 ${sanskritAction.lessonUnitNumber} 課 · ${sanskritAction.lessonTitleZh}`
+                          : '依序完成正課第 1–16 課與原典精讀',
                       done: sanskritDoneCount === SANSKRIT_UNITS.length,
-                      current: sanskritDoneCount > 0 && sanskritDoneCount < SANSKRIT_UNITS.length,
+                      current: sanskritAction.kind === 'lesson',
                     },
-                    { num: '3', text: '用詞彙閃卡與變化表複習', done: sanskritDoneCount === SANSKRIT_UNITS.length },
+                    { num: '3', text: '詞彙閃卡、語法變化表與印歐比較', done: sanskritDoneCount === SANSKRIT_UNITS.length },
                   ]}
                 />
               </div>
@@ -255,17 +272,13 @@ export function HomePortalView({
               <button
                 type="button"
                 onClick={() =>
-                  sanskritDoneCount === 0
-                    ? onOpenDevanagari('bootcamp')
-                    : onOpenSanskritLesson(nextSanskritUnit.id, 'overview')
+                  sanskritAction.kind === 'bootcamp'
+                    ? onOpenDevanagari('bootcamp', sanskritAction.bootcampStageIndex)
+                    : onOpenSanskritLesson(sanskritAction.lessonUnitId || 'sa-u01', 'overview')
                 }
                 className="primary-cta w-full px-5 py-3 text-[14px] font-medium inline-flex items-center justify-center gap-2 cursor-pointer"
               >
-                <span>
-                  {sanskritDoneCount === 0
-                    ? '從天城體入門單元開始'
-                    : `繼續第 ${nextSanskritUnit.unitNumber} 課`}
-                </span>
+                <span>{sanskritAction.ctaLabel}</span>
                 <ArrowRight className="w-4 h-4 shrink-0" />
               </button>
 
@@ -276,22 +289,9 @@ export function HomePortalView({
                   className="bg-transparent border-0 p-0 inline-flex items-center gap-0.5 cursor-pointer hover:underline"
                   style={{ color: 'var(--text-secondary)' }}
                 >
-                  <span>查看 16 課目錄</span>
+                  <span>查看完整 23 步路線圖</span>
                   <ChevronRight className="w-3.5 h-3.5 opacity-70" />
                 </button>
-                {sanskritDoneCount === 0 && (
-                  <>
-                    <span className="opacity-25">·</span>
-                    <button
-                      type="button"
-                      onClick={() => onOpenSanskritLesson('sa-u01', 'overview')}
-                      className="bg-transparent border-0 p-0 cursor-pointer hover:underline"
-                      style={{ color: 'var(--text-muted)' }}
-                    >
-                      直接看第 1 課
-                    </button>
-                  </>
-                )}
               </div>
             </div>
           </section>

@@ -987,8 +987,11 @@ export function LessonWorkbenchView({
           </div>
         )}
 
-        {/* Foolproof Guided Step Footer */}
-        <footer className="paper-card rounded-[20px] p-4 sm:p-5 space-y-3">
+        {/* Sticky 1-Click Floating Step Footer — Always Visible Without Scrolling */}
+        <footer
+          className="sticky bottom-3 z-20 paper-card rounded-[20px] px-4 py-3 sm:px-5 sm:py-3.5 space-y-2 shadow-lg backdrop-blur-md"
+          style={{ borderColor: 'var(--border-accent)' }}
+        >
           <div className="flex flex-wrap items-center justify-between gap-3">
             {/* Left: Previous Step or Back to Syllabus */}
             <div>

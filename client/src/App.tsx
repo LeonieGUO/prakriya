@@ -42,6 +42,7 @@ interface NavSnapshot {
   lessonUnitId: string;
   lessonTab: LessonTabKey;
   devanagariSubTab: DevanagariSubTab;
+  devanagariStageIndex?: number;
   lexiconUnitFilter: string;
   tablesSubTab: ReferenceTabKey;
   tibetanSection: TibetanSection;
@@ -56,6 +57,7 @@ const INITIAL_NAV: NavSnapshot = {
   lessonUnitId: 'sa-u01',
   lessonTab: 'overview',
   devanagariSubTab: 'bootcamp',
+  devanagariStageIndex: undefined,
   lexiconUnitFilter: 'all',
   tablesSubTab: 'paradigms',
   tibetanSection: 'lessons',
@@ -97,6 +99,7 @@ function isSameNav(a: NavSnapshot, b: NavSnapshot): boolean {
     a.lessonUnitId === b.lessonUnitId &&
     a.lessonTab === b.lessonTab &&
     a.devanagariSubTab === b.devanagariSubTab &&
+    a.devanagariStageIndex === b.devanagariStageIndex &&
     a.lexiconUnitFilter === b.lexiconUnitFilter &&
     a.tablesSubTab === b.tablesSubTab &&
     a.tibetanSection === b.tibetanSection &&
@@ -192,6 +195,7 @@ export default function App() {
     lessonUnitId,
     lessonTab,
     devanagariSubTab,
+    devanagariStageIndex,
     lexiconUnitFilter,
     tablesSubTab,
     tibetanSection,
@@ -287,8 +291,8 @@ export default function App() {
   const openSanskritSyllabus = () => pushNav({ view: 'sa_syllabus' });
   const openSanskritLesson = (unitId: string, tab: LessonTabKey = 'overview') =>
     pushNav({ view: 'lessons', lessonUnitId: unitId, lessonTab: tab });
-  const openDevanagari = (subTab: DevanagariSubTab = 'bootcamp') =>
-    pushNav({ view: 'devanagari', devanagariSubTab: subTab });
+  const openDevanagari = (subTab: DevanagariSubTab = 'bootcamp', stageIndex?: number) =>
+    pushNav({ view: 'devanagari', devanagariSubTab: subTab, devanagariStageIndex: stageIndex });
   const openLexicon = (unitId = 'all') =>
     pushNav({ view: 'lexicon', lexiconUnitFilter: unitId });
   const openTables = (subTab: ReferenceTabKey = 'paradigms') =>
@@ -364,9 +368,9 @@ export default function App() {
       : activeSpace === 'sanskrit'
         ? [
             { id: 'home', label: '首頁', icon: Home, active: false, onClick: goHome },
-            { id: 'sa_syllabus', label: '學習路線', icon: ListOrdered, active: view === 'sa_syllabus', onClick: openSanskritSyllabus },
-            { id: 'devanagari', label: '0. 字母發音', icon: Volume2, active: view === 'devanagari', onClick: () => openDevanagari('bootcamp') },
-            { id: 'lessons', label: '1–16 課堂', icon: BookOpen, active: view === 'lessons', onClick: () => openSanskritLesson(lessonUnitId, 'overview') },
+            { id: 'sa_syllabus', label: '學習總覽', icon: ListOrdered, active: view === 'sa_syllabus', onClick: openSanskritSyllabus },
+            { id: 'devanagari', label: '① 字母入門 (7)', icon: Volume2, active: view === 'devanagari', onClick: () => openDevanagari('bootcamp') },
+            { id: 'lessons', label: '② 正課 (1–16)', icon: BookOpen, active: view === 'lessons', onClick: () => openSanskritLesson(lessonUnitId, 'overview') },
             { id: 'lexicon', label: '詞彙閃卡', icon: BookMarked, active: view === 'lexicon', isTool: true, onClick: () => openLexicon(lexiconUnitFilter) },
             { id: 'tables', label: '語法查詢', icon: Table2, active: view === 'tables', isTool: true, onClick: () => openTables('paradigms') },
             { id: 'reader', label: '教材閱讀器', icon: BookOpenText, active: false, isTool: true, onClick: () => openReader() },
@@ -675,8 +679,9 @@ export default function App() {
 
         {view === 'devanagari' && (
           <DevanagariLabView
-            key={devanagariSubTab}
+            key={`${devanagariSubTab}-${devanagariStageIndex ?? 'auto'}`}
             initialSubTab={devanagariSubTab}
+            initialStageIndex={devanagariStageIndex}
             onBackToSyllabus={openSanskritSyllabus}
             onStartLesson1={() => openSanskritLesson('sa-u01', 'overview')}
           />
