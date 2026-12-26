@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
-  ArrowRight,
   ArrowUpRight,
   Database,
   ExternalLink,
@@ -15,7 +14,6 @@ import roadmapData from '../data/curriculum_roadmap.json';
 import {
   PARADIGM_TABLES,
   SANDHI_LAB_RULES,
-  VOWEL_GRADATION_TABLE,
 } from '../data/sanskrit_lessons_content';
 import {
   PARADIGM_TABLES_ADVANCED,
@@ -25,6 +23,7 @@ import { ALL_CHANDA_METERS } from '../utils/chandaAnalyzer';
 import { ChandasLab } from './ChandasLab';
 import { ALL_TREEBANK_ENTRIES, CorpusTreebankView } from './CorpusTreebankView';
 import { ALL_IE_ENTRIES, IEComparativeLab } from './IEComparativeLab';
+import { InteractiveSandhiLab } from './InteractiveSandhiLab';
 import type { TibetanSubMode } from './TibetanWorkbenchView';
 
 export type ReferenceTabKey = 'paradigms' | 'sandhi' | 'chandas' | 'corpus' | 'ie_comparative' | 'charts' | 'syllabus';
@@ -55,7 +54,6 @@ export function RoadmapAndChartsView({
   const [chandasVerse, setChandasVerse] = useState<string | undefined>(initialChandasVerse);
   const [selectedParadigmId, setSelectedParadigmId] = useState<string>(ALL_PARADIGMS[0]?.id || '');
   const [selectedCell, setSelectedCell] = useState<{ label: string; dev: string; iast: string; stem?: string; ending?: string } | null>(null);
-  const [sandhiCat, setSandhiCat] = useState<string>('all');
   const [selectedTrack, setSelectedTrack] = useState<string>('all');
 
   useEffect(() => {
@@ -69,11 +67,6 @@ export function RoadmapAndChartsView({
   const activeParadigm = useMemo(
     () => ALL_PARADIGMS.find((p) => p.id === selectedParadigmId) || ALL_PARADIGMS[0],
     [selectedParadigmId],
-  );
-
-  const filteredSandhi = useMemo(
-    () => (sandhiCat === 'all' ? ALL_SANDHI : ALL_SANDHI.filter((r) => r.category === sandhiCat)),
-    [sandhiCat],
   );
 
   const tracks = roadmapData.tracks;
@@ -249,109 +242,8 @@ export function RoadmapAndChartsView({
         </div>
       )}
 
-      {/* TAB 2: Sandhi Quick Reference + Vowel Gradation */}
-      {tab === 'sandhi' && (
-        <div className="space-y-6">
-          {/* Vowel Gradation Table */}
-          <div className="paper-card rounded-xl p-5 sm:p-6 overflow-x-auto space-y-3">
-            <div>
-              <h2 className="text-[16px] font-semibold m-0">元音音階變化（Simple → Guṇa → Vṛddhi）</h2>
-              <p className="text-[12.5px] m-0 mt-0.5" style={{ color: 'var(--text-muted)' }}>
-                元音連音、動詞變位與構詞派生最常用的基礎音變對應表
-              </p>
-            </div>
-            <table className="w-full border-collapse text-[13.5px] min-w-[600px]">
-              <thead>
-                <tr className="border-b" style={{ backgroundColor: 'var(--bg-subtle)', borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}>
-                  <th className="text-left p-2.5 font-semibold">系列</th>
-                  <th className="text-left p-2.5 font-semibold">基本元音 (Simple)</th>
-                  <th className="text-left p-2.5 font-semibold">二合強化 (Guṇa)</th>
-                  <th className="text-left p-2.5 font-semibold">增合強化 (Vṛddhi)</th>
-                  <th className="text-left p-2.5 font-semibold">對應半元音</th>
-                  <th className="text-left p-2.5 font-semibold">範例</th>
-                </tr>
-              </thead>
-              <tbody>
-                {VOWEL_GRADATION_TABLE.map((r) => (
-                  <tr key={r.series} className="border-b" style={{ borderColor: 'var(--border-hairline)' }}>
-                    <td className="p-2.5 font-medium">{r.series}</td>
-                    <td className="p-2.5 script-safe">{r.simple}</td>
-                    <td className="p-2.5 script-safe font-semibold" style={{ color: 'var(--accent)' }}>{r.guna}</td>
-                    <td className="p-2.5 script-safe font-semibold" style={{ color: 'var(--vermilion)' }}>{r.vrddhi}</td>
-                    <td className="p-2.5 script-safe">{r.semivowel}</td>
-                    <td className="p-2.5 iast-text text-[13px]" style={{ color: 'var(--text-secondary)' }}>{r.example}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          {/* Filterable Sandhi Rules */}
-          <div className="paper-card rounded-xl p-5 sm:p-6 space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <h2 className="text-[16px] font-semibold m-0">連音規則（Sandhi）</h2>
-                <p className="text-[12.5px] m-0 mt-0.5" style={{ color: 'var(--text-muted)' }}>
-                  依類型篩選元音連音、止聲連音（Visarga）、頂化規則（Retroflexion）與輔音連音
-                </p>
-              </div>
-              <div className="flex flex-wrap gap-1.5">
-                {[
-                  { key: 'all', label: `全部 (${ALL_SANDHI.length})` },
-                  { key: 'vowel', label: '元音連音' },
-                  { key: 'visarga', label: '止聲連音' },
-                  { key: 'retroflexion', label: '頂化規則' },
-                  { key: 'consonant', label: '輔音連音' },
-                ].map((c) => (
-                  <button
-                    key={c.key}
-                    type="button"
-                    onClick={() => setSandhiCat(c.key)}
-                    className="px-2.5 py-1 rounded-lg text-[12px] cursor-pointer"
-                    style={{
-                      backgroundColor: sandhiCat === c.key ? 'var(--cta-bg)' : 'var(--bg-subtle)',
-                      color: sandhiCat === c.key ? 'var(--accent)' : 'var(--text-secondary)',
-                      border: `1px solid ${sandhiCat === c.key ? 'var(--border-accent)' : 'var(--border-hairline)'}`,
-                    }}
-                  >
-                    {c.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              {filteredSandhi.map((rule) => (
-                <div
-                  key={rule.id}
-                  className="rounded-xl p-4 space-y-2"
-                  style={{ backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-hairline)' }}
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono text-[12px] font-semibold px-2 py-0.5 rounded" style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }}>
-                      {rule.formula}
-                    </span>
-                    <span className="text-[11px] font-mono" style={{ color: 'var(--text-muted)' }}>
-                      {rule.sourceRef}
-                    </span>
-                  </div>
-                  <div className="text-[13.5px] font-semibold">{rule.titleZh}</div>
-                  <div className="flex flex-wrap items-center gap-2 text-[15px]">
-                    <span className="script-safe">{rule.leftDev} + {rule.rightDev}</span>
-                    <ArrowRight className="w-3.5 h-3.5" style={{ color: 'var(--accent)' }} />
-                    <span className="script-safe font-semibold" style={{ color: 'var(--accent)' }}>
-                      {rule.resultDev} ({rule.resultIast})
-                    </span>
-                  </div>
-                  <p className="text-[12.5px] leading-relaxed m-0" style={{ color: 'var(--text-secondary)' }}>
-                    {rule.noteZh}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
+      {/* TAB 2: Interactive Color-Coded Sandhi Lab + Vowel Gradation Ladder */}
+      {tab === 'sandhi' && <InteractiveSandhiLab rules={ALL_SANDHI} mode="full" />}
 
       {/* TAB 3: Wall Charts */}
       {tab === 'charts' && (

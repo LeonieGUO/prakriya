@@ -33,6 +33,7 @@ import { ALL_TREEBANK_ENTRIES, CorpusTreebankView } from './CorpusTreebankView';
 import { GlossBlock } from './GlossBlock';
 import type { LessonTabKey } from './HomePortalView';
 import { InlineRichText } from './InlineRichText';
+import { InteractiveSandhiLab } from './InteractiveSandhiLab';
 import { ALL_SANSKRIT_LEXICON } from './MasterLexiconView';
 import { SourceMappingPanel } from './SourceMappingPanel';
 
@@ -60,6 +61,7 @@ export function LessonWorkbenchView({
   onOpenDevanagariLab,
   onOpenMasterLexicon,
   onOpenReferenceTables,
+  onOpenSandhiLab,
   onOpenChandas,
   onOpenCorpus,
 }: {
@@ -73,13 +75,13 @@ export function LessonWorkbenchView({
   onOpenDevanagariLab: () => void;
   onOpenMasterLexicon: (unitId: string) => void;
   onOpenReferenceTables: () => void;
+  onOpenSandhiLab?: () => void;
   onOpenChandas?: (verse?: string) => void;
   onOpenCorpus?: () => void;
 }) {
   const [selectedUnitId, setSelectedUnitId] = useState(initialUnitId);
   const [activeTab, setActiveTab] = useState<LessonTabKey>(initialTab);
   const [visitedSteps, setVisitedSteps] = useState<Record<string, boolean>>({});
-  const [revealedSandhi, setRevealedSandhi] = useState<Record<string, boolean>>({});
   const [drillAnswers, setDrillAnswers] = useState<Record<string, string>>({});
   const [openSpeijer, setOpenSpeijer] = useState<Record<number, boolean>>({});
   const [selectedCell, setSelectedCell] = useState<{ label: string; dev: string; iast: string; stem?: string; ending?: string } | null>(null);
@@ -465,75 +467,12 @@ export function LessonWorkbenchView({
               />
             )}
 
-            <div className="paper-card rounded-xl p-5 sm:p-6 space-y-3.5">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <h2 className="text-[15.5px] font-semibold m-0">本課連音規則練習（Sandhi）</h2>
-                  <p className="text-[12.5px] m-0 mt-0.5" style={{ color: 'var(--text-muted)' }}>
-                    點擊任一條規則展開詳細音變條件與例詞解析
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={onOpenReferenceTables}
-                  className="ghost-btn px-2.5 py-1 text-[12px] cursor-pointer"
-                  style={{ border: '1px solid var(--border-hairline)' }}
-                >
-                  查看全部連音總表 →
-                </button>
-              </div>
-
-              <div className="space-y-2.5">
-                {unitSandhi.map((rule) => {
-                  const isOpen = Boolean(revealedSandhi[rule.id]);
-                  return (
-                    <div
-                      key={rule.id}
-                      onClick={() => setRevealedSandhi((prev) => ({ ...prev, [rule.id]: !prev[rule.id] }))}
-                      className="rounded-xl p-4 cursor-pointer transition-all space-y-2"
-                      style={{
-                        backgroundColor: isOpen ? 'var(--bg-hover)' : 'var(--bg-subtle)',
-                        border: `1px solid ${isOpen ? 'var(--border-accent)' : 'var(--border-hairline)'}`,
-                      }}
-                    >
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div className="flex items-center gap-2">
-                          <span className="font-mono text-[12px] font-semibold px-2 py-0.5 rounded" style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }}>
-                            {rule.formula}
-                          </span>
-                          <span className="text-[13.5px] font-medium">{rule.titleZh}</span>
-                        </div>
-                        <span className="text-[11px] font-mono" style={{ color: 'var(--text-muted)' }}>
-                          {rule.sourceRef}
-                        </span>
-                      </div>
-
-                      <div className="flex flex-wrap items-center gap-3 pt-1 text-[16px]">
-                        <span className="script-safe">
-                          {rule.leftDev} <span className="opacity-45">+</span> {rule.rightDev}
-                        </span>
-                        <span className="iast-text text-[13.5px]" style={{ color: 'var(--text-secondary)' }}>
-                          ({rule.leftIast} + {rule.rightIast})
-                        </span>
-                        <ArrowRight className="w-4 h-4" style={{ color: 'var(--accent)' }} />
-                        <span
-                          className="script-safe font-semibold px-2.5 py-0.5 rounded-lg"
-                          style={{ backgroundColor: 'var(--cta-bg)', color: 'var(--accent)' }}
-                        >
-                          {rule.resultDev} · {rule.resultIast}
-                        </span>
-                      </div>
-
-                      {isOpen && (
-                        <div className="text-[13px] leading-relaxed pt-2 border-t" style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-secondary)' }}>
-                          {rule.noteZh}
-                        </div>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
+            <InteractiveSandhiLab
+              rules={unitSandhi}
+              mode="lesson"
+              title="本課連音規則練習（Sandhi）"
+              onOpenFullLab={onOpenSandhiLab || onOpenReferenceTables}
+            />
           </div>
         )}
 

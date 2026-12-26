@@ -699,6 +699,7 @@ export default function App() {
             onOpenDevanagariLab={() => openDevanagari('matrix')}
             onOpenMasterLexicon={(uid) => openLexicon(uid)}
             onOpenReferenceTables={() => openTables('paradigms')}
+            onOpenSandhiLab={() => openTables('sandhi')}
             onOpenChandas={openChandas}
             onOpenCorpus={() => openTables('corpus')}
           />

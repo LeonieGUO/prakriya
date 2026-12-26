@@ -238,6 +238,33 @@
   --emerald: #34d399;
   --sky: #38bdf8;
   --amber: #f59e0b;
+  /* Sandhi color-coded visual grammar palette (Obsidian Dark) */
+  --sandhi-vowel: #fbbf24;
+  --sandhi-vowel-bg: rgba(245, 158, 11, 0.14);
+  --sandhi-vowel-bd: rgba(245, 158, 11, 0.36);
+  --sandhi-visarga: #34d399;
+  --sandhi-visarga-bg: rgba(16, 185, 129, 0.14);
+  --sandhi-visarga-bd: rgba(16, 185, 129, 0.36);
+  --sandhi-retro: #fb7185;
+  --sandhi-retro-bg: rgba(244, 63, 94, 0.14);
+  --sandhi-retro-bd: rgba(244, 63, 94, 0.36);
+  --sandhi-cons: #60a5fa;
+  --sandhi-cons-bg: rgba(59, 130, 246, 0.14);
+  --sandhi-cons-bd: rgba(59, 130, 246, 0.36);
+  --sandhi-left: #38bdf8;
+  --sandhi-left-bg: rgba(56, 189, 248, 0.18);
+  --sandhi-right: #c084fc;
+  --sandhi-right-bg: rgba(192, 132, 252, 0.18);
+  --sandhi-merge: #fbbf24;
+  --sandhi-merge-bg: rgba(251, 191, 36, 0.22);
+  --sandhi-guna: #fb923c;
+  --sandhi-guna-bg: rgba(251, 146, 60, 0.16);
+  --sandhi-vrddhi: #f43f5e;
+  --sandhi-vrddhi-bg: rgba(244, 63, 94, 0.16);
+  --sandhi-yan: #38bdf8;
+  --sandhi-yan-bg: rgba(56, 189, 248, 0.16);
+  --sandhi-ayadi: #c084fc;
+  --sandhi-ayadi-bg: rgba(192, 132, 252, 0.16);
   --shadow-card:
     0 1px 1px rgba(0, 0, 0, 0.25),
     0 18px 42px -18px rgba(0, 0, 0, 0.72),
@@ -294,6 +321,33 @@
   --emerald: #15803d;
   --sky: #1c5370;
   --amber: #9a5b0c;
+  /* Sandhi color-coded visual grammar palette (Sepia Light) */
+  --sandhi-vowel: #b45309;
+  --sandhi-vowel-bg: rgba(217, 119, 6, 0.11);
+  --sandhi-vowel-bd: rgba(217, 119, 6, 0.34);
+  --sandhi-visarga: #047857;
+  --sandhi-visarga-bg: rgba(5, 150, 105, 0.11);
+  --sandhi-visarga-bd: rgba(5, 150, 105, 0.34);
+  --sandhi-retro: #be123c;
+  --sandhi-retro-bg: rgba(225, 29, 72, 0.10);
+  --sandhi-retro-bd: rgba(225, 29, 72, 0.32);
+  --sandhi-cons: #1d4ed8;
+  --sandhi-cons-bg: rgba(37, 99, 235, 0.10);
+  --sandhi-cons-bd: rgba(37, 99, 235, 0.32);
+  --sandhi-left: #0369a1;
+  --sandhi-left-bg: rgba(2, 132, 199, 0.13);
+  --sandhi-right: #7e22ce;
+  --sandhi-right-bg: rgba(147, 51, 234, 0.12);
+  --sandhi-merge: #b45309;
+  --sandhi-merge-bg: rgba(217, 119, 6, 0.17);
+  --sandhi-guna: #c2410c;
+  --sandhi-guna-bg: rgba(234, 88, 12, 0.12);
+  --sandhi-vrddhi: #be123c;
+  --sandhi-vrddhi-bg: rgba(225, 29, 72, 0.12);
+  --sandhi-yan: #0369a1;
+  --sandhi-yan-bg: rgba(2, 132, 199, 0.12);
+  --sandhi-ayadi: #7e22ce;
+  --sandhi-ayadi-bg: rgba(147, 51, 234, 0.12);
   --shadow-card:
     0 1px 2px rgba(41, 32, 23, 0.04),
     0 8px 24px -8px rgba(41, 32, 23, 0.08),
@@ -343,6 +397,33 @@
   --cta-bg-hover: rgba(0, 0, 0, 0.085);
   --cta-fg: #1d1d1f;
   --seg-track: rgba(0, 0, 0, 0.055);
+  /* Sandhi color-coded visual grammar palette (Ivory Light) */
+  --sandhi-vowel: #b45309;
+  --sandhi-vowel-bg: rgba(217, 119, 6, 0.10);
+  --sandhi-vowel-bd: rgba(217, 119, 6, 0.32);
+  --sandhi-visarga: #047857;
+  --sandhi-visarga-bg: rgba(5, 150, 105, 0.10);
+  --sandhi-visarga-bd: rgba(5, 150, 105, 0.32);
+  --sandhi-retro: #be123c;
+  --sandhi-retro-bg: rgba(225, 29, 72, 0.09);
+  --sandhi-retro-bd: rgba(225, 29, 72, 0.30);
+  --sandhi-cons: #1d4ed8;
+  --sandhi-cons-bg: rgba(37, 99, 235, 0.09);
+  --sandhi-cons-bd: rgba(37, 99, 235, 0.30);
+  --sandhi-left: #0284c7;
+  --sandhi-left-bg: rgba(2, 132, 199, 0.12);
+  --sandhi-right: #7e22ce;
+  --sandhi-right-bg: rgba(147, 51, 234, 0.11);
+  --sandhi-merge: #b45309;
+  --sandhi-merge-bg: rgba(217, 119, 6, 0.16);
+  --sandhi-guna: #c2410c;
+  --sandhi-guna-bg: rgba(234, 88, 12, 0.11);
+  --sandhi-vrddhi: #be123c;
+  --sandhi-vrddhi-bg: rgba(225, 29, 72, 0.11);
+  --sandhi-yan: #0284c7;
+  --sandhi-yan-bg: rgba(2, 132, 199, 0.11);
+  --sandhi-ayadi: #7e22ce;
+  --sandhi-ayadi-bg: rgba(147, 51, 234, 0.11);
   --seg-thumb: #ffffff;
   --seg-shadow: 0 1px 3px rgba(0, 0, 0, 0.10), 0 0 0 0.5px rgba(0, 0, 0, 0.04);
   --gold: #9a6b2f;
