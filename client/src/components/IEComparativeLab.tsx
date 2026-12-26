@@ -11,11 +11,13 @@ import {
   RefreshCw,
   Search,
   Sparkles,
+  Volume2,
   Wand2,
   XCircle,
 } from 'lucide-react';
 import ieDataRaw from '../data/ie_comparative.json';
 import lexiconData from '../data/sanskrit_lexicon.json';
+import { playSanskritPronunciation } from '../utils/sanskritAudio';
 import {
   IE_SOUND_LAWS,
   OPEN_IE_PROJECTS,
@@ -115,6 +117,16 @@ export function IEComparativeLab({
   // Sound law simulator state
   const [pieInput, setPieInput] = useState<string>(PIE_DERIVATION_PRESETS[0].pie);
   const [highlightLawId, setHighlightLawId] = useState<SoundLawId | null>(null);
+  const [playingVedic, setPlayingVedic] = useState<string | null>(null);
+
+  const playVedic = (dev: string) => {
+    const clean = dev.split(',')[0].replace(/-/g, '').trim();
+    if (!clean) return;
+    setPlayingVedic(clean);
+    playSanskritPronunciation(clean, {
+      onEnd: () => setPlayingVedic((cur) => (cur === clean ? null : cur)),
+    });
+  };
 
   useEffect(() => {
     if (initialEntryId) {
@@ -603,6 +615,24 @@ export function IEComparativeLab({
                       <span className="iast-text text-[22px] sm:text-[24px] font-semibold" style={{ color: 'var(--accent)' }}>
                         {activeEntry.vedic.form}
                       </span>
+                      {activeEntry.vedic.devanagari && (
+                        <button
+                          type="button"
+                          onClick={() => playVedic(activeEntry.vedic.devanagari)}
+                          className="soft-cta px-2.5 py-1 text-[12px] inline-flex items-center gap-1 cursor-pointer"
+                          title="聆聽吠陀梵語發音"
+                        >
+                          <Volume2
+                            className={`w-3.5 h-3.5 ${
+                              playingVedic === activeEntry.vedic.devanagari.split(',')[0].replace(/-/g, '').trim()
+                                ? 'animate-pulse'
+                                : ''
+                            }`}
+                            style={{ color: 'var(--accent)' }}
+                          />
+                          <span>發音</span>
+                        </button>
+                      )}
                       {activeEntry.vedic.ipa && (
                         <span className="font-mono text-[13px]" style={{ color: 'var(--text-muted)' }}>
                           /{activeEntry.vedic.ipa}/

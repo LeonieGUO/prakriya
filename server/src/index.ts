@@ -7,6 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { createReaderRouter } from './readerRoutes.js';
+import { createTtsRouter } from './ttsRoute.js';
 
 const execFileAsync = promisify(execFile);
 
@@ -283,6 +284,9 @@ app.put('/api/state', (req, res) => {
 
 // Migrated Vyutpatti Textbook & Online Resources Reader API
 app.use('/api/reader', createReaderRouter());
+
+// Local-first Sanskrit Devanāgarī Pronunciation Synthesis API (cached macOS Lekha)
+app.use('/api/tts', createTtsRouter(DATA_DIR));
 
 // Serve built client static files
 if (fs.existsSync(CLIENT_DIST)) {

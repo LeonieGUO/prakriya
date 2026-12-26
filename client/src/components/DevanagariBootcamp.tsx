@@ -24,6 +24,7 @@ import {
   WORD_DECODE_DECK,
 } from '../data/devanagari_bootcamp';
 import { DEVANAGARI_AUDIO_MAP } from '../data/sanskrit_lessons_content';
+import { VocalTractDiagram } from './VocalTractDiagram';
 
 const BOOTCAMP_STORAGE_KEY = 'prakriya_devanagari_bootcamp_v1';
 
@@ -59,6 +60,7 @@ export function DevanagariBootcamp({
   });
   const [phase, setPhase] = useState<'learn' | 'quiz'>('learn');
   const [selectedBaseIdx, setSelectedBaseIdx] = useState(0);
+  const [activeMatraId, setActiveMatraId] = useState<string>('inherent');
   const [revealedWords, setRevealedWords] = useState<Record<string, boolean>>({});
   const [quizAnswers, setQuizAnswers] = useState<Record<string, string>>({});
 
@@ -653,10 +655,10 @@ export function DevanagariBootcamp({
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <h3 className="apple-heading text-[16px] font-semibold m-0" style={{ color: 'var(--text-primary)' }}>
-                      元音附標組合示範：任選一輔音，觀察各附標與止音符形態
+                      元音附標組合示範：任選一輔音，點擊任意附標卡片聆聽發音
                     </h3>
                     <p className="text-[12.5px] m-0 mt-0.5" style={{ color: 'var(--text-muted)' }}>
-                      點選下方不同輔音，全部 14 張附標卡片將同步示範對應的拼寫與轉寫
+                      點選下方不同輔音與 14 張附標卡片皆可即時播放發音並檢視帕尼尼聲道構型（基字優先採真人錄音，複合音節由本機語音合成並快取）
                     </p>
                   </div>
                   <button
@@ -688,6 +690,23 @@ export function DevanagariBootcamp({
                 </div>
               </div>
 
+              {(() => {
+                const activeMatra = MATRA_SPECS.find((m) => m.id === activeMatraId) || MATRA_SPECS[0];
+                const activeDev = `${baseConsonant.dev}${activeMatra.sign}`;
+                const activeIast =
+                  activeMatra.id === 'halanta'
+                    ? `${baseConsonant.stem}（示範尾音 a${baseConsonant.stem}）`
+                    : `${baseConsonant.stem}${activeMatra.iast}`;
+                return (
+                  <VocalTractDiagram
+                    dev={activeDev}
+                    iast={activeIast}
+                    playing={playingDev === activeDev}
+                    onReplay={() => onPlayAudio(activeDev)}
+                  />
+                );
+              })()}
+
               <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
                 {MATRA_SPECS.map((m) => {
                   const combinedDev = `${baseConsonant.dev}${m.sign}`;
@@ -695,18 +714,40 @@ export function DevanagariBootcamp({
                     m.id === 'halanta'
                       ? `${baseConsonant.stem}（純輔音）`
                       : `${baseConsonant.stem}${m.iast}`;
+                  const isPlaying = playingDev === combinedDev;
+                  const isSelected = activeMatraId === m.id;
                   return (
-                    <div
+                    <button
                       key={m.id}
-                      className="paper-card rounded-[18px] p-4 space-y-2"
-                      style={m.highlight ? { borderColor: 'var(--border-accent)', backgroundColor: 'var(--accent-soft)' } : undefined}
+                      type="button"
+                      onClick={() => {
+                        setActiveMatraId(m.id);
+                        onPlayAudio(combinedDev);
+                      }}
+                      className="group pressable paper-card rounded-[18px] p-4 space-y-2 text-left cursor-pointer transition-all"
+                      style={
+                        isPlaying || isSelected
+                          ? { borderColor: 'var(--accent)', backgroundColor: 'var(--accent-soft)' }
+                          : m.highlight
+                            ? { borderColor: 'var(--border-accent)', backgroundColor: 'var(--accent-soft)' }
+                            : undefined
+                      }
+                      title={`點擊播放 ${combinedDev} (${combinedIast}) 發音`}
                     >
                       <div className="flex items-center justify-between text-[11.5px]">
-                        <span style={{ color: m.highlight ? 'var(--accent)' : 'var(--text-muted)' }}>
+                        <span style={{ color: m.highlight || isSelected ? 'var(--accent)' : 'var(--text-muted)' }}>
                           {m.positionZh}
                         </span>
-                        <span className="devanagari-text text-[14px] opacity-60" lang="sa">
-                          {m.vowelDev}
+                        <span className="inline-flex items-center gap-1.5">
+                          <span className="devanagari-text text-[14px] opacity-60" lang="sa">
+                            {m.vowelDev}
+                          </span>
+                          <Volume2
+                            className={`w-3.5 h-3.5 transition-opacity ${
+                              isPlaying ? 'opacity-100 animate-pulse' : 'opacity-40 group-hover:opacity-100'
+                            }`}
+                            style={{ color: 'var(--accent)' }}
+                          />
                         </span>
                       </div>
 
@@ -722,7 +763,7 @@ export function DevanagariBootcamp({
                       <div className="text-[12px] leading-snug" style={{ color: 'var(--text-secondary)' }}>
                         {m.cueZh}
                       </div>
-                    </div>
+                    </button>
                   );
                 })}
               </div>
@@ -765,7 +806,12 @@ export function DevanagariBootcamp({
                         style={{ backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-hairline)' }}
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={() => onPlayAudio(ex.result)}
+                            className="flex items-center gap-2 bg-transparent border-0 p-0 cursor-pointer group"
+                            title={`點擊播放合字 ${ex.result} (${ex.iast})`}
+                          >
                             <span className="devanagari-text text-[18px]" style={{ color: 'var(--text-secondary)' }} lang="sa">
                               {ex.parts}
                             </span>
@@ -773,7 +819,13 @@ export function DevanagariBootcamp({
                             <span className="devanagari-text text-[28px] leading-none font-semibold" style={{ color: 'var(--accent)' }} lang="sa">
                               {ex.result}
                             </span>
-                          </div>
+                            <Volume2
+                              className={`w-3.5 h-3.5 transition-opacity ${
+                                playingDev === ex.result ? 'opacity-100 animate-pulse' : 'opacity-40 group-hover:opacity-100'
+                              }`}
+                              style={{ color: 'var(--accent)' }}
+                            />
+                          </button>
                           <span className="iast-text text-[15px] font-semibold" style={{ color: 'var(--text-primary)' }}>
                             {ex.iast}
                           </span>
@@ -783,18 +835,29 @@ export function DevanagariBootcamp({
                           {ex.tipZh}
                         </div>
 
-                        <div
-                          className="pt-2 border-t flex items-baseline justify-between gap-2 text-[12px]"
+                        <button
+                          type="button"
+                          onClick={() => onPlayAudio(ex.wordDev)}
+                          className="w-full pt-2 border-t flex items-center justify-between gap-2 text-[12px] bg-transparent border-x-0 border-b-0 px-0 cursor-pointer group"
                           style={{ borderColor: 'var(--border-hairline)' }}
+                          title={`點擊播放例詞 ${ex.wordDev} (${ex.wordIast})`}
                         >
-                          <span className="devanagari-text text-[17px]" style={{ color: 'var(--text-primary)' }} lang="sa">
-                            {ex.wordDev}
+                          <span className="inline-flex items-center gap-1.5">
+                            <span className="devanagari-text text-[17px]" style={{ color: 'var(--text-primary)' }} lang="sa">
+                              {ex.wordDev}
+                            </span>
+                            <Volume2
+                              className={`w-3.5 h-3.5 transition-opacity ${
+                                playingDev === ex.wordDev ? 'opacity-100 animate-pulse' : 'opacity-40 group-hover:opacity-100'
+                              }`}
+                              style={{ color: 'var(--emerald)' }}
+                            />
                           </span>
                           <span style={{ color: 'var(--text-muted)' }}>
                             <span className="iast-text mr-1" style={{ color: 'var(--accent)' }}>{ex.wordIast}</span>
                             {ex.wordZh}
                           </span>
-                        </div>
+                        </button>
                       </div>
                     ))}
                   </div>
@@ -823,13 +886,21 @@ export function DevanagariBootcamp({
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 items-start">
                 {WORD_DECODE_DECK.map((w) => {
                   const open = Boolean(revealedWords[w.id]);
+                  const isWordPlaying = playingDev === w.dev;
                   return (
-                    <button
+                    <div
                       key={w.id}
-                      type="button"
+                      role="button"
+                      tabIndex={0}
                       onClick={() => setRevealedWords((prev) => ({ ...prev, [w.id]: !prev[w.id] }))}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          setRevealedWords((prev) => ({ ...prev, [w.id]: !prev[w.id] }));
+                        }
+                      }}
                       className="pressable paper-card rounded-[20px] p-5 text-left cursor-pointer space-y-3"
-                      style={open ? { borderColor: 'var(--border-accent)' } : undefined}
+                      style={open || isWordPlaying ? { borderColor: 'var(--border-accent)' } : undefined}
                     >
                       <div className="flex items-center justify-between gap-2">
                         <span
@@ -838,9 +909,26 @@ export function DevanagariBootcamp({
                         >
                           {w.ruleTag}
                         </span>
-                        <span className="text-[11.5px]" style={{ color: 'var(--accent)' }}>
-                          {open ? '收合' : '展開拆解'}
-                        </span>
+                        <div className="flex items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onPlayAudio(w.dev);
+                            }}
+                            className="soft-cta px-2.5 py-1 text-[11.5px] inline-flex items-center gap-1 cursor-pointer"
+                            title={`聆聽整詞 ${w.dev} (${w.iast})`}
+                          >
+                            <Volume2
+                              className={`w-3.5 h-3.5 ${isWordPlaying ? 'animate-pulse' : ''}`}
+                              style={{ color: 'var(--accent)' }}
+                            />
+                            <span>發音</span>
+                          </button>
+                          <span className="text-[11.5px]" style={{ color: 'var(--accent)' }}>
+                            {open ? '收合' : '展開'}
+                          </span>
+                        </div>
                       </div>
 
                       <div className="text-center py-2">
@@ -861,30 +949,44 @@ export function DevanagariBootcamp({
                           </div>
                           <div className="space-y-1.5">
                             {w.syllables.map((sy, si) => (
-                              <div
+                              <button
                                 key={si}
-                                className="rounded-xl px-3 py-1.5 flex items-center justify-between gap-2 text-[12px]"
-                                style={{ backgroundColor: 'var(--bg-subtle)' }}
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  onPlayAudio(sy.dev);
+                                }}
+                                className="w-full rounded-xl px-3 py-1.5 flex items-center justify-between gap-2 text-[12px] border-0 cursor-pointer text-left"
+                                style={{
+                                  backgroundColor: playingDev === sy.dev ? 'var(--accent-soft)' : 'var(--bg-subtle)',
+                                }}
+                                title={`點擊聆聽音節 ${sy.dev} (${sy.iast})`}
                               >
-                                <span className="devanagari-text text-[18px]" style={{ color: 'var(--text-primary)' }} lang="sa">
-                                  {sy.dev}
+                                <span className="inline-flex items-center gap-1.5 shrink-0">
+                                  <span className="devanagari-text text-[18px]" style={{ color: 'var(--text-primary)' }} lang="sa">
+                                    {sy.dev}
+                                  </span>
+                                  <Volume2
+                                    className={`w-3 h-3 ${playingDev === sy.dev ? 'animate-pulse' : 'opacity-50'}`}
+                                    style={{ color: 'var(--accent)' }}
+                                  />
                                 </span>
                                 <span className="flex-1 text-center" style={{ color: 'var(--text-secondary)' }}>
                                   {sy.breakdown}
                                 </span>
-                                <span className="iast-text font-semibold" style={{ color: 'var(--accent)' }}>
+                                <span className="iast-text font-semibold shrink-0" style={{ color: 'var(--accent)' }}>
                                   {sy.iast}
                                 </span>
-                              </div>
+                              </button>
                             ))}
                           </div>
                         </div>
                       ) : (
                         <div className="text-center text-[12px] pt-1" style={{ color: 'var(--text-muted)' }}>
-                          請先嘗試拼讀，點擊核對音節分析
+                          點右上「發音」先聽讀音，點卡片核對逐音節拆解
                         </div>
                       )}
-                    </button>
+                    </div>
                   );
                 })}
               </div>
