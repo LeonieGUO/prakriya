@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -14,8 +14,14 @@ import {
   Volume2,
 } from 'lucide-react';
 import roadmapData from '../data/curriculum_roadmap.json';
+import { BOOTCAMP_STAGES } from '../data/devanagari_bootcamp';
 import lexiconData from '../data/sanskrit_lexicon.json';
 import verbinatorData from '../data/tibetan_verbinator.json';
+import {
+  readClearedBootcampStages,
+  resolveSanskritNextAction,
+  writeClearedBootcampStages,
+} from '../utils/sanskritProgress';
 import type { DevanagariSubTab } from './DevanagariLabView';
 import type { LessonTabKey } from './HomePortalView';
 import type { ReferenceTabKey } from './RoadmapAndChartsView';
@@ -116,21 +122,45 @@ export function SanskritSyllabusView({
   onToggleComplete: (unitId: string) => void;
   onBackHome: () => void;
   onOpenSanskritLesson: (unitId: string, tab?: LessonTabKey) => void;
-  onOpenDevanagari: (subTab?: DevanagariSubTab) => void;
+  onOpenDevanagari: (subTab?: DevanagariSubTab, stageIndex?: number) => void;
   onOpenLexicon: (unitId?: string) => void;
   onOpenTables: (subTab?: ReferenceTabKey) => void;
 }) {
   const [showTools, setShowTools] = useState(false);
+  const [clearedBootcamp, setClearedBootcamp] = useState<string[]>(readClearedBootcampStages);
+
+  useEffect(() => {
+    const sync = () => setClearedBootcamp(readClearedBootcampStages());
+    window.addEventListener('prakriya-bootcamp-progress', sync);
+    window.addEventListener('storage', sync);
+    return () => {
+      window.removeEventListener('prakriya-bootcamp-progress', sync);
+      window.removeEventListener('storage', sync);
+    };
+  }, []);
+
+  const clearedBootcampSet = useMemo(() => new Set(clearedBootcamp), [clearedBootcamp]);
   const completedSet = useMemo(() => new Set(completedUnits), [completedUnits]);
-  const doneCount = useMemo(
-    () => SANSKRIT_UNITS.filter((u) => completedSet.has(u.id)).length,
-    [completedSet],
+  const nextAction = useMemo(
+    () => resolveSanskritNextAction(completedUnits, clearedBootcamp),
+    [completedUnits, clearedBootcamp],
   );
-  const nextUnit = useMemo(
-    () => SANSKRIT_UNITS.find((u) => !completedSet.has(u.id)) || SANSKRIT_UNITS[0],
-    [completedSet],
-  );
-  const progressPct = Math.round((doneCount / Math.max(1, SANSKRIT_UNITS.length)) * 100);
+
+  const toggleBootcampStage = (stageId: string) => {
+    const next = clearedBootcampSet.has(stageId)
+      ? clearedBootcamp.filter((id) => id !== stageId)
+      : [...clearedBootcamp, stageId];
+    setClearedBootcamp(next);
+    writeClearedBootcampStages(next);
+  };
+
+  const launchNextAction = () => {
+    if (nextAction.kind === 'bootcamp') {
+      onOpenDevanagari('bootcamp', nextAction.bootcampStageIndex);
+    } else {
+      onOpenSanskritLesson(nextAction.lessonUnitId || 'sa-u01', 'overview');
+    }
+  };
 
   return (
     <div className="max-w-4xl mx-auto px-5 sm:px-8 py-9 sm:py-12 space-y-10 apple-enter">
@@ -155,104 +185,154 @@ export function SanskritSyllabusView({
               className="apple-display text-[28px] sm:text-[34px] font-semibold m-0"
               style={{ color: 'var(--text-primary)' }}
             >
-              梵語學習路線
+              梵語學習路線（共 23 步，單線直達）
             </h1>
             <p className="text-[14px] m-0 prose-measure" style={{ color: 'var(--text-secondary)' }}>
-              由上往下依序完成 16 課；每課內建分步引導，只要點「下一步」就能學完。
+              不用猜要先點哪裡：先依序走完「第 1–7 步：天城體字母與發音」，再接著學「第 8–23 步：16 課正課」。點下方任意一步即可直達。
             </p>
+          </div>
+        </div>
+
+        {/* ONE Single Unmistakable "Continue Right Here" Action Card */}
+        <div
+          className="paper-card rounded-[22px] p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+          style={{ borderColor: 'var(--border-accent)', backgroundColor: 'var(--accent-soft)' }}
+        >
+          <div className="space-y-1.5 min-w-0">
+            <div className="inline-flex items-center gap-2 text-[11.5px] font-semibold uppercase tracking-wider" style={{ color: 'var(--accent)' }}>
+              <span>現在應該學這一步 · 第 {nextAction.stepNumber} / {nextAction.totalSteps} 步</span>
+            </div>
+            <div className="text-[18px] sm:text-[20px] font-semibold" style={{ color: 'var(--text-primary)' }}>
+              {nextAction.kind === 'bootcamp'
+                ? `① 字母與發音入門 · 第 ${nextAction.stepNumber} 單元：${nextAction.bootcampStageTitle}`
+                : `② 梵語正課 · 第 ${String(nextAction.lessonUnitNumber).padStart(2, '0')} 課：${nextAction.lessonTitleZh}`}
+            </div>
+            <div className="text-[12.5px] tabular-nums" style={{ color: 'var(--text-secondary)' }}>
+              總進度：{nextAction.overallDoneCount} / {nextAction.totalSteps} 步（{nextAction.overallPct}%）·
+              字母入門 {nextAction.bootcampDoneCount}/{nextAction.bootcampTotal} ·
+              正課 {nextAction.lessonDoneCount}/{nextAction.lessonTotal}
+            </div>
           </div>
 
           <button
             type="button"
-            onClick={() =>
-              doneCount === 0
-                ? onOpenDevanagari('bootcamp')
-                : onOpenSanskritLesson(nextUnit.id, 'overview')
-            }
-            className="primary-cta px-5 py-2.5 text-[13.5px] font-medium inline-flex items-center justify-center gap-2 cursor-pointer shrink-0"
+            onClick={launchNextAction}
+            className="primary-cta px-6 py-3 text-[14px] font-semibold inline-flex items-center justify-center gap-2 cursor-pointer shrink-0"
           >
-            <span>
-              {doneCount === 0
-                ? '開始第 0 步：天城體入門'
-                : `繼續第 ${nextUnit.unitNumber} 課`}
-            </span>
+            <span>{nextAction.ctaLabel}</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Hairline Progress Summary */}
-        <div className="space-y-2 pt-1">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-[12.5px]">
-            <span className="tabular-nums font-medium" style={{ color: 'var(--text-secondary)' }}>
-              已完成 {doneCount} / {SANSKRIT_UNITS.length} 課（{progressPct}%）
-            </span>
-            <span style={{ color: 'var(--text-muted)' }}>
-              接下來：第 {String(nextUnit.unitNumber).padStart(2, '0')} 課 · {nextUnit.titleZh}
-            </span>
-          </div>
-          <div className="h-[3px] rounded-full overflow-hidden" style={{ backgroundColor: 'var(--bg-subtle)' }}>
-            <div
-              className="h-full rounded-full"
-              style={{
-                width: `${Math.max(progressPct, doneCount > 0 ? 4 : 0)}%`,
-                backgroundColor: 'var(--accent)',
-                transition: 'width 320ms var(--ease-out)',
-              }}
-            />
-          </div>
+        {/* Hairline Progress Track */}
+        <div className="h-[3px] rounded-full overflow-hidden" style={{ backgroundColor: 'var(--bg-subtle)' }}>
+          <div
+            className="h-full rounded-full"
+            style={{
+              width: `${Math.max(nextAction.overallPct, nextAction.overallDoneCount > 0 ? 4 : 0)}%`,
+              backgroundColor: 'var(--accent)',
+              transition: 'width 320ms var(--ease-out)',
+            }}
+          />
         </div>
       </header>
 
-      {/* Step 0: Alphabet Pre-Flight Card */}
+      {/* PART ①: Direct 1-Click 7-Unit Devanāgarī Bootcamp Spine (Steps 1–7) */}
       <section className="space-y-3">
-        <div className="px-1 flex items-baseline justify-between gap-2">
-          <h2 className="apple-heading text-[16px] font-semibold m-0" style={{ color: 'var(--text-primary)' }}>
-            入門準備 · 第 0 步
-          </h2>
-          <span className="text-[12px]" style={{ color: 'var(--text-muted)' }}>
-            初學者建議先完成此 7 個基礎單元
+        <div className="px-1 flex flex-wrap items-baseline justify-between gap-2">
+          <div>
+            <h2 className="apple-heading text-[16.5px] font-semibold m-0 inline-flex items-center gap-2" style={{ color: 'var(--text-primary)' }}>
+              <Volume2 className="w-4 h-4" style={{ color: 'var(--accent)' }} />
+              <span>第一部分 · 字母、附標與合體字發音（第 1–7 步）</span>
+            </h2>
+            <p className="text-[12.5px] m-0 mt-0.5" style={{ color: 'var(--text-muted)' }}>
+              從零開始先學這 7 步；直接點任何一步就立刻進入該單元，不需多層跳轉
+            </p>
+          </div>
+          <span className="text-[12px] font-mono tabular-nums" style={{ color: 'var(--text-muted)' }}>
+            已完成 {nextAction.bootcampDoneCount} / {nextAction.bootcampTotal}
           </span>
         </div>
 
         <div className="apple-group-list">
-          <div
-            onClick={() => onOpenDevanagari('bootcamp')}
-            className="apple-list-row px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer"
-          >
-            <div className="flex items-start gap-3.5 min-w-0">
+          {BOOTCAMP_STAGES.map((st, idx) => {
+            const isDone = clearedBootcampSet.has(st.id);
+            const isCurrent = nextAction.kind === 'bootcamp' && nextAction.bootcampStageIndex === idx;
+            return (
               <div
-                className="w-9 h-9 rounded-full inline-flex items-center justify-center shrink-0 mt-0.5"
-                style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }}
+                key={st.id}
+                onClick={() => onOpenDevanagari('bootcamp', idx)}
+                className="apple-list-row px-5 py-3.5 flex items-center justify-between gap-4 cursor-pointer"
+                style={isCurrent ? { backgroundColor: 'var(--accent-soft)' } : undefined}
               >
-                <Volume2 className="w-4 h-4" />
-              </div>
-              <div className="space-y-0.5 min-w-0">
-                <div className="text-[15px] font-semibold" style={{ color: 'var(--text-primary)' }}>
-                  天城體文字與語音系統入門（字母、附標、易混辨析與合體字）
+                <div className="flex items-start gap-3.5 min-w-0 flex-1">
+                  <CompletionToggle
+                    done={isDone}
+                    highlighted={isCurrent}
+                    accentColor="var(--accent)"
+                    onClick={() => toggleBootcampStage(st.id)}
+                  />
+                  <div className="min-w-0 flex-1 space-y-0.5">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span
+                        className="text-[12px] font-semibold tabular-nums"
+                        style={{ color: isCurrent ? 'var(--accent)' : 'var(--text-muted)' }}
+                      >
+                        第 {st.num} 步
+                      </span>
+                      <span className="text-[15px] font-medium" style={{ color: 'var(--text-primary)' }}>
+                        {st.shortTitle}
+                      </span>
+                      {isCurrent && (
+                        <span
+                          className="text-[11px] font-medium px-2 py-0.5 rounded-full"
+                          style={{
+                            backgroundColor: 'var(--bg-elevated)',
+                            color: 'var(--accent)',
+                            border: '1px solid var(--border-accent)',
+                          }}
+                        >
+                          目前推薦這一步
+                        </span>
+                      )}
+                    </div>
+                    <div className="text-[12.5px] truncate" style={{ color: 'var(--text-muted)' }}>
+                      {st.titleZh.replace(/^第 \d+ 單元 · /, '')} · 約 {st.estimatedMin} 分鐘
+                    </div>
+                  </div>
                 </div>
-                <p className="text-[13px] m-0" style={{ color: 'var(--text-secondary)' }}>
-                  分單元聽讀 46 個基本字母、練習元音附標組合與四項合體字規律，並拆解 धर्म、बुद्ध、प्रज्ञा、निर्वाण 等 12 個常見詞彙。
-                </p>
-              </div>
-            </div>
 
-            <button
-              type="button"
-              onClick={(e) => {
-                e.stopPropagation();
-                onOpenDevanagari('bootcamp');
-              }}
-              className={`${doneCount === 0 ? 'primary-cta' : 'soft-cta'} px-4 py-2 text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer shrink-0`}
-            >
-              <span>開始文字與語音入門</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
-          </div>
+                <span
+                  className="inline-flex items-center gap-1 text-[12.5px] font-medium shrink-0"
+                  style={{ color: isCurrent ? 'var(--accent)' : isDone ? 'var(--emerald)' : 'var(--text-muted)' }}
+                >
+                  <span>{isCurrent ? '立即開始' : isDone ? '複習' : '直達'}</span>
+                  <ChevronRight className="w-4 h-4 opacity-70" />
+                </span>
+              </div>
+            );
+          })}
         </div>
       </section>
 
-      {/* 4 Progressive Stages — Apple Grouped List Cards */}
+      {/* PART ②: 16 Core Grammar & Reading Lessons (Steps 8–23) */}
       <div className="space-y-8">
+        <div className="px-1 pt-2 border-t flex flex-wrap items-baseline justify-between gap-2" style={{ borderColor: 'var(--border-hairline)' }}>
+          <div>
+            <h2 className="apple-heading text-[16.5px] font-semibold m-0" style={{ color: 'var(--text-primary)' }}>
+              第二部分 · 梵語核心正課（第 8–23 步 · 共 16 課）
+            </h2>
+            <p className="text-[12.5px] m-0 mt-0.5" style={{ color: 'var(--text-muted)' }}>
+              {nextAction.kind === 'bootcamp'
+                ? '建議先走完上方第 1–7 步字母發音，再接著學這裡（若已會天城體，也可隨時直接點進任何一課）'
+                : '點選下一課或直接點擊頂部「繼續正課」即可無縫接續'}
+            </p>
+          </div>
+          <span className="text-[12px] font-mono tabular-nums" style={{ color: 'var(--text-muted)' }}>
+            已完成 {nextAction.lessonDoneCount} / {nextAction.lessonTotal}
+          </span>
+        </div>
+
         {SANSKRIT_STAGES.map((stage) => {
           const unitsInStage = stage.unitIds
             .map((id) => SANSKRIT_UNITS.find((u) => u.id === id))
@@ -261,9 +341,9 @@ export function SanskritSyllabusView({
           return (
             <section key={stage.id} className="space-y-2.5">
               <div className="px-1">
-                <h2 className="apple-heading text-[16px] font-semibold m-0" style={{ color: 'var(--text-primary)' }}>
+                <h3 className="apple-heading text-[15px] font-semibold m-0" style={{ color: 'var(--text-primary)' }}>
                   {stage.titleZh}
-                </h2>
+                </h3>
                 <p className="text-[12.5px] m-0 mt-0.5" style={{ color: 'var(--text-muted)' }}>
                   {stage.subtitleZh}
                 </p>
@@ -272,8 +352,9 @@ export function SanskritSyllabusView({
               <div className="apple-group-list">
                 {unitsInStage.map((u) => {
                   const isDone = completedSet.has(u.id);
-                  const isRecommended = u.id === nextUnit.id;
+                  const isRecommended = nextAction.kind === 'lesson' && nextAction.lessonUnitId === u.id;
                   const vocabCount = UNIT_VOCAB_COUNT[u.id] || 0;
+                  const globalStep = BOOTCAMP_STAGES.length + u.unitNumber;
 
                   return (
                     <div
@@ -296,7 +377,7 @@ export function SanskritSyllabusView({
                               className="text-[12px] font-medium tabular-nums"
                               style={{ color: isRecommended ? 'var(--accent)' : 'var(--text-muted)' }}
                             >
-                              {String(u.unitNumber).padStart(2, '0')}
+                              第 {globalStep} 步 · L{String(u.unitNumber).padStart(2, '0')}
                             </span>
                             <span className="text-[15px] font-medium" style={{ color: 'var(--text-primary)' }}>
                               {u.titleZh}
@@ -310,7 +391,7 @@ export function SanskritSyllabusView({
                                   border: '1px solid var(--border-accent)',
                                 }}
                               >
-                                接下來學這課
+                                目前推薦這一步
                               </span>
                             )}
                           </div>
@@ -326,27 +407,13 @@ export function SanskritSyllabusView({
                         </div>
                       </div>
 
-                      {isRecommended ? (
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            onOpenSanskritLesson(u.id, 'overview');
-                          }}
-                          className="primary-cta px-4 py-1.5 text-[12.5px] font-medium inline-flex items-center gap-1 shrink-0 cursor-pointer"
-                        >
-                          <span>開始學習</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </button>
-                      ) : (
-                        <span
-                          className="inline-flex items-center gap-1 text-[12.5px] shrink-0"
-                          style={{ color: isDone ? 'var(--emerald)' : 'var(--text-muted)' }}
-                        >
-                          <span>{isDone ? '複習' : '進入'}</span>
-                          <ChevronRight className="w-4 h-4 opacity-60" />
-                        </span>
-                      )}
+                      <span
+                        className="inline-flex items-center gap-1 text-[12.5px] font-medium shrink-0"
+                        style={{ color: isRecommended ? 'var(--accent)' : isDone ? 'var(--emerald)' : 'var(--text-muted)' }}
+                      >
+                        <span>{isRecommended ? '立即開始' : isDone ? '複習' : '進入'}</span>
+                        <ChevronRight className="w-4 h-4 opacity-60" />
+                      </span>
                     </div>
                   );
                 })}

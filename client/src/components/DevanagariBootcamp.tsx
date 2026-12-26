@@ -24,37 +24,30 @@ import {
   WORD_DECODE_DECK,
 } from '../data/devanagari_bootcamp';
 import { DEVANAGARI_AUDIO_MAP } from '../data/sanskrit_lessons_content';
+import { readClearedBootcampStages, writeClearedBootcampStages } from '../utils/sanskritProgress';
 import { VocalTractDiagram } from './VocalTractDiagram';
 
-const BOOTCAMP_STORAGE_KEY = 'prakriya_devanagari_bootcamp_v1';
-
-function readClearedStages(): string[] {
-  try {
-    const raw = localStorage.getItem(BOOTCAMP_STORAGE_KEY);
-    if (!raw) return [];
-    const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed)) return parsed.filter((x): x is string => typeof x === 'string');
-  } catch {
-    // ignore
-  }
-  return [];
-}
-
 export function DevanagariBootcamp({
+  initialStageIndex,
   playingDev,
   onPlayAudio,
   onStartLesson1,
   onOpenFullMatrix,
 }: {
+  initialStageIndex?: number;
   playingDev: string | null;
   onPlayAudio: (dev: string) => void;
   onStartLesson1?: () => void;
   onOpenFullMatrix?: () => void;
 }) {
-  const [clearedStages, setClearedStages] = useState<string[]>(readClearedStages);
-  const [primerOpen, setPrimerOpen] = useState<boolean>(() => readClearedStages().length === 0);
+  const [clearedStages, setClearedStages] = useState<string[]>(readClearedBootcampStages);
+  // Keep background paleography primer collapsed by default so learners land straight on Stage 1 audio
+  const [primerOpen, setPrimerOpen] = useState<boolean>(false);
   const [stageIndex, setStageIndex] = useState<number>(() => {
-    const cleared = new Set(readClearedStages());
+    if (typeof initialStageIndex === 'number' && initialStageIndex >= 0 && initialStageIndex < BOOTCAMP_STAGES.length) {
+      return initialStageIndex;
+    }
+    const cleared = new Set(readClearedBootcampStages());
     const nextIdx = BOOTCAMP_STAGES.findIndex((s) => !cleared.has(s.id));
     return nextIdx >= 0 ? nextIdx : 0;
   });
@@ -63,6 +56,13 @@ export function DevanagariBootcamp({
   const [activeMatraId, setActiveMatraId] = useState<string>('inherent');
   const [revealedWords, setRevealedWords] = useState<Record<string, boolean>>({});
   const [quizAnswers, setQuizAnswers] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    if (typeof initialStageIndex === 'number' && initialStageIndex >= 0 && initialStageIndex < BOOTCAMP_STAGES.length) {
+      setStageIndex(initialStageIndex);
+      setPhase('learn');
+    }
+  }, [initialStageIndex]);
 
   const clearedSet = useMemo(() => new Set(clearedStages), [clearedStages]);
   const stage = BOOTCAMP_STAGES[stageIndex] || BOOTCAMP_STAGES[0];
@@ -73,11 +73,7 @@ export function DevanagariBootcamp({
     setClearedStages((prev) => {
       if (prev.includes(stageId)) return prev;
       const next = [...prev, stageId];
-      try {
-        localStorage.setItem(BOOTCAMP_STORAGE_KEY, JSON.stringify(next));
-      } catch {
-        // ignore
-      }
+      writeClearedBootcampStages(next);
       return next;
     });
   };
@@ -1154,38 +1150,29 @@ export function DevanagariBootcamp({
         </div>
       )}
 
-      {/* Guided Bottom Action Bar for the Bootcamp */}
-      <footer className="paper-card rounded-[20px] p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          {phase === 'quiz' ? (
-            <button
-              type="button"
-              onClick={() => {
-                setPhase('learn');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              className="soft-cta px-4 py-2 text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              <span>返回本單元講解</span>
-            </button>
-          ) : prevStage ? (
+      {/* Sticky 1-Click Floating Flow Bar — Always Visible Without Scrolling */}
+      <footer
+        className="sticky bottom-3 z-20 paper-card rounded-[20px] px-4 py-3 sm:px-5 sm:py-3.5 flex flex-wrap items-center justify-between gap-2.5 shadow-lg backdrop-blur-md"
+        style={{ borderColor: 'var(--border-accent)' }}
+      >
+        <div className="flex items-center gap-2">
+          {prevStage ? (
             <button
               type="button"
               onClick={() => goToStage(stageIndex - 1)}
-              className="soft-cta px-4 py-2 text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
+              className="soft-cta px-3.5 py-2 text-[12.5px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
             >
-              <ArrowLeft className="w-4 h-4" />
-              <span>上一單元：{prevStage.shortTitle}</span>
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>上一步：{prevStage.shortTitle}</span>
             </button>
           ) : (
-            <span className="text-[12.5px]" style={{ color: 'var(--text-muted)' }}>
-              第 1 單元（共 7 單元）
+            <span className="text-[12px] font-medium tabular-nums" style={{ color: 'var(--text-muted)' }}>
+              第 1 / {BOOTCAMP_STAGES.length} 步
             </span>
           )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2">
           {phase === 'learn' ? (
             <button
               type="button"
@@ -1193,21 +1180,34 @@ export function DevanagariBootcamp({
                 setPhase('quiz');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="primary-cta px-5 py-2.5 text-[13.5px] font-medium inline-flex items-center gap-2 cursor-pointer"
+              className="soft-cta px-3.5 py-2 text-[12.5px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
             >
-              <span>進入本單元練習</span>
-              <ArrowRight className="w-4 h-4" />
+              <span>可選：做 {stageQuizTotal} 題小測</span>
             </button>
-          ) : nextStage ? (
+          ) : (
+            <button
+              type="button"
+              onClick={() => {
+                setPhase('learn');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              className="soft-cta px-3.5 py-2 text-[12.5px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>回本步講解</span>
+            </button>
+          )}
+
+          {nextStage ? (
             <button
               type="button"
               onClick={() => {
                 markStageCleared(stage.id);
                 goToStage(stageIndex + 1);
               }}
-              className="primary-cta px-5 py-2.5 text-[13.5px] font-medium inline-flex items-center gap-2 cursor-pointer"
+              className="primary-cta px-5 py-2 text-[13.5px] font-semibold inline-flex items-center gap-1.5 cursor-pointer"
             >
-              <span>前往第 {nextStage.num} 單元：{nextStage.shortTitle}</span>
+              <span>下一步：第 {nextStage.num} 步 {nextStage.shortTitle}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           ) : onStartLesson1 ? (
@@ -1217,11 +1217,11 @@ export function DevanagariBootcamp({
                 markStageCleared(stage.id);
                 onStartLesson1();
               }}
-              className="pressable px-5 py-2.5 rounded-full text-[13.5px] font-semibold inline-flex items-center gap-2 cursor-pointer"
+              className="pressable px-5 py-2 rounded-full text-[13.5px] font-semibold inline-flex items-center gap-1.5 cursor-pointer"
               style={{ backgroundColor: 'var(--emerald)', color: 'var(--success-fg)' }}
             >
               <CheckCircle2 className="w-4 h-4" />
-              <span>完成全部 7 單元，開始梵語第 01 課</span>
+              <span>完成 7 步入門，直達正課第 01 課</span>
               <ArrowRight className="w-4 h-4" />
             </button>
           ) : null}

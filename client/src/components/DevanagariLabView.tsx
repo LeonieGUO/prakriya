@@ -38,10 +38,12 @@ const TAG_FILTERS = [
 
 export function DevanagariLabView({
   initialSubTab = 'bootcamp',
+  initialStageIndex,
   onBackToSyllabus,
   onStartLesson1,
 }: {
   initialSubTab?: DevanagariSubTab;
+  initialStageIndex?: number;
   onBackToSyllabus?: () => void;
   onStartLesson1?: () => void;
 } = {}) {
@@ -151,13 +153,13 @@ export function DevanagariLabView({
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="space-y-1">
             <div className="text-[12px] font-medium" style={{ color: 'var(--accent)' }}>
-              入門準備 · 第 0 步
+              第一部分 · 第 1–7 步（入門主線）
             </div>
             <h1 className="apple-display text-[26px] sm:text-[32px] font-semibold m-0" style={{ color: 'var(--text-primary)' }}>
               天城體字母與發音
             </h1>
             <p className="text-[13.5px] mt-1 mb-0 prose-measure" style={{ color: 'var(--text-secondary)' }}>
-              依印度傳統語音學（Śikṣā）與婆羅米字源脈絡，分 7 個單元系統掌握 46 個基本字母、元音附標與合體字構字規律。
+              只要順著底部浮動按鈕「下一步」依序完成 7 個單元即可直達正課第 1 課；其他總表、字卡與轉寫工具已收在右側附錄。
             </p>
           </div>
 
@@ -172,47 +174,48 @@ export function DevanagariLabView({
           </a>
         </div>
 
-        {/* Apple Segmented Step Rail + Reference Tools */}
-        <div className="flex flex-wrap items-center gap-2.5 pt-1">
-          <div className="apple-segmented inline-flex items-center gap-0.5 max-w-full overflow-x-auto">
+        {/* Clean Primary Track vs. Subordinate Reference Tools */}
+        <div className="flex flex-wrap items-center justify-between gap-2.5 pt-1">
+          <button
+            type="button"
+            onClick={() => switchSubTab('bootcamp')}
+            className={`${subTab === 'bootcamp' ? 'primary-cta' : 'soft-cta'} px-4 py-1.5 text-[12.5px] font-medium cursor-pointer whitespace-nowrap`}
+          >
+            主線：7 步循序入門
+          </button>
+
+          <div className="flex flex-wrap items-center gap-1.5 text-[12px]">
+            <span style={{ color: 'var(--text-muted)' }}>附錄工具：</span>
             {(
               [
-                { key: 'bootcamp', label: '① 七單元系統學習（推薦）' },
-                { key: 'matrix', label: '② 46 字母總表' },
-                { key: 'cards', label: '③ 合字字卡 (471)' },
-                { key: 'quiz', label: '④ 綜合測驗' },
+                { key: 'matrix', label: '46 字母總表' },
+                { key: 'cards', label: '合字字卡 (471)' },
+                { key: 'quiz', label: '綜合測驗' },
+                { key: 'translit', label: '文字轉寫' },
               ] as const
-            ).map((step) => (
+            ).map((tool) => (
               <button
-                key={step.key}
+                key={tool.key}
                 type="button"
-                onClick={() => switchSubTab(step.key)}
-                data-active={subTab === step.key}
-                className="apple-segmented-item px-3.5 py-1.5 text-[12.5px] font-medium cursor-pointer whitespace-nowrap"
+                onClick={() => switchSubTab(tool.key)}
+                className="soft-cta px-3 py-1 text-[12px] font-medium cursor-pointer whitespace-nowrap"
+                style={
+                  subTab === tool.key
+                    ? { backgroundColor: 'var(--cta-bg)', color: 'var(--accent)', borderColor: 'var(--border-accent)' }
+                    : { color: 'var(--text-secondary)' }
+                }
               >
-                {step.label}
+                {tool.label}
               </button>
             ))}
           </div>
-
-          <button
-            type="button"
-            onClick={() => switchSubTab('translit')}
-            className="soft-cta px-3.5 py-1.5 text-[12.5px] font-medium cursor-pointer"
-            style={
-              subTab === 'translit'
-                ? { backgroundColor: 'var(--seg-thumb)', color: 'var(--text-primary)' }
-                : { color: 'var(--text-muted)' }
-            }
-          >
-            工具：文字轉寫
-          </button>
         </div>
       </div>
 
       {/* SubTab 0 (Default): 7-Stage Guided Memory & Conjunct Bootcamp */}
       {subTab === 'bootcamp' && (
         <DevanagariBootcamp
+          initialStageIndex={initialStageIndex}
           playingDev={playingDev}
           onPlayAudio={playDevanagari}
           onStartLesson1={onStartLesson1}

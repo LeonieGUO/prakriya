@@ -3,12 +3,15 @@
 > **Prakriyā — Interactive Sanskrit & Tibetan Philological Learning Platform for beginners**  
 > Local-first desktop study platform (`client/` + `server/` Node.js app) combining structured step-by-step syllabi, native audio recordings, interactive paradigms, Chandas prosodic analysis, DCS & Universal Dependencies treebanks, offline multi-script transliteration, Leipzig Interlinear Gloss export (`LaTeX expex` & `Typst`), and a 6-font Tibetan paleography suite.
 
-## Core Architecture & Navigation (v2.3.0)
+## Core Architecture & Navigation (v2.4.0)
 
 - **Three Dedicated Learning Spaces on the Home Page + Bilingual Textbook Reader**:
   1. **Sanskrit (`संस्कृतम्`, 16 Units)** — Sequential 4-stage curriculum from phonology & script to classical readings, integrated with **DCS**, **Universal Dependencies**, **Chandojñānam**, **IE-CoR v1.1**, and **Sanscript / Aksharamukha**.
   2. **Literary Tibetan (`བོད་ཡིག`, Script & 14 Units)** — Multi-script paleography (*Uchen*, *Ume*, *Khyug yig*), Classical Tibetan, Old Literary Tibetan, Sanskrit–Tibetan Philology, and the Verbinator 2000 verb lexicon.
   3. **Spoken Lhasa Tibetan (`ཁ་སྐད།`, 5 Units)** — Dedicated spoken track covering tone generation, evidential copulas, tense-aspect auxiliaries, honorifics (*zhe sa*), and spoken ↔ literary translation.
+- **Unified 23-Step Linear Sanskrit Learning Flow (`第 1–7 步字母入門` → `第 8–23 步 16 課正課`)**:
+  - Single unmistakable **"現在應該學這一步"** hero action card on Home and Syllabus (reading unified progress across both the 7 Devanāgarī Bootcamp stages and 16 core lessons — zero competing CTAs).
+  - Direct 1-click access to all 7 Devanāgarī Bootcamp stages inline in the syllabus, collapsed background primer by default, and **sticky floating bottom 1-click "下一步 →" bars** across both the 7-unit Bootcamp and all 16 core lessons so learners never scroll or click through nested sub-tabs to advance.
 - **Learner-First Interface & Academic Ergonomics**:
   - **Context-Separated Navigation** that adapts to the active language pillar, paired with **in-app Back / Forward (`←` / `→`) page history buttons** and concise academic terminology across all headings, tabs, and syllabi.
   - **Per-Lesson Completion Tracking & Progress Bars** across all tracks, automatically saved to local disk (`data/prakriya_state.json`) alongside SM-2 flashcard schedules and user preferences.
