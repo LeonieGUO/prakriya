@@ -29,6 +29,8 @@ export interface MatraSpec {
   sign: string;
   positionZh: string;
   cueZh: string;
+  /** Optional phonetic listening note explaining Śikṣā recitation conventions (e.g. ak for k, vowel-echo for visarga) */
+  audioNoteZh?: string;
   highlight?: boolean;
 }
 
@@ -149,14 +151,47 @@ export const MATRA_SPECS: MatraSpec[] = [
   { id: 'ii', vowelDev: 'ई', iast: 'ī', sign: 'ी', positionZh: '後置右弧', cueZh: '置於輔音右側表長元音 ī（對照：短 i 居左 कि，長 ī 居右 की）' },
   { id: 'u', vowelDev: 'उ', iast: 'u', sign: 'ु', positionZh: '下置左彎鉤', cueZh: '承自婆羅米文底部短橫，於天城體演化為向左收束的底鉤，表短 u' },
   { id: 'uu', vowelDev: 'ऊ', iast: 'ū', sign: 'ू', positionZh: '下置右彎鉤', cueZh: '與短 u 方向相反，向右展開表長元音 ū（2 音拍）' },
-  { id: 'r', vowelDev: 'ऋ', iast: 'ṛ', sign: 'ृ', positionZh: '下置半弧', cueZh: '表音節化捲舌流音 ṛ，例：कृ (kṛ)、मृ (mṛ)' },
+  {
+    id: 'r',
+    vowelDev: 'ऋ',
+    iast: 'ṛ',
+    sign: 'ृ',
+    positionZh: '下置半弧',
+    cueZh: '表音節化捲舌流音 ṛ，例：कृ (kṛ)、मृ (mṛ)',
+    audioNoteZh: '古典語音學中 ṛ 為音節化捲舌流音 [r̩]；印度班智達口誦時，北印偏近輕微 ri、南印師承偏近輕微 ru，皆屬正統傳統讀法。',
+  },
   { id: 'e', vowelDev: 'ए', iast: 'e', sign: 'े', positionZh: '頂線上方單斜筆', cueZh: '源於婆羅米左上方短橫；梵語 e 屬 guṇa 階，恆為長元音（2 音拍）' },
   { id: 'ai', vowelDev: 'ऐ', iast: 'ai', sign: 'ै', positionZh: '頂線上方雙斜筆', cueZh: '於 e 附標上增加一斜筆，表 vṛddhi 階雙元音 ai' },
   { id: 'o', vowelDev: 'ओ', iast: 'o', sign: 'ो', positionZh: '右直柱配單斜筆', cueZh: '字形由 ा 與 े 組合而成，表 guṇa 階長元音 o（2 音拍）' },
   { id: 'au', vowelDev: 'औ', iast: 'au', sign: 'ौ', positionZh: '右直柱配雙斜筆', cueZh: '字形由 ा 與 ै 組合而成，表 vṛddhi 階雙元音 au' },
-  { id: 'am', vowelDev: 'अं', iast: 'aṃ', sign: 'ं', positionZh: '頂線上方鼻點（anusvāra）', cueZh: '隨韻：標示元音後的純鼻音成分，常依後接輔音部位同化' },
-  { id: 'ah', vowelDev: 'अः', iast: 'aḥ', sign: 'ः', positionZh: '右側雙點（visarga）', cueZh: '止聲：清氣音收尾，多由詞尾 -s 或 -r 經連音弱化而來' },
-  { id: 'halanta', vowelDev: '्', iast: '（純輔音）', sign: '्', positionZh: '下置止音符（virāma）', cueZh: '消去輔音內含之短元音 a，使其成為純輔音；連續輔音群由此構成合體字', highlight: true },
+  {
+    id: 'am',
+    vowelDev: 'अं',
+    iast: 'aṃ',
+    sign: 'ं',
+    positionZh: '頂線上方鼻點（anusvāra）',
+    cueZh: '隨韻：標示元音後的純鼻音成分，常依後接輔音部位同化',
+    audioNoteZh: '單獨或句尾讀音說明：隨韻在句中依後接輔音部位同化（如遇 k 讀 ṅ、遇 t 讀 n），單獨唸或在句尾時傳統一律收束為唇鼻音 -m（故示範讀作 {stem}am）。',
+  },
+  {
+    id: 'ah',
+    vowelDev: 'अः',
+    iast: 'aḥ',
+    sign: 'ः',
+    positionZh: '右側雙點（visarga）',
+    cueZh: '止聲：清氣音收尾，多由詞尾 -s 或 -r 經連音弱化而來',
+    audioNoteZh: '傳統回聲讀音說明：印度班智達（Śikṣā）誦讀句尾或單獨止聲時，清氣流後方會帶出極輕的前接元音回聲（{stem}aḥ 聽似 {stem}aḥᵃ），此非多加一個音節，而是古典止聲的正統唸法。',
+  },
+  {
+    id: 'halanta',
+    vowelDev: '्',
+    iast: '（純輔音）',
+    sign: '्',
+    positionZh: '下置止音符（virāma）',
+    cueZh: '消去輔音內含之短元音 a，使其成為純輔音；連續輔音群由此構成合體字',
+    audioNoteZh: '為何示範讀作 अ{dev} (a{stem})？清不送氣塞音（如 k、t、p）無元音依附時聲帶不振動、實際發聲為靜默（硬吹氣反會變成送氣音或帶回 a）；依《音韻學》（Śikṣā）「元音自立、輔音依附元音」原則，教學上以前導短 a 示範讀作 अ{dev} (a{stem})，藉以聽出無尾元音的乾淨閉塞收尾（對比 {baseDev} {stem}a）。',
+    highlight: true,
+  },
 ];
 
 export const CONJUNCT_RULES: ConjunctRuleItem[] = [
@@ -198,7 +233,7 @@ export const CONJUNCT_RULES: ConjunctRuleItem[] = [
       { parts: 'द् + ध', result: 'द्ध', iast: 'ddha', wordDev: 'बुद्ध', wordIast: 'buddha', wordZh: '佛陀、覺者', tipZh: '上 द 下 ध 垂直疊合，為佛典常見合字' },
       { parts: 'द् + य', result: 'द्य', iast: 'dya', wordDev: 'विद्या', wordIast: 'vidyā', wordZh: '明、知識', tipZh: 'द 與 य 垂直連筆合體為 द्य' },
       { parts: 'द् + व', result: 'द्व', iast: 'dva', wordDev: 'द्वार', wordIast: 'dvāra', wordZh: '門', tipZh: 'द 下方嵌入圓弧 व，讀作 dva' },
-      { parts: 'क् + त', result: 'क्त', iast: 'kta', wordDev: 'भक्ति', wordIast: 'bhakti', wordZh: '虔信', tipZh: 'क 為中軸直柱，右側改接 त 之垂弧' },
+      { parts: 'क् + त', result: 'क्त', iast: 'kta', wordDev: 'भक्ति', wordIast: 'bhakti', wordZh: '虔信', tipZh: 'क 為中軸直柱，右側改接 त 之垂弧；單獨唸時字首清塞音 k 僅閉塞幾乎無聲，置入詞中（bhak-ti）即能清楚聽見閉塞停頓' },
     ],
   },
   {

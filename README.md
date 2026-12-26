@@ -3,7 +3,7 @@
 > **Prakriyā — Interactive Sanskrit & Tibetan Philological Learning Platform for beginners**  
 > Local-first desktop study platform (`client/` + `server/` Node.js app) combining structured step-by-step syllabi, native audio recordings, interactive paradigms, Chandas prosodic analysis, DCS & Universal Dependencies treebanks, offline multi-script transliteration, Leipzig Interlinear Gloss export (`LaTeX expex` & `Typst`), and a 6-font Tibetan paleography suite.
 
-## Core Architecture & Navigation (v2.5.0)
+## Core Architecture & Navigation (v2.5.1)
 
 - **Three Dedicated Learning Spaces on the Home Page + Bilingual Textbook Reader**:
   1. **Sanskrit (`संस्कृतम्`, 16 Units)** — Sequential 4-stage curriculum from phonology & script to classical readings, integrated with **DCS**, **Universal Dependencies**, **Chandojñānam**, **IE-CoR v1.1**, and **Sanscript / Aksharamukha**.
