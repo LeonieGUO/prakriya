@@ -147,7 +147,7 @@ function playViaLocalTts(
   onStart: ((source: SanskritAudioSource) => void) | undefined,
   finish: () => void,
 ): void {
-  const qs = new URLSearchParams({ text, v: '3' });
+  const qs = new URLSearchParams({ text, v: '4' });
   if (rate) qs.set('rate', String(rate));
   const url = `./api/tts/sanskrit?${qs.toString()}`;
   const audio = new Audio(url);

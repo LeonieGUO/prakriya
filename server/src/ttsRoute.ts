@@ -8,23 +8,40 @@ import { Router } from 'express';
 
 const execFileAsync = promisify(execFile);
 
-const CACHE_VERSION = 'v3';
-const SAMPLE_RATE = 22050;
-const PREFERRED_VOICES = ['Lekha', 'Neel', 'Rishi'];
-let detectedVoicePromise: Promise<string | null> | null = null;
+const CACHE_VERSION = 'v4';
 
-async function detectMacVoice(): Promise<string | null> {
+interface SelectedVoice {
+  name: string;
+  mode: 'telugu' | 'kannada' | 'hindi';
+}
+
+let detectedVoicePromise: Promise<SelectedVoice | null> | null = null;
+
+/**
+ * Prefer South Indian Brahmic voices (Telugu Geeta / Kannada Soumya) over Hindi (Lekha)
+ * for Classical Sanskrit pronunciation:
+ * - Zero Hindi schwa deletion: preserves inherent final -a on all Saṃyuktākṣara conjuncts
+ *   (त्य, स्त, न्त, म्य, प्त, त्त्व, र्म, र्व, द्ध, द्य, द्व, क्त, क्ष, ह्म) and words (योग, धर्म, बुद्ध, निर्वाण).
+ * - Authentic unfronted visarga (कः -> kaha, अग्निः -> agniha, नमः -> namaha) & anusvāra (कं -> kam).
+ * - Lossless 1-to-1 ISCII Unicode mapping from Devanāgarī (all 13 vowels, 25 stops × 4 voicing/aspiration, 3 sibilants).
+ */
+async function detectBestSanskritVoice(): Promise<SelectedVoice | null> {
   if (process.platform !== 'darwin') return null;
   if (!detectedVoicePromise) {
     detectedVoicePromise = (async () => {
       try {
         const { stdout } = await execFileAsync('say', ['-v', '?'], { timeout: 4000 });
-        for (const candidate of PREFERRED_VOICES) {
-          const re = new RegExp(`^${candidate}\\b`, 'm');
-          if (re.test(stdout)) return candidate;
-        }
-        const line = stdout.split('\n').find((l) => /\b(sa_IN|hi_IN)\b/.test(l));
-        if (line) return line.trim().split(/\s+/)[0] || null;
+        if (/^Geeta\b/m.test(stdout)) return { name: 'Geeta', mode: 'telugu' };
+        const teLine = stdout.split('\n').find((l) => /\bte_IN\b/.test(l));
+        if (teLine) return { name: teLine.trim().split(/\s+/)[0], mode: 'telugu' };
+
+        if (/^Soumya\b/m.test(stdout)) return { name: 'Soumya', mode: 'kannada' };
+        const knLine = stdout.split('\n').find((l) => /\bkn_IN\b/.test(l));
+        if (knLine) return { name: knLine.trim().split(/\s+/)[0], mode: 'kannada' };
+
+        if (/^Lekha\b/m.test(stdout)) return { name: 'Lekha', mode: 'hindi' };
+        const hiLine = stdout.split('\n').find((l) => /\b(sa_IN|hi_IN)\b/.test(l));
+        if (hiLine) return { name: hiLine.trim().split(/\s+/)[0], mode: 'hindi' };
         return null;
       } catch {
         return null;
@@ -35,188 +52,58 @@ async function detectMacVoice(): Promise<string | null> {
 }
 
 /**
- * Normalize Sanskrit Devanāgarī for accurate pronunciation by an Indic Devanāgarī voice:
- * 1. Pure halanta consonant (e.g. "क्") -> "अक्" to demonstrate pure coda consonant release.
- * 2. Word-final anusvāra (e.g. "कं", "तं", "अं") -> explicit "म्" ("कम्", "तम्", "अम्"),
- *    preventing Hindi TTS abbreviation expansion (e.g. "कं" -> "कंपनी") and dental drift ("तं" -> "तन").
+ * Lossless ISCII Unicode offset transliteration: Devanāgarī (U+0900) -> Telugu (U+0C00) or Kannada (U+0C80).
+ * Maps Sanskrit long guṇa vowels ए/ओ and े/ो directly to South Indian long ē/ō (ఏ/ఓ, ే/ో).
  */
-function prepareSanskritSpeechText(raw: string): string {
-  const cleaned = raw
+function transliterateDevanagariToSouthBrahmic(input: string, offset: 0x0300 | 0x0380): string {
+  let out = '';
+  for (const ch of input.normalize('NFC')) {
+    const cp = ch.codePointAt(0)!;
+    // Map Devanāgarī U+0901..U+094D (anusvāra, visarga, vowels, consonants, mātrās, virāma)
+    if (cp >= 0x0901 && cp <= 0x094d) {
+      out += String.fromCodePoint(cp + offset);
+    } else if (cp >= 0x0960 && cp <= 0x0963) {
+      // ॠ ॡ ॢ ॣ
+      out += String.fromCodePoint(cp + offset);
+    } else {
+      out += ch;
+    }
+  }
+  return out;
+}
+
+function prepareSpeechText(raw: string, mode: SelectedVoice['mode']): string {
+  let cleaned = raw
     .normalize('NFC')
     .replace(/[।॥,;!?()\[\]{}]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
 
-  // Single consonant + virāma (halanta)
+  // Pure halanta consonant (e.g. "क्", "त्") -> demonstrate pure coda release via "अक्"
   if (/^[\u0915-\u0939]\u094D$/.test(cleaned)) {
-    return `अ${cleaned}`;
+    cleaned = `अ${cleaned}`;
   }
 
-  // Word-final anusvāra (ं) -> explicit म् (Sanskrit citation / pausal anusvāra = -m)
-  if (cleaned.endsWith('\u0902')) {
-    return `${cleaned.slice(0, -1)}म्`;
-  }
-
-  return cleaned;
-}
-
-/**
- * Determine the traditional Sanskrit visarga echo syllable (h + faint echo of preceding vowel):
- * - after a / ā / ṛ -> ह ([hɐ])
- * - after i / ī / e / ai -> हि ([hɪ])
- * - after u / ū / o / au -> हु ([hʊ])
- */
-function pickVisargaEchoSyllable(stem: string): string {
-  const last = stem.slice(-1);
-  if (['ि', 'ी', 'े', 'ै', 'इ', 'ई', 'ए', 'ऐ'].includes(last)) return 'हि';
-  if (['ु', 'ू', 'ो', 'ौ', 'उ', 'ऊ', 'ओ', 'औ'].includes(last)) return 'हु';
-  return 'ह';
-}
-
-function readPcmSamplesFromWav(wavPath: string): Int16Array {
-  const buf = fs.readFileSync(wavPath);
-  // Locate the 'data' chunk in standard RIFF/WAVE header
-  let offset = 12;
-  while (offset + 8 <= buf.length) {
-    const chunkId = buf.toString('ascii', offset, offset + 4);
-    const chunkSize = buf.readUInt32LE(offset + 4);
-    if (chunkId === 'data') {
-      const start = offset + 8;
-      const end = Math.min(buf.length, start + chunkSize);
-      const sampleCount = Math.floor((end - start) / 2);
-      const out = new Int16Array(sampleCount);
-      for (let i = 0; i < sampleCount; i += 1) {
-        out[i] = buf.readInt16LE(start + i * 2);
-      }
-      return out;
+  if (mode === 'telugu') {
+    // Standalone ज्ञ (jña) is clipped in Telugu TTS; ज्न्य renders clear Classical Sanskrit [dʑɲɐ]
+    if (cleaned === 'ज्ञ') {
+      cleaned = 'ज्न्य';
     }
-    offset += 8 + chunkSize + (chunkSize % 2);
-  }
-  return new Int16Array(0);
-}
-
-function writePcmSamplesToWav(wavPath: string, samples: Int16Array): void {
-  const dataBytes = samples.length * 2;
-  const header = Buffer.alloc(44 + dataBytes);
-  header.write('RIFF', 0, 'ascii');
-  header.writeUInt32LE(36 + dataBytes, 4);
-  header.write('WAVE', 8, 'ascii');
-  header.write('fmt ', 12, 'ascii');
-  header.writeUInt32LE(16, 16); // PCM chunk size
-  header.writeUInt16LE(1, 20); // PCM format
-  header.writeUInt16LE(1, 22); // mono
-  header.writeUInt32LE(SAMPLE_RATE, 24);
-  header.writeUInt32LE(SAMPLE_RATE * 2, 28); // byte rate
-  header.writeUInt16LE(2, 32); // block align
-  header.writeUInt16LE(16, 34); // bits per sample
-  header.write('data', 36, 'ascii');
-  header.writeUInt32LE(dataBytes, 40);
-  for (let i = 0; i < samples.length; i += 1) {
-    header.writeInt16LE(samples[i], 44 + i * 2);
-  }
-  fs.writeFileSync(wavPath, header);
-}
-
-function trimSilence(samples: Int16Array, threshold = 320, pad = 220): Int16Array {
-  const n = samples.length;
-  let start = 0;
-  while (start < n && Math.abs(samples[start]) < threshold) start += 1;
-  let end = n - 1;
-  while (end > start && Math.abs(samples[end]) < threshold) end -= 1;
-  if (start >= end) return samples;
-  return samples.subarray(Math.max(0, start - pad), Math.min(n, end + pad));
-}
-
-/**
- * Wrap single-token Devanāgarī syllables in guillemets («...») to prevent macOS Hindi TTS
- * from expanding abbreviations (e.g. पु -> पुरुष, मी -> मीटर, तृ -> तृतीय, कं -> कंपनी).
- */
-function guardAgainstAbbrevExpansion(text: string): string {
-  if (!/\s/.test(text) && text.length <= 5) {
-    return `«${text}»`;
-  }
-  return text;
-}
-
-async function synthesizePcmViaSay(voice: string, rate: number, text: string, tmpTag: string): Promise<Int16Array> {
-  const tmpWav = path.join(os.tmpdir(), `prakriya_pcm_${tmpTag}_${Date.now()}.wav`);
-  try {
-    await execFileAsync(
-      'say',
-      ['-v', voice, '-r', String(rate), `--data-format=LEI16@${SAMPLE_RATE}`, '-o', tmpWav, guardAgainstAbbrevExpansion(text)],
-      { timeout: 10000 },
-    );
-    return readPcmSamplesFromWav(tmpWav);
-  } finally {
-    if (fs.existsSync(tmpWav)) fs.unlinkSync(tmpWav);
-  }
-}
-
-/**
- * Synthesize authentic Sanskrit visarga (e.g. कः -> [kɐhɐ], अग्निः -> [ɐɡnihɪ]) by
- * crossfading the pure unfronted Sanskrit stem with an attenuated breathy echo syllable.
- * Avoids Hindi TTS a->ɛ fronting ("कः" -> "keh").
- */
-async function synthesizeVisargaM4a(
-  voice: string,
-  rate: number,
-  stem: string,
-  cacheKey: string,
-  outM4a: string,
-): Promise<void> {
-  const cleanStem = prepareSanskritSpeechText(stem);
-  const echoSyllable = pickVisargaEchoSyllable(cleanStem);
-
-  const [rawStem, rawEcho] = await Promise.all([
-    synthesizePcmViaSay(voice, rate, cleanStem, `${cacheKey}_stem`),
-    synthesizePcmViaSay(voice, Math.min(210, rate + 55), echoSyllable, `${cacheKey}_echo`),
-  ]);
-
-  const s1 = trimSilence(rawStem, 300, 180);
-  const s2Full = trimSilence(rawEcho, 240, 140);
-  // Attenuate visarga breath echo (~50% gain) and keep crisp length
-  const s2Len = Math.max(1, Math.floor(s2Full.length * 0.85));
-  const s2 = new Int16Array(s2Len);
-  for (let i = 0; i < s2Len; i += 1) {
-    s2[i] = Math.round(s2Full[i] * 0.5);
+    return transliterateDevanagariToSouthBrahmic(cleaned, 0x0300);
   }
 
-  const overlap = Math.min(900, Math.floor(s1.length / 3), Math.floor(s2.length / 3));
-  const totalLen = Math.max(1, s1.length + s2.length - overlap);
-  const merged = new Int16Array(totalLen);
-
-  // Copy prefix of stem
-  const prefixLen = s1.length - overlap;
-  merged.set(s1.subarray(0, prefixLen), 0);
-
-  // Smooth overlap-add crossfade from vowel into breathy visarga
-  for (let i = 0; i < overlap; i += 1) {
-    const t = i / Math.max(1, overlap);
-    const val = Math.round(s1[prefixLen + i] * (1 - t) + s2[i] * t);
-    merged[prefixLen + i] = Math.max(-32768, Math.min(32767, val));
+  if (mode === 'kannada') {
+    return transliterateDevanagariToSouthBrahmic(cleaned, 0x0380);
   }
 
-  // Copy remaining visarga tail with gentle fadeout
-  const tailStart = prefixLen + overlap;
-  for (let i = overlap; i < s2.length; i += 1) {
-    merged[tailStart + (i - overlap)] = s2[i];
+  // Hindi fallback guards (when neither Telugu nor Kannada voice is installed)
+  if (cleaned.endsWith('\u0902')) {
+    cleaned = `${cleaned.slice(0, -1)}म्`;
   }
-  const fadeLen = Math.min(600, merged.length);
-  for (let i = 0; i < fadeLen; i += 1) {
-    const idx = merged.length - fadeLen + i;
-    merged[idx] = Math.round(merged[idx] * (1 - i / fadeLen));
+  if (!/\s/.test(cleaned) && cleaned.length <= 5) {
+    return `«${cleaned}»`;
   }
-
-  const tmpWav = path.join(os.tmpdir(), `prakriya_vis_${cacheKey}_${Date.now()}.wav`);
-  const tmpM4a = `${outM4a}.tmp.${Date.now()}.m4a`;
-  try {
-    writePcmSamplesToWav(tmpWav, merged);
-    await execFileAsync('afconvert', ['-f', 'm4af', '-d', 'aac', tmpWav, tmpM4a], { timeout: 10000 });
-    fs.renameSync(tmpM4a, outM4a);
-  } finally {
-    if (fs.existsSync(tmpWav)) fs.unlinkSync(tmpWav);
-    if (fs.existsSync(tmpM4a)) fs.unlinkSync(tmpM4a);
-  }
+  return cleaned;
 }
 
 export function createTtsRouter(dataDir: string): Router {
@@ -225,11 +112,12 @@ export function createTtsRouter(dataDir: string): Router {
   const inFlight = new Map<string, Promise<string>>();
 
   router.get('/status', async (_req, res) => {
-    const voice = await detectMacVoice();
+    const voice = await detectBestSanskritVoice();
     res.json({
       ok: Boolean(voice),
-      engine: voice ? `macos-say:${voice}` : 'unavailable',
-      voice: voice || null,
+      engine: voice ? `macos-say:${voice.name}:${voice.mode}` : 'unavailable',
+      voice: voice?.name || null,
+      mode: voice?.mode || null,
       cacheVersion: CACHE_VERSION,
       platform: process.platform,
     });
@@ -238,36 +126,29 @@ export function createTtsRouter(dataDir: string): Router {
   router.get('/sanskrit', async (req, res) => {
     const rawText = typeof req.query.text === 'string' ? req.query.text.trim() : '';
     const rawRate = Number(req.query.rate);
-    const rate = Number.isFinite(rawRate) ? Math.min(200, Math.max(95, Math.round(rawRate))) : 140;
+    const rate = Number.isFinite(rawRate) ? Math.min(200, Math.max(95, Math.round(rawRate))) : 145;
 
     if (!rawText || rawText.length > 80) {
       res.status(400).json({ error: 'Invalid text parameter' });
       return;
     }
 
-    const voice = await detectMacVoice();
+    const voice = await detectBestSanskritVoice();
     if (!voice) {
-      res.status(501).json({ error: 'Local Devanāgarī TTS voice is unavailable on this platform' });
+      res.status(501).json({ error: 'Local Indic TTS voice is unavailable on this platform' });
       return;
     }
 
-    const normalizedRaw = rawText
-      .normalize('NFC')
-      .replace(/[।॥,;!?()\[\]{}]/g, ' ')
-      .replace(/\s+/g, ' ')
-      .trim();
-    if (!normalizedRaw) {
+    const speechText = prepareSpeechText(rawText, voice.mode);
+    if (!speechText) {
       res.status(400).json({ error: 'Empty text after normalization' });
       return;
     }
 
-    const isFinalVisarga = normalizedRaw.endsWith('\u0903') && normalizedRaw.length >= 2;
-    const speechText = isFinalVisarga ? normalizedRaw : prepareSanskritSpeechText(normalizedRaw);
-
     fs.mkdirSync(cacheDir, { recursive: true });
     const cacheKey = crypto
       .createHash('sha256')
-      .update(`${CACHE_VERSION}|${voice}|${rate}|${speechText}`)
+      .update(`${CACHE_VERSION}|${voice.name}|${voice.mode}|${rate}|${speechText}`)
       .digest('hex')
       .slice(0, 24);
     const cachedM4a = path.join(cacheDir, `${cacheKey}.m4a`);
@@ -277,14 +158,10 @@ export function createTtsRouter(dataDir: string): Router {
         let synthPromise = inFlight.get(cacheKey);
         if (!synthPromise) {
           synthPromise = (async () => {
-            if (isFinalVisarga) {
-              await synthesizeVisargaM4a(voice, rate, normalizedRaw.slice(0, -1), cacheKey, cachedM4a);
-              return cachedM4a;
-            }
             const tmpAiff = path.join(os.tmpdir(), `prakriya_tts_${cacheKey}_${Date.now()}.aiff`);
             const tmpM4a = `${cachedM4a}.tmp.${Date.now()}.m4a`;
             try {
-              await execFileAsync('say', ['-v', voice, '-r', String(rate), '-o', tmpAiff, guardAgainstAbbrevExpansion(speechText)], {
+              await execFileAsync('say', ['-v', voice.name, '-r', String(rate), '-o', tmpAiff, speechText], {
                 timeout: 10000,
               });
               await execFileAsync('afconvert', ['-f', 'm4af', '-d', 'aac', tmpAiff, tmpM4a], {
