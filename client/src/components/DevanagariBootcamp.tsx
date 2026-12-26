@@ -654,7 +654,7 @@ export function DevanagariBootcamp({
                       元音附標組合示範：任選一輔音，點擊任意附標卡片聆聽發音
                     </h3>
                     <p className="text-[12.5px] m-0 mt-0.5" style={{ color: 'var(--text-muted)' }}>
-                      點選下方不同輔音與 14 張附標卡片皆可即時播放發音並檢視帕尼尼聲道構型（基字優先採真人錄音，複合音節由本機語音合成並快取）
+                      點選下方不同輔音與 14 張附標卡片皆可即時播放發音並檢視帕尼尼聲道構型（基字採 UBC 真人錄音，附標音節採 Vāgdhenu 古典梵語班智達語音，依 1/2 音拍韻律校準）
                     </p>
                   </div>
                   <button
@@ -712,6 +712,20 @@ export function DevanagariBootcamp({
                       : `${baseConsonant.stem}${m.iast}`;
                   const isPlaying = playingDev === combinedDev;
                   const isSelected = activeMatraId === m.id;
+                  const resolvedAudioNote = m.audioNoteZh
+                    ? m.audioNoteZh
+                        .replace(/\{dev\}/g, combinedDev)
+                        .replace(/\{baseDev\}/g, baseConsonant.dev)
+                        .replace(/\{stem\}/g, baseConsonant.stem)
+                    : null;
+                  const demoBadge =
+                    m.id === 'halanta'
+                      ? `示範音：अ${combinedDev} (a${baseConsonant.stem})`
+                      : m.id === 'ah'
+                        ? `傳統回聲：${baseConsonant.stem}aḥᵃ`
+                        : m.id === 'am'
+                          ? `單獨收束：${baseConsonant.stem}am`
+                          : null;
                   return (
                     <button
                       key={m.id}
@@ -747,18 +761,42 @@ export function DevanagariBootcamp({
                         </span>
                       </div>
 
-                      <div className="flex items-baseline gap-2.5 py-1">
+                      <div className="flex items-baseline gap-2.5 py-1 flex-wrap">
                         <span className="devanagari-text text-[38px] leading-none" style={{ color: 'var(--text-primary)' }} lang="sa">
                           {combinedDev}
                         </span>
                         <span className="iast-text text-[16px] font-semibold" style={{ color: 'var(--accent)' }}>
                           {combinedIast}
                         </span>
+                        {demoBadge && (
+                          <span
+                            className="text-[10.5px] font-medium px-2 py-0.5 rounded-full"
+                            style={{ backgroundColor: 'var(--bg-elevated)', color: 'var(--accent)', border: '1px solid var(--border-accent)' }}
+                          >
+                            {demoBadge}
+                          </span>
+                        )}
                       </div>
 
                       <div className="text-[12px] leading-snug" style={{ color: 'var(--text-secondary)' }}>
                         {m.cueZh}
                       </div>
+
+                      {resolvedAudioNote && (
+                        <div
+                          className="text-[11.5px] leading-relaxed rounded-xl px-2.5 py-2 mt-1"
+                          style={{
+                            backgroundColor: 'var(--bg-subtle)',
+                            color: 'var(--text-secondary)',
+                            border: '1px solid var(--border-hairline)',
+                          }}
+                        >
+                          <span className="font-semibold" style={{ color: 'var(--accent)' }}>
+                            發音說明：
+                          </span>
+                          {resolvedAudioNote}
+                        </div>
+                      )}
                     </button>
                   );
                 })}
