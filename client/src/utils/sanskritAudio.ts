@@ -8,7 +8,33 @@ import lexiconData from '../data/sanskrit_lexicon.json';
 import { DEVANAGARI_AUDIO_MAP } from '../data/sanskrit_lessons_content';
 import { assetUrl } from './assetUrl';
 
-export type SanskritAudioSource = 'human-ubc' | 'human-lexicon' | 'local-tts' | 'webspeech';
+export type SanskritAudioSource = 'human-ubc' | 'neural-vagdhenu' | 'human-lexicon' | 'local-tts' | 'webspeech';
+
+// Lazy-loaded offline Vāgdhenu (IISc Bengaluru, Apache-2.0) Classical Sanskrit Paṇḍit audio manifest
+let vagdhenuManifest: Record<string, string> | null = null;
+let vagdhenuManifestPromise: Promise<Record<string, string>> | null = null;
+
+function loadVagdhenuManifest(): Promise<Record<string, string>> {
+  if (vagdhenuManifest) return Promise.resolve(vagdhenuManifest);
+  if (!vagdhenuManifestPromise && typeof fetch === 'function') {
+    vagdhenuManifestPromise = fetch(assetUrl('/audio/sanskrit_neural/manifest.json'))
+      .then((r) => (r.ok ? r.json() : {}))
+      .then((data) => {
+        vagdhenuManifest = data && typeof data === 'object' ? (data as Record<string, string>) : {};
+        return vagdhenuManifest;
+      })
+      .catch(() => {
+        vagdhenuManifest = {};
+        return vagdhenuManifest;
+      });
+  }
+  return vagdhenuManifestPromise || Promise.resolve({});
+}
+
+// Preload manifest eagerly on client startup so clicks have 0ms latency
+if (typeof window !== 'undefined') {
+  void loadVagdhenuManifest();
+}
 
 // Index 722 human lexicon MP3s by clean Devanāgarī headword
 const HUMAN_LEXICON_AUDIO_MAP: Record<string, string> = {};
@@ -31,13 +57,18 @@ for (const entry of lexiconData.entries as Array<{
   }
 }
 
-export function resolveHumanSanskritAudio(dev: string): { src: string; source: 'human-ubc' | 'human-lexicon' } | null {
+export function resolveHumanSanskritAudio(
+  dev: string,
+): { src: string; source: 'human-ubc' | 'neural-vagdhenu' | 'human-lexicon' } | null {
   const key = dev.normalize('NFC').trim();
   if (!key) return null;
   if (DEVANAGARI_AUDIO_MAP[key]) {
     return { src: assetUrl(DEVANAGARI_AUDIO_MAP[key]), source: 'human-ubc' };
   }
   const cleanKey = key.replace(/[।॥,;!?]/g, '').trim();
+  if (vagdhenuManifest && vagdhenuManifest[cleanKey]) {
+    return { src: assetUrl(vagdhenuManifest[cleanKey]), source: 'neural-vagdhenu' };
+  }
   if (HUMAN_LEXICON_AUDIO_MAP[cleanKey]) {
     return { src: assetUrl(HUMAN_LEXICON_AUDIO_MAP[cleanKey]), source: 'human-lexicon' };
   }
