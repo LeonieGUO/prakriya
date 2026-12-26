@@ -1,11 +1,11 @@
 # Prakriyā Repository & Release Rules
 
-1. **Always Auto-Push Completed Updates to GitHub (`origin main`)**
+1. **Always Update `README.md` & Auto-Push Completed Updates to GitHub (`origin main`)**
    - After every verified code, UI, or curriculum update on Prakriyā:
      1. Run `npm run build` and verify zero TypeScript / Vite errors.
-     2. Bump `version` in `package.json` for user-facing changes.
-     3. Commit all intended changes (never committing `raw_materials/` or `data/reader_library/` or `data/prakriya_state.json`) and push directly to `origin main` (`git pull --rebase origin main && git push origin main`).
-     4. Whenever `server/` code is updated and a local Prakriyā server is already running on `http://127.0.0.1:3199`, gracefully shut it down (`POST /api/shutdown`) and restart the newly built server so the browser never hits stale API routes.
+     2. Bump `version` in `package.json` for user-facing changes and update `README.md` (version headings, features, and open-source Acknowledgements).
+     3. Commit all intended changes (never committing `raw_materials/` or `data/reader_library/` or `data/prakriya_state.json`) and automatically deliver to `origin main` via the GitHub Issue + Branch + PR + Merge workflow (syncing local `main` afterwards).
+     4. Whenever `server/` or `package.json` is updated and a local Prakriyā server is already running on `http://127.0.0.1:3199`, gracefully restart it so the browser never hits stale builds or API routes.
    - Do not leave finished updates local-only; the user's macOS `Prakriyā.app` (`start_prakriya.py`) automatically pulls from `origin main` and rebuilds on every launch.
 
 2. **Local-Only Architecture (No Online Hosting / No GitHub Pages)**
