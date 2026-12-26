@@ -124,6 +124,7 @@ export default function App() {
   const [checkingUpdate, setCheckingUpdate] = useState(false);
   const [updatingApp, setUpdatingApp] = useState(false);
   const [chandasVerse, setChandasVerse] = useState<string | undefined>(undefined);
+  const [ieEntryId, setIeEntryId] = useState<string | undefined>(undefined);
 
   const checkForUpdates = useCallback(async () => {
     setCheckingUpdate(true);
@@ -295,6 +296,10 @@ export default function App() {
   const openChandas = (verse?: string) => {
     if (verse) setChandasVerse(verse);
     pushNav({ view: 'tables', tablesSubTab: 'chandas' });
+  };
+  const openIeComparative = (entryId?: string) => {
+    if (entryId) setIeEntryId(entryId);
+    pushNav({ view: 'tables', tablesSubTab: 'ie_comparative' });
   };
 
   const openTibetanSyllabus = () => pushNav({ view: 'bo_syllabus' });
@@ -695,7 +700,11 @@ export default function App() {
         )}
 
         {view === 'lexicon' && (
-          <MasterLexiconView scriptMode={scriptMode} initialUnitFilter={lexiconUnitFilter} />
+          <MasterLexiconView
+            scriptMode={scriptMode}
+            initialUnitFilter={lexiconUnitFilter}
+            onOpenIeEntry={(entryId) => openIeComparative(entryId)}
+          />
         )}
 
         {view === 'tables' && (
@@ -704,6 +713,8 @@ export default function App() {
             scriptMode={scriptMode}
             initialTab={tablesSubTab}
             initialChandasVerse={chandasVerse}
+            initialIeEntryId={ieEntryId}
+            onJumpLexicon={(uid) => openLexicon(uid || 'all')}
             onJumpSanskritUnit={(uid) => openSanskritLesson(uid, 'overview')}
             onJumpTibetanStudio={() => openTibetan('studio')}
             onJumpTibetanUnit={(track, uid) =>

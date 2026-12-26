@@ -4,6 +4,7 @@ import {
   ArrowUpRight,
   Database,
   ExternalLink,
+  GitBranch,
   Image as ImageIcon,
   Map,
   Music2,
@@ -23,9 +24,10 @@ import {
 import { ALL_CHANDA_METERS } from '../utils/chandaAnalyzer';
 import { ChandasLab } from './ChandasLab';
 import { ALL_TREEBANK_ENTRIES, CorpusTreebankView } from './CorpusTreebankView';
+import { ALL_IE_ENTRIES, IEComparativeLab } from './IEComparativeLab';
 import type { TibetanSubMode } from './TibetanWorkbenchView';
 
-export type ReferenceTabKey = 'paradigms' | 'sandhi' | 'chandas' | 'corpus' | 'charts' | 'syllabus';
+export type ReferenceTabKey = 'paradigms' | 'sandhi' | 'chandas' | 'corpus' | 'ie_comparative' | 'charts' | 'syllabus';
 
 const ALL_PARADIGMS = [...PARADIGM_TABLES, ...PARADIGM_TABLES_ADVANCED];
 const ALL_SANDHI = [...SANDHI_LAB_RULES, ...SANDHI_LAB_RULES_ADVANCED];
@@ -34,6 +36,8 @@ export function RoadmapAndChartsView({
   scriptMode = 'both',
   initialTab = 'paradigms',
   initialChandasVerse,
+  initialIeEntryId,
+  onJumpLexicon,
   onJumpSanskritUnit,
   onJumpTibetanStudio,
   onJumpTibetanUnit,
@@ -41,6 +45,8 @@ export function RoadmapAndChartsView({
   scriptMode?: 'devanagari' | 'iast' | 'both';
   initialTab?: ReferenceTabKey;
   initialChandasVerse?: string;
+  initialIeEntryId?: string;
+  onJumpLexicon?: (unitId?: string) => void;
   onJumpSanskritUnit: (unitId: string) => void;
   onJumpTibetanStudio: () => void;
   onJumpTibetanUnit: (track: TibetanSubMode, unitId: string) => void;
@@ -79,7 +85,7 @@ export function RoadmapAndChartsView({
       <div className="space-y-3 pb-1">
         <div className="space-y-1">
           <div className="text-[11.5px] font-mono uppercase tracking-wider" style={{ color: 'var(--accent)' }}>
-            Sanskrit Grammar Reference · Chandas · DCS &amp; UD
+            Sanskrit Grammar Reference · Chandas · DCS &amp; UD · IE-CoR
           </div>
           <h1
             className="text-2xl sm:text-3xl font-semibold m-0"
@@ -88,7 +94,7 @@ export function RoadmapAndChartsView({
             梵語語法參考
           </h1>
           <p className="text-[13.5px] m-0" style={{ color: 'var(--text-secondary)' }}>
-            名詞與動詞變化表、連音規則、詩律分析、語料句法標註、語法掛圖與課程索引。
+            名詞與動詞變化表、連音規則、詩律分析、語料句法標註、印歐歷史比較（IE-CoR）、語法掛圖與課程索引。
           </p>
         </div>
 
@@ -100,6 +106,7 @@ export function RoadmapAndChartsView({
               { key: 'sandhi', label: `連音規則 (${ALL_SANDHI.length})`, icon: Sparkles },
               { key: 'chandas', label: `詩律分析 (${ALL_CHANDA_METERS.length}+)`, icon: Music2 },
               { key: 'corpus', label: `語料與樹庫 (${ALL_TREEBANK_ENTRIES.length})`, icon: Database },
+              { key: 'ie_comparative', label: `印歐比較 (${ALL_IE_ENTRIES.length})`, icon: GitBranch },
               { key: 'charts', label: '語法掛圖', icon: ImageIcon },
               { key: 'syllabus', label: '課程總目', icon: Map },
             ] as const
@@ -503,6 +510,16 @@ export function RoadmapAndChartsView({
             setTab('chandas');
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }}
+        />
+      )}
+
+      {/* TAB: Indo-European Historical-Comparative Linguistics (IE-CoR v1.1) */}
+      {tab === 'ie_comparative' && (
+        <IEComparativeLab
+          scriptMode={scriptMode}
+          initialEntryId={initialIeEntryId}
+          onJumpLexicon={onJumpLexicon}
+          onJumpSanskritUnit={onJumpSanskritUnit}
         />
       )}
     </div>

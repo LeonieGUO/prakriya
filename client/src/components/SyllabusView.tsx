@@ -9,6 +9,7 @@ import {
   Database,
   Download,
   Feather,
+  GitBranch,
   Table2,
   Volume2,
 } from 'lucide-react';
@@ -363,7 +364,7 @@ export function SanskritSyllabusView({
           className="w-full px-5 py-3.5 flex items-center justify-between gap-2 text-left cursor-pointer bg-transparent border-0 pressable"
         >
           <span className="text-[13.5px] font-medium" style={{ color: 'var(--text-primary)' }}>
-            輔助參考工具（詞彙閃卡、變化表、轉寫、詩律、手寫帖）
+            輔助參考工具（詞彙閃卡、變化表、印歐比較、轉寫、詩律、手寫帖）
           </span>
           <ChevronDown
             className="w-4 h-4 shrink-0"
@@ -417,6 +418,14 @@ export function SanskritSyllabusView({
             >
               <Database className="w-3.5 h-3.5" style={{ color: 'var(--accent)' }} />
               <span>語料樹庫</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => onOpenTables('ie_comparative')}
+              className="soft-cta px-3.5 py-1.5 text-[12.5px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              <GitBranch className="w-3.5 h-3.5" style={{ color: 'var(--emerald)' }} />
+              <span>印歐歷史比較 (IE-CoR)</span>
             </button>
             <a
               href="./docs/devanagari_writing_practice.pdf"

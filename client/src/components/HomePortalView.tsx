@@ -9,6 +9,7 @@ import {
   Database,
   Download,
   Feather,
+  GitBranch,
   Globe,
   Languages,
   MessageCircle,
@@ -580,7 +581,7 @@ export function HomePortalView({
                 詞典與參考工具箱
               </span>
               <span className="text-[12.5px]" style={{ color: 'var(--text-muted)' }}>
-                詞彙閃卡、語法變化表、轉寫、詩律與 Verbinator 動詞庫
+                詞彙閃卡、語法變化表、印歐歷史比較（IE-CoR）、轉寫、詩律與 Verbinator 動詞庫
               </span>
             </div>
             <ChevronDown
@@ -652,6 +653,19 @@ export function HomePortalView({
                   <span>語法參考與詩律</span>
                 </div>
                 <div className="text-[11.5px]" style={{ color: 'var(--text-muted)' }}>變化表、詩律、樹庫</div>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => onOpenTables('ie_comparative')}
+                className="pressable rounded-2xl px-4 py-3 text-left cursor-pointer space-y-0.5"
+                style={{ backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-hairline)' }}
+              >
+                <div className="text-[13px] font-medium inline-flex items-center gap-1.5" style={{ color: 'var(--text-primary)' }}>
+                  <GitBranch className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--emerald)' }} />
+                  <span>印歐歷史比較 (IE-CoR)</span>
+                </div>
+                <div className="text-[11.5px]" style={{ color: 'var(--text-muted)' }}>167 吠陀同源詞 · PIE 音變律</div>
               </button>
 
               <button
