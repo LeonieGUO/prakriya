@@ -70,9 +70,13 @@ function speakWithWebSpeech(dev: string, onEnd: () => void): void {
   }
   try {
     window.speechSynthesis.cancel();
-    const utter = new SpeechSynthesisUtterance(
-      /^[\u0915-\u0939]\u094D$/.test(dev.trim()) ? `अ${dev.trim()}` : dev.trim(),
-    );
+    const trimmed = dev.trim();
+    const spoken = /^[\u0915-\u0939]\u094D$/.test(trimmed)
+      ? `अ${trimmed}`
+      : trimmed.endsWith('\u0902')
+        ? `${trimmed.slice(0, -1)}म्`
+        : trimmed;
+    const utter = new SpeechSynthesisUtterance(spoken);
     const voices = window.speechSynthesis.getVoices();
     const picked =
       voices.find((v) => /^sa([-_]|$)/i.test(v.lang)) ||
@@ -143,7 +147,7 @@ function playViaLocalTts(
   onStart: ((source: SanskritAudioSource) => void) | undefined,
   finish: () => void,
 ): void {
-  const qs = new URLSearchParams({ text });
+  const qs = new URLSearchParams({ text, v: '3' });
   if (rate) qs.set('rate', String(rate));
   const url = `./api/tts/sanskrit?${qs.toString()}`;
   const audio = new Audio(url);
