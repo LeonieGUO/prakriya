@@ -11,13 +11,14 @@ import { assetUrl } from './assetUrl';
 export type SanskritAudioSource = 'human-ubc' | 'neural-vagdhenu' | 'human-lexicon' | 'local-tts' | 'webspeech';
 
 // Lazy-loaded offline Vāgdhenu (IISc Bengaluru, Apache-2.0) Classical Sanskrit Paṇḍit audio manifest
+const VAGDHENU_AUDIO_VERSION = '2.4.1';
 let vagdhenuManifest: Record<string, string> | null = null;
 let vagdhenuManifestPromise: Promise<Record<string, string>> | null = null;
 
 function loadVagdhenuManifest(): Promise<Record<string, string>> {
   if (vagdhenuManifest) return Promise.resolve(vagdhenuManifest);
   if (!vagdhenuManifestPromise && typeof fetch === 'function') {
-    vagdhenuManifestPromise = fetch(assetUrl('/audio/sanskrit_neural/manifest.json'))
+    vagdhenuManifestPromise = fetch(assetUrl(`/audio/sanskrit_neural/manifest.json?v=${VAGDHENU_AUDIO_VERSION}`))
       .then((r) => (r.ok ? r.json() : {}))
       .then((data) => {
         vagdhenuManifest = data && typeof data === 'object' ? (data as Record<string, string>) : {};
@@ -67,7 +68,9 @@ export function resolveHumanSanskritAudio(
   }
   const cleanKey = key.replace(/[।॥,;!?]/g, '').trim();
   if (vagdhenuManifest && vagdhenuManifest[cleanKey]) {
-    return { src: assetUrl(vagdhenuManifest[cleanKey]), source: 'neural-vagdhenu' };
+    const rawPath = vagdhenuManifest[cleanKey];
+    const sep = rawPath.includes('?') ? '&' : '?';
+    return { src: assetUrl(`${rawPath}${sep}v=${VAGDHENU_AUDIO_VERSION}`), source: 'neural-vagdhenu' };
   }
   if (HUMAN_LEXICON_AUDIO_MAP[cleanKey]) {
     return { src: assetUrl(HUMAN_LEXICON_AUDIO_MAP[cleanKey]), source: 'human-lexicon' };
