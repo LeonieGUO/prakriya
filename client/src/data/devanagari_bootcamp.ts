@@ -206,8 +206,8 @@ export const CONJUNCT_RULES: ConjunctRuleItem[] = [
       { parts: 'स् + त', result: 'स्त', iast: 'sta', wordDev: 'नमस्ते', wordIast: 'namaste', wordZh: '致敬', tipZh: 'स 省去右直柱，保留左半部連接 त' },
       { parts: 'न् + त', result: 'न्त', iast: 'nta', wordDev: 'अन्त', wordIast: 'anta', wordZh: '邊際、終點', tipZh: 'न 省去右直柱，橫向連接 त' },
       { parts: 'म् + य', result: 'म्य', iast: 'mya', wordDev: 'सम्यक्', wordIast: 'samyak', wordZh: '正（如正見）', tipZh: 'म 省去右直柱，橫向連接 य' },
-      { parts: 'प् + त', result: 'प्त', iast: 'pta', wordDev: 'प्राप्त', wordIast: 'prāpta', wordZh: '獲得', tipZh: 'प 省去右直柱，緊接 त 左側' },
-      { parts: 'त् + त्व', result: 'त्त्व', iast: 'ttva', wordDev: 'सत्त्व', wordIast: 'sattva', wordZh: '有情、眾生', tipZh: '兩個 त 連續省去右直柱，再連接 व' },
+      { parts: 'प् + त', result: 'प्त', iast: 'pta', wordDev: 'प्राप्त', wordIast: 'prāpta', wordZh: '獲得', tipZh: 'प 省去右直柱，緊接 त 左側；塞音連綴建議聽下方詞中發音（prāp-ta）以辨識閉塞停頓' },
+      { parts: 'त् + त्व', result: 'त्त्व', iast: 'ttva', wordDev: 'सत्त्व', wordIast: 'sattva', wordZh: '有情、眾生', tipZh: '兩個 त 連續省去右直柱，再連接 व；長塞音停頓建議聽下方例詞（sat-tva）' },
     ],
   },
   {
@@ -230,7 +230,7 @@ export const CONJUNCT_RULES: ConjunctRuleItem[] = [
     titleZh: '無右直柱（daṇḍa）的輔音：沿用垂直上下疊合',
     summaryZh: '捲舌塞音（ट、ठ、ड、ढ）以及 द、ह 等字保留早期婆羅米文無右直柱的結構，無法去柱橫接，故多沿用婆羅米及悉曇時期的「垂直上下疊寫」（上先讀、下後讀）；現代排版亦常見以止音符 ् 連接。',
     examples: [
-      { parts: 'द् + ध', result: 'द्ध', iast: 'ddha', wordDev: 'बुद्ध', wordIast: 'buddha', wordZh: '佛陀、覺者', tipZh: '上 द 下 ध 垂直疊合，為佛典常見合字' },
+      { parts: 'द् + ध', result: 'द्ध', iast: 'ddha', wordDev: 'बुद्ध', wordIast: 'buddha', wordZh: '佛陀、覺者', tipZh: '上 द 下 ध 垂直疊合，為佛典常見合字；雙塞音閉塞停頓請聽下方例詞（bud-dha）' },
       { parts: 'द् + य', result: 'द्य', iast: 'dya', wordDev: 'विद्या', wordIast: 'vidyā', wordZh: '明、知識', tipZh: 'द 與 य 垂直連筆合體為 द्य' },
       { parts: 'द् + व', result: 'द्व', iast: 'dva', wordDev: 'द्वार', wordIast: 'dvāra', wordZh: '門', tipZh: 'द 下方嵌入圓弧 व，讀作 dva' },
       { parts: 'क् + त', result: 'क्त', iast: 'kta', wordDev: 'भक्ति', wordIast: 'bhakti', wordZh: '虔信', tipZh: 'क 為中軸直柱，右側改接 त 之垂弧；單獨唸時字首清塞音 k 僅閉塞幾乎無聲，置入詞中（bhak-ti）即能清楚聽見閉塞停頓' },
