@@ -9,7 +9,8 @@ export type TrackId =
   | 'tibetan_old'
   | 'tibetan_lhasa'
   | 'tibetan_scripts'
-  | 'sa_bo_bridge';
+  | 'sa_bo_bridge'
+  | 'tangut_core';
 
 export type LessonTabId =
   | 'overview'
@@ -39,7 +40,16 @@ export interface TextbookMappingBadge {
     | 'Tournadre'
     | 'Samuels'
     | 'GawneHill2017'
-    | 'LhasaReader';
+    | 'LhasaReader'
+    | 'Solonin2026'
+    | 'Beaudoin2024'
+    | 'Jacques2014'
+    | 'LaiEtAl2020'
+    | 'Gong2025'
+    | 'Ji2023'
+    | 'Nishida1989'
+    | 'Gao2025'
+    | 'Zhang2022';
   label: string; // e.g., "L1–2", "Ch. 3 (pp. 45–62)", "§45–47"
   note?: string;
 }

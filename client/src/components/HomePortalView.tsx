@@ -12,12 +12,14 @@ import {
   GitBranch,
   Globe,
   Languages,
+  Layers,
   MessageCircle,
   Table2,
   Volume2,
 } from 'lucide-react';
 import roadmapData from '../data/curriculum_roadmap.json';
 import lexiconData from '../data/sanskrit_lexicon.json';
+import tangutVerbData from '../data/tangut_verbs_curated.json';
 import verbinatorData from '../data/tibetan_verbinator.json';
 import vrddhiData from '../data/devanagari_cards.json';
 import { readClearedBootcampStages, resolveSanskritNextAction } from '../utils/sanskritProgress';
@@ -39,7 +41,10 @@ export type AppView =
   | 'tibetan_old'
   | 'bo_spoken_syllabus'
   | 'bo_spoken_studio'
-  | 'tibetan_spoken';
+  | 'tibetan_spoken'
+  | 'txg_syllabus'
+  | 'tangut'
+  | 'tangut_studio';
 
 export type LessonTabKey = 'overview' | 'phonetics' | 'grammar' | 'vocab' | 'readings' | 'drills';
 
@@ -50,6 +55,7 @@ const CLASSICAL_TIBETAN_TRACKS = roadmapData.tracks.filter((t) =>
 const CLASSICAL_TIBETAN_UNITS = CLASSICAL_TIBETAN_TRACKS.flatMap((t) => t.units);
 const OLD_TIBETAN_UNITS = roadmapData.tracks.find((t) => t.id === 'tibetan_old')?.units || [];
 const SPOKEN_TIBETAN_UNITS = roadmapData.tracks.find((t) => t.id === 'tibetan_lhasa')?.units || [];
+const TANGUT_UNITS = roadmapData.tracks.find((t) => t.id === 'tangut_core')?.units || [];
 
 function GuidedSteps({
   steps,
@@ -109,6 +115,9 @@ export function HomePortalView({
   onOpenSpokenSyllabus,
   onOpenSpokenLesson,
   onOpenSpokenStudio,
+  onOpenTangutSyllabus,
+  onOpenTangutLesson,
+  onOpenTangutStudio,
   onOpenReader,
 }: {
   completedUnits: string[];
@@ -124,6 +133,9 @@ export function HomePortalView({
   onOpenSpokenSyllabus: () => void;
   onOpenSpokenLesson: (unitId?: string) => void;
   onOpenSpokenStudio?: () => void;
+  onOpenTangutSyllabus: () => void;
+  onOpenTangutLesson: (unitId?: string) => void;
+  onOpenTangutStudio: () => void;
   onOpenReader: (docId?: string) => void;
 }) {
   const [toolsOpen, setToolsOpen] = useState(false);
@@ -187,12 +199,23 @@ export function HomePortalView({
   );
   const spokenPct = Math.round((spokenDoneCount / Math.max(1, SPOKEN_TIBETAN_UNITS.length)) * 100);
 
+  // 5. Tangut Progress (12 Chapters in 3 Parts)
+  const tangutDoneCount = useMemo(
+    () => TANGUT_UNITS.filter((u) => completedSet.has(u.id)).length,
+    [completedSet],
+  );
+  const nextTangutUnit = useMemo(
+    () => TANGUT_UNITS.find((u) => !completedSet.has(u.id)) || TANGUT_UNITS[0],
+    [completedSet],
+  );
+  const tangutPct = Math.round((tangutDoneCount / Math.max(1, TANGUT_UNITS.length)) * 100);
+
   return (
     <div className="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-16 min-h-[calc(100vh-3.5rem)] flex flex-col justify-between gap-14">
       <div className="space-y-12">
         {/* Serene Apple-Style Centered Hero */}
         <header className="apple-enter text-center max-w-2xl mx-auto space-y-4">
-          <div className="flex items-center justify-center gap-3 text-[18px] sm:text-[20px]">
+          <div className="flex flex-wrap items-center justify-center gap-3 text-[18px] sm:text-[20px]">
             <span className="devanagari-text" style={{ color: 'var(--accent)' }} lang="sa">
               स्वागतं भवद्भ्यः ।
             </span>
@@ -200,13 +223,17 @@ export function HomePortalView({
             <span className="tib-ume-betsu" style={{ color: 'var(--tibetan)' }}>
               བཀྲ་ཤིས་བདེ་ལེགས།
             </span>
+            <span className="opacity-25 text-xs">·</span>
+            <span className="tangut-text text-[22px]" style={{ color: 'var(--tangut)' }}>
+              𗼇𗟲𗼇𘝞
+            </span>
           </div>
 
           <h1
             className="apple-display text-[30px] sm:text-[42px] font-semibold m-0"
             style={{ color: 'var(--text-primary)' }}
           >
-            梵語與藏語，從零開始。
+            梵語、藏語與西夏語，從零開始。
           </h1>
 
           <p
@@ -631,6 +658,114 @@ export function HomePortalView({
               </div>
             </div>
           </section>
+
+          {/* ===================== CARD 5: TANGUT (西夏語) ===================== */}
+          <section className="apple-pillar-card apple-stagger-3 md:col-span-2 rounded-[24px] p-7 sm:p-8 flex flex-col justify-between gap-7">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <div className="lg:col-span-6 space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="tangut-text text-[26px] leading-none" style={{ color: 'var(--tangut)' }}>
+                    𗼇𗟲
+                  </span>
+                  <span
+                    className="text-[12px] font-medium tabular-nums"
+                    style={{ color: 'var(--text-muted)' }}
+                  >
+                    {tangutDoneCount} / {TANGUT_UNITS.length} 章
+                  </span>
+                </div>
+
+                <div className="h-[3px] rounded-full overflow-hidden" style={{ backgroundColor: 'var(--bg-subtle)' }}>
+                  <div
+                    className="h-full rounded-full"
+                    style={{
+                      width: `${Math.max(tangutPct, tangutDoneCount > 0 ? 4 : 0)}%`,
+                      backgroundColor: 'var(--tangut)',
+                      transition: 'width 320ms var(--ease-out)',
+                    }}
+                  />
+                </div>
+
+                <h2
+                  className="apple-heading text-[22px] font-semibold m-0 pt-1"
+                  style={{ color: 'var(--text-primary)' }}
+                >
+                  西夏語（三部全 12 章）
+                </h2>
+                <p className="text-[13.5px] m-0 leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                  整合索羅寧（2026）、Beaudoin（2024）、Jacques（2014）、Lai et al.（2020）、龔勳（2025）、姬越（2023）與西田龍雄（1989）：從六書構形、HL/M 聲調與十四槽位動詞模板，一路精讀《掌中珠》《金光明經》《類林》《十二國》與藏譯密教原典。
+                </p>
+              </div>
+
+              <div className="lg:col-span-6 lg:pl-6 lg:border-l pt-2 lg:pt-0" style={{ borderColor: 'var(--border-hairline)' }}>
+                <div className="text-[11px] font-medium tracking-wide uppercase" style={{ color: 'var(--text-muted)' }}>
+                  三部十二章學習順序（附互動工坊）
+                </div>
+                <GuidedSteps
+                  accentColor="var(--tangut)"
+                  steps={[
+                    {
+                      num: '1',
+                      text: '第一部（Ch.1–2）：西嘉絨譜系、六書構形與八位公式',
+                      done: completedSet.has('txg-u02'),
+                      current: tangutDoneCount < 2,
+                    },
+                    {
+                      num: '2',
+                      text:
+                        tangutDoneCount === 0
+                          ? '第二部（Ch.3–8）：音韻四循環、十四槽位動詞模板與句法虛詞'
+                          : `繼續第 ${nextTangutUnit.unitNumber} 章 · ${nextTangutUnit.titleZh}`,
+                      done: tangutDoneCount >= 8,
+                      current: tangutDoneCount >= 2 && tangutDoneCount < 8,
+                    },
+                    {
+                      num: '3',
+                      text: `第三部（Ch.9–12）：四大文類原典萊比錫精讀 ＋ ${tangutVerbData.total} 精校動詞工坊`,
+                      done: completedSet.has('txg-u12'),
+                      current: tangutDoneCount >= 8 && tangutDoneCount < TANGUT_UNITS.length,
+                    },
+                  ]}
+                />
+              </div>
+            </div>
+
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-1">
+              <button
+                type="button"
+                onClick={() => onOpenTangutLesson(nextTangutUnit?.id || 'txg-u01')}
+                className="primary-cta w-full sm:w-auto sm:min-w-[260px] px-6 py-3 text-[14px] font-medium inline-flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <span>
+                  {tangutDoneCount === 0
+                    ? '從西夏語第 1 章開始'
+                    : `繼續西夏語第 ${nextTangutUnit?.unitNumber} 章`}
+                </span>
+                <ArrowRight className="w-4 h-4 shrink-0" />
+              </button>
+
+              <div className="flex flex-wrap items-center justify-center gap-3 text-[12.5px]">
+                <button
+                  type="button"
+                  onClick={onOpenTangutSyllabus}
+                  className="bg-transparent border-0 p-0 inline-flex items-center gap-0.5 cursor-pointer hover:underline"
+                  style={{ color: 'var(--text-secondary)' }}
+                >
+                  <span>查看 12 章總覽</span>
+                  <ChevronRight className="w-3.5 h-3.5 opacity-70" />
+                </button>
+                <span className="opacity-25">·</span>
+                <button
+                  type="button"
+                  onClick={onOpenTangutStudio}
+                  className="bg-transparent border-0 p-0 cursor-pointer hover:underline font-medium"
+                  style={{ color: 'var(--tangut)' }}
+                >
+                  十四槽位動詞模板 & {tangutVerbData.total} 動詞辭典
+                </button>
+              </div>
+            </div>
+          </section>
         </div>
 
         {/* Prominent Vyutpatti-Powered Textbook & Online Resources Reader Card */}
@@ -841,6 +976,21 @@ export function HomePortalView({
                 <div className="text-[11.5px]" style={{ color: 'var(--text-muted)' }}>高低調、繫詞與敬語</div>
               </button>
 
+              <button
+                type="button"
+                onClick={onOpenTangutStudio}
+                className="pressable rounded-2xl px-4 py-3 text-left cursor-pointer space-y-0.5"
+                style={{ backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-hairline)' }}
+              >
+                <div className="text-[13px] font-medium inline-flex items-center gap-1.5" style={{ color: 'var(--text-primary)' }}>
+                  <Layers className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--tangut)' }} />
+                  <span>西夏文與動詞工坊</span>
+                </div>
+                <div className="text-[11.5px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
+                  14 槽位模板 · {tangutVerbData.total} 精校動詞
+                </div>
+              </button>
+
               <a
                 href="./docs/devanagari_writing_practice.pdf"
                 target="_blank"
@@ -866,7 +1016,7 @@ export function HomePortalView({
       >
         <span>Prakriyā · 本機離線運行，進度自動保存</span>
         <span className="tabular-nums text-[11.5px]">
-          46 字母發音 · {lexiconData.withAudioCount} 條詞彙音檔 · 6 套 Qomolangma 藏文字體
+          46 字母發音 · {lexiconData.withAudioCount} 條詞彙音檔 · 6 套 Qomolangma 藏文字體 · Tangut N4694 西夏字體
         </span>
       </footer>
     </div>
