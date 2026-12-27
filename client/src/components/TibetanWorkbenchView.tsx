@@ -60,13 +60,13 @@ type TibetanStepKey = 'grammar' | 'dialogue' | 'vocab' | 'readings' | 'drills';
 
 const TRACK_TABS: Array<{ id: TibetanSubMode; label: string; color: string; isTool?: boolean }> = [
   { id: 'tibetan_classical', label: '① 古典藏語 (8)', color: '#34d399' },
-  { id: 'tibetan_old', label: '② 古藏語 (4)', color: '#a78bfa' },
+  { id: 'sa_bo_bridge', label: '② 梵藏對勘 (2)', color: '#f59e0b' },
+  { id: 'tibetan_old', label: '古藏語 Bialek (20)', color: '#a78bfa' },
   { id: 'tibetan_lhasa', label: '拉薩口語 (15)', color: '#38bdf8' },
-  { id: 'sa_bo_bridge', label: '③ 梵藏對勘 (2)', color: '#f59e0b' },
   { id: 'verbinator', label: `工具：動詞變位全表 (748+${ALL_VERBS.length})`, color: '#e7c98a', isTool: true },
 ];
 
-const LITERARY_ORDER: TibetanSubMode[] = ['tibetan_classical', 'tibetan_old', 'sa_bo_bridge'];
+const CLASSICAL_ORDER: TibetanSubMode[] = ['tibetan_classical', 'sa_bo_bridge'];
 
 export function TibetanWorkbenchView({
   initialTrack = 'tibetan_classical',
@@ -81,7 +81,7 @@ export function TibetanWorkbenchView({
 }: {
   initialTrack?: TibetanSubMode;
   initialUnitId?: string;
-  scope?: 'literary' | 'spoken' | 'all';
+  scope?: 'classical' | 'literary' | 'old' | 'spoken' | 'all';
   completedUnits?: string[];
   onToggleComplete?: (unitId: string) => void;
   onBackToSyllabus?: () => void;
@@ -89,21 +89,26 @@ export function TibetanWorkbenchView({
   onOpenSpokenStudio?: () => void;
   onOpenReader?: (docId: string, page?: number) => void;
 }) {
-  const [subMode, setSubMode] = useState<TibetanSubMode>(scope === 'spoken' ? 'tibetan_lhasa' : initialTrack);
+  const [subMode, setSubMode] = useState<TibetanSubMode>(
+    scope === 'spoken' ? 'tibetan_lhasa' : scope === 'old' ? 'tibetan_old' : initialTrack,
+  );
   const [selectedUnitId, setSelectedUnitId] = useState<string>(
-    initialUnitId || (scope === 'spoken' ? 'bo-lh-u01' : 'bo-cl-u01'),
+    initialUnitId || (scope === 'spoken' ? 'bo-lh-u01' : scope === 'old' ? 'bo-ot-u01' : 'bo-cl-u01'),
   );
   const [activeStep, setActiveStep] = useState<TibetanStepKey>('grammar');
   const [visitedSteps, setVisitedSteps] = useState<Record<string, boolean>>({});
   const [readingFont, setReadingFont] = useState<TibetanFontKey>(
-    initialTrack === 'tibetan_old' ? 'dunhuang' : 'uchen',
+    scope === 'old' || initialTrack === 'tibetan_old' ? 'dunhuang' : 'uchen',
   );
   const [drillAnswers, setDrillAnswers] = useState<Record<string, string>>({});
   const completedSet = useMemo(() => new Set(completedUnits), [completedUnits]);
 
   const visibleTrackTabs = useMemo(() => {
     if (scope === 'spoken') return TRACK_TABS.filter((t) => t.id === 'tibetan_lhasa');
-    if (scope === 'literary') return TRACK_TABS.filter((t) => t.id !== 'tibetan_lhasa');
+    if (scope === 'old') return TRACK_TABS.filter((t) => t.id === 'tibetan_old');
+    if (scope === 'classical' || scope === 'literary') {
+      return TRACK_TABS.filter((t) => t.id === 'tibetan_classical' || t.id === 'sa_bo_bridge' || t.id === 'verbinator');
+    }
     return TRACK_TABS;
   }, [scope]);
 
@@ -132,10 +137,10 @@ export function TibetanWorkbenchView({
         label: `第 ${String(next.unitNumber).padStart(2, '0')} 課`,
       };
     }
-    if (scope === 'literary') {
-      const curIdx = LITERARY_ORDER.indexOf(subMode);
-      if (curIdx >= 0 && curIdx < LITERARY_ORDER.length - 1) {
-        const nextTrackId = LITERARY_ORDER[curIdx + 1];
+    if (scope === 'classical' || scope === 'literary') {
+      const curIdx = CLASSICAL_ORDER.indexOf(subMode);
+      if (curIdx >= 0 && curIdx < CLASSICAL_ORDER.length - 1) {
+        const nextTrackId = CLASSICAL_ORDER[curIdx + 1];
         const nextTrack = roadmapData.tracks.find((t) => t.id === nextTrackId);
         const firstUnit = nextTrack?.units[0];
         if (firstUnit) {
@@ -206,8 +211,14 @@ export function TibetanWorkbenchView({
     [unitContent?.drills, drillAnswers],
   );
 
-  const accentVar = scope === 'spoken' ? 'var(--emerald)' : 'var(--tibetan)';
-  const accentSoftVar = scope === 'spoken' ? 'var(--success-soft)' : 'var(--tibetan-soft)';
+  const accentVar =
+    scope === 'spoken' ? 'var(--emerald)' : scope === 'old' ? '#a78bfa' : 'var(--tibetan)';
+  const accentSoftVar =
+    scope === 'spoken'
+      ? 'var(--success-soft)'
+      : scope === 'old'
+        ? 'rgba(167, 139, 250, 0.14)'
+        : 'var(--tibetan-soft)';
 
   const selectUnit = (uid: string, nextTrack?: TibetanSubMode) => {
     if (nextTrack && nextTrack !== subMode) {
@@ -262,7 +273,17 @@ export function TibetanWorkbenchView({
         style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-hairline)' }}
       >
         <div className="flex flex-wrap items-center justify-between gap-3">
-          {scope !== 'spoken' ? (
+          {scope === 'spoken' ? (
+            <div className="flex items-center gap-2 text-[13px] font-semibold" style={{ color: 'var(--emerald)' }}>
+              <span className="w-2 h-2 rounded-full" style={{ backgroundColor: 'var(--emerald)' }} />
+              <span>現代拉薩口語課堂（Samuels 全 15 課 ＋ Tournadre 補充）</span>
+            </div>
+          ) : scope === 'old' ? (
+            <div className="flex items-center gap-2 text-[13px] font-semibold" style={{ color: '#a78bfa' }}>
+              <span className="w-2 h-2 rounded-full" style={{ backgroundColor: '#a78bfa' }} />
+              <span>古藏語專區（Joanna Bialek 2026《Old Literary Tibetan》全 20 章）</span>
+            </div>
+          ) : (
             <div className="flex flex-wrap items-center gap-1.5">
               {visibleTrackTabs.map((tab) => {
                 const active = subMode === tab.id;
@@ -284,14 +305,20 @@ export function TibetanWorkbenchView({
                 );
               })}
             </div>
-          ) : (
-            <div className="flex items-center gap-2 text-[13px] font-semibold" style={{ color: 'var(--emerald)' }}>
-              <span className="w-2 h-2 rounded-full" style={{ backgroundColor: 'var(--emerald)' }} />
-              <span>現代拉薩口語課堂（Samuels 全 15 課 ＋ Tournadre 補充）</span>
-            </div>
           )}
 
           <div className="flex flex-wrap items-center gap-1.5">
+            {scope === 'old' && onOpenReader && (
+              <button
+                type="button"
+                onClick={() => onOpenReader('book-bo-bialek-2026-old', 61)}
+                className="soft-cta px-3 py-1.5 text-[12px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
+                style={{ color: '#a78bfa', borderColor: 'rgba(167, 139, 250, 0.35)' }}
+              >
+                <BookOpen className="w-3.5 h-3.5" />
+                <span>開啟 Bialek 2026 原書 PDF</span>
+              </button>
+            )}
             {scope === 'spoken' && onOpenSpokenStudio && (
               <button
                 type="button"

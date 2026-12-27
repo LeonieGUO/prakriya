@@ -1138,110 +1138,510 @@
     },
     {
       "id": "tibetan_old",
-      "titleZh": "古藏語（吐蕃時期與敦煌寫本）",
-      "titleEn": "Old Literary Tibetan Track (Bialek 2026)",
-      "descriptionZh": "以 Joanna Bialek 2026 年 1,100 頁權威專著為核心，系統梳理吐蕃時期碑銘與敦煌古藏文文獻的古正字法、音系形態與篇章語法，並與古典藏語進行歷時對照。",
+      "titleZh": "古藏語專區（Bialek 2026《Old Literary Tibetan》全 20 章）",
+      "titleEn": "Old Literary Tibetan (Joanna Bialek, Brill 2026 — Chapters 1–20)",
+      "descriptionZh": "獨立於古典藏語書面語的吐蕃古藏語系統課程：嚴格依照 Joanna Bialek《Old Literary Tibetan》（Brill, 2026, 1,100頁）全書第 1–20 章編纂，以敦煌《大事紀年》（OTA）真實語料貫穿文獻、正字、音韻、構詞、動詞四幹、配價、複句、篇章語用與吐蕃職官。",
       "accentColor": "#a78bfa",
       "units": [
         {
           "id": "bo-ot-u01",
           "track": "tibetan_old",
           "unitNumber": 1,
-          "stage": "intermediate",
-          "titleZh": "古藏語語料概覽與古正字法特徵（da drag、反寫 gi gu、myi/myed）",
-          "titleEn": "Old Tibetan Corpus & Archaic Orthography (da drag, gigu inversé, myi/myed)",
-          "subtitleZh": "吐蕃碑銘、敦煌《大事紀年》語料導論與古—典拼法自動對照規則",
-          "estimatedHours": 4,
+          "stage": "foundation",
+          "titleZh": "第 1 章 · 吐蕃寫本文獻學與《大事紀年》宏微結構",
+          "titleEn": "Ch. 1 Textual Study (OTA Manuscripts, Macrostructure, Microstructure, Dating & Authorship)",
+          "subtitleZh": "Bialek 2026 Intro + Ch. 1：OTA-I/II/III 四大敦煌寫本譜系、年代紀條目結構、斷代與官書集體編纂",
+          "estimatedHours": 3,
           "objectivesZh": [
-            "認識古藏語核心語料範圍（吐蕃金石碑銘、敦煌歷史文書與法制文獻）",
-            "掌握古藏語五大正字特徵：再次後加字 da drag（-d）、反寫 gi gu、唇音前腭化（myi/myed）、sts- 複輔音與古助詞拼法（kyis/gyis/ʼi/ste 等對應）"
+            "區分古藏語（OLT）語料範圍與《大事紀年》（OTA）三大傳本：OTA-I（PT 1288 + IOL Tib J 750）、OTA-II（Or.8212/187）、OTA-III（Dx 12851v）",
+            "掌握年表條目的宏觀編年脈絡（α 原稿與傳抄譜系）與微觀公式化結構（年支、贊普冬夏駐蹕、盟會與政事）"
           ],
           "objectivesEn": [
-            "Survey the Old Tibetan corpus (inscriptions, Old Tibetan Annals, Dunhuang manuscripts)",
-            "Master archaic orthographic markers: da drag, reversed gigu, palatalized myi/myed, sts- clusters"
+            "Distinguish the three redactions of the Old Tibetan Annals (PT 1288, IOL Tib J 750, Or.8212/187, Dx 12851v)",
+            "Analyse OTA macrostructure, annual-entry microstructure, dating (114-year span), and chancery authorship"
           ],
           "sourceMappings": [
             {
               "source": "Bialek2026",
-              "label": "Intro (p.38–59), Ch. 4–5 Script & Orthography (p.201–319)"
+              "label": "Introduction (p.1–24) & Ch. 1 Textual Study (p.25–59 · PDF p.61)"
             }
           ],
-          "status": "planned"
+          "status": "ready"
         },
         {
           "id": "bo-ot-u02",
           "track": "tibetan_old",
           "unitNumber": 2,
-          "stage": "advanced",
-          "titleZh": "古藏語音系、形態音位學與詞彙派生",
-          "titleEn": "Old Tibetan Phonology, Morphonology & Non-Syllabic Derivation",
-          "subtitleZh": "古藏語複輔音系統、前加／後加字構詞功能與名詞／動詞詞根派生",
-          "estimatedHours": 5,
+          "stage": "foundation",
+          "titleZh": "第 2 章 · 《大事紀年》形態標注、校勘符號與原典譯讀",
+          "titleEn": "Ch. 2 Morphological Annotation and Translation (PT 1288, IOL Tib J 750, Or.8212/187, Dx 12851v)",
+          "subtitleZh": "Bialek 2026 Ch. 2：讀懂古藏語五種語素邊界標記（: + = ~ _）、校勘體例與四大寫本精讀",
+          "estimatedHours": 4,
           "objectivesZh": [
-            "理解古藏語音位系統與詞素邊界的音變交替規律",
-            "分析非音節派生（前綴、清濁交替、元音交替）如何構成同源詞族與及物／不及物動詞對"
+            "熟練解讀 Bialek 2026 形態標注符號：`x:y` 融合邊界、`x+y` 複合/派生幹、`x=y` 附著詞素（clisis）、`x~y` 重疊、`x_y` 單一詞位",
+            "逐詞精讀 PT 1288 序篇與 642/3 年文成公主（Mun-chaṅ koṅ-čo）入藏條目"
           ],
           "objectivesEn": [
-            "Analyze Old Tibetan phonology and morphonological alternations",
-            "Trace non-syllabic derivations (prefixes, voicing, ablaut) across lexical families"
+            "Master Bialek's morphological boundary conventions (: + = ~ _) and critical apparatus",
+            "Read annotated OTA-I passages including PT 1288 Preamble and the 642/3 CE Princess Wencheng entry"
           ],
           "sourceMappings": [
             {
               "source": "Bialek2026",
-              "label": "Ch. 6–10 (p.320–507)"
+              "label": "Ch. 2 Morphological Annotation & Translation (p.60–156 · PDF p.96)"
             }
           ],
-          "status": "planned"
+          "status": "ready"
         },
         {
           "id": "bo-ot-u03",
           "track": "tibetan_old",
           "unitNumber": 3,
-          "stage": "advanced",
-          "titleZh": "古藏語屈折變化、簡單句配價與語法關係",
-          "titleEn": "Inflexion, Simple Clause, Valency & Grammatical Relations in Old Tibetan",
-          "subtitleZh": "古藏語格標記演變、論元結構、配價增減與語態機制",
-          "estimatedHours": 5,
+          "stage": "foundation",
+          "titleZh": "第 3 章 · 文本語法導論（Text Grammar 方法論）",
+          "titleEn": "Ch. 3 Text Grammar: An Introduction",
+          "subtitleZh": "Bialek 2026 Ch. 3：何謂「文本語法」？為何不直接套用古典藏語或傳統聲明學框架描述古藏語",
+          "estimatedHours": 2,
           "objectivesZh": [
-            "比較古藏語與古典藏語在名詞格系統、動詞屈折與配價轉換上的歷時差異",
-            "掌握古藏語簡單句的作格配置與信息焦點標記"
+            "理解「文本語法（Text Grammar）」以封閉真實古語料（OTA）為核心、拒絕事後古典化修正的科學立場",
+            "掌握全書第 4–20 章由「文字→音韻→詞法→句法→篇章→語用詞彙」的有機系統架構"
           ],
           "objectivesEn": [
-            "Compare Old vs. Classical Tibetan inflexion, valency-changing constructions, and case marking",
-            "Analyze argument structure and grammatical relations in Old Tibetan clauses"
+            "Understand Text Grammar methodology grounded in authentic corpus data without Classical back-projection",
+            "Grasp the systemic interdependence of OLT script, phonology, morphology, syntax, discourse, and lexicon"
           ],
           "sourceMappings": [
             {
               "source": "Bialek2026",
-              "label": "Ch. 11–16 (p.508–837)"
+              "label": "Ch. 3 Text Grammar: An Introduction (p.157–163 · PDF p.193)"
             }
           ],
-          "status": "planned"
+          "status": "ready"
         },
         {
           "id": "bo-ot-u04",
           "track": "tibetan_old",
           "unitNumber": 4,
-          "stage": "advanced",
-          "titleZh": "古藏語複句篇章結構與吐蕃原典萊比錫精讀",
-          "titleEn": "Complex Clauses, Discourse Pragmatics & Glossed Old Tibetan Text Study",
-          "subtitleZh": "直接對照 Bialek 2026 Ch. 1–2 的形態標注方法，精讀吐蕃史料與敦煌寫卷",
-          "estimatedHours": 5,
+          "stage": "foundation",
+          "titleZh": "第 4 章 · 古藏文字母、創制音值與元音符號考",
+          "titleEn": "Ch. 4 Script and Phonetics (OLT Alphabets, Consonantal Letters & Vowel Signs)",
+          "subtitleZh": "Bialek 2026 Ch. 4：晚期笈多／悉曇體藍本、三十字母初始排序演變、w/b 位序考與反寫 gi gu",
+          "estimatedHours": 4,
           "objectivesZh": [
-            "掌握古藏語複句連接策略、篇章銜接與語用標記",
-            "在萊比錫語法標註中完成古藏語文本的逐詞形態切分與古→典正字對照"
+            "了解吐蕃字母以晚期笈多／悉曇體為藍本的創制背景，以及 820s 以前尚未定型為《三十頌》三十字母序的歷史證據",
+            "辨析古藏語輔音字母初始音值（如 ɣ / ʼa chung 的爭議與唇音 བ 位移）及四個元音附標（含反寫 gi gu ྀ）"
           ],
           "objectivesEn": [
-            "Analyze Old Tibetan complex clauses, discourse cohesion, and pragmatics",
-            "Produce Leipzig morphological annotations of Old Tibetan historical texts"
+            "Reconstruct the phonetic values of OLT letters from Late Gupta / Siddhamātṛkā models",
+            "Evaluate the pre-820s ordering of the alphabet (w insertion, b shift) and the four vowel signs including reversed gi gu"
           ],
           "sourceMappings": [
             {
               "source": "Bialek2026",
-              "label": "Ch. 1–2 Textual Study & Annotation (p.62–191), Ch. 17–20 (p.838–1033)"
+              "label": "Ch. 4 Script and Phonetics (p.164–253 · PDF p.200)"
             }
           ],
-          "status": "planned"
+          "status": "ready"
+        },
+        {
+          "id": "bo-ot-u05",
+          "track": "tibetan_old",
+          "unitNumber": 5,
+          "stage": "foundation",
+          "titleZh": "第 5 章 · 古藏語正字法與標點體系（Table 68 OLT vs. CT 總對照）",
+          "titleEn": "Ch. 5 Orthography (Spelling, Punctuation & OLT vs. CT Comparison)",
+          "subtitleZh": "Bialek 2026 Ch. 5：da drag、myi/myed、送氣帶前加、連寫附著、雙音節點與敦煌標點符號",
+          "estimatedHours": 4,
+          "objectivesZh": [
+            "完整掌握 Bialek Table 68 列出的 13 項 OLT vs. CT 核心正字差異（如 d-/g-/b- 配送氣、phagi 連寫、my- 前顎化、regular da drag、zr-/rhy-/thr- 罕見群、mdaɣd 等）",
+            "辨識古寫本標點規則：雙音節點（double tsheg）、尾 -g 後加 śad、蛇形垂線與卷首符 mgo ɣgreṅ"
+          ],
+          "objectivesEn": [
+            "Master all 13 orthographic contrasts between OTA-I and Classical Tibetan (Bialek Table 68)",
+            "Recognise Old Tibetan punctuation conventions (double tsheg, śad after -g, mgo ɣgreṅ)"
+          ],
+          "sourceMappings": [
+            {
+              "source": "Bialek2026",
+              "label": "Ch. 5 Orthography & Table 68 (p.254–282 · PDF p.290)"
+            }
+          ],
+          "status": "ready"
+        },
+        {
+          "id": "bo-ot-u06",
+          "track": "tibetan_old",
+          "unitNumber": 6,
+          "stage": "foundation",
+          "titleZh": "第 6 章 · 古藏語音系、音節結構與外來詞音譯",
+          "titleEn": "Ch. 6 Phonology (Phoneme Inventory, Phonotactics, Supra-syllabic Level & Foreign Words)",
+          "subtitleZh": "Bialek 2026 Ch. 6：早期古藏語（EOT）音位系統、複輔音限制、超音節現象與突厥／中古漢語／中古伊朗語對音",
+          "estimatedHours": 3,
+          "objectivesZh": [
+            "掌握古藏語最大音節結構（CCCVC(C)）與輔音組合的語音配列限制（phonotactics）",
+            "透過 Table 82 了解 OTA 中借自古突厥語、中古漢語與中古伊朗語專名的語音對應（如尾 -ɣ 僅作開音節佔位符的關鍵證據）"
+          ],
+          "objectivesEn": [
+            "Analyse the Early Old Tibetan phoneme inventory, syllable template, and phonotactic constraints",
+            "Inspect OLT phonological correspondences for Old Turkic, Middle Chinese, and Middle Iranian loans (Table 82)"
+          ],
+          "sourceMappings": [
+            {
+              "source": "Bialek2026",
+              "label": "Ch. 6 Phonology & Table 82 (p.283–311 · PDF p.319)"
+            }
+          ],
+          "status": "ready"
+        },
+        {
+          "id": "bo-ot-u07",
+          "track": "tibetan_old",
+          "unitNumber": 7,
+          "stage": "intermediate",
+          "titleZh": "第 7 章 · 古藏語十大詞類與附著詞素（Clitics）",
+          "titleEn": "Ch. 7 Word Classes (Verbs, Nouns, Pronouns, Numerals, Honorific Classifiers & Clitics)",
+          "subtitleZh": "Bialek 2026 Ch. 7：嚴格區分實詞、敬語類詞（Honorific Classifiers）與跨範疇附著詞素（格／篇章附著）",
+          "estimatedHours": 3,
+          "objectivesZh": [
+            "掌握 OLT 十大詞類（動詞、名詞、代詞、形容詞、副詞、數詞量詞、後置詞、敬語類詞、嘆詞、附著詞素）的形態句法判準",
+            "理解為何 Bialek 將格標記與焦點/引語標記定性為「附著詞素（Clitics）」而非名詞屈折後綴（群屈折 Group Inflexion）"
+          ],
+          "objectivesEn": [
+            "Identify all ten OLT word classes including honorific classifiers (e.g. spyan, phyag, dbu)",
+            "Distinguish transcategorial case clitics and discourse clitics from bound affixal morphology"
+          ],
+          "sourceMappings": [
+            {
+              "source": "Bialek2026",
+              "label": "Ch. 7 Word Classes (p.312–346 · PDF p.348)"
+            }
+          ],
+          "status": "ready"
+        },
+        {
+          "id": "bo-ot-u08",
+          "track": "tibetan_old",
+          "unitNumber": 8,
+          "stage": "intermediate",
+          "titleZh": "第 8 章 · 形態音位學：詞位與附著詞素的同化交替律",
+          "titleEn": "Ch. 8 Morphonology (Lexemes, Clitic Allomorphy & Assimilation Rules)",
+          "subtitleZh": "Bialek 2026 Ch. 8：響音（-ŋ/-n/-m/-r/-l/-V）vs. 阻音（-g/-d/-b/-s）分水嶺與 -s 尾全面同化",
+          "estimatedHours": 3,
+          "objectivesZh": [
+            "掌握古藏語附著詞素同化的核心語音邊界：響音（含開音節與後加 -ɣ）vs. 阻音（-g, -d, -b, -s）",
+            "解釋 -s 尾引發的全面同化（終點格 =su、持續 =śiṅ）與清化（屬格 =kyi、添加 =kyaṅ），以及 da drag 如何支配後方 =to / =te"
+          ],
+          "objectivesEn": [
+            "Master the sonorant vs. obstruent boundary governing OLT clitic allomorphy (=źiṅ, =čes, =pa)",
+            "Explain post-vocalic -ɣ vowel-like behaviour and -s / da drag conditioning on case and converbal clitics"
+          ],
+          "sourceMappings": [
+            {
+              "source": "Bialek2026",
+              "label": "Ch. 8 Morphonology (p.347–370 · PDF p.383)"
+            }
+          ],
+          "status": "ready"
+        },
+        {
+          "id": "bo-ot-u09",
+          "track": "tibetan_old",
+          "unitNumber": 9,
+          "stage": "intermediate",
+          "titleZh": "第 9 章 · 非音節派生：前綴、後綴與環綴（Prefixes, Suffixes & Circumfixes）",
+          "titleEn": "Ch. 9 Non-syllabic Derivation (Prefixes, Suffixes & Circumfixes)",
+          "subtitleZh": "Bialek 2026 Ch. 9：使動 s-、自動/自致 ɣ-、形容詞 -n、名詞化 -s/-d 及環綴 s—s 構詞深析",
+          "estimatedHours": 4,
+          "objectivesZh": [
+            "系統辨識古藏語七大輔音前綴（s-, ɣ-, g-/d-, b-, m-, r-, l-）與後綴（-d, -s, -n, -ṅ）的派生語義功能",
+            "理解環綴 s—s（如 sras「子」< *s+ᶰra+s、sdiṅs「平面」< √ᶰdiŋ）與 Coblin 定律、D-增音等歷史音變證據"
+          ],
+          "objectivesEn": [
+            "Analyse OLT non-syllabic prefixes (especially causative s- and autocausative ɣ-) and suffixes (-d, -s, -n)",
+            "Trace circumfix s—s derivations (sras, sdiṅs, srubs) and historical sound changes (D-epenthesis, Coblin's law)"
+          ],
+          "sourceMappings": [
+            {
+              "source": "Bialek2026",
+              "label": "Ch. 9 Non-syllabic Derivation (p.371–436 · PDF p.407)"
+            }
+          ],
+          "status": "ready"
+        },
+        {
+          "id": "bo-ot-u10",
+          "track": "tibetan_old",
+          "unitNumber": 10,
+          "stage": "intermediate",
+          "titleZh": "第 10 章 · 音節派生、複合詞、重疊、截縮、併入與借詞",
+          "titleEn": "Ch. 10 Other Derivations (Syllabic Derivation, Conversion, Compounding, Reduplication & Borrowings)",
+          "subtitleZh": "Bialek 2026 Ch. 10：音節詞綴（=pa/=po/=mo）、多類複合詞、重疊、名詞併入、複雜敬語與外來借詞",
+          "estimatedHours": 3,
+          "objectivesZh": [
+            "掌握古藏語八大派生構詞手段：音節派生、轉類（conversion）、並列/偏正複合詞、重疊（reduplication）、截縮（clipping）與併入（incorporation）",
+            "辨認吐蕃時期複雜敬語構詞及稀少外來普通名詞借詞（如 bag ma < bag）與專名頭銜（kha gan, ga tun）"
+          ],
+          "objectivesEn": [
+            "Classify OLT syllabic derivations, compounds, reduplications, clippings, and incorporations",
+            "Analyse complex honorific formations and early OLT borrowings (bag ma, kha gan, ga tun)"
+          ],
+          "sourceMappings": [
+            {
+              "source": "Bialek2026",
+              "label": "Ch. 10 Other Derivations (p.437–470 · PDF p.473)"
+            }
+          ],
+          "status": "ready"
+        },
+        {
+          "id": "bo-ot-u11",
+          "track": "tibetan_old",
+          "unitNumber": 11,
+          "stage": "intermediate",
+          "titleZh": "第 11 章 · 古藏語動詞屈折系統（v1/v2/v3/v4 四幹與《性入法》檢討）",
+          "titleEn": "Ch. 11 Inflexion (Rtags kyi ʼjug pa Critique & OLT Verb Stem Inflexion v1–v4)",
+          "subtitleZh": "Bialek 2026 Ch. 11：動詞作為古藏語唯一屈折詞類、四幹元音交替（Table 148）與分析式極罕見現象",
+          "estimatedHours": 4,
+          "objectivesZh": [
+            "理解為何古藏語「動詞是唯一具有真正形態屈折的詞類」，以及為何 OTA 中幾乎沒有古典藏語常見的「分析式動詞結構」",
+            "評析傳統《性入法》（Rtags kyi ɣǰug pa）與現代學者分類，精準掌握 Bialek v1（未完成）/ v2（完成）/ v3（未來義務）/ v4（祈使）四幹屈折與元音交替模式"
+          ],
+          "objectivesEn": [
+            "Understand why verbs are the sole inflecting class in OLT and why analytical constructions are absent in OTA",
+            "Master OLT v1/v2/v3/v4 stem morphology and vowel gradation patterns (e.g. Table 148: ɣǰog/bźag/gźag/źogs)"
+          ],
+          "sourceMappings": [
+            {
+              "source": "Bialek2026",
+              "label": "Ch. 11 Inflexion & Table 148 (p.471–518 · PDF p.507)"
+            }
+          ],
+          "status": "ready"
+        },
+        {
+          "id": "bo-ot-u12",
+          "track": "tibetan_old",
+          "unitNumber": 12,
+          "stage": "advanced",
+          "titleZh": "第 12 章 · 名詞與名詞短語（十格範疇、群屈折與事件名詞化）",
+          "titleEn": "Ch. 12 Noun and Noun Phrase (Cases, Determiners, Group Inflexion, Phrases & Nominalisation)",
+          "subtitleZh": "Bialek 2026 Ch. 12：通/作/屬/向/與/內位/離/界/終點/伴隨格、六類名詞短語與動詞事件名詞化",
+          "estimatedHours": 4,
+          "objectivesZh": [
+            "掌握 OLT 名詞格範疇精細分工（區分向格 Allative =la、內位格 Inessive =na、終點格 Terminative =du/-r、離格 Elative =nas、界格 Delative =las、伴隨格 Comitative =daṅ）",
+            "拆解群屈折（Group Inflexion）下的修飾、並列、限定、同位、後置詞、比較短語與事件名詞化（如 bčhug=paɣī rcis「任命之計帳」）"
+          ],
+          "objectivesEn": [
+            "Master the full OLT case inventory and group-inflexion architecture of noun phrases",
+            "Parse attributive, coordinative, determinative, appositional, comparative phrases and event nominalisations"
+          ],
+          "sourceMappings": [
+            {
+              "source": "Bialek2026",
+              "label": "Ch. 12 Noun and Noun Phrase (p.519–603 · PDF p.555)"
+            }
+          ],
+          "status": "ready"
+        },
+        {
+          "id": "bo-ot-u13",
+          "track": "tibetan_old",
+          "unitNumber": 13,
+          "stage": "advanced",
+          "titleZh": "第 13 章 · 動詞與動詞短語（動詞族、配價類型、輕動詞與複合動詞）",
+          "titleEn": "Ch. 13 Verb and Verb Phrase (Verb Families, Types, Agency, Light Verbs, Incorporation & Compounds)",
+          "subtitleZh": "Bialek 2026 Ch. 13：動詞族譜、體與情態範疇、語義角色與施動性、輕動詞（LV）、名詞併入與極稀少複合動詞",
+          "estimatedHours": 4,
+          "objectivesZh": [
+            "區分古藏語動詞族（Verb Family）、動詞語義與配價類型、體範疇（pfv vs. npfv）及語義角色／施動性（Agency）",
+            "辨認高頻輕動詞（Light Verbs，如 bkyon phab「斥責」）、名詞併入、名源動詞及 OLT 僅存的四個真複合動詞（dku ɣpel、mǰal dum、bsnan bskyed、phyi dal）"
+          ],
+          "objectivesEn": [
+            "Classify OLT verb families, aspectual categories, semantic roles, argument structures, and agency",
+            "Recognise OLT light-verb constructions, noun incorporation, denominal verbs, and rare compound verbs"
+          ],
+          "sourceMappings": [
+            {
+              "source": "Bialek2026",
+              "label": "Ch. 13 Verb and Verb Phrase (p.604–679 · PDF p.640)"
+            }
+          ],
+          "status": "ready"
+        },
+        {
+          "id": "bo-ot-u14",
+          "track": "tibetan_old",
+          "unitNumber": 14,
+          "stage": "advanced",
+          "titleZh": "第 14 章 · 簡單句十大句型（名詞/無人稱/繫詞/及物/雙及物與否定疑祈）",
+          "titleEn": "Ch. 14 Simple Clause (Nominal, Impersonal, Copula, Existential, Valency Frames, Negation, Q & Imp)",
+          "subtitleZh": "Bialek 2026 Ch. 14：七大陳述句框架與古藏語否定（ma / myi / re ma skan）、疑問、祈使句法",
+          "estimatedHours": 4,
+          "objectivesZh": [
+            "完整辨析古藏語七大陳述句型：名詞句、無人稱句（無虛設主語）、判斷繫詞句、存在句、不及物句、及物句與雙及物句",
+            "掌握古藏語否定詞分工（未完成 myi vs. 完成/禁止 ma 與古語成語 re ma skan「切莫出聲」）、疑問句與祈使句（v4 + =śig）"
+          ],
+          "objectivesEn": [
+            "Analyse all seven declarative clause types in OLT (nominal, impersonal, copula, existential, intr., tr., ditr.)",
+            "Master OLT negation (myi vs. ma, archaic prohibitive re ma skan), interrogative, and imperative clauses"
+          ],
+          "sourceMappings": [
+            {
+              "source": "Bialek2026",
+              "label": "Ch. 14 Simple Clause (p.680–745 · PDF p.716)"
+            }
+          ],
+          "status": "ready"
+        },
+        {
+          "id": "bo-ot-u15",
+          "track": "tibetan_old",
+          "unitNumber": 15,
+          "stage": "advanced",
+          "titleZh": "第 15 章 · 配價改變構式（被動、反被動、使動、施用與自致）",
+          "titleEn": "Ch. 15 Valency-Changing Constructions (Passive, Antipassive, Causative, Applicative & Autocausative)",
+          "subtitleZh": "Bialek 2026 Ch. 15：五大論元增減機制與 s-使動 vs. ɣ-自致（如 trivalent scol ↔ bivalent ɣchal）對立",
+          "estimatedHours": 3,
+          "objectivesZh": [
+            "辨識古藏語減價構式（被動 Passive、反被動 Antipassive、自致 Autocausative）與增價構式（使動 Causative、施用 Applicative）",
+            "透過核心對立組（如二價 `ɣchal` 祈求 ↔ 三價 `scol` 賜予；`ɣdus` 聚集、`ɣphos` 遷徙）理解 `ɣ-` 減去施事與 `s-` 增加施事的系統規律"
+          ],
+          "objectivesEn": [
+            "Distinguish all five OLT valency-changing devices: passive, antipassive, causative, applicative, and autocausative",
+            "Analyse the ɣ-autocausative vs. s-causative opposition (e.g. bivalent ɣchal vs. trivalent scol)"
+          ],
+          "sourceMappings": [
+            {
+              "source": "Bialek2026",
+              "label": "Ch. 15 Valency-Changing Constructions (p.746–766 · PDF p.782)"
+            }
+          ],
+          "status": "ready"
+        },
+        {
+          "id": "bo-ot-u16",
+          "track": "tibetan_old",
+          "unitNumber": 16,
+          "stage": "advanced",
+          "titleZh": "第 16 章 · 語法關係（GRs）與語義角色映射層級",
+          "titleEn": "Ch. 16 Grammatical Relations (Properties of GRs & Semantic-Role-to-GR Mapping Hierarchy)",
+          "subtitleZh": "Bialek 2026 Ch. 16：古藏語是否具備「主語／賓語」？語義角色→語法關係的經驗映射律",
+          "estimatedHours": 3,
+          "objectivesZh": [
+            "檢驗古藏語中主語（Subject）、直接賓語、間接賓語與斜格（Oblique）的句法證據（同指省略、副動詞控制、被動化）",
+            "掌握 Bialek 實證歸納的古藏語語法關係層級（`Subject > Object > Indirect Object > Oblique`）與語義角色映射序列（`AGT > STIM > EXP > REC/BEN > PAT/...`）"
+          ],
+          "objectivesEn": [
+            "Evaluate syntactic diagnostics for grammatical relations (Subject, DO, IO, Oblique) in OLT",
+            "Apply Bialek's context-dependent mapping hierarchy from semantic roles (AGT > STIM > EXP > REC/BEN > PAT) to GRs"
+          ],
+          "sourceMappings": [
+            {
+              "source": "Bialek2026",
+              "label": "Ch. 16 Grammatical Relations (p.767–800 · PDF p.803)"
+            }
+          ],
+          "status": "ready"
+        },
+        {
+          "id": "bo-ot-u17",
+          "track": "tibetan_old",
+          "unitNumber": 17,
+          "stage": "mastery",
+          "titleZh": "第 17 章 · 複句體系（副動詞從句、小句鏈、關係／目的／補足與引語）",
+          "titleEn": "Ch. 17 Complex Clause (Converbal, Coordinating, Chained, Relative, Purposive, Complement & Reported Speech)",
+          "subtitleZh": "Bialek 2026 Ch. 17：七大複句聯結機制——=ste / =źiṅ / =nas / =na 小句鏈與 =čes 引語標記",
+          "estimatedHours": 4,
+          "objectivesZh": [
+            "區分古藏語七大複句結構：副動詞從句（實為 clause-chaining）、並列句、無標小句鏈、關係從句、目的從句（=du）、補足從句與轉述引語（=čes / =źes）",
+            "讀通長篇敦煌敘事複句鏈（如 PT 1287 / IOL Tib J 750 多重副動詞與嵌套引語）"
+          ],
+          "objectivesEn": [
+            "Parse all seven OLT complex-clause types: converbal (clause-chaining), coordinating, chained, relative, purposive, complement, and quoted speech",
+            "Trace multi-clause chains linked by =ste, =źiṅ, =nas, =na and nested quotation clitic =čes"
+          ],
+          "sourceMappings": [
+            {
+              "source": "Bialek2026",
+              "label": "Ch. 17 Complex Clause (p.801–886 · PDF p.837)"
+            }
+          ],
+          "status": "ready"
+        },
+        {
+          "id": "bo-ot-u18",
+          "track": "tibetan_old",
+          "unitNumber": 18,
+          "stage": "mastery",
+          "titleZh": "第 18 章 · 篇章結構、焦點話題與信息流（Discourse）",
+          "titleEn": "Ch. 18 Discourse (Subject/Topic-Prominence, Continuity, Switch-Reference & Information Flow)",
+          "subtitleZh": "Bialek 2026 Ch. 18：主語兼話題顯著型語言、=ni 焦點標記、同指延續／主語轉換與 A/S/P 信息流",
+          "estimatedHours": 4,
+          "objectivesZh": [
+            "理解古藏語同時屬於「主語顯著（Subject-Prominent）」與「話題顯著（Topic-Prominent）」語言的結構特徵",
+            "掌握篇章結構標記（`=ni`, `=ste`, `=nas`, `=na`）、話題控制省略、主語轉換（switch-reference）與跨段落信息流分析"
+          ],
+          "objectivesEn": [
+            "Explain OLT as a simultaneously subject- and topic-prominent language",
+            "Track discourse structuring markers (=ni, =ste, =nas, =na), topic continuity, subject-switch, and A/S/P information flow"
+          ],
+          "sourceMappings": [
+            {
+              "source": "Bialek2026",
+              "label": "Ch. 18 Discourse & Table 189 (p.887–952 · PDF p.923)"
+            }
+          ],
+          "status": "ready"
+        },
+        {
+          "id": "bo-ot-u19",
+          "track": "tibetan_old",
+          "unitNumber": 19,
+          "stage": "mastery",
+          "titleZh": "第 19 章 · 古藏語語用學：敬謙體系與文化範疇分類（Pragmatics）",
+          "titleEn": "Ch. 19 Pragmatics (Honorification, Humiliation & Linguistic Categorisation)",
+          "subtitleZh": "Bialek 2026 Ch. 19：吐蕃宮廷敬語／謙語語用規則，以及「紅冊 khram dmar po vs. 白冊 khram skya」顏色文化範疇",
+          "estimatedHours": 3,
+          "objectivesZh": [
+            "辨析古藏語敬語（Honorification：針對贊普、王室、尊長）與謙語（Humiliation：下對上之 `ɣchal`, `gsol`）在史書與文書中的語用分工",
+            "透過「紅冊（`khram dmar po`）」「紅烽燧（`źugs loṅ dmar po`）」與「白冊（`khram skya`）」理解古藏語語言範疇化背後的吐蕃行政文化"
+          ],
+          "objectivesEn": [
+            "Distinguish OLT honorification and humiliation pragmatics in imperial chronicles and administrative documents",
+            "Analyse linguistic categorisation and colour-coded administrative terminology (khram dmar po vs. khram skya)"
+          ],
+          "sourceMappings": [
+            {
+              "source": "Bialek2026",
+              "label": "Ch. 19 Pragmatics (p.953–967 · PDF p.989)"
+            }
+          ],
+          "status": "ready"
+        },
+        {
+          "id": "bo-ot-u20",
+          "track": "tibetan_old",
+          "unitNumber": 20,
+          "stage": "mastery",
+          "titleZh": "第 20 章 · 吐蕃詞彙學：慣用搭配、專名族稱、職官與親屬詞（含附錄 1–2）",
+          "titleEn": "Ch. 20 Lexicology (Phraseology, Onomastics, Titles/Offices, Kinterms & Appendices 1–2)",
+          "subtitleZh": "Bialek 2026 Ch. 20 & App. 1–2：固定動詞搭配（g.yul sprad / mdaɣd btaṅ）、人稱地名、吐蕃大論職官、舅甥親屬與外來專名構擬",
+          "estimatedHours": 4,
+          "objectivesZh": [
+            "熟記《大事紀年》高頻固定搭配詞組（`g.yul sprad` 交戰、`mdaɣd btaṅ` 辦喪葬、`bro scal` 盟誓、`bag mar btaṅ` 出嫁、`rgyal phor bčhug` 立王）",
+            "掌握吐蕃專名學（族稱先於地名：`ɣa źa → ɣa źa yul`）、職官體系（`bcan po`、`blon čhen po`、`źaṅ`、`spyan`）、親屬稱謂與附錄 1–2 外來專名／藏語方言分類"
+          ],
+          "objectivesEn": [
+            "Master high-frequency OTA collocations (g.yul sprad, mdaɣd btaṅ, bro scal, bag mar btaṅ, rgyal phor bčhug)",
+            "Analyse OLT onomastics (primacy of demonyms over toponyms), imperial titles/offices, kinterms, and Appendices 1–2"
+          ],
+          "sourceMappings": [
+            {
+              "source": "Bialek2026",
+              "label": "Ch. 20 Lexicology & Appendices 1–2 (p.968–1007 · PDF p.1004)"
+            }
+          ],
+          "status": "ready"
         }
       ]
     },

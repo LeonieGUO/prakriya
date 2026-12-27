@@ -1,10 +1,11 @@
 /**
- * Phase 4 Complete Content for ALL 29 Tibetan & Sanskrit–Tibetan Bridge Units:
- * - Classical Tibetan (8 units: bo-cl-u01..u08) — Bialek 2022, Hahn, Bentor, Hill Verbinator 2000
- * - Old Literary Tibetan (4 units: bo-ot-u01..u04) — Bialek 2026 (1,100p)
+ * Phase 4 Complete Content for ALL 45 Tibetan & Sanskrit–Tibetan Bridge Units:
+ * - Classical Literary Tibetan (8 units: bo-cl-u01..u08) — Bialek 2022, Hahn, Bentor, Hill Verbinator 2000
+ * - Old Literary Tibetan (20 chapters: bo-ot-u01..u20) — Joanna Bialek《Old Literary Tibetan》(Brill, 2026, Ch. 1–20)
  * - Modern Lhasa Spoken & Evidentiality (15 units: bo-lh-u01..u15) — Samuels《Colloquial Tibetan》U1–U15 + Tournadre & Dorje《Manual of Standard Tibetan》+ Gawne & Hill 2017
  * - Sanskrit–Tibetan Comparative Bridge (2 units: bridge-u01..u02) — sGra sbyor bam po gnyis pa / Mahāvyutpatti
  */
+import { OLD_TIBETAN_BIALEK_LESSONS } from './old_tibetan_lessons_bialek';
 import { SPOKEN_TIBETAN_SAMUELS_LESSONS } from './spoken_tibetan_lessons_samuels';
 
 export interface TibetanLessonTable {
@@ -324,127 +325,9 @@ export const TIBETAN_UNITS_CONTENT: Record<string, TibetanLessonContent> = {
   },
 
   // =========================================================================
-  // TRACK 4: OLD LITERARY TIBETAN (4 UNITS — BIALEK 2026)
+  // TRACK 4: OLD LITERARY TIBETAN (20 CHAPTERS — BIALEK 2026 CH. 1–20)
   // =========================================================================
-  'bo-ot-u01': {
-    unitId: 'bo-ot-u01',
-    grammarBlocks: [
-      {
-        titleZh: '古藏語（Old Literary Tibetan）五大正字特徵總覽',
-        badge: 'Bialek 2026 Intro & Ch. 4–5 (p.38–319)',
-        bodyZh:
-          '吐蕃帝國時期（7–9 世紀）的碑銘與敦煌藏文寫卷（如《吐蕃大事紀年》Old Tibetan Annals）在拼寫與音系上比九世紀文字釐定（skad gsar bcad）後的古典藏語保存了更多古貌。建議把上方書體切換為 **「敦煌古寫本體（Dunhuang）」** 體驗原貌！',
-        pills: ['da drag 再次後加 -d', '反寫 gi gu (gigu inversé)', '唇音腭化 myi / myed', 'sts- 複輔音 (stsald)', '古格助詞與音節點'],
-      },
-    ],
-    tables: [
-      {
-        titleZh: '古藏語 vs. 古典藏語正字法歷時對照表（Bialek 2026 Ch. 5）',
-        sourceRef: 'Bialek 2026 Ch. 5 Orthography (p.291–319)',
-        headers: ['特徵類別', '古藏語寫法 (Old Tibetan)', '古典標準寫法 (Classical)', '語法與歷時影響'],
-        rows: [
-          ['再次後加字 da drag', 'གྱུརད gyurd · བསྟནད bstand · སྩལད stsald', 'གྱུར gyur · བསྟན bstan · སྩལ stsal', '決定古典時期殘留的 ཏོ / ཏེ / ཏུ / ཀྱི 變體！'],
-          ['唇音前腭化 ya btags', 'མྱི myi (人/不) · མྱེད myed (無) · མྱིང mying', 'མི mi · མེད med · མིང ming', 'm 在前元音 i/e 前保留腭化介音 -y-'],
-          ['反寫元音 gi gu', 'གྱྀ gyI · ནྀ nI · འདྀ ʼdI', 'གྱི gyi · ནི ni · འདི ʼdi', '古寫本裝飾性或韻律變體，音值同標準 gi gu'],
-          ['齒齦複輔音 sts-', 'སྩོགས stsogs · སྩང stsang', 'སོགས sogs · གཙང gtsang', '古藏語保留三合輔音起首'],
-          ['前置 a-chung 省略或保留', 'འགྱུར / གྱུར 交替；詞內音節界 ʼ', '規範化前加 འ', '敦煌寫卷常見連寫與雙 tsheg (꞉)'],
-        ],
-      },
-    ],
-    drills: [
-      {
-        id: 'boot-1-d1',
-        promptZh: '在古典藏語中，為何「གྱུར (gyur「成為」)」後面竟然接 ཏོ (to)（གྱུར་ཏོ），而不是按 ར 韻尾規則接 རོ？',
-        options: [
-          '因為它在古藏語原本帶有再次後加字 da drag（གྱུརད gyurd），九世紀拼寫簡化去掉 ད 後仍保留了 ཏོ',
-          '因為抄寫員筆誤',
-          '因為 གྱུར 是敬語動詞',
-          '因為受拉薩口語聲調影響',
-        ],
-        answer: '因為它在古藏語原本帶有再次後加字 da drag（གྱུརད gyurd），九世紀拼寫簡化去掉 ད 後仍保留了 ཏོ',
-        explanationZh: 'Bialek 2026 Ch. 5 最經典的歷時語法解釋：da drag 雖於古典拼法脫落，卻作為「幽靈韻尾」決定了後續助詞的清塞音變體（to / te / tu / kyi）！',
-      },
-    ],
-  },
-  'bo-ot-u02': {
-    unitId: 'bo-ot-u02',
-    grammarBlocks: [
-      {
-        titleZh: '古藏語音系、形態音位與非音節派生（Non-Syllabic Derivation）',
-        badge: 'Bialek 2026 Ch. 6–10 (p.320–507)',
-        bodyZh:
-          'Bialek 2026 在第 8–10 章精細還原了古藏語透過「單輔音前綴與清濁交替」造詞的古老層次：最典型的是**使動／他動 vs. 自動詞對（Simplex–Causative Pairs）**：\n• 自動（不及物／濁起首或帶 ʼ-）：`འགྱུར ʼgyur`（變成）、`འགག ʼgag`（受阻）、`འཁོར ʼkhor`（旋轉）、`ཆག chag`（斷裂）。\n• 使動（及物／清化或加 s- 前綴）：`སྒྱུར sgyur`（轉變／翻譯）、`བགག / འགོག ʼgog`（阻止）、`སྐོར skor`（使旋轉）、`གཅོག gcog`（折斷）。',
-        pills: ['ʼgyur 變 ↔ sgyur 翻譯/使變', 'chag 斷 ↔ gcog 折斷', 'ʼkhor 轉 ↔ skor 環繞/使轉'],
-      },
-    ],
-    drills: [
-      {
-        id: 'boot-2-d1',
-        promptZh: '古藏語同源詞對「འགྱུར (ʼgyur「變成」) ↔ སྒྱུར (sgyur「翻譯／使轉變」)」體現了哪一種構詞機制？',
-        options: ['s- 使動前綴（Causative s- prefix）將不及物動詞轉為及物使動動詞', '複合詞簡縮', '梵語借詞音譯', '現代拉薩話敬語前綴'],
-        answer: 's- 使動前綴（Causative s- prefix）將不及物動詞轉為及物使動動詞',
-        explanationZh: '藏緬語族極古老的 *s- 使動前綴在古藏語中仍具高度透明度（如 ʼgyur→sgyur、ʼkhor→skor、nyal 躺→snyol 使躺）。',
-      },
-    ],
-  },
-  'bo-ot-u03': {
-    unitId: 'bo-ot-u03',
-    grammarBlocks: [
-      {
-        titleZh: '古藏語屈折、配價變化與語法關係（Bialek 2026 Ch. 11–16）',
-        badge: 'Bialek 2026 Ch. 11–16 (p.508–837)',
-        bodyZh:
-          '相較於後來受梵語譯經深刻影響的佛典古典藏語，古藏語本土文獻（碑銘、法典、紀年）展現出更純粹的藏語原生句法：\n• **格標記功能差異**：古藏語中 `ལས (las)` 與 `ནས (nas)` 在空間起點與比較基準上的分工明確；`དུ (du)` 廣泛標記結果補語與身份轉變。\n• **話題與焦點標記**：`ནྀ (nI)` 標記主題對比；作格標記在部分非完成體中出現與古典略異的語用彈性。',
-      },
-    ],
-    drills: [
-      {
-        id: 'boot-3-d1',
-        promptZh: '與佛典譯經古典藏語相比，吐蕃碑銘與《吐蕃大事紀年》的最大語法研究價值在於？',
-        options: [
-          '未受梵語譯經句式干擾，保存原生的古藏語配價、正字與篇章語法',
-          '全部使用現代拉薩聲調標記',
-          '完全沒有格助詞',
-          '由梵語直接音譯而成',
-        ],
-        answer: '未受梵語譯經句式干擾，保存原生的古藏語配價、正字與篇章語法',
-        explanationZh: 'Bialek 2026 特別選用原創吐蕃碑銘與敦煌史料作為語料庫，以區分「藏語原生語法」與「梵藏對譯產生的書面語法」。',
-      },
-    ],
-  },
-  'bo-ot-u04': {
-    unitId: 'bo-ot-u04',
-    grammarBlocks: [
-      {
-        titleZh: '吐蕃原典與敦煌史料萊比錫標注精讀',
-        badge: 'Bialek 2026 Ch. 1–2, 17–20',
-        bodyZh:
-          '以下例句示範如何比照 Bialek 2026 Ch. 2 與 `Vyutpatti` 萊比錫標準，標注含古正字（`གྱྀ`, `མྱི`, `གྱུརད`）的吐蕃史料句，並可一鍵複製至 LaTeX / Typst 論文稿！',
-      },
-    ],
-    readings: [
-      {
-        id: 'boot-4-r1',
-        title: '吐蕃碑銘體古藏語萊比錫精讀示範',
-        rawGloss: `\\num (OT4.1)
-\\ex Old Literary Tibetan · 古正字（gyI / myi / gyurd）對讀
-\\gla བཙན་པོ་ ཁྲི་སྲོང་ལྡེ་བརྩན་ གྱྀ་ ཞ་སྔ་ ནས ། དམ་པའི་ ཆོས་ མྱི་ འགྱུར་ བར་ གྱུརད །
-\\glb btsan.po khri.srong.lde.brtsan gyI zha.snga nas | dam.pa-ʼi chos myi ʼgyur bar gyurd |
-\\glc 贊普 赤松德贊 GEN 尊前 ABL | 聖-GEN 正法 NEG.OT 變動.PRS ALL 成.PST.OT |
-\\ft 於贊普赤松德贊尊前，聖教正法永成不變。`,
-        noteZh: '留意三大古藏語特徵：`གྱྀ`（反寫 gi gu）、`མྱི`（唇音腭化否定詞，古典作 མི）、`གྱུརད`（帶 da drag 再次後加字，古典作 གྱུར）。',
-      },
-    ],
-    drills: [
-      {
-        id: 'boot-4-d1',
-        promptZh: '古藏語句中「མྱི་འགྱུར་བར་གྱུརད (myi ʼgyur bar gyurd)」轉寫為標準古典藏語正字應為？',
-        options: ['མི་འགྱུར་བར་གྱུར', 'མེད་འགྱུར་བར་གྱུར', 'མྱི་གྱུར་པར་འགྱུར', 'མི་སྒྱུར་བར་གྱུར'],
-        answer: 'མི་འགྱུར་བར་གྱུར',
-        explanationZh: 'myi → mi（去腭化 ya btags），gyurd → gyur（去再次後加字 da drag）。',
-      },
-    ],
-  },
+  ...OLD_TIBETAN_BIALEK_LESSONS,
 
   // =========================================================================
   // TRACK 5: MODERN LHASA SPOKEN (15 UNITS — SAMUELS U1–U15 + TOURNADRE)

@@ -3,12 +3,13 @@
 > **Prakriyā — Interactive Sanskrit & Tibetan Philological Learning Platform for beginners**  
 > Local-first desktop study platform (`client/` + `server/` Node.js app) combining structured step-by-step syllabi, native audio recordings, interactive paradigms, Chandas prosodic analysis, DCS & Universal Dependencies treebanks, offline multi-script transliteration, Leipzig Interlinear Gloss export (`LaTeX expex` & `Typst`), and a 6-font Tibetan paleography suite.
 
-## Core Architecture & Navigation (v2.8.0)
+## Core Architecture & Navigation (v2.9.0)
 
-- **Three Dedicated Learning Spaces on the Home Page + Bilingual Textbook Reader**:
+- **Four Dedicated Learning Spaces on the Home Page + Bilingual Textbook Reader**:
   1. **Sanskrit (`संस्कृतम्`, 16 Units)** — Sequential 4-stage curriculum from phonology & script to classical readings, integrated with **DCS**, **Universal Dependencies**, **Chandojñānam**, **IE-CoR v1.1**, and **Sanscript / Aksharamukha**.
-  2. **Literary Tibetan (`བོད་ཡིག`, Script & 14 Units)** — Multi-script paleography (*Uchen*, *Ume*, *Khyug yig*), Classical Tibetan, Old Literary Tibetan, Sanskrit–Tibetan Philology, 748-verb + Verbinator 2000 conjugation center, and classical word-family studio.
-  3. **Spoken Lhasa Tibetan (`ཁ་སྐད།`, 15 Units)** — Structured strictly in the exact 15-unit progression of **Jonathan Samuels (*Colloquial Tibetan: The Complete Course for Beginners*, Routledge, 2014)**, enriched with **Nicolas Tournadre & Sangda Dorje (*Manual of Standard Tibetan*, Snow Lion, 2005)** and **Gawne & Hill (2017)**, plus an integrated **Spoken Vocabulary, Flip Flashcards, 15-Unit Situational Dialogues & Spoken-vs-Literary Register Studio**.
+  2. **Classical Literary Tibetan (`བོད་ཡིག་གསར་བཅད།`, Script & 10 Units)** — Dedicated strictly to post-reform Classical Literary & Buddhist Tibetan (8 units) + Sanskrit–Tibetan Philology (2 units), paired with 6-font paleography, 748-verb + Verbinator 2000 conjugation center, and classical word-family studio (completely separated from Old Literary Tibetan).
+  3. **Old Literary Tibetan (`བོད་ཡིག་རྙིང་པ།`, 20 Chapters — Joanna Bialek 2026)** — Standalone Dunhuang & Imperial Tibetan pillar structured strictly chapter-by-chapter across **all 20 Chapters of Joanna Bialek (*Old Literary Tibetan*, Brill, 2026)**, defaulting to *Qomolangma-Dunhuang* script with *Old Tibetan Annals* (`PT 1288`, `IOL Tib J 750`, `Or.8212/187`, `Dx 12851v`) glossed readings and 1-click PDF deep-links.
+  4. **Spoken Lhasa Tibetan (`ཁ་སྐད།`, 15 Units)** — Structured strictly in the exact 15-unit progression of **Jonathan Samuels (*Colloquial Tibetan: The Complete Course for Beginners*, Routledge, 2014)**, enriched with **Nicolas Tournadre & Sangda Dorje (*Manual of Standard Tibetan*, Snow Lion, 2005)** and **Gawne & Hill (2017)**, plus an integrated **Spoken Vocabulary, Flip Flashcards, 15-Unit Situational Dialogues & Spoken-vs-Literary Register Studio**.
 - **Unified 23-Step Linear Sanskrit Learning Flow (`第 1–7 步字母入門` → `第 8–23 步 16 課正課`)**:
   - Single unmistakable **"現在應該學這一步"** hero action card on Home and Syllabus (reading unified progress across both the 7 Devanāgarī Bootcamp stages and 16 core lessons — zero competing CTAs).
   - Direct 1-click access to all 7 Devanāgarī Bootcamp stages inline in the syllabus, collapsed background primer by default, and **sticky floating bottom 1-click "下一步 →" bars** across both the 7-unit Bootcamp and all 16 core lessons so learners never scroll or click through nested sub-tabs to advance.
@@ -33,7 +34,7 @@
 - **16-Unit Sequential Sanskrit Curriculum (U01–U16)**:
   - Synthesizes Walter Maurer (*The Sanskrit Language*), Robert & Sally Goldman (*Devavāṇīpraveśikā*), Medhā Michika (*Arsha Vidya Gurukulam*), McComas Taylor (*Little Red Book*), 葉少勇《梵語寶典》, UBC Sanskrit Learning Tools, and Columbia Introductory Sanskrit.
   - Organized into 4 progressive stages (*Sound & Script* → *Elementary Grammar* → *Intermediate Morphology & Samāsa* → *Advanced Tenses & Readings*) with 6 structured tabs per lesson (*Overview*, *Phonetics & Sandhi*, *Grammar & Paradigms*, *Lesson Glossary*, *Readings & Recitations*, *Exercises* + optional collapsible **J. S. Speijer *Sanskrit Syntax*** notes).
-  - **Multi-Textbook Matched Examples, Readings & Exercises Across All 45 Learning Units**: Every grammar knowledge point embeds curated textbook-matched example sentences with inline morphological breakdowns and 1-click deep-links to the corresponding page in the local Bilingual Textbook Reader; every lesson's *Readings* and *Exercises* tabs include textbook-filtered Leipzig interlinear passages, auto-graded MCQs, and active-recall translation / sandhi / transformation / parsing drills with step-by-step knowledge-point explanations.
+  - **Multi-Textbook Matched Examples, Readings & Exercises Across All 61 Learning Units**: Every grammar knowledge point embeds curated textbook-matched example sentences with inline morphological breakdowns and 1-click deep-links to the corresponding page in the local Bilingual Textbook Reader; every lesson's *Readings* and *Exercises* tabs include textbook-filtered Leipzig interlinear passages, auto-graded MCQs, and active-recall translation / sandhi / transformation / parsing drills with step-by-step knowledge-point explanations.
   - **Unit-Matched DCS & UD Treebank Sentences** embedded directly in *Readings* (Units 3–16) and an embedded **Chandas Prosody Analyzer** inside Lesson 16 (*Classical Meter & Readings*).
 - **Sanskrit Grammar Reference (`語法參考`)**:
   - **9 Interactive Nominal & Verbal Paradigm Tables** (click any inflected form to inspect stem + ending decomposition) & **Interactive Color-Coded Sandhi Lab (`互動彩色連音實驗室`)**:
@@ -42,17 +43,16 @@
   - **Sanskrit Prosody & Meter Analysis (`詩律分析`)**: Powered by `hrishikeshrt/chanda` (*Chandojñānam*), supporting **190+ official *Samavṛtta* & *Ardhasamavṛtta* meters** plus *Anuṣṭubh/Śloka* (*Pathyā* & *Vipulā*), *Upajāti*, and *Āryā* (*Mātrāvṛtta*). Accepts Devanāgarī, IAST, Harvard-Kyoto, or SLP1 input, splits syllables (*akṣaras*), computes *Laghu* (`⏑`) / *Guru* (`—`) weights with per-syllable rule explanations (*saṃyoga*, *anusvāra*, *visarga*, *pādānte guruvikalpa*), derives Piṅgala *Gaṇas*, and includes a searchable 190-meter catalog and classic verse presets.
   - **DCS Corpus & Universal Dependencies Syntax Treebank (`語料與樹庫`)**: Interactive CoNLL-U explorer built from `OliverHellwig/sanskrit` (DCS), `UniversalDependencies/UD_Sanskrit-UFAL` (*Pañcatantra*), and `UniversalDependencies/UD_Sanskrit-Vedic`. Covers *Abhidharmakośa*, *Aṣṭasāhasrikā*, *Avadānaśataka*, *Pañcatantra*, and Vedic prose/verse. Click any token to inspect its human-verified **DCS Lemma & LemmaId**, **Unsandhied form**, morphological tags (`Case`, `Gender`, `Number`, `Tense`, `Mood`, `Voice`), and highlighted **UD syntactic head (`head` & `deprel`)**, with 1-click handoff to the Chandas meter analyzer.
   - **Indo-European Historical-Comparative Linguistics Lab (`印歐比較 · IE-CoR`)**: Offline integration of the open-source **IE-CoR v1.1** database (`lexibank/iecor`, Max Planck Institute for Evolutionary Anthropology, CC BY 4.0) covering **167 Early Vedic Sanskrit core lexemes** (accented IAST, Devanāgarī, IPA), **136 reconstructed PIE roots**, cross-branch cognates across **10 Indo-European branches** (Anatolian, Tocharian A/B, Indo-Iranic including Avestan/Pāli/Khotanese/Sogdian, Hellenic, Italic, Celtic, Germanic, Balto-Slavic, Armenian, Albanian), peer-reviewed EWAia/LIV²/NIL etymological justifications, an **interactive PIE → Proto-Indo-Iranian → Vedic Sanskrit Sound-Law Derivation Simulator** (10 core sound laws + 18 classical presets), a cognate recognition quiz, and **81 direct cross-links** inside the Sanskrit Lexicon & SRS flashcards.
-  - **High-Resolution Grammar Wall Charts** (*SKT_GRAMMAR_COMPLETE* & Stenzler §45–47 *Cerebralisations-Gesetze*) and a complete 49-unit syllabus index.
+  - **High-Resolution Grammar Wall Charts** (*SKT_GRAMMAR_COMPLETE* & Stenzler §45–47 *Cerebralisations-Gesetze*) and a complete 65-unit syllabus index.
 - **Sanskrit Lexicon & Spaced Repetition (`梵語詞彙表`)**:
   - **1,750 unified lemmas** across U03–U16 with multi-scheme fuzzy search (**Devanāgarī, IAST, diacritic-free ASCII, Harvard-Kyoto `kRSNa`, and SLP1 `kfzRa`**), part-of-speech & unit filters, **722 native `.mp3` pronunciations** with `0.5x–1.25x` slow shadowing & loop player, SM-2 spaced-repetition grading, and **115 Sanskrit–Tibetan *Mahāvyutpatti* cross-links**.
 
-### 2. Literary Tibetan Track (`བོད་ཡིག`)
+### 2. Classical Literary Tibetan Track (`བོད་ཡིག་གསར་བཅད།`)
 - **Tibetan Script, Paleography & Historical-to-Modern Reading Lab (`藏文字母與書體`)**:
   - Powered by **6 bundled Qomolangma Tibetan Unicode fonts** (`Uchen`, `Ume Betsu`, `Ume Tshugs ring`, `Khyug yig`, `Drutsa`, `Dunhuang`).
   - Features a 30-letter 6-script comparison table, **interactive Historical-to-Modern Tibetan Reading Decoder (`古今音折合與拼讀實驗室`)** covering the 4-tone system, root-letter detection, suffix umlaut/tone shifts, subjoined palatalization/retroflexion, `db-`/`zl-` exceptions, disyllabic sandhi (`前無變調・後無低調`, prenasal & `b-` coda transfer), searchable Initial & Rhyme correspondence tables, reading drills, 7-part syllable anatomy, Old Tibetan features, *bskungs yig* contractions, and calligraphic recognition quiz.
-- **14 Literary Tibetan Units**:
+- **10 Classical Literary Tibetan Units (Separated from Old Tibetan)**:
   - **Classical Tibetan (8 Units)** — Joanna Bialek (*A Textbook in Classical Tibetan*, 2022), Michael Hahn, Yael Bentor (*A Classical Tibetan Reader*, 2013).
-  - **Old Literary Tibetan (4 Units)** — Joanna Bialek (2026) with automatic *Dunhuang* script rendering.
   - **Sanskrit–Tibetan Comparative Philology (2 Units)** — *Mahāvyutpatti* & *sGra sbyor bam po gnyis pa* grammatical translation correspondences.
 - **Classical Tibetan Verb Conjugation Center (`動詞變位全表中心`)**:
   - Combines the complete **748 Inflected Tibetan Verbs table** (*Bod rgya tshig mdzod chen mo* / 《藏漢大辭典》 with Chinese glosses, high-frequency tags, and 6-font Unicode rendering), **7-Class Morphological Conjugation Rules** + 4 historical phonological derivation laws + **147 irregular verbs**, and Nathan W. Hill's **Verbinator 2000** (**1,383 Classical Tibetan verbs**).
@@ -61,7 +61,15 @@
   - **3,177 Graded Disyllabic Tibetan Words** across 4 progressive tiers (`一級–四級`) in all 6 Qomolangma fonts.
   - **660 Cognate Word Families (Groups A–J)**, **247 Automated ↔ Causative Voice Pairs**, consonant affix functions (`s-`, `l-`, `r-`, `m-`, `ʼ-`, `b-`, `g-/d-`, `-s/-d`, `-n`, `-r`, `-g`), and the **10 Tibetan Particle Attachment Rules** (*Zhang Jichuan, Research on Tibetan Word Families*).
 
-### 3. Spoken Lhasa Tibetan Track (`ཁ་སྐད།`)
+### 3. Old Literary Tibetan Track (`བོད་ཡིག་རྙིང་པ།` — Standalone Pillar)
+- **20-Chapter Dedicated Old Literary Tibetan Course (Joanna Bialek, *Old Literary Tibetan*, Brill 2026)** — Completely separated from Classical Tibetan with its own Home pillar, 5-part syllabus, top navigation bar, and *Qomolangma-Dunhuang* default script:
+  - **Part 1 (Ch. 1–2)**: Textual Study of the *Old Tibetan Annals* (`PT 1288`, `IOL Tib J 750`, `Or.8212/187`, `Dx 12851v`) & Morphological Annotation Conventions (`:`, `+`, `=`, `~`, `_`).
+  - **Part 2A (Ch. 3–6)**: Text Grammar Methodology, Late Gupta / Siddhamātṛkā Script & pre-820s Alphabet Ordering, Orthography (*Table 68* 13-point OLT vs. CT contrast), Early Old Tibetan Phonology & Foreign Loanwords (*Table 82*).
+  - **Part 2B (Ch. 7–11)**: Ten Word Classes & Honorific Classifiers, Clitic Morphonology (Sonorants vs. Obstruents & *da drag* conditioning), Non-syllabic Derivation (`s-`, `ɣ-`, circumfix `s—s`), Syllabic/Compound Derivations (`bag ma`), and Zero-Analytical `v1–v4` Verb Inflexion (*Table 148*).
+  - **Part 2C (Ch. 12–16)**: Ten-Case NP Architecture & Event Nominalisation, Verb Families / Light Verbs / 4 True Compound Verbs, Simple Clauses & `re ma skan`, Five Valency-Changing Constructions (`ɣchal` ↔ `scol`), and Semantic-Role-to-GR Mapping Hierarchy.
+  - **Part 2D (Ch. 17–20)**: Clause-Chaining Converbs & Nested Quotations (`=čes`), Subject- & Topic-Prominent Discourse (*Table 189*), Pragmatics (Honorification, Humiliation & `khram dmar po` vs. `khram skya`), and Imperial Lexicology (Phraseology, Demonyms, Titles/Offices, Kinterms & Appendices 1–2).
+
+### 4. Spoken Lhasa Tibetan Track (`ཁ་སྐད།`)
 - **15-Unit Sequential Spoken Curriculum (Samuels U1–U15 + Tournadre Supplements)** — Strictly following **Jonathan Samuels (*Colloquial Tibetan: The Complete Course for Beginners*, Routledge, 2014)** Units 1–15, enriched with **Nicolas Tournadre & Sangda Dorje (*Manual of Standard Tibetan*, Snow Lion, 2005)** (Lessons 1–35 & Appendix 1), 周季文《拉薩音》, and **Lauren Gawne & Nathan W. Hill (*Evidential Systems of Tibetan Languages*, 2017)**:
   - **Stage 1 (U1–U5)**: Pronunciation, Alphabet & Syllables → Greetings & *yin/red* Copulas + Anticipation Rule → Origins, Possessives, Numerals & Days → Existential Evidentials (*yod / ʼdug / yod red*) & Locations → Guesthouse Requests, Leave-taking & Comparatives.
   - **Stage 2 (U6–U10)**: Likes/Dislikes & *zhe drags* → Teahouse Banter, Ergative & Past Evidentials (*pa yin / song / pa red / bzhag*) → Telling Time, Imperfective/Future & Causal *tsang* → Food, Restaurants, *dgos* & Purposive *-gar* → Shopping, Bargaining, Excessive *-drags* & Habitual Aspect.
@@ -71,10 +79,10 @@
   - **15 Unit-Matched Situational Dialogue Tables** embedded directly inside each Samuels lesson and in the standalone Spoken Studio, with 1-click **Hide Chinese (遮中文練聽讀)** and **Hide Tibetan (遮藏文練口譯)** practice modes.
   - **26 High-Risk Spoken (`ཁ་སྐད`) vs. Classical Literary-Only (`ཡིག་སྐད`) Contrast Traps** plus a dedicated register-distinction notice inside the Classical Lexicon Studio so learners never accidentally speak Classical literary forms (*bdag, khyod, rnams, ci, shin tu, zas, glegs bam, yin no*) in everyday Lhasa conversation.
 
-### 4. Philological Glossing & Export
+### 5. Philological Glossing & Export
 - **Publication-Grade Leipzig Interlinear Gloss Blocks**: Aligned Devanāgarī / Tibetan, IAST / EWTS transliteration, morpheme-by-morpheme small-caps grammatical tags, and free translation, with 1-click copy to **LaTeX (`expex`)** and **Typst**.
 
-### 5. Bilingual Textbook & Online Resources Reader (`教材閱讀器`)
+### 6. Bilingual Textbook & Online Resources Reader (`教材閱讀器`)
 - **Migrated Vyutpatti 3-Pane Academic Reader**: Resizable Library & multi-level Outline TOC sidebar with Scroll-Spy, 4-mode bilingual layout switcher (`上下雙語` / `左右對照` / `僅原文` / `僅譯文`), synchronized right-side Footnotes panel, personal paragraph notes & bookmarks, adjustable typography, focus mode, and `⌘K` diacritic-insensitive & Traditional/Simplified full-text search.
 - **Original PDF + Split Side-by-Side Mode**: Import any local PDF / Markdown / TXT textbook (zero-token offline extraction via `unpdf`) and view extracted searchable text alongside the original PDF with page-synced jumping.
 - **Curated Online Resources Built In**: Pre-loaded bilingual study guides and live embedded web previews for **Columbia Introductory Sanskrit** (43 lessons), **UBC Sanskrit Learning Tools** (18 lessons), **LearnSanskrit.org**, plus an open Tibetan & Buddhist philological directory (**DharmaMitra**, **BDRC**, **THL**, **Rangjung Yeshe Wiki**, **OTDO**, **Verbinator 2000**, **Lotsawa House**) and high-resolution grammar wall charts.

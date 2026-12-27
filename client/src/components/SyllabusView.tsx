@@ -65,8 +65,9 @@ const SANSKRIT_STAGES: SyllabusStage[] = [
 const SANSKRIT_UNITS = roadmapData.tracks.find((t) => t.id === 'sanskrit_core')?.units || [];
 const TIBETAN_SCRIPT_UNITS = roadmapData.tracks.find((t) => t.id === 'tibetan_scripts')?.units || [];
 const TIBETAN_TRACKS = roadmapData.tracks.filter((t) =>
-  ['tibetan_classical', 'tibetan_old', 'sa_bo_bridge'].includes(t.id),
+  ['tibetan_classical', 'sa_bo_bridge'].includes(t.id),
 );
+const OLD_TIBETAN_TRACK = roadmapData.tracks.find((t) => t.id === 'tibetan_old');
 const SPOKEN_TIBETAN_TRACK = roadmapData.tracks.find((t) => t.id === 'tibetan_lhasa');
 
 const UNIT_VOCAB_COUNT: Record<string, number> = {};
@@ -554,16 +555,16 @@ export function TibetanSyllabusView({
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
           <div className="space-y-1.5">
             <div className="tib-ume-betsu text-[22px]" style={{ color: 'var(--tibetan)' }}>
-              བོད་སྐད་སློབ་ཚན།
+              བོད་ཡིག་གསར་བཅད།
             </div>
             <h1
               className="apple-display text-[28px] sm:text-[34px] font-semibold m-0"
               style={{ color: 'var(--text-primary)' }}
             >
-              書面藏語學習路線
+              古典藏語書面語學習路線
             </h1>
             <p className="text-[14px] m-0 prose-measure" style={{ color: 'var(--text-secondary)' }}>
-              先從「第 0 步：字母與書體」認字，再依序完成古典藏語、古藏語與梵藏對勘共 14 課。
+              專攻九世紀釐定新語後的標準古典藏語與佛典翻譯語法：先從「第 0 步：字母與書體」認字，再依序完成古典藏語 (8) 與梵藏對勘 (2) 共 10 課（吐蕃古藏語已獨立為 Bialek 2026 專屬板塊）。
             </p>
           </div>
 
@@ -657,11 +658,11 @@ export function TibetanSyllabusView({
         </div>
       </section>
 
-      {/* 3 Grouped Literary Tibetan Stages */}
+      {/* 2 Grouped Classical Literary Tibetan Stages */}
       <div className="space-y-8">
         {TIBETAN_TRACKS.map((tr, trackIdx) => {
           const trackId = tr.id as TibetanSubMode;
-          const stageLabels = ['第一階段', '第二階段', '第三階段'];
+          const stageLabels = ['第一階段', '第二階段'];
           return (
             <section key={tr.id} className="space-y-2.5">
               <div className="px-1">
@@ -771,6 +772,278 @@ export function TibetanSyllabusView({
           </div>
           <span className="inline-flex items-center gap-1 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
             <span>開啟查詢</span>
+            <ChevronRight className="w-4 h-4 opacity-60" />
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function OldTibetanSyllabusView({
+  completedUnits,
+  onToggleComplete,
+  onBackHome,
+  onOpenOldTibetanLesson,
+  onOpenScriptStudio,
+  onOpenReader,
+}: {
+  completedUnits: string[];
+  onToggleComplete: (unitId: string) => void;
+  onBackHome: () => void;
+  onOpenOldTibetanLesson: (unitId: string) => void;
+  onOpenScriptStudio: () => void;
+  onOpenReader: (docId?: string, page?: number) => void;
+}) {
+  const completedSet = useMemo(() => new Set(completedUnits), [completedUnits]);
+  const units = OLD_TIBETAN_TRACK?.units || [];
+  const doneCount = useMemo(
+    () => units.filter((u) => completedSet.has(u.id)).length,
+    [completedSet, units],
+  );
+  const nextUnit = useMemo(
+    () => units.find((u) => !completedSet.has(u.id)) || units[0],
+    [completedSet, units],
+  );
+  const progressPct = Math.round((doneCount / Math.max(1, units.length)) * 100);
+
+  const bialekParts = [
+    {
+      id: 'ot-part-1',
+      titleZh: 'Part 1（Ch. 1–2）· 吐蕃寫本文獻學與《大事紀年》形態標注',
+      subtitleZh: 'OTA-I / II / III 四大敦煌寫本譜系、條目結構、斷代、語素邊界符號（: + = ~ _）與原典精讀',
+      range: [1, 2] as const,
+    },
+    {
+      id: 'ot-part-2a',
+      titleZh: 'Part 2A（Ch. 3–6）· 文本語法導論、字母音值、正字法與音韻',
+      subtitleZh: 'Text Grammar 方法論、晚期笈多藍本與 820s 字母排序考、Table 68 古今正字 13 項對照與外來詞對音',
+      range: [3, 6] as const,
+    },
+    {
+      id: 'ot-part-2b',
+      titleZh: 'Part 2B（Ch. 7–11）· 詞類附著、形態音位、派生構詞與動詞四幹屈折',
+      subtitleZh: '十大詞類與敬語類詞、響音 vs. 阻音同化律、非音節前/後/環綴（s—s）、複合借詞與零分析式 v1–v4 屈折',
+      range: [7, 11] as const,
+    },
+    {
+      id: 'ot-part-2c',
+      titleZh: 'Part 2C（Ch. 12–16）· 名動短語、簡單句配價與語法關係映射',
+      subtitleZh: '十格體系與事件名詞化、輕動詞與真複合動詞、七大簡單句與否定疑祈、五大配價改變及語義角色映射層級',
+      range: [12, 16] as const,
+    },
+    {
+      id: 'ot-part-2d',
+      titleZh: 'Part 2D（Ch. 17–20）· 複句小句鏈、篇章信息流、語用與吐蕃詞彙職官',
+      subtitleZh: '七大複句聯結、主語兼話題顯著與主語轉換、敬謙語用與紅/素木牘、固定搭配、族稱地名、職官與附錄 1–2',
+      range: [17, 20] as const,
+    },
+  ];
+
+  return (
+    <div className="max-w-4xl mx-auto px-5 sm:px-8 py-9 sm:py-12 space-y-10 apple-enter">
+      <header className="space-y-5">
+        <button
+          type="button"
+          onClick={onBackHome}
+          className="text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer bg-transparent border-0 p-0 hover:underline"
+          style={{ color: 'var(--text-muted)' }}
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          <span>首頁</span>
+        </button>
+
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
+          <div className="space-y-1.5">
+            <div className="tib-dunhuang text-[24px]" style={{ color: '#a78bfa' }}>
+              བོད་ཡིག་རྙིང་པ།
+            </div>
+            <h1
+              className="apple-display text-[28px] sm:text-[34px] font-semibold m-0"
+              style={{ color: 'var(--text-primary)' }}
+            >
+              古藏語學習路線（Bialek 2026 全 20 章）
+            </h1>
+            <p className="text-[14px] m-0 prose-measure" style={{ color: 'var(--text-secondary)' }}>
+              獨立於古典藏語書面語的吐蕃古藏語（Old Literary Tibetan）專修學程：每一課嚴格對應 Joanna Bialek《Old Literary Tibetan》（Brill, 2026, 1,100 頁）第 1 至第 20 章，預設以敦煌古寫本字體呈現。
+            </p>
+          </div>
+
+          {nextUnit && (
+            <button
+              type="button"
+              onClick={() => onOpenOldTibetanLesson(nextUnit.id)}
+              className="primary-cta px-5 py-2.5 text-[13.5px] font-medium inline-flex items-center justify-center gap-2 cursor-pointer shrink-0"
+            >
+              <span>{doneCount === 0 ? '從第 1 章開始' : `繼續第 ${nextUnit.unitNumber} 章`}</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          )}
+        </div>
+
+        <div className="space-y-2 pt-1">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[12.5px]">
+            <span className="tabular-nums font-medium" style={{ color: 'var(--text-secondary)' }}>
+              已完成 {doneCount} / {units.length} 章（{progressPct}%）
+            </span>
+            {nextUnit && (
+              <span style={{ color: 'var(--text-muted)' }}>
+                接下來：{nextUnit.titleZh}
+              </span>
+            )}
+          </div>
+          <div className="h-[3px] rounded-full overflow-hidden" style={{ backgroundColor: 'var(--bg-subtle)' }}>
+            <div
+              className="h-full rounded-full"
+              style={{
+                width: `${Math.max(progressPct, doneCount > 0 ? 4 : 0)}%`,
+                backgroundColor: '#a78bfa',
+                transition: 'width 320ms var(--ease-out)',
+              }}
+            />
+          </div>
+        </div>
+      </header>
+
+      {/* Quick Open Bialek 2026 Original PDF */}
+      <div
+        onClick={() => onOpenReader('book-bo-bialek-2026-old', 61)}
+        className="paper-card rounded-[22px] p-5 flex flex-wrap items-center justify-between gap-4 cursor-pointer transition-all"
+        style={{ borderColor: 'rgba(167, 139, 250, 0.35)', backgroundColor: 'rgba(167, 139, 250, 0.08)' }}
+      >
+        <div className="flex items-start gap-3.5 min-w-0">
+          <BookMarked className="w-5 h-5 shrink-0 mt-0.5" style={{ color: '#a78bfa' }} />
+          <div className="space-y-1">
+            <div className="text-[15.5px] font-semibold" style={{ color: 'var(--text-primary)' }}>
+              直接開啟 Joanna Bialek《Old Literary Tibetan》(Brill, 2026) 原書 PDF
+            </div>
+            <div className="text-[12.5px]" style={{ color: 'var(--text-secondary)' }}>
+              1,100 頁完整參考語法與 OTA 四大寫本逐詞標注；各章課堂內亦附精準頁碼一鍵深跳轉。
+            </div>
+          </div>
+        </div>
+        <span
+          className="inline-flex items-center gap-1 text-[13px] font-semibold shrink-0"
+          style={{ color: '#a78bfa' }}
+        >
+          <span>閱讀原書</span>
+          <ArrowRight className="w-4 h-4" />
+        </span>
+      </div>
+
+      {/* 5 Structural Parts of Bialek 2026 (Ch. 1–20) */}
+      <div className="space-y-8">
+        {bialekParts.map((pt) => {
+          const partUnits = units.filter((u) => u.unitNumber >= pt.range[0] && u.unitNumber <= pt.range[1]);
+          return (
+            <section key={pt.id} className="space-y-2.5">
+              <div className="px-1">
+                <h2 className="apple-heading text-[15.5px] font-semibold m-0" style={{ color: 'var(--text-primary)' }}>
+                  {pt.titleZh}
+                </h2>
+                <p className="text-[12.5px] m-0 mt-0.5" style={{ color: 'var(--text-muted)' }}>
+                  {pt.subtitleZh}
+                </p>
+              </div>
+
+              <div className="apple-group-list">
+                {partUnits.map((u) => {
+                  const isDone = completedSet.has(u.id);
+                  const isRecommended = nextUnit?.id === u.id;
+                  return (
+                    <div
+                      key={u.id}
+                      onClick={() => onOpenOldTibetanLesson(u.id)}
+                      className="apple-list-row px-5 py-4 flex items-center justify-between gap-4 cursor-pointer"
+                      style={isRecommended ? { backgroundColor: 'rgba(167, 139, 250, 0.10)' } : undefined}
+                    >
+                      <div className="flex items-start gap-3.5 min-w-0 flex-1">
+                        <CompletionToggle
+                          done={isDone}
+                          highlighted={isRecommended}
+                          accentColor="#a78bfa"
+                          onClick={() => onToggleComplete(u.id)}
+                        />
+
+                        <div className="min-w-0 flex-1 space-y-0.5">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span
+                              className="text-[12px] font-medium tabular-nums"
+                              style={{ color: isRecommended ? '#a78bfa' : 'var(--text-muted)' }}
+                            >
+                              Ch.{String(u.unitNumber).padStart(2, '0')}
+                            </span>
+                            <span className="text-[15px] font-medium" style={{ color: 'var(--text-primary)' }}>
+                              {u.titleZh.replace(/^第 \d+ 章 · /, '')}
+                            </span>
+                            {isRecommended && (
+                              <span
+                                className="text-[11px] font-medium px-2 py-0.5 rounded-full"
+                                style={{
+                                  backgroundColor: 'var(--bg-elevated)',
+                                  color: '#a78bfa',
+                                  border: '1px solid rgba(167, 139, 250, 0.35)',
+                                }}
+                              >
+                                接下來學這章
+                              </span>
+                            )}
+                          </div>
+                          <div className="text-[12.5px]" style={{ color: 'var(--text-muted)' }}>
+                            {u.subtitleZh}
+                          </div>
+                        </div>
+                      </div>
+
+                      {isRecommended ? (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onOpenOldTibetanLesson(u.id);
+                          }}
+                          className="primary-cta px-4 py-1.5 text-[12.5px] font-medium inline-flex items-center gap-1 shrink-0 cursor-pointer"
+                        >
+                          <span>開始研讀</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </button>
+                      ) : (
+                        <span
+                          className="inline-flex items-center gap-1 text-[12.5px] shrink-0"
+                          style={{ color: isDone ? 'var(--emerald)' : 'var(--text-muted)' }}
+                        >
+                          <span>{isDone ? '複習' : '進入'}</span>
+                          <ChevronRight className="w-4 h-4 opacity-60" />
+                        </span>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          );
+        })}
+      </div>
+
+      {/* Dunhuang & Six-Script Paleography Helper */}
+      <div className="apple-group-list">
+        <div
+          onClick={onOpenScriptStudio}
+          className="apple-list-row px-5 py-4 flex flex-wrap items-center justify-between gap-3 cursor-pointer"
+        >
+          <div className="flex items-center gap-3">
+            <Feather className="w-4 h-4 shrink-0" style={{ color: '#a78bfa' }} />
+            <div>
+              <div className="text-[14px] font-medium" style={{ color: 'var(--text-primary)' }}>
+                敦煌古寫本字體與六種藏文書體對照
+              </div>
+              <div className="text-[12.5px]" style={{ color: 'var(--text-muted)' }}>
+                檢視珠穆朗瑪敦煌體、烏金、烏梅與古寫本異體字形。
+              </div>
+            </div>
+          </div>
+          <span className="inline-flex items-center gap-1 text-[13px]" style={{ color: 'var(--text-secondary)' }}>
+            <span>開啟書體對照</span>
             <ChevronRight className="w-4 h-4 opacity-60" />
           </span>
         </div>
