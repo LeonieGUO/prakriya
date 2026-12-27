@@ -3,7 +3,7 @@
 > **Prakriyā — Interactive Sanskrit & Tibetan Philological Learning Platform for beginners**  
 > Local-first desktop study platform (`client/` + `server/` Node.js app) combining structured step-by-step syllabi, native audio recordings, interactive paradigms, Chandas prosodic analysis, DCS & Universal Dependencies treebanks, offline multi-script transliteration, Leipzig Interlinear Gloss export (`LaTeX expex` & `Typst`), and a 6-font Tibetan paleography suite.
 
-## Core Architecture & Navigation (v2.6.0)
+## Core Architecture & Navigation (v2.7.0)
 
 - **Three Dedicated Learning Spaces on the Home Page + Bilingual Textbook Reader**:
   1. **Sanskrit (`संस्कृतम्`, 16 Units)** — Sequential 4-stage curriculum from phonology & script to classical readings, integrated with **DCS**, **Universal Dependencies**, **Chandojñānam**, **IE-CoR v1.1**, and **Sanscript / Aksharamukha**.
@@ -47,15 +47,19 @@
   - **1,750 unified lemmas** across U03–U16 with multi-scheme fuzzy search (**Devanāgarī, IAST, diacritic-free ASCII, Harvard-Kyoto `kRSNa`, and SLP1 `kfzRa`**), part-of-speech & unit filters, **722 native `.mp3` pronunciations** with `0.5x–1.25x` slow shadowing & loop player, SM-2 spaced-repetition grading, and **115 Sanskrit–Tibetan *Mahāvyutpatti* cross-links**.
 
 ### 2. Literary Tibetan Track (`བོད་ཡིག`)
-- **Tibetan Script & Paleography (`藏文字母與書體`)**:
+- **Tibetan Script, Paleography & Historical-to-Modern Reading Lab (`藏文字母與書體`)**:
   - Powered by **6 bundled Qomolangma Tibetan Unicode fonts** (`Uchen`, `Ume Betsu`, `Ume Tshugs ring`, `Khyug yig`, `Drutsa`, `Dunhuang`).
-  - Features a 30-letter 6-script comparison table, 7-part syllable anatomy, Old Tibetan orthographic features (*da drag*, reversed *gi gu*, *myi/myed*), *bskungs yig* scribal contraction table, calligraphic recognition quiz, and a live custom-text script converter.
+  - Features a 30-letter 6-script comparison table, **interactive Historical-to-Modern Tibetan Reading Decoder (`古今音折合與拼讀實驗室`)** covering the 4-tone system, root-letter detection, suffix umlaut/tone shifts, subjoined palatalization/retroflexion, `db-`/`zl-` exceptions, disyllabic sandhi (`前無變調・後無低調`, prenasal & `b-` coda transfer), searchable Initial & Rhyme correspondence tables, reading drills, 7-part syllable anatomy, Old Tibetan features, *bskungs yig* contractions, and calligraphic recognition quiz.
 - **14 Literary Tibetan Units**:
   - **Classical Tibetan (8 Units)** — Joanna Bialek (*A Textbook in Classical Tibetan*, 2022), Michael Hahn, Yael Bentor (*A Classical Tibetan Reader*, 2013).
   - **Old Literary Tibetan (4 Units)** — Joanna Bialek (2026) with automatic *Dunhuang* script rendering.
   - **Sanskrit–Tibetan Comparative Philology (2 Units)** — *Mahāvyutpatti* & *sGra sbyor bam po gnyis pa* grammatical translation correspondences.
-- **Classical Tibetan Verb Lexicon (`古典藏語動詞表 · Verbinator 2000`)**:
-  - Full-text Wylie, Tibetan, and English gloss search across **1,383 Classical Tibetan verbs** (Nathan W. Hill), displaying Present / Past / Future / Imperative stems, volitionality (*tha dad pa* / *tha mi dad pa*), transitivity, and syntactic argument frames.
+- **Classical Tibetan Verb Conjugation Center (`動詞變位全表中心`)**:
+  - Combines the complete **748 Inflected Tibetan Verbs table** (*Bod rgya tshig mdzod chen mo* / 《藏漢大辭典》 with Chinese glosses, high-frequency tags, and 6-font Unicode rendering), **7-Class Morphological Conjugation Rules** + 4 historical phonological derivation laws + **147 irregular verbs**, and Nathan W. Hill's **Verbinator 2000** (**1,383 Classical Tibetan verbs**).
+- **Tibetan Core Lexicon, 4-Tier Disyllabic Words & Word-Family Studio (`詞庫與詞族工坊`)**:
+  - **1,638 Common Tibetan Words** across 22 semantic/POS categories with Lhasa pronunciation cues and mask-to-test mode.
+  - **3,177 Graded Disyllabic Tibetan Words** across 4 progressive tiers (`一級–四級`) in all 6 Qomolangma fonts.
+  - **660 Cognate Word Families (Groups A–J)**, **247 Automated ↔ Causative Voice Pairs**, consonant affix functions (`s-`, `l-`, `r-`, `m-`, `ʼ-`, `b-`, `g-/d-`, `-s/-d`, `-n`, `-r`, `-g`), and the **10 Tibetan Particle Attachment Rules** (*Zhang Jichuan, Research on Tibetan Word Families*).
 
 ### 3. Spoken Lhasa Tibetan Track (`ཁ་སྐད།`)
 - **5 Dedicated Spoken Tibetan Units** — Based on Nicolas Tournadre & Sangda Dorje (*Manual of Standard Tibetan*, 2005), 周季文, and Lauren Gawne & Nathan W. Hill (*Evidential Systems of Tibetan Languages*, 2017):

@@ -9,7 +9,6 @@ import {
   Feather,
   GraduationCap,
   Layers,
-  Search,
   Sparkles,
 } from 'lucide-react';
 import roadmapData from '../data/curriculum_roadmap.json';
@@ -19,6 +18,7 @@ import verbinatorData from '../data/tibetan_verbinator.json';
 import { GlossBlock } from './GlossBlock';
 import { InlineRichText } from './InlineRichText';
 import { SourceMappingPanel } from './SourceMappingPanel';
+import { TibetanVerbCenter } from './TibetanVerbCenter';
 import { getUnitTextbookBundle } from '../data/textbook_matched_index';
 import {
   InlineKnowledgeExamples,
@@ -60,7 +60,7 @@ const TRACK_TABS: Array<{ id: TibetanSubMode; label: string; color: string; isTo
   { id: 'tibetan_old', label: '② 古藏語 (4)', color: '#a78bfa' },
   { id: 'tibetan_lhasa', label: '拉薩口語 (5)', color: '#38bdf8' },
   { id: 'sa_bo_bridge', label: '③ 梵藏對勘 (2)', color: '#f59e0b' },
-  { id: 'verbinator', label: `工具：動詞表 (${ALL_VERBS.length})`, color: '#e7c98a', isTool: true },
+  { id: 'verbinator', label: `工具：動詞變位全表 (748+${ALL_VERBS.length})`, color: '#e7c98a', isTool: true },
 ];
 
 const LITERARY_ORDER: TibetanSubMode[] = ['tibetan_classical', 'tibetan_old', 'sa_bo_bridge'];
@@ -101,12 +101,6 @@ export function TibetanWorkbenchView({
     if (scope === 'literary') return TRACK_TABS.filter((t) => t.id !== 'tibetan_lhasa');
     return TRACK_TABS;
   }, [scope]);
-
-  // Verbinator 2000 search & filter state
-  const [verbQuery, setVerbQuery] = useState('');
-  const [volFilter, setVolFilter] = useState('all');
-  const [transFilter, setTransFilter] = useState('all');
-  const [verbLimit, setVerbLimit] = useState(40);
 
   const fontSpec = TIBETAN_FONTS.find((f) => f.key === readingFont) || TIBETAN_FONTS[0];
 
@@ -226,19 +220,6 @@ export function TibetanWorkbenchView({
     }
   };
 
-  const filteredVerbs = useMemo(() => {
-    const q = verbQuery.trim().toLowerCase();
-    return ALL_VERBS.filter((v) => {
-      if (volFilter !== 'all' && v.volitionality !== volFilter) return false;
-      if (transFilter !== 'all' && v.transitivity !== transFilter) return false;
-      if (q) {
-        const hay = `${v.headWylie} ${v.presentWylie} ${v.pastWylie} ${v.futureWylie} ${v.impWylie} ${v.headTib} ${v.presentTib} ${v.pastTib} ${v.meaning} ${v.syntax}`.toLowerCase();
-        return hay.includes(q);
-      }
-      return true;
-    });
-  }, [verbQuery, volFilter, transFilter]);
-
   const handleTrackSwitch = (next: TibetanSubMode) => {
     setSubMode(next);
     setActiveStep('grammar');
@@ -321,165 +302,12 @@ export function TibetanWorkbenchView({
         </div>
       </div>
 
-      {/* MODE A: VERBINATOR 2000 (1,383 Classical Tibetan Verbs) */}
+      {/* MODE A: TIBETAN VERB CENTER (748 Inflected + 7-Class Rules + Verbinator 2000) */}
       {subMode === 'verbinator' && (
-        <main className="space-y-4">
-          <div
-            className="rounded-2xl p-5 space-y-3"
-            style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-hairline)' }}
-          >
-            <div className="flex flex-wrap items-end justify-between gap-3">
-              <div>
-                <div className="text-[11px] font-mono uppercase tracking-wider" style={{ color: 'var(--accent)' }}>
-                  Nathan W. Hill · Verbinator 2000 · {ALL_VERBS.length} Classical Tibetan Verbs
-                </div>
-                <h1 className="text-xl sm:text-2xl font-semibold m-0 mt-0.5" style={{ fontFamily: 'var(--font-editorial)' }}>
-                  古典藏語動詞查詢表（Verbinator 2000）
-                </h1>
-              </div>
-              <div className="flex items-center gap-3">
-                <span className="text-[12px] font-mono" style={{ color: 'var(--text-muted)' }}>
-                  符合條件：{filteredVerbs.length} 個動詞
-                </span>
-                {onBackToSyllabus && (
-                  <button
-                    type="button"
-                    onClick={onBackToSyllabus}
-                    className="ghost-btn px-2.5 py-1 text-[12px] inline-flex items-center gap-1 cursor-pointer"
-                    style={{ border: '1px solid var(--border-hairline)' }}
-                  >
-                    <ArrowLeft className="w-3.5 h-3.5" />
-                    <span>返回課程目錄</span>
-                  </button>
-                )}
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-2.5 pt-1">
-              <div
-                className="flex items-center gap-2 px-3 py-1.5 rounded-xl flex-1 min-w-[220px]"
-                style={{ backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-hairline)' }}
-              >
-                <Search className="w-4 h-4 shrink-0" style={{ color: 'var(--text-muted)' }} />
-                <input
-                  type="text"
-                  value={verbQuery}
-                  onChange={(e) => setVerbQuery(e.target.value)}
-                  placeholder="輸入 Wylie（如 byed, bsgrubs, 'gro, gtong）、藏文或英文釋義（如 kill, go, speak）..."
-                  className="w-full bg-transparent border-0 outline-none text-[13px]"
-                  style={{ color: 'var(--text-primary)' }}
-                />
-              </div>
-
-              <select
-                value={volFilter}
-                onChange={(e) => setVolFilter(e.target.value)}
-                className="rounded-lg px-2.5 py-1.5 text-[12px] outline-none"
-                style={{ backgroundColor: 'var(--bg-elevated)', color: 'var(--text-primary)', border: '1px solid var(--border-subtle)' }}
-              >
-                <option value="all">全部自主性 (tha dad / mi dad)</option>
-                <option value="voluntary">自主 Voluntary (tha dad pa)</option>
-                <option value="involuntary">非自主 Involuntary (tha mi dad pa)</option>
-                <option value="mixed">雙重 Mixed</option>
-              </select>
-
-              <select
-                value={transFilter}
-                onChange={(e) => setTransFilter(e.target.value)}
-                className="rounded-lg px-2.5 py-1.5 text-[12px] outline-none"
-                style={{ backgroundColor: 'var(--bg-elevated)', color: 'var(--text-primary)', border: '1px solid var(--border-subtle)' }}
-              >
-                <option value="all">全部及物性</option>
-                <option value="transitive">及物 Transitive</option>
-                <option value="intransitive">不及物 Intransitive</option>
-              </select>
-            </div>
-          </div>
-
-          <div
-            className="rounded-2xl overflow-x-auto"
-            style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-hairline)' }}
-          >
-            <table className="w-full border-collapse min-w-[780px] text-[13px]">
-              <thead>
-                <tr className="border-b text-[11.5px]" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-muted)' }}>
-                  <th className="text-left p-3">現在 PRS</th>
-                  <th className="text-left p-3">過去 PST</th>
-                  <th className="text-left p-3">未來 FUT</th>
-                  <th className="text-left p-3">祈使 IMP</th>
-                  <th className="text-left p-3">屬性與格框架</th>
-                  <th className="text-left p-3">釋義（Hill Verbinator 2000）</th>
-                </tr>
-              </thead>
-              <tbody>
-                {filteredVerbs.slice(0, verbLimit).map((v) => (
-                  <tr key={v.id} className="border-b align-top" style={{ borderColor: 'var(--border-hairline)' }}>
-                    <td className="px-3 py-3.5">
-                      <div className={`${fontSpec.cssClass} text-[20px] py-1 leading-[2.3]`} style={{ color: 'var(--accent)' }}>
-                        {v.presentTib || '—'}
-                      </div>
-                      <div className="iast-text text-[12px]" style={{ color: 'var(--text-secondary)' }}>
-                        {v.presentWylie || '—'}
-                      </div>
-                    </td>
-                    <td className="px-3 py-3.5">
-                      <div className={`${fontSpec.cssClass} text-[20px] py-1 leading-[2.3]`}>{v.pastTib || '—'}</div>
-                      <div className="iast-text text-[12px]" style={{ color: 'var(--text-muted)' }}>
-                        {v.pastWylie || '—'}
-                      </div>
-                    </td>
-                    <td className="px-3 py-3.5">
-                      <div className={`${fontSpec.cssClass} text-[20px] py-1 leading-[2.3]`}>{v.futureTib || '—'}</div>
-                      <div className="iast-text text-[12px]" style={{ color: 'var(--text-muted)' }}>
-                        {v.futureWylie || '—'}
-                      </div>
-                    </td>
-                    <td className="px-3 py-3.5">
-                      <div className={`${fontSpec.cssClass} text-[20px] py-1 leading-[2.3]`}>{v.impTib || '—'}</div>
-                      <div className="iast-text text-[12px]" style={{ color: 'var(--text-muted)' }}>
-                        {v.impWylie || '—'}
-                      </div>
-                    </td>
-                    <td className="px-3 py-3.5 space-y-1">
-                      {v.syntax && (
-                        <div className="font-mono text-[11px] px-2 py-0.5 rounded inline-block" style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }}>
-                          {v.syntax}
-                        </div>
-                      )}
-                      <div className="flex flex-wrap gap-1 text-[10.5px]" style={{ color: 'var(--text-muted)' }}>
-                        {v.volitionality !== 'unspecified' && (
-                          <span className="px-1.5 py-0.5 rounded" style={{ backgroundColor: 'var(--bg-subtle)' }}>
-                            {v.volitionality}
-                          </span>
-                        )}
-                        {v.transitivity !== 'unspecified' && (
-                          <span className="px-1.5 py-0.5 rounded" style={{ backgroundColor: 'var(--bg-subtle)' }}>
-                            {v.transitivity}
-                          </span>
-                        )}
-                      </div>
-                    </td>
-                    <td className="px-3 py-3.5 text-[12.5px] leading-relaxed max-w-md" style={{ color: 'var(--text-secondary)' }}>
-                      {v.meaning}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          {filteredVerbs.length > verbLimit && (
-            <div className="text-center">
-              <button
-                type="button"
-                onClick={() => setVerbLimit((n) => n + 60)}
-                className="soft-cta px-5 py-2 text-[12.5px] font-medium cursor-pointer"
-              >
-                載入更多動詞（已顯示 {verbLimit} / {filteredVerbs.length}）
-              </button>
-            </div>
-          )}
-        </main>
+        <TibetanVerbCenter
+          fontCssClass={fontSpec.cssClass}
+          onBackToSyllabus={onBackToSyllabus}
+        />
       )}
 
       {/* MODE B: GUIDED STEP-BY-STEP LESSON WORKBENCH */}
