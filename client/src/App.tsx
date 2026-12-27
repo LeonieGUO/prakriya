@@ -5,6 +5,7 @@ import {
   BookMarked,
   BookOpen,
   BookOpenText,
+  Compass,
   Database,
   Feather,
   Home,
@@ -23,6 +24,7 @@ import { DevanagariLabView, type DevanagariSubTab } from './components/Devanagar
 import { HomePortalView, type AppView, type LessonTabKey } from './components/HomePortalView';
 import { LessonWorkbenchView } from './components/LessonWorkbenchView';
 import { MasterLexiconView } from './components/MasterLexiconView';
+import { ResourceDirectoryView } from './components/ResourceDirectoryView';
 import { RoadmapAndChartsView, type ReferenceTabKey } from './components/RoadmapAndChartsView';
 import {
   OldTibetanSyllabusView,
@@ -38,6 +40,7 @@ import { TibetanLexiconView } from './components/TibetanLexiconView';
 import { TibetanScriptStudioView } from './components/TibetanScriptStudioView';
 import { TibetanWorkbenchView, type TibetanSubMode } from './components/TibetanWorkbenchView';
 import { TextbookReaderView } from './components/reader/TextbookReaderView';
+import type { BuiltInToolLink } from './data/philology_resources';
 import { fetchLocalState, saveLocalState } from './utils/stateApi';
 
 type ThemeId = 'obsidian' | 'sepia' | 'ivory';
@@ -365,12 +368,24 @@ export default function App() {
   const openTangutLesson = (unitId?: string) =>
     pushNav({ view: 'tangut', ...(unitId ? { tangutUnitId: unitId } : {}) });
   const openTangutStudio = () => pushNav({ view: 'tangut_studio' });
+  const openResources = () => pushNav({ view: 'resources' });
   const openReader = (docId?: string, page?: number) =>
     pushNav({
       view: 'reader',
       ...(docId !== undefined ? { readerDocId: docId } : {}),
       readerPage: page,
     });
+
+  const handleOpenBuiltInTool = (target: BuiltInToolLink) => {
+    if (target === 'translit') openDevanagari('translit');
+    else if (target === 'chandas') openTables('chandas');
+    else if (target === 'corpus') openTables('corpus');
+    else if (target === 'ie_comparative') openTables('ie_comparative');
+    else if (target === 'verbinator') openTibetan('verbinator', 'verbinator');
+    else if (target === 'tibetan_lexicon') openTibetan('lexicon');
+    else if (target === 'reader_columbia') openReader('online-columbia-sanskrit');
+    else if (target === 'reader_ubc') openReader('online-ubc-sanskrit');
+  };
 
   const activeSpace:
     | 'home'
@@ -380,7 +395,7 @@ export default function App() {
     | 'tibetan_old'
     | 'tibetan_spoken'
     | 'tangut' =
-    view === 'home'
+    view === 'home' || view === 'resources'
       ? 'home'
       : view === 'reader'
         ? 'reader'
@@ -414,6 +429,7 @@ export default function App() {
           { id: 'bo_ot', label: '古藏語', icon: Scroll, active: false, onClick: openOldTibetanSyllabus },
           { id: 'bo_spoken', label: '藏語口語', icon: MessageCircle, active: false, onClick: openSpokenSyllabus },
           { id: 'txg', label: '西夏語', icon: Layers, active: false, onClick: openTangutSyllabus },
+          { id: 'resources', label: '資源導航', icon: Compass, active: view === 'resources', isTool: true, onClick: openResources },
           { id: 'reader', label: '教材閱讀器', icon: BookOpenText, active: view === 'reader', isTool: true, onClick: () => openReader() },
         ]
       : activeSpace === 'tangut'
@@ -774,6 +790,14 @@ export default function App() {
             onOpenTangutLesson={openTangutLesson}
             onOpenTangutStudio={openTangutStudio}
             onOpenReader={openReader}
+            onOpenResources={openResources}
+          />
+        )}
+
+        {view === 'resources' && (
+          <ResourceDirectoryView
+            onBackHome={goHome}
+            onOpenBuiltInTool={handleOpenBuiltInTool}
           />
         )}
 
