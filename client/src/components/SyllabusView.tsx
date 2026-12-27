@@ -10,6 +10,7 @@ import {
   Download,
   Feather,
   GitBranch,
+  Layers,
   Table2,
   Volume2,
 } from 'lucide-react';
@@ -17,6 +18,7 @@ import roadmapData from '../data/curriculum_roadmap.json';
 import { BOOTCAMP_STAGES } from '../data/devanagari_bootcamp';
 import lexiconData from '../data/sanskrit_lexicon.json';
 import { SPOKEN_VOCAB_ITEMS, SPOKEN_VS_LITERARY_TRAPS } from '../data/spoken_tibetan_studio';
+import tangutVerbData from '../data/tangut_verbs_curated.json';
 import verbinatorData from '../data/tibetan_verbinator.json';
 import {
   readClearedBootcampStages,
@@ -1306,6 +1308,246 @@ export function SpokenTibetanSyllabusView({
             <ChevronRight className="w-4 h-4 opacity-60" />
           </span>
         </div>
+      </div>
+    </div>
+  );
+}
+
+/* ============================================================================
+ * 5. Tangut Philology & Grammar Syllabus (12 Chapters in 3 Parts)
+ * ============================================================================ */
+export function TangutSyllabusView({
+  completedUnits,
+  onToggleComplete,
+  onBackHome,
+  onOpenTangutLesson,
+  onOpenTangutStudio,
+}: {
+  completedUnits: string[];
+  onToggleComplete: (unitId: string) => void;
+  onBackHome: () => void;
+  onOpenTangutLesson: (unitId?: string) => void;
+  onOpenTangutStudio: () => void;
+}) {
+  const completedSet = useMemo(() => new Set(completedUnits), [completedUnits]);
+  const units = useMemo(
+    () => roadmapData.tracks.find((t) => t.id === 'tangut_core')?.units || [],
+    [],
+  );
+
+  const doneCount = useMemo(
+    () => units.filter((u) => completedSet.has(u.id)).length,
+    [units, completedSet],
+  );
+  const nextUnit = useMemo(
+    () => units.find((u) => !completedSet.has(u.id)) || units[0],
+    [units, completedSet],
+  );
+  const progressPct = Math.round((doneCount / Math.max(1, units.length)) * 100);
+
+  const tangutParts = [
+    {
+      id: 'txg-part-1',
+      titleZh: '第一部（第 1–2 章）· 導論與文字系統',
+      subtitleZh: '西夏語百年學術史與西嘉絨語支親屬定位（Lai et al. 2020）、1036 年創制史、《文海》八位構字公式與四角號碼檢索',
+      range: [1, 2] as const,
+    },
+    {
+      id: 'txg-part-2',
+      titleZh: '第二部（第 3–8 章）· 系統語法（音韻・詞彙・名動形態・句法・複句）',
+      subtitleZh: '聲調 HL/M 與四循環韻系（龔勳 2025）、黑頭／紅面雙語體、群屈折與五大名物化、十四槽位動詞模板與 A/B 幹交替（Jacques 2014 / Beaudoin 2024）、索羅寧十一大虛詞與特指問詞 𘄢（姬越 2023）',
+      range: [3, 8] as const,
+    },
+    {
+      id: 'txg-part-3',
+      titleZh: '第三部（第 9–12 章）· 分體原典文選（本土辭書・漢譯佛典・世俗漢籍・藏譯密教）',
+      subtitleZh: '《掌中珠》《文海》《五音切韻》 → 《金光明經》薩埵飼虎與禪宗公案 → 《類林》《十二國》《論語全解》 → 〈毗盧遮那赴印求法〉與藏夏梵漢四語對勘',
+      range: [9, 12] as const,
+    },
+  ];
+
+  return (
+    <div className="max-w-4xl mx-auto px-5 sm:px-8 py-9 sm:py-12 space-y-10 apple-enter">
+      <header className="space-y-5">
+        <button
+          type="button"
+          onClick={onBackHome}
+          className="text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer bg-transparent border-0 p-0 hover:underline"
+          style={{ color: 'var(--text-muted)' }}
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          <span>首頁</span>
+        </button>
+
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
+          <div className="space-y-1.5">
+            <div className="tangut-text text-[26px] leading-none" style={{ color: 'var(--tangut)' }}>
+              𗼇𗟲 · 𗼇𘝞
+            </div>
+            <h1
+              className="apple-display text-[28px] sm:text-[34px] font-semibold m-0"
+              style={{ color: 'var(--text-primary)' }}
+            >
+              西夏語學習路線（三部全 12 章）
+            </h1>
+            <p className="text-[14px] m-0 prose-measure" style={{ color: 'var(--text-secondary)' }}>
+              依「導論與文字 → 音韻・詞彙・形態・句法・複句 → 四大文類原典文選」12 章體系循序編纂，全面融匯索羅寧（2026）、Beaudoin（2024）、Jacques（2011/2014）、Lai et al.（2020）、龔勳（2025）、姬越（2023）、西田龍雄（1989）等專著論文之知識點與現代漢語精譯例句。
+            </p>
+          </div>
+
+          {nextUnit && (
+            <button
+              type="button"
+              onClick={() => onOpenTangutLesson(nextUnit.id)}
+              className="primary-cta px-5 py-2.5 text-[13.5px] font-medium inline-flex items-center justify-center gap-2 cursor-pointer shrink-0"
+            >
+              <span>{doneCount === 0 ? '從第 1 章開始' : `繼續第 ${nextUnit.unitNumber} 章`}</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          )}
+        </div>
+
+        <div className="space-y-2 pt-1">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[12.5px]">
+            <span className="tabular-nums font-medium" style={{ color: 'var(--text-secondary)' }}>
+              已完成 {doneCount} / {units.length} 章（{progressPct}%）
+            </span>
+            {nextUnit && (
+              <span style={{ color: 'var(--text-muted)' }}>
+                接下來：第 {String(nextUnit.unitNumber).padStart(2, '0')} 章 · {nextUnit.titleZh}
+              </span>
+            )}
+          </div>
+          <div className="h-[3px] rounded-full overflow-hidden" style={{ backgroundColor: 'var(--bg-subtle)' }}>
+            <div
+              className="h-full rounded-full"
+              style={{
+                width: `${Math.max(progressPct, doneCount > 0 ? 4 : 0)}%`,
+                backgroundColor: 'var(--tangut)',
+                transition: 'width 320ms var(--ease-out)',
+              }}
+            />
+          </div>
+        </div>
+      </header>
+
+      {/* Interactive Tangut Verb Template & Script Studio Banner */}
+      <div
+        onClick={onOpenTangutStudio}
+        className="paper-card rounded-[22px] p-5 flex flex-wrap items-center justify-between gap-4 cursor-pointer transition-all"
+        style={{ borderColor: 'var(--tangut)', backgroundColor: 'var(--tangut-soft)' }}
+      >
+        <div className="flex items-start gap-3.5 min-w-0">
+          <Layers className="w-5 h-5 shrink-0 mt-0.5" style={{ color: 'var(--tangut)' }} />
+          <div className="space-y-1">
+            <div className="text-[15.5px] font-semibold" style={{ color: 'var(--text-primary)' }}>
+              西夏文與動詞工坊 · 十四槽位模板・人稱一致模擬器・{tangutVerbData.total} 精校動詞辭典
+            </div>
+            <div className="text-[12.5px]" style={{ color: 'var(--text-secondary)' }}>
+              互動拆解 -6 至 +7 動詞槽位、即時模擬 1/2/3 人稱 A/B 幹交替、檢索全部 {tangutVerbData.alternatingCount} 個詞幹交替動詞及《文海》八位構字／四角號碼速記卡。
+            </div>
+          </div>
+        </div>
+        <span
+          className="inline-flex items-center gap-1 text-[13px] font-semibold shrink-0"
+          style={{ color: 'var(--tangut)' }}
+        >
+          <span>開啟西夏工坊</span>
+          <ArrowRight className="w-4 h-4" />
+        </span>
+      </div>
+
+      {/* 3-Part 12-Chapter List */}
+      <div className="space-y-8">
+        {tangutParts.map((part) => {
+          const partUnits = units.filter((u) => u.unitNumber >= part.range[0] && u.unitNumber <= part.range[1]);
+          return (
+            <section key={part.id} className="space-y-2.5">
+              <div className="px-1">
+                <h2 className="apple-heading text-[15.5px] font-semibold m-0" style={{ color: 'var(--text-primary)' }}>
+                  {part.titleZh}
+                </h2>
+                <p className="text-[12.5px] m-0 mt-0.5" style={{ color: 'var(--text-muted)' }}>
+                  {part.subtitleZh}
+                </p>
+              </div>
+              <div className="apple-group-list">
+                {partUnits.map((u) => {
+                  const isDone = completedSet.has(u.id);
+                  const isRecommended = nextUnit?.id === u.id;
+                  return (
+                    <div
+                      key={u.id}
+                      onClick={() => onOpenTangutLesson(u.id)}
+                      className="apple-list-row px-5 py-4 flex items-center justify-between gap-4 cursor-pointer"
+                      style={isRecommended ? { backgroundColor: 'var(--tangut-soft)' } : undefined}
+                    >
+                      <div className="flex items-start gap-3.5 min-w-0 flex-1">
+                        <CompletionToggle
+                          done={isDone}
+                          highlighted={isRecommended}
+                          accentColor="var(--tangut)"
+                          onClick={() => onToggleComplete(u.id)}
+                        />
+
+                        <div className="min-w-0 flex-1 space-y-0.5">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span
+                              className="text-[12px] font-medium tabular-nums"
+                              style={{ color: isRecommended ? 'var(--tangut)' : 'var(--text-muted)' }}
+                            >
+                              Ch.{String(u.unitNumber).padStart(2, '0')}
+                            </span>
+                            <span className="text-[15px] font-medium" style={{ color: 'var(--text-primary)' }}>
+                              {u.titleZh}
+                            </span>
+                            {isRecommended && (
+                              <span
+                                className="text-[11px] font-medium px-2 py-0.5 rounded-full"
+                                style={{
+                                  backgroundColor: 'var(--bg-elevated)',
+                                  color: 'var(--tangut)',
+                                  border: '1px solid var(--tangut)',
+                                }}
+                              >
+                                接下來學這章
+                              </span>
+                            )}
+                          </div>
+                          <div className="text-[12.5px]" style={{ color: 'var(--text-muted)' }}>
+                            {u.subtitleZh}
+                          </div>
+                        </div>
+                      </div>
+
+                      {isRecommended ? (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onOpenTangutLesson(u.id);
+                          }}
+                          className="primary-cta px-4 py-1.5 text-[12.5px] font-medium inline-flex items-center gap-1 shrink-0 cursor-pointer"
+                        >
+                          <span>開始學習</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </button>
+                      ) : (
+                        <span
+                          className="inline-flex items-center gap-1 text-[12.5px] shrink-0"
+                          style={{ color: isDone ? 'var(--emerald)' : 'var(--text-muted)' }}
+                        >
+                          <span>{isDone ? '複習' : '進入'}</span>
+                          <ChevronRight className="w-4 h-4 opacity-60" />
+                        </span>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          );
+        })}
       </div>
     </div>
   );

@@ -2213,6 +2213,384 @@
           "status": "planned"
         }
       ]
+    },
+    {
+      "id": "tangut_core",
+      "titleZh": "西夏語系統課程（全 12 章：導論・系統語法・分體原典文選）",
+      "titleEn": "Tangut Philology & Grammar (12 Chapters: Preliminaries, Grammar & Chrestomathy)",
+      "descriptionZh": "依「導論與文字（Ch. 1–2）→ 系統語法（Ch. 3–8）→ 分體原典文選（Ch. 9–12）」三部十二章循序編纂，全面整合索羅寧（2026）、Beaudoin（2024）、Jacques（2011/2014）、Lai et al.（2020）、龔勳（2025）、姬越（2023）、西田龍雄（1989）及西夏動詞模板與趨向可易性前沿成果。",
+      "accentColor": "#f08460",
+      "units": [
+        {
+          "id": "txg-u01",
+          "track": "tangut_core",
+          "unitNumber": 1,
+          "stage": "foundation",
+          "titleZh": "導論：西夏語學術史、西嘉絨語支譜系與館藏文獻",
+          "titleEn": "Introduction: Scholarship, West Gyalrongic Affiliation & Text Collections",
+          "subtitleZh": "弭藥語（𗼇𗟲）歷史定位、黑水城文獻發掘史、西部嘉絨語支親屬實證與四大文類概覽",
+          "estimatedHours": 2,
+          "objectivesZh": [
+            "掌握西夏語（1038–1502 CE）自黑水城發掘至今的百年學術史與主要影印館藏",
+            "理解西夏語歸屬「西部嘉絨語支（West Gyalrongic）」的詞彙與形態學關鍵證據"
+          ],
+          "objectivesEn": [
+            "Trace the history of Tangut philology from Khara-Khoto to modern linguistic typology",
+            "Identify key morphological innovations linking Tangut to West Gyalrongic languages"
+          ],
+          "sourceMappings": [
+            {
+              "source": "Solonin2026",
+              "label": "導讀 §1–§4（研究回顧與文本性質）"
+            },
+            {
+              "source": "LaiEtAl2020",
+              "label": "Tangut as a West Gyalrongic language (Folia Linguistica)"
+            },
+            {
+              "source": "Beaudoin2024",
+              "label": "Introduction & Historical Context"
+            }
+          ],
+          "status": "complete"
+        },
+        {
+          "id": "txg-u02",
+          "track": "tangut_core",
+          "unitNumber": 2,
+          "stage": "foundation",
+          "titleZh": "文字系統：創制史、六書構形、八位釋形公式與檢索輸入",
+          "titleEn": "Writing System: Creation, Six Principles, Structural Formulae & Lookup",
+          "subtitleZh": "1036 年野利仁榮創制、6,150 字規模、省形會意與形聲、《文海》八位構件術語與四角號碼檢索",
+          "estimatedHours": 3,
+          "objectivesZh": [
+            "掌握《文海》A = f(B) + g(C) 八大構字方位術語與會意／形聲／對稱互注構形法",
+            "熟練四角號碼、意符部首與 Unicode 西夏倉頡輸入檢索，並具備辨識形音訛字的意識"
+          ],
+          "objectivesEn": [
+            "Decode native Sea of Characters component analyses using the 8 positional terms",
+            "Look up and input Tangut Unicode glyphs via Four-Corner, radicals, and Cangjie"
+          ],
+          "sourceMappings": [
+            {
+              "source": "Nishida1989",
+              "label": "《西夏文字の話》第二章：西夏文字的組織概覽"
+            },
+            {
+              "source": "Beaudoin2024",
+              "label": "Writing System, Orthography & Variants"
+            }
+          ],
+          "status": "complete"
+        },
+        {
+          "id": "txg-u03",
+          "track": "tangut_core",
+          "unitNumber": 3,
+          "stage": "elementary",
+          "titleZh": "音韻學：本土韻書、聲調音值（HL/M）、四循環韻系與形態音韻",
+          "titleEn": "Phonology: Philological Sources, Tone Values, Four Rime Cycles & Morphophonology",
+          "subtitleZh": "全開音節、平聲高降 (HL)／上聲中平 (M) 新擬音、緊元音(<*s-)/捲舌(<*r-)/小舌化與五大增價音變",
+          "estimatedHours": 4,
+          "objectivesZh": [
+            "比較龔煌城（GHC）與龔勳（GX2025）兩大構擬體系（聲調 HL/M、小舌化、鼻冠音與 R.21 -aw）",
+            "辨識清濁聲母交替、合口 -w- 使動、緊元音使動、聲調名動交替與交互重疊構詞"
+          ],
+          "objectivesEn": [
+            "Compare Gong Hwang-cherng and Xun Gong (2025) reconstructions of tones, cycles, and uvularization",
+            "Recognize voicing, labial -w-, tense-vowel, tonal, and reduplicative morphophonology"
+          ],
+          "sourceMappings": [
+            {
+              "source": "Gong2025",
+              "label": "Tone Values of Tangut (BCL 18.1) & Rime R.21 -aw"
+            },
+            {
+              "source": "Jacques2014",
+              "label": "Esquisse Ch. 1–2 & §3.3.3 Labial Causative"
+            },
+            {
+              "source": "Beaudoin2024",
+              "label": "Phonologie et morphophonologie"
+            }
+          ],
+          "status": "complete"
+        },
+        {
+          "id": "txg-u04",
+          "track": "tangut_core",
+          "unitNumber": 4,
+          "stage": "elementary",
+          "titleZh": "詞彙系統：「黑頭語」與「紅面語」、借詞層次與漢藏佛典譯詞",
+          "titleEn": "Lexicon: Black-Headed vs. Red-Faced Registers, Loanword Strata & Buddhist Terms",
+          "subtitleZh": "《夏聖根讚歌》與《月月樂詩》雙語體對偶、標準／史詩數詞互補、中古漢藏借詞層與漢藏雙軌佛典譯語",
+          "estimatedHours": 3,
+          "objectivesZh": [
+            "區分日常「黑頭語」與古雅儀式「紅面語」及標準數詞與史詩數詞的語體互補",
+            "辨析早期中古漢語、晚期西北方音借詞層及漢式／藏式佛典術語的構詞指紋"
+          ],
+          "objectivesEn": [
+            "Contrast Black-headed everyday lexicon with Red-faced poetic register and epic numerals",
+            "Identify Chinese, Tibetan, and Central Asian loanword strata and Sinic vs. Tibetan Buddhist calques"
+          ],
+          "sourceMappings": [
+            {
+              "source": "Solonin2026",
+              "label": "詞法 Ch.1 數詞與佛教專名互補"
+            },
+            {
+              "source": "Gong2025",
+              "label": "Chinese-derived units of measure in Central Eurasia"
+            },
+            {
+              "source": "Zhang2022",
+              "label": "《真實名經》夏藏漢梵四語佛典術語對勘"
+            }
+          ],
+          "status": "complete"
+        },
+        {
+          "id": "txg-u05",
+          "track": "tangut_core",
+          "unitNumber": 5,
+          "stage": "elementary",
+          "titleZh": "名詞形態學：群屈折與數、代詞體系、數詞異幹與五大名物化",
+          "titleEn": "Nominal Morphology: Gruppenflexion, Number, Pronouns & Five Nominalizers",
+          "subtitleZh": "名詞組末群屈折、不定單數 𗖌 與複數 𘆄/𗐱、包含／排除式代詞、疑問互補 𘕣𘂆/𘓂𘙌 與五大名物化後綴",
+          "estimatedHours": 4,
+          "objectivesZh": [
+            "熟記名詞群屈折規則、不定單數 𗖌、人稱複數 𗐱 與包含式／排除式第一人稱代詞全表",
+            "準確辨別五大名物化後綴（𗇋 有生施事、𗭪 無生施事、𗦇 受事、𗡶 方式工具、𘏚 處所）及 VP+𘏚+有無構式"
+          ],
+          "objectivesEn": [
+            "Master Gruppenflexion, number suffixes, inclusive/exclusive pronouns, and interrogative distributions",
+            "Distinguish all five nominalizers (-mjijr², -sji², -lew¹, -śjij¹, -tjị²)"
+          ],
+          "sourceMappings": [
+            {
+              "source": "Solonin2026",
+              "label": "詞法 Ch.1–3（數詞・代詞・名物化・名詞形態）"
+            },
+            {
+              "source": "Beaudoin2024",
+              "label": "Morphologie nominale et pronominale"
+            },
+            {
+              "source": "Gao2025",
+              "label": "《論語全解》Ch.2 處所名物化 𘏚 構式考訂"
+            }
+          ],
+          "status": "complete"
+        },
+        {
+          "id": "txg-u06",
+          "track": "tangut_core",
+          "unitNumber": 6,
+          "stage": "intermediate",
+          "titleZh": "動詞形態學：十四槽位模板、趨向、否定情態、詞幹交替、人稱一致與施用助動詞",
+          "titleEn": "Verbal Morphology: 14-Slot Template, Directionals, Negation, Ablaut, Agreement & Auxiliaries",
+          "subtitleZh": "全書核心：-6 至 +7 十四槽位動詞模板、13 個趨向前綴與受限可易性、四類詞幹交替、層級人稱一致與 𘙇𗋚𘃡 施用破解",
+          "estimatedHours": 6,
+          "objectivesZh": [
+            "熟練拆解西夏語十四槽位動詞模板（區分屈折前綴、詞幹與名詞併入、派生後綴與屈折後綴）",
+            "掌握 13 個趨向前綴（含 𗞞 IPFV 語法化與受限趨向可易性）、四個否定前綴與 14 個情態動詞類",
+            "精準運用 A/B 詞幹交替（Class I–IV，特別是 Class III TAM 交替）、層級人稱一致與 𘃡/𗣬 施用增價構式"
+          ],
+          "objectivesEn": [
+            "Decompose complex Tangut verb forms across all 14 inflectional and derivational slots",
+            "Apply directional prefix semantics, negation classes, Ablaut Classes I–IV, hierarchical agreement, and applicative -wji¹"
+          ],
+          "sourceMappings": [
+            {
+              "source": "Jacques2014",
+              "label": "Esquisse Ch. 3 & The Structure of the Tangut Verb (2011)"
+            },
+            {
+              "source": "Beaudoin2024",
+              "label": "Morphologie verbale & gabarit verbal"
+            },
+            {
+              "source": "Solonin2026",
+              "label": "詞法 Ch.4（動詞前綴・否定・情態・人稱後綴）"
+            }
+          ],
+          "status": "complete"
+        },
+        {
+          "id": "txg-u07",
+          "track": "tangut_core",
+          "unitNumber": 7,
+          "stage": "intermediate",
+          "titleZh": "句法學：語序、核心與斜格標記、句法十一大虛詞與特指疑問助詞 𘄢",
+          "titleEn": "Syntax: Word Order, Core/Oblique Cases, Eleven Major Function Words & Particle 𘄢",
+          "subtitleZh": "SOV 與 OSV 被動話題化、施格 𘝦𘃡 與賓與格／屬格 𗗙 辨析、索羅寧十一大虛詞與姬越（2023）特指問詞 𘄢",
+          "estimatedHours": 4,
+          "objectivesZh": [
+            "掌握 SOV 基本語序、名詞組前後置不對稱規律與 OSV 施格受事話題化被動表達",
+            "熟練辨析索羅寧「句法十一大虛詞」與句末特指疑問助詞 𘄢 (ˑja¹) 的真實語法功能"
+          ],
+          "objectivesEn": [
+            "Analyze SOV/OSV clause orders, ergative/anti-ergative marking, and oblique postpositions",
+            "Master Solonin's 11 major function words and the constituent question particle 𘄢 (Ji Yue 2023)"
+          ],
+          "sourceMappings": [
+            {
+              "source": "Solonin2026",
+              "label": "句法篇（十一大虛詞 p.161–181）"
+            },
+            {
+              "source": "Ji2023",
+              "label": "Tangut 𘄢 ˑja¹ as a Constituent Question Particle (AOH 76.4)"
+            },
+            {
+              "source": "Beaudoin2024",
+              "label": "Cas grammaticaux et particules"
+            }
+          ],
+          "status": "complete"
+        },
+        {
+          "id": "txg-u08",
+          "track": "tangut_core",
+          "unitNumber": 8,
+          "stage": "intermediate",
+          "titleZh": "子句組合：並列、條件・方式・因果・時間・讓步狀語子句與關係／補語子句",
+          "titleEn": "Clause Combination: Coordination, Adverbial Converbs, Relative & Complement Clauses",
+          "subtitleZh": "無連詞並置與後置連詞 𘓁、漢譯「顛倒譯法」、五大狀語從句標記、名物化關係子句與引語標記 𘘣",
+          "estimatedHours": 4,
+          "objectivesZh": [
+            "識別並列連詞 𘓁、時間 𘝨/𘅍、條件 𗓱、因果 𗖵/𗳒、讓步 𗓱𗫻 與引語 𘘣 的複句邊界",
+            "理解漢譯西夏文特有的「顛倒譯法」及藏譯佛典關聯從句 𘓂𘙌…𗋕𗡶 的句法機制"
+          ],
+          "objectivesEn": [
+            "Segment coordinate, conditional, temporal, causal, concessive, and quotative clauses",
+            "Recognize clause reversal in Chinese translations and Tibetan-calqued correlative constructions"
+          ],
+          "sourceMappings": [
+            {
+              "source": "Solonin2026",
+              "label": "句法篇複句標記與文選剖析"
+            },
+            {
+              "source": "Beaudoin2024",
+              "label": "Subordination et converbes"
+            }
+          ],
+          "status": "complete"
+        },
+        {
+          "id": "txg-u09",
+          "track": "tangut_core",
+          "unitNumber": 9,
+          "stage": "advanced",
+          "titleZh": "文選一・本土語文學經典：《番漢合時掌中珠》《同音》《文海》與《五音切韻》",
+          "titleEn": "Chrestomathy I — Ars Grammatica: Primers, Dictionaries & Rime Tables",
+          "subtitleZh": "解讀骨勒茂才《掌中珠》四行雙向對音體例、《文海》字形釋文反切與《五音切韻》韻圖結構",
+          "estimatedHours": 3,
+          "objectivesZh": [
+            "實戰精讀《番漢合時掌中珠》四行對音詞條，體會西夏語序與宋代西北漢語入聲脫落見證",
+            "學會交叉檢索《文海》《同音》《五音切韻》解決原典異體字與音韻考訂問題"
+          ],
+          "objectivesEn": [
+            "Read entries from the Timely Pearl in the Palm with bidirectional Chinese-Tangut transcriptions",
+            "Cross-reference Sea of Characters, Homophones, and Wuyin Qieyun rime tables"
+          ],
+          "sourceMappings": [
+            {
+              "source": "Nishida1989",
+              "label": "《西夏文字の話》與本土字書導論"
+            },
+            {
+              "source": "Solonin2026",
+              "label": "文選 2.13《五音切韻序》"
+            }
+          ],
+          "status": "complete"
+        },
+        {
+          "id": "txg-u10",
+          "track": "tangut_core",
+          "unitNumber": 10,
+          "stage": "advanced",
+          "titleZh": "文選二・漢譯西夏佛典：本生故事（薩埵飼虎、阿難乞乳）與禪宗（法達誦《法華經》）",
+          "titleEn": "Chrestomathy II — Tanguto-Sinica I: Buddhist Jātaka Tales & Chan Literature",
+          "subtitleZh": "精讀《金光明最勝王經》〈捨身品〉、《經律異相》與《六祖壇經》敦煌／黑水城異文對勘",
+          "estimatedHours": 4,
+          "objectivesZh": [
+            "以萊比錫逐詞標注精讀《金光明經》薩埵太子投身飼虎，核對漢夏藏三語對勘結構",
+            "透過《六祖壇經》〈法達問法〉異文對勘，掌握禪宗對話中的人稱一致、使動與疑問句法"
+          ],
+          "objectivesEn": [
+            "Read the Hungry Tigress Jātaka in Leipzig interlinear gloss with Chinese/Tibetan parallels",
+            "Compare Dunhuang and Khara-Khoto witnesses of Tangut Chan dialogues"
+          ],
+          "sourceMappings": [
+            {
+              "source": "Solonin2026",
+              "label": "文選 2.2 達摩四行、2.8 法達問法、2.12 慧忠語錄序"
+            }
+          ],
+          "status": "complete"
+        },
+        {
+          "id": "txg-u11",
+          "track": "tangut_core",
+          "unitNumber": 11,
+          "stage": "advanced",
+          "titleZh": "文選三・漢譯西夏世俗文獻：《類林》《十二國》《論語全解》與律令",
+          "titleEn": "Chrestomathy III — Tanguto-Sinica II: Leilin, Twelve Kingdoms, Analects & Legal Codes",
+          "subtitleZh": "精讀《類林》孟母與曹沖稱象、《十二國》趙盾與伐原、《論語全解》師生問答與《天盛律令》法條",
+          "estimatedHours": 4,
+          "objectivesZh": [
+            "以流暢現代漢語精讀《類林》〈曹沖稱象〉與《十二國》歷史敘事，杜絕偽古文翻譯慣性",
+            "辨識《論語全解》人稱呼應分布規律與《天盛律令》嚴密條件法條句型"
+          ],
+          "objectivesEn": [
+            "Translate Tangut Leilin and Twelve Kingdoms narratives into fluent, syntax-faithful Modern Chinese",
+            "Analyze personal agreement in the Tangut Analects and conditional clauses in the Tiansheng Code"
+          ],
+          "sourceMappings": [
+            {
+              "source": "Gao2025",
+              "label": "《西夏文〈論語全解〉文獻整理與語言研究》Ch.2–5"
+            },
+            {
+              "source": "Solonin2026",
+              "label": "詳注文選 1.1《十二國·伐原》與略注世俗文選"
+            }
+          ],
+          "status": "complete"
+        },
+        {
+          "id": "txg-u12",
+          "track": "tangut_core",
+          "unitNumber": 12,
+          "stage": "advanced",
+          "titleZh": "文選四・藏譯西夏佛典：密教傳記（毗盧遮那赴印求法）、《真實名經》與桑普量論",
+          "titleEn": "Chrestomathy IV — Tanguto-Tibetica: Tantric Narratives, Nāmasaṃgīti & Scholasticism",
+          "subtitleZh": "精讀大圓滿〈毗盧遮那赴印求法〉、大手印與捺囉六法，進入梵藏夏漢四語對勘研究前沿",
+          "estimatedHours": 4,
+          "objectivesZh": [
+            "精讀藏譯〈毗盧遮那赴印求法〉，熟練辨識藏式禮敬句、長串繼時從句與佛教術語仿譯",
+            "掌握《真實名經》《八千頌般若》與桑普量論西夏譯本的四語平行對勘方法"
+          ],
+          "objectivesEn": [
+            "Read the Tangut Vairocana narrative alongside Tibetan parallels and Tantric terminology",
+            "Apply four-language philological collation across Sanskrit, Tibetan, Tangut, and Chinese witnesses"
+          ],
+          "sourceMappings": [
+            {
+              "source": "Solonin2026",
+              "label": "文選 2.1 阿底峽赴藏、2.7 毗盧遮那求法"
+            },
+            {
+              "source": "Zhang2022",
+              "label": "《真實名經》夏藏漢梵對勘與藏譯語法指紋"
+            }
+          ],
+          "status": "complete"
+        }
+      ]
     }
   ]
 }

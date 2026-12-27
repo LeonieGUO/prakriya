@@ -3,14 +3,14 @@ export interface SourceCatalogMeta {
   shortName: string;
   fullTitle: string;
   author: string;
-  language: 'en' | 'de' | 'zh';
+  language: 'en' | 'de' | 'fr' | 'zh';
   langLabel: string;
   kind: 'book' | 'web';
   baseUrl?: string;
 }
 
 export interface SourceExcerptContent {
-  originalLang: 'en' | 'de' | 'zh';
+  originalLang: 'en' | 'de' | 'fr' | 'zh';
   originalText: string;
   translationZh?: string;
   keyFormula?: string[];
@@ -192,6 +192,87 @@ export const SOURCE_CATALOG: Record<string, SourceCatalogMeta> = {
     author: '周季文 等',
     language: 'zh',
     langLabel: '中文教材',
+    kind: 'book',
+  },
+  Solonin2026: {
+    id: 'Solonin2026',
+    shortName: '索羅寧 2026《西夏語語法導論》',
+    fullTitle: '《西夏語語法導論》（高藝鵬、楊昊興 譯，中國藏學出版社，2026）',
+    author: 'Kirill Solonin（索羅寧）',
+    language: 'zh',
+    langLabel: '中文教材',
+    kind: 'book',
+  },
+  Beaudoin2024: {
+    id: 'Beaudoin2024',
+    shortName: 'Beaudoin 2024《Grammaire du tangoute》',
+    fullTitle: 'Grammaire du tangoute : Phonologie et morphologie (Paris: INALCO, 2024)',
+    author: 'Mathieu Beaudoin（梅士寧）',
+    language: 'fr',
+    langLabel: 'Français 專著 → 中文翻譯',
+    kind: 'book',
+  },
+  Jacques2014: {
+    id: 'Jacques2014',
+    shortName: 'Jacques 2014《Esquisse du tangoute》',
+    fullTitle: 'Esquisse de phonologie et de morphologie historique du tangoute (Leiden: Brill, 2014) & "The Structure of the Tangut Verb" (2011)',
+    author: 'Guillaume Jacques（向柏霖）',
+    language: 'fr',
+    langLabel: 'Français / EN 專著 → 中文翻譯',
+    kind: 'book',
+  },
+  LaiEtAl2020: {
+    id: 'LaiEtAl2020',
+    shortName: 'Lai et al. 2020 (West Gyalrongic)',
+    fullTitle: 'Tangut as a West Gyalrongic language (Folia Linguistica, 2020)',
+    author: 'Yunfan Lai, Xun Gong, Jesse P. Gates & Guillaume Jacques',
+    language: 'en',
+    langLabel: 'English 論文 → 中文翻譯',
+    kind: 'book',
+  },
+  Gong2025: {
+    id: 'Gong2025',
+    shortName: 'Xun Gong 2025 (Tone Values & R.21)',
+    fullTitle: '"Tone Values of Tangut" (Bulletin of Chinese Linguistics 18.1, 2025) & "Tangut Rime R.21 -aw" (2025)',
+    author: 'Xun Gong（龔勳）',
+    language: 'en',
+    langLabel: 'English 論文 → 中文翻譯',
+    kind: 'book',
+  },
+  Ji2023: {
+    id: 'Ji2023',
+    shortName: 'Ji Yue 2023 (AOH 76.4 · 𘄢 ˑja¹)',
+    fullTitle: 'Tangut 𘄢 ˑja¹ as a Constituent Question Particle (Acta Orientalia Academiae Scientiarum Hungaricae 76.4, 2023)',
+    author: 'Ji Yue（姬越）',
+    language: 'en',
+    langLabel: 'English 論文 → 中文翻譯',
+    kind: 'book',
+  },
+  Nishida1989: {
+    id: 'Nishida1989',
+    shortName: '西田龍雄 1989《西夏文字の話》',
+    fullTitle: '《西夏文字の話》（東京：大修館書店，1989）',
+    author: '西田龍雄（Tatsuo Nishida）',
+    language: 'zh',
+    langLabel: '日譯中文經典',
+    kind: 'book',
+  },
+  Gao2025: {
+    id: 'Gao2025',
+    shortName: '高藝鵬 2025《西夏文〈論語全解〉》',
+    fullTitle: '《西夏文〈論語全解〉文獻整理與語言研究》（中國人民大學博士論文，2025）',
+    author: '高藝鵬',
+    language: 'zh',
+    langLabel: '中文專論',
+    kind: 'book',
+  },
+  Zhang2022: {
+    id: 'Zhang2022',
+    shortName: '張永富 2022《〈真實名經〉對勘研究》',
+    fullTitle: '《文本傳譯與文化交流——夏、藏、漢文〈真實名經〉對勘研究》（中國人民大學博士論文，2022）',
+    author: '張永富',
+    language: 'zh',
+    langLabel: '中文專論',
     kind: 'book',
   },
 };

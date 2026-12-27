@@ -99,7 +99,7 @@ export function SourceMappingPanel({
                       style={{ backgroundColor: 'var(--bg-card)', color: 'var(--text-muted)' }}
                     >
                       <Languages className="w-2.5 h-2.5" />
-                      <span>{meta.language === 'de' ? '德→中' : '英→中'}</span>
+                      <span>{meta.language === 'de' ? '德→中' : meta.language === 'fr' ? '法→中' : '英→中'}</span>
                     </span>
                   )}
                 </div>

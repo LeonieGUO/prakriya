@@ -8,6 +8,7 @@ import {
   Database,
   Feather,
   Home,
+  Layers,
   ListOrdered,
   MessageCircle,
   Moon,
@@ -27,9 +28,12 @@ import {
   OldTibetanSyllabusView,
   SanskritSyllabusView,
   SpokenTibetanSyllabusView,
+  TangutSyllabusView,
   TibetanSyllabusView,
 } from './components/SyllabusView';
 import { SpokenTibetanStudioView } from './components/SpokenTibetanStudioView';
+import { TangutStudioView } from './components/TangutStudioView';
+import { TangutWorkbenchView } from './components/TangutWorkbenchView';
 import { TibetanLexiconView } from './components/TibetanLexiconView';
 import { TibetanScriptStudioView } from './components/TibetanScriptStudioView';
 import { TibetanWorkbenchView, type TibetanSubMode } from './components/TibetanWorkbenchView';
@@ -53,6 +57,7 @@ interface NavSnapshot {
   tibetanUnitId: string;
   oldTibetanUnitId: string;
   spokenUnitId: string;
+  tangutUnitId: string;
   readerDocId?: string;
   readerPage?: number;
 }
@@ -70,6 +75,7 @@ const INITIAL_NAV: NavSnapshot = {
   tibetanUnitId: 'bo-cl-u01',
   oldTibetanUnitId: 'bo-ot-u01',
   spokenUnitId: 'bo-lh-u01',
+  tangutUnitId: 'txg-u01',
   readerDocId: undefined,
   readerPage: undefined,
 };
@@ -114,6 +120,7 @@ function isSameNav(a: NavSnapshot, b: NavSnapshot): boolean {
     a.tibetanUnitId === b.tibetanUnitId &&
     a.oldTibetanUnitId === b.oldTibetanUnitId &&
     a.spokenUnitId === b.spokenUnitId &&
+    a.tangutUnitId === b.tangutUnitId &&
     a.readerDocId === b.readerDocId &&
     a.readerPage === b.readerPage
   );
@@ -212,6 +219,7 @@ export default function App() {
     tibetanUnitId,
     oldTibetanUnitId,
     spokenUnitId,
+    tangutUnitId,
     readerDocId,
   } = current;
 
@@ -353,6 +361,10 @@ export default function App() {
   const openSpokenLesson = (unitId?: string) =>
     pushNav({ view: 'tibetan_spoken', ...(unitId ? { spokenUnitId: unitId } : {}) });
   const openSpokenStudio = () => pushNav({ view: 'bo_spoken_studio' });
+  const openTangutSyllabus = () => pushNav({ view: 'txg_syllabus' });
+  const openTangutLesson = (unitId?: string) =>
+    pushNav({ view: 'tangut', ...(unitId ? { tangutUnitId: unitId } : {}) });
+  const openTangutStudio = () => pushNav({ view: 'tangut_studio' });
   const openReader = (docId?: string, page?: number) =>
     pushNav({
       view: 'reader',
@@ -360,27 +372,38 @@ export default function App() {
       readerPage: page,
     });
 
-  const activeSpace: 'home' | 'reader' | 'sanskrit' | 'tibetan_classical' | 'tibetan_old' | 'tibetan_spoken' =
+  const activeSpace:
+    | 'home'
+    | 'reader'
+    | 'sanskrit'
+    | 'tibetan_classical'
+    | 'tibetan_old'
+    | 'tibetan_spoken'
+    | 'tangut' =
     view === 'home'
       ? 'home'
       : view === 'reader'
         ? 'reader'
-        : view === 'bo_spoken_syllabus' || view === 'tibetan_spoken' || view === 'bo_spoken_studio'
-          ? 'tibetan_spoken'
-          : view === 'bo_ot_syllabus' || view === 'tibetan_old'
-            ? 'tibetan_old'
-            : view === 'bo_syllabus' || view === 'tibetan'
-              ? 'tibetan_classical'
-              : 'sanskrit';
+        : view === 'txg_syllabus' || view === 'tangut' || view === 'tangut_studio'
+          ? 'tangut'
+          : view === 'bo_spoken_syllabus' || view === 'tibetan_spoken' || view === 'bo_spoken_studio'
+            ? 'tibetan_spoken'
+            : view === 'bo_ot_syllabus' || view === 'tibetan_old'
+              ? 'tibetan_old'
+              : view === 'bo_syllabus' || view === 'tibetan'
+                ? 'tibetan_classical'
+                : 'sanskrit';
 
   const activeAccent =
-    activeSpace === 'tibetan_spoken'
-      ? 'var(--emerald)'
-      : activeSpace === 'tibetan_old'
-        ? '#a78bfa'
-        : activeSpace === 'tibetan_classical'
-          ? 'var(--tibetan)'
-          : 'var(--accent)';
+    activeSpace === 'tangut'
+      ? 'var(--tangut)'
+      : activeSpace === 'tibetan_spoken'
+        ? 'var(--emerald)'
+        : activeSpace === 'tibetan_old'
+          ? '#a78bfa'
+          : activeSpace === 'tibetan_classical'
+            ? 'var(--tibetan)'
+            : 'var(--accent)';
 
   const navItems: Array<{ id: string; label: string; icon: typeof Home; active: boolean; isTool?: boolean; onClick: () => void }> =
     activeSpace === 'home' || activeSpace === 'reader'
@@ -388,10 +411,19 @@ export default function App() {
           { id: 'home', label: '首頁', icon: Home, active: view === 'home', onClick: goHome },
           { id: 'sa', label: '梵語', icon: BookOpen, active: false, onClick: openSanskritSyllabus },
           { id: 'bo', label: '古典藏語', icon: Feather, active: false, onClick: openTibetanSyllabus },
-          { id: 'bo_ot', label: '古藏語 (Bialek 20)', icon: Scroll, active: false, onClick: openOldTibetanSyllabus },
+          { id: 'bo_ot', label: '古藏語', icon: Scroll, active: false, onClick: openOldTibetanSyllabus },
           { id: 'bo_spoken', label: '藏語口語', icon: MessageCircle, active: false, onClick: openSpokenSyllabus },
+          { id: 'txg', label: '西夏語', icon: Layers, active: false, onClick: openTangutSyllabus },
           { id: 'reader', label: '教材閱讀器', icon: BookOpenText, active: view === 'reader', isTool: true, onClick: () => openReader() },
         ]
+      : activeSpace === 'tangut'
+        ? [
+            { id: 'home', label: '首頁', icon: Home, active: false, onClick: goHome },
+            { id: 'txg_syllabus', label: '西夏語路線 (12章)', icon: ListOrdered, active: view === 'txg_syllabus', onClick: openTangutSyllabus },
+            { id: 'txg_lessons', label: '1–12 西夏語課堂', icon: BookOpen, active: view === 'tangut', onClick: () => openTangutLesson(tangutUnitId) },
+            { id: 'txg_studio', label: '14槽位模板與動詞工坊', icon: Layers, active: view === 'tangut_studio', onClick: openTangutStudio },
+            { id: 'reader', label: '教材閱讀器', icon: BookOpenText, active: false, isTool: true, onClick: () => openReader() },
+          ]
       : activeSpace === 'sanskrit'
         ? [
             { id: 'home', label: '首頁', icon: Home, active: false, onClick: goHome },
@@ -738,6 +770,9 @@ export default function App() {
             onOpenSpokenSyllabus={openSpokenSyllabus}
             onOpenSpokenLesson={openSpokenLesson}
             onOpenSpokenStudio={openSpokenStudio}
+            onOpenTangutSyllabus={openTangutSyllabus}
+            onOpenTangutLesson={openTangutLesson}
+            onOpenTangutStudio={openTangutStudio}
             onOpenReader={openReader}
           />
         )}
@@ -909,6 +944,35 @@ export default function App() {
             onOpenScriptStudio={() => openTibetan('studio')}
             onOpenSpokenStudio={openSpokenStudio}
             onOpenReader={openReader}
+          />
+        )}
+
+        {view === 'txg_syllabus' && (
+          <TangutSyllabusView
+            completedUnits={completedUnits}
+            onToggleComplete={toggleUnitCompleted}
+            onBackHome={goHome}
+            onOpenTangutLesson={openTangutLesson}
+            onOpenTangutStudio={openTangutStudio}
+          />
+        )}
+
+        {view === 'tangut' && (
+          <TangutWorkbenchView
+            key={`tangut-${tangutUnitId}`}
+            initialUnitId={tangutUnitId}
+            completedUnits={completedUnits}
+            onToggleComplete={toggleUnitCompleted}
+            onBackToSyllabus={openTangutSyllabus}
+            onOpenStudio={openTangutStudio}
+            onOpenReader={openReader}
+          />
+        )}
+
+        {view === 'tangut_studio' && (
+          <TangutStudioView
+            onBackToSyllabus={openTangutSyllabus}
+            onStartLesson={openTangutLesson}
           />
         )}
       </div>

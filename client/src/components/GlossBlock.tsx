@@ -11,7 +11,9 @@ export interface ParsedGloss {
 }
 
 const LEIPZIG_ABBR_RE =
-  /(^|[-.:=\s(])(1SG|2SG|3SG|1PL|2PL|3PL|1DU|2DU|3DU|NOM|ACC|GEN|DAT|LOC|ABL|ALL|ERG|ABS|INST|INS|VOC|TERM|TOP|FOC|CAUS|IMP|IND|OPT|SUBJ|POT|PRS|PST|FUT|PFV|IPFV|AOR|PRF|ACT|MID|PASS|PPP|PTCP|CVB|CONV|INF|AUX|COP|SFP|COORD|CONJ|NEG|DEM|HON|ADV|ADJ|PART|PL|SG|DU|M|F|N)(?=$|[-.:=\s),/;])/g;
+  /(^|[-.:=\s(])(1SG|2SG|3SG|1PL|2PL|3PL|1DU|2DU|3DU|12PL|NOM|ACC|GEN|DAT|LOC|INE|ABL|ALL|ERG|ABS|OBJ|PAT|INST|INS|COM|CMPR|VOC|TERM|TOP|FOC|DIR1|DIR2|DIR|APPL|APPR|CAUS|IMP|IND|OPT|SUBJ|POT|PROH|NEC|IFR|PROG|DUR|PRS|PST|FUT|PFV|IPFV|IMPF|AOR|PRF|ACT|MID|PASS|PPP|PTCP|CVB|CONV|INF|AUX|COP|LV|NVOL|VOL|INTR|TR|RCP|REFL|REL|NMLZ|COMP|COND|CONC|QUOT|INDF|EXCL|INCL|CLF|ORD|SFP|FNL|SEQ|COORD|CONJ|NEG|DEM|HON|ADV|ADJ|PART|PN|PL|SG|DU|Q|M|F|N)(?=$|[-.:=\s),/;])/g;
+
+const TANGUT_CHAR_RE = /[\u{17000}-\u{18AFF}]/u;
 
 function renderLeipzigGlossText(raw: string): ReactNode {
   if (!raw) return '—';
@@ -203,19 +205,25 @@ export function GlossBlock({
       </div>
 
       <div className="leipzig-gloss-grid">
-        {Array.from({ length: colCount }).map((_, idx) => (
-          <div key={idx} className="leipzig-gloss-col">
-            {(scriptMode === 'both' || scriptMode === 'devanagari') && parsed.glaTokens[idx] && (
-              <span className={`leipzig-gla ${tibetanClass}`}>{parsed.glaTokens[idx]}</span>
-            )}
-            {(scriptMode === 'both' || scriptMode === 'iast') && parsed.glbTokens[idx] && (
-              <span className="leipzig-glb">{parsed.glbTokens[idx]}</span>
-            )}
-            {parsed.glcTokens[idx] && (
-              <span className="leipzig-glc">{renderLeipzigGlossText(parsed.glcTokens[idx])}</span>
-            )}
-          </div>
-        ))}
+        {Array.from({ length: colCount }).map((_, idx) => {
+          const glaTok = parsed.glaTokens[idx];
+          const isTangutTok = Boolean(glaTok && TANGUT_CHAR_RE.test(glaTok));
+          return (
+            <div key={idx} className="leipzig-gloss-col">
+              {(scriptMode === 'both' || scriptMode === 'devanagari') && glaTok && (
+                <span className={`leipzig-gla ${isTangutTok ? 'tangut-text text-[19px]' : tibetanClass}`}>
+                  {glaTok}
+                </span>
+              )}
+              {(scriptMode === 'both' || scriptMode === 'iast') && parsed.glbTokens[idx] && (
+                <span className="leipzig-glb">{parsed.glbTokens[idx]}</span>
+              )}
+              {parsed.glcTokens[idx] && (
+                <span className="leipzig-glc">{renderLeipzigGlossText(parsed.glcTokens[idx])}</span>
+              )}
+            </div>
+          );
+        })}
       </div>
 
       {parsed.ft && (

@@ -38,6 +38,23 @@
 }
 
 @font-face {
+  font-family: "TangutN4694";
+  src: url("../fonts/Tangut_N4694_V17.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PrakriyaTangut";
+  src: url("../fonts/Tangut_N4694_V17.woff2") format("woff2");
+  unicode-range: U+17000-18AFF, U+18D00-18D7F;
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "CharisSIL";
   src: url("../fonts/CharisSIL-Regular.woff2") format("woff2");
   font-weight: 400;
@@ -185,6 +202,14 @@
   letter-spacing: 0 !important;
 }
 
+.tangut-text {
+  font-family: "TangutN4694", "PrakriyaTangut", "Noto Serif Tangut", "Tangut N4694", serif !important;
+  letter-spacing: 0.02em;
+  line-height: 1.65;
+  font-weight: 400;
+  text-rendering: optimizeLegibility;
+}
+
 /* =========================================================================
    Default Theme: Obsidian Manuscript Glass (#09090B + Champagne Gold #E6C785)
    Inspired by Apple Dark Mode & Emil Kowalski Design Engineering
@@ -219,6 +244,8 @@
   --accent-hover: #f2dab0;
   --tibetan: #6cc2ea;
   --tibetan-soft: rgba(108, 194, 234, 0.12);
+  --tangut: #f08460;
+  --tangut-soft: rgba(240, 132, 96, 0.14);
   --vermilion: #ef6452;
   --vermilion-soft: rgba(239, 100, 82, 0.14);
   --success-soft: rgba(52, 211, 153, 0.13);
@@ -302,6 +329,8 @@
   --accent-hover: #672011;
   --tibetan: #1c5370;
   --tibetan-soft: rgba(28, 83, 112, 0.09);
+  --tangut: #b44326;
+  --tangut-soft: rgba(180, 67, 38, 0.10);
   --vermilion: #a82819;
   --vermilion-soft: rgba(168, 40, 25, 0.10);
   --success-soft: rgba(21, 128, 61, 0.09);
@@ -385,6 +414,8 @@
   --accent-hover: #7c2d12;
   --tibetan: #0066cc;
   --tibetan-soft: rgba(0, 102, 204, 0.08);
+  --tangut: #c2410c;
+  --tangut-soft: rgba(194, 65, 12, 0.09);
   --vermilion: #d70015;
   --vermilion-soft: rgba(215, 0, 21, 0.08);
   --success-soft: rgba(22, 163, 74, 0.09);
@@ -445,13 +476,13 @@
 }
 
 :root {
-  --font-display: "PrakriyaBrahmi", -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang TC", "Inter", "Noto Sans TC", sans-serif;
-  --font-editorial: "PrakriyaBrahmi", -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang TC", "Noto Sans TC", "Inter", sans-serif;
-  --font-serif-accent: "Cormorant Garamond", "Baskerville", "Georgia", "Noto Serif TC", "Songti TC", serif;
-  --font-ui: "PrakriyaBrahmi", -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Inter", "Noto Sans TC", sans-serif;
-  --font-mono: "PrakriyaBrahmi", "PrakriyaTibetan", "PrakriyaDevanagari", "CharisSIL", "SF Mono", "JetBrains Mono", ui-monospace, monospace;
-  --font-source-stack: "PrakriyaBrahmi", "PrakriyaTibetan", "PrakriyaDevanagari", "CharisSIL", "Gentium Plus", "Tiro Devanagari Sanskrit", "PingFang TC", "Noto Sans TC", sans-serif;
-  --font-zh-stack: "PrakriyaBrahmi", "PrakriyaTibetan", "PrakriyaDevanagari", -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "CharisSIL", sans-serif;
+  --font-display: "PrakriyaTangut", "PrakriyaBrahmi", -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang TC", "Inter", "Noto Sans TC", sans-serif;
+  --font-editorial: "PrakriyaTangut", "PrakriyaBrahmi", -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang TC", "Noto Sans TC", "Inter", sans-serif;
+  --font-serif-accent: "PrakriyaTangut", "Cormorant Garamond", "Baskerville", "Georgia", "Noto Serif TC", "Songti TC", serif;
+  --font-ui: "PrakriyaTangut", "PrakriyaBrahmi", -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Inter", "Noto Sans TC", sans-serif;
+  --font-mono: "PrakriyaTangut", "PrakriyaBrahmi", "PrakriyaTibetan", "PrakriyaDevanagari", "CharisSIL", "SF Mono", "JetBrains Mono", ui-monospace, monospace;
+  --font-source-stack: "PrakriyaTangut", "PrakriyaBrahmi", "PrakriyaTibetan", "PrakriyaDevanagari", "CharisSIL", "Gentium Plus", "Tiro Devanagari Sanskrit", "PingFang TC", "Noto Sans TC", sans-serif;
+  --font-zh-stack: "PrakriyaTangut", "PrakriyaBrahmi", "PrakriyaTibetan", "PrakriyaDevanagari", -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "CharisSIL", sans-serif;
 }
 
 * {
