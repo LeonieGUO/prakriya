@@ -10,7 +10,8 @@ export type TrackId =
   | 'tibetan_lhasa'
   | 'tibetan_scripts'
   | 'sa_bo_bridge'
-  | 'tangut_core';
+  | 'tangut_core'
+  | 'chinese_phonology';
 
 export type LessonTabId =
   | 'overview'

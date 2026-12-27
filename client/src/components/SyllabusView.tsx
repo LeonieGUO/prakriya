@@ -6,6 +6,7 @@ import {
   Check,
   ChevronDown,
   ChevronRight,
+  Compass,
   Database,
   Download,
   Feather,
@@ -1526,6 +1527,258 @@ export function TangutSyllabusView({
                           onClick={(e) => {
                             e.stopPropagation();
                             onOpenTangutLesson(u.id);
+                          }}
+                          className="primary-cta px-4 py-1.5 text-[12.5px] font-medium inline-flex items-center gap-1 shrink-0 cursor-pointer"
+                        >
+                          <span>開始學習</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </button>
+                      ) : (
+                        <span
+                          className="inline-flex items-center gap-1 text-[12.5px] shrink-0"
+                          style={{ color: isDone ? 'var(--emerald)' : 'var(--text-muted)' }}
+                        >
+                          <span>{isDone ? '複習' : '進入'}</span>
+                          <ChevronRight className="w-4 h-4 opacity-60" />
+                        </span>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+/* ============================================================================
+ * 6. Chinese Historical Phonology Syllabus (12 Units: 緒論 → Ch.1 → Ch.5)
+ * ============================================================================ */
+export function ZhPhonSyllabusView({
+  completedUnits,
+  onToggleComplete,
+  onBackHome,
+  onOpenZhPhonLesson,
+  onOpenZhPhonStudio,
+}: {
+  completedUnits: string[];
+  onToggleComplete: (unitId: string) => void;
+  onBackHome: () => void;
+  onOpenZhPhonLesson: (unitId?: string) => void;
+  onOpenZhPhonStudio: () => void;
+}) {
+  const completedSet = useMemo(() => new Set(completedUnits), [completedUnits]);
+  const units = useMemo(
+    () => roadmapData.tracks.find((t) => t.id === 'chinese_phonology')?.units || [],
+    [],
+  );
+
+  const doneCount = useMemo(
+    () => units.filter((u) => completedSet.has(u.id)).length,
+    [units, completedSet],
+  );
+  const nextUnit = useMemo(
+    () => units.find((u) => !completedSet.has(u.id)) || units[0],
+    [units, completedSet],
+  );
+  const progressPct = Math.round((doneCount / Math.max(1, units.length)) * 100);
+
+  const sections = [
+    {
+      id: 'zhp-s1',
+      titleZh: '緒論 & 第一章（第 01–03 課）· 音韻學基礎知識',
+      subtitleZh: '音韻史分期與演變證據、反切與四聲、《廣韻》206 韻獨用同用、三十六字母與《韻鏡》《七音略》等韻圖',
+      range: [1, 3] as const,
+    },
+    {
+      id: 'zhp-s2',
+      titleZh: '第二章（第 04–05 課）· 《廣韻》音系（中古音樞紐）',
+      subtitleZh: '《切韻序》音系性質、反切系聯法、三十七聲母擬音、61 韻系四等鐵律、重紐 A/B 類音值與唐代調值',
+      range: [4, 5] as const,
+    },
+    {
+      id: 'zhp-s3',
+      titleZh: '第三章（第 06–08 課）· 《廣韻》音系與普通話音系的比較',
+      subtitleZh: '濁音清化（平送仄不送）、輕唇化、尖團合流、十六攝韻母演變與文白異讀、平分陰陽・濁上變去・入派四聲',
+      range: [6, 8] as const,
+    },
+    {
+      id: 'zhp-s4',
+      titleZh: '第四章（第 09–10 課）· 上古音概要',
+      subtitleZh: '清代古韻學十部→三十部、甲乙丙陰陽入對轉、上古聲調 *-s/*-ʔ 生調、古無輕唇舌上與 *Cl-/*sC- 複聲母',
+      range: [9, 10] as const,
+    },
+    {
+      id: 'zhp-s5',
+      titleZh: '第五章（第 11–12 課）· 近代音概要與明清音韻史',
+      subtitleZh: '《中原音韻》二十聲母與十九韻部、支思與車遮韻誕生、入聲變陰聲、入派三聲對比與明清音韻文化轉型',
+      range: [11, 12] as const,
+    },
+  ];
+
+  return (
+    <div className="max-w-4xl mx-auto px-5 sm:px-8 py-9 sm:py-12 space-y-10 apple-enter">
+      <header className="space-y-5">
+        <button
+          type="button"
+          onClick={onBackHome}
+          className="text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer bg-transparent border-0 p-0 hover:underline"
+          style={{ color: 'var(--text-muted)' }}
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          <span>首頁</span>
+        </button>
+
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
+          <div className="space-y-1.5">
+            <div className="text-[22px] font-semibold tracking-wider" style={{ color: 'var(--phonology)' }}>
+              切韻 · 廣韻 · 韻鏡
+            </div>
+            <h1
+              className="apple-display text-[28px] sm:text-[34px] font-semibold m-0"
+              style={{ color: 'var(--text-primary)' }}
+            >
+              漢語音韻學學習路線（全 12 課）
+            </h1>
+            <p className="text-[14px] m-0 prose-measure" style={{ color: 'var(--text-secondary)' }}>
+              嚴格依「緒論 → 音韻基礎 → 《廣韻》音系 → 古今音變比較 → 上古音三十部 → 近代《中原音韻》」六大階段循序展開，融合中古重紐專論、《廣韻》206 韻獨用同用全表與明清音韻文化史視野。
+            </p>
+          </div>
+
+          {nextUnit && (
+            <button
+              type="button"
+              onClick={() => onOpenZhPhonLesson(nextUnit.id)}
+              className="primary-cta px-5 py-2.5 text-[13.5px] font-medium inline-flex items-center justify-center gap-2 cursor-pointer shrink-0"
+            >
+              <span>{doneCount === 0 ? '從第 1 課開始' : `繼續第 ${nextUnit.unitNumber} 課`}</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          )}
+        </div>
+
+        <div className="space-y-2 pt-1">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[12.5px]">
+            <span className="tabular-nums font-medium" style={{ color: 'var(--text-secondary)' }}>
+              已完成 {doneCount} / {units.length} 課（{progressPct}%）
+            </span>
+            {nextUnit && (
+              <span style={{ color: 'var(--text-muted)' }}>
+                接下來：第 {String(nextUnit.unitNumber).padStart(2, '0')} 課 · {nextUnit.titleZh}
+              </span>
+            )}
+          </div>
+          <div className="h-[3px] rounded-full overflow-hidden" style={{ backgroundColor: 'var(--bg-subtle)' }}>
+            <div
+              className="h-full rounded-full"
+              style={{
+                width: `${Math.max(progressPct, doneCount > 0 ? 4 : 0)}%`,
+                backgroundColor: 'var(--phonology)',
+                transition: 'width 320ms var(--ease-out)',
+              }}
+            />
+          </div>
+        </div>
+      </header>
+
+      {/* Interactive Phonology Studio Banner */}
+      <div
+        onClick={onOpenZhPhonStudio}
+        className="paper-card rounded-[22px] p-5 flex flex-wrap items-center justify-between gap-4 cursor-pointer transition-all"
+        style={{ borderColor: 'var(--phonology)', backgroundColor: 'var(--phonology-soft)' }}
+      >
+        <div className="flex items-start gap-3.5 min-w-0">
+          <Compass className="w-5 h-5 shrink-0 mt-0.5" style={{ color: 'var(--phonology)' }} />
+          <div className="space-y-1">
+            <div className="text-[15.5px] font-semibold" style={{ color: 'var(--text-primary)' }}>
+              漢語音韻互動工坊 · 中古→普通話音變推演器・《廣韻》206 韻獨用同用全表・上古三十部
+            </div>
+            <div className="text-[12.5px]" style={{ color: 'var(--text-secondary)' }}>
+              即時演練 37 聲母 × 開合四等 × 四聲演變規則，查檢 61 韻系獨用同用表與反切實戰避坑卡片。
+            </div>
+          </div>
+        </div>
+        <span
+          className="inline-flex items-center gap-1 text-[13px] font-semibold shrink-0"
+          style={{ color: 'var(--phonology)' }}
+        >
+          <span>開啟音韻工坊</span>
+          <ArrowRight className="w-4 h-4" />
+        </span>
+      </div>
+
+      {/* 5-Section 12-Unit List */}
+      <div className="space-y-8">
+        {sections.map((sec) => {
+          const secUnits = units.filter((u) => u.unitNumber >= sec.range[0] && u.unitNumber <= sec.range[1]);
+          return (
+            <section key={sec.id} className="space-y-2.5">
+              <div className="px-1">
+                <h2 className="apple-heading text-[15.5px] font-semibold m-0" style={{ color: 'var(--text-primary)' }}>
+                  {sec.titleZh}
+                </h2>
+                <p className="text-[12.5px] m-0 mt-0.5" style={{ color: 'var(--text-muted)' }}>
+                  {sec.subtitleZh}
+                </p>
+              </div>
+              <div className="apple-group-list">
+                {secUnits.map((u) => {
+                  const isDone = completedSet.has(u.id);
+                  const isRecommended = nextUnit?.id === u.id;
+                  return (
+                    <div
+                      key={u.id}
+                      onClick={() => onOpenZhPhonLesson(u.id)}
+                      className="apple-list-row px-5 py-4 flex items-center justify-between gap-4 cursor-pointer"
+                      style={isRecommended ? { backgroundColor: 'var(--phonology-soft)' } : undefined}
+                    >
+                      <div className="flex items-start gap-3.5 min-w-0 flex-1">
+                        <CompletionToggle
+                          done={isDone}
+                          highlighted={isRecommended}
+                          accentColor="var(--phonology)"
+                          onClick={() => onToggleComplete(u.id)}
+                        />
+
+                        <div className="min-w-0 flex-1 space-y-0.5">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span
+                              className="text-[12px] font-medium tabular-nums"
+                              style={{ color: isRecommended ? 'var(--phonology)' : 'var(--text-muted)' }}
+                            >
+                              {String(u.unitNumber).padStart(2, '0')}
+                            </span>
+                            <span className="text-[15px] font-medium" style={{ color: 'var(--text-primary)' }}>
+                              {u.titleZh}
+                            </span>
+                            {isRecommended && (
+                              <span
+                                className="text-[11px] font-medium px-2 py-0.5 rounded-full"
+                                style={{
+                                  backgroundColor: 'var(--bg-elevated)',
+                                  color: 'var(--phonology)',
+                                  border: '1px solid var(--phonology)',
+                                }}
+                              >
+                                接下來學這課
+                              </span>
+                            )}
+                          </div>
+                          <div className="text-[12.5px]" style={{ color: 'var(--text-muted)' }}>
+                            {u.subtitleZh}
+                          </div>
+                        </div>
+                      </div>
+
+                      {isRecommended ? (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onOpenZhPhonLesson(u.id);
                           }}
                           className="primary-cta px-4 py-1.5 text-[12.5px] font-medium inline-flex items-center gap-1 shrink-0 cursor-pointer"
                         >

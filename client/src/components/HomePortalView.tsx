@@ -47,7 +47,10 @@ export type AppView =
   | 'tibetan_spoken'
   | 'txg_syllabus'
   | 'tangut'
-  | 'tangut_studio';
+  | 'tangut_studio'
+  | 'zh_phon_syllabus'
+  | 'zh_phon'
+  | 'zh_phon_studio';
 
 export type LessonTabKey = 'overview' | 'phonetics' | 'grammar' | 'vocab' | 'readings' | 'drills';
 
@@ -59,6 +62,7 @@ const CLASSICAL_TIBETAN_UNITS = CLASSICAL_TIBETAN_TRACKS.flatMap((t) => t.units)
 const OLD_TIBETAN_UNITS = roadmapData.tracks.find((t) => t.id === 'tibetan_old')?.units || [];
 const SPOKEN_TIBETAN_UNITS = roadmapData.tracks.find((t) => t.id === 'tibetan_lhasa')?.units || [];
 const TANGUT_UNITS = roadmapData.tracks.find((t) => t.id === 'tangut_core')?.units || [];
+const ZH_PHON_UNITS = roadmapData.tracks.find((t) => t.id === 'chinese_phonology')?.units || [];
 
 function GuidedSteps({
   steps,
@@ -121,6 +125,9 @@ export function HomePortalView({
   onOpenTangutSyllabus,
   onOpenTangutLesson,
   onOpenTangutStudio,
+  onOpenZhPhonSyllabus,
+  onOpenZhPhonLesson,
+  onOpenZhPhonStudio,
   onOpenReader,
   onOpenResources,
 }: {
@@ -140,6 +147,9 @@ export function HomePortalView({
   onOpenTangutSyllabus: () => void;
   onOpenTangutLesson: (unitId?: string) => void;
   onOpenTangutStudio: () => void;
+  onOpenZhPhonSyllabus: () => void;
+  onOpenZhPhonLesson: (unitId?: string) => void;
+  onOpenZhPhonStudio: () => void;
   onOpenReader: (docId?: string) => void;
   onOpenResources: () => void;
 }) {
@@ -215,6 +225,17 @@ export function HomePortalView({
   );
   const tangutPct = Math.round((tangutDoneCount / Math.max(1, TANGUT_UNITS.length)) * 100);
 
+  // 6. Chinese Historical Phonology Progress (12 Units)
+  const zhPhonDoneCount = useMemo(
+    () => ZH_PHON_UNITS.filter((u) => completedSet.has(u.id)).length,
+    [completedSet],
+  );
+  const nextZhPhonUnit = useMemo(
+    () => ZH_PHON_UNITS.find((u) => !completedSet.has(u.id)) || ZH_PHON_UNITS[0],
+    [completedSet],
+  );
+  const zhPhonPct = Math.round((zhPhonDoneCount / Math.max(1, ZH_PHON_UNITS.length)) * 100);
+
   return (
     <div className="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-16 min-h-[calc(100vh-3.5rem)] flex flex-col justify-between gap-14">
       <div className="space-y-12">
@@ -230,15 +251,19 @@ export function HomePortalView({
             </span>
             <span className="opacity-25 text-xs">·</span>
             <span className="tangut-text text-[22px]" style={{ color: 'var(--tangut)' }}>
-              𗼇𗟲𗼇𘝞
+              𗼇𗟲
+            </span>
+            <span className="opacity-25 text-xs">·</span>
+            <span className="font-semibold tracking-wider text-[17px]" style={{ color: 'var(--phonology)' }}>
+              切韻音韻
             </span>
           </div>
 
           <h1
-            className="apple-display text-[30px] sm:text-[42px] font-semibold m-0"
+            className="apple-display text-[28px] sm:text-[40px] font-semibold m-0"
             style={{ color: 'var(--text-primary)' }}
           >
-            梵語、藏語與西夏語，從零開始。
+            梵、藏、西夏與漢語音韻，從零開始。
           </h1>
 
           <p
@@ -665,9 +690,9 @@ export function HomePortalView({
           </section>
 
           {/* ===================== CARD 5: TANGUT (西夏語) ===================== */}
-          <section className="apple-pillar-card apple-stagger-3 md:col-span-2 rounded-[24px] p-7 sm:p-8 flex flex-col justify-between gap-7">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-              <div className="lg:col-span-6 space-y-2.5">
+          <section className="apple-pillar-card apple-stagger-3 rounded-[24px] p-7 sm:p-8 flex flex-col justify-between gap-7">
+            <div className="space-y-6">
+              <div className="space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
                   <span className="tangut-text text-[26px] leading-none" style={{ color: 'var(--tangut)' }}>
                     𗼇𗟲
@@ -695,23 +720,23 @@ export function HomePortalView({
                   className="apple-heading text-[22px] font-semibold m-0 pt-1"
                   style={{ color: 'var(--text-primary)' }}
                 >
-                  西夏語（三部全 12 章）
+                  西夏語（12 章）
                 </h2>
                 <p className="text-[13.5px] m-0 leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                  整合索羅寧（2026）、Beaudoin（2024）、Jacques（2014）、Lai et al.（2020）、龔勳（2025）、姬越（2023）與西田龍雄（1989）：從六書構形、HL/M 聲調與十四槽位動詞模板，一路精讀《掌中珠》《金光明經》《類林》《十二國》與藏譯密教原典。
+                  三部十二章系統課程：從西嘉絨譜系、六書構形、HL/M 聲調與十四槽位動詞模板，一路精讀四大文類原典萊比錫對譯。
                 </p>
               </div>
 
-              <div className="lg:col-span-6 lg:pl-6 lg:border-l pt-2 lg:pt-0" style={{ borderColor: 'var(--border-hairline)' }}>
+              <div className="pt-4 border-t" style={{ borderColor: 'var(--border-hairline)' }}>
                 <div className="text-[11px] font-medium tracking-wide uppercase" style={{ color: 'var(--text-muted)' }}>
-                  三部十二章學習順序（附互動工坊）
+                  三部十二章學習順序
                 </div>
                 <GuidedSteps
                   accentColor="var(--tangut)"
                   steps={[
                     {
                       num: '1',
-                      text: '第一部（Ch.1–2）：西嘉絨譜系、六書構形與八位公式',
+                      text: 'Ch.1–2：西嘉絨譜系、六書構形與八位公式',
                       done: completedSet.has('txg-u02'),
                       current: tangutDoneCount < 2,
                     },
@@ -719,14 +744,14 @@ export function HomePortalView({
                       num: '2',
                       text:
                         tangutDoneCount === 0
-                          ? '第二部（Ch.3–8）：音韻四循環、十四槽位動詞模板與句法虛詞'
+                          ? 'Ch.3–8：音韻四循環、十四槽位動詞模板與句法'
                           : `繼續第 ${nextTangutUnit.unitNumber} 章 · ${nextTangutUnit.titleZh}`,
                       done: tangutDoneCount >= 8,
                       current: tangutDoneCount >= 2 && tangutDoneCount < 8,
                     },
                     {
                       num: '3',
-                      text: `第三部（Ch.9–12）：四大文類原典萊比錫精讀 ＋ ${tangutVerbData.total} 精校動詞工坊`,
+                      text: `Ch.9–12：原典文選精讀 ＋ ${tangutVerbData.total} 精校動詞工坊`,
                       done: completedSet.has('txg-u12'),
                       current: tangutDoneCount >= 8 && tangutDoneCount < TANGUT_UNITS.length,
                     },
@@ -735,11 +760,11 @@ export function HomePortalView({
               </div>
             </div>
 
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-1">
+            <div className="space-y-3 pt-1">
               <button
                 type="button"
                 onClick={() => onOpenTangutLesson(nextTangutUnit?.id || 'txg-u01')}
-                className="primary-cta w-full sm:w-auto sm:min-w-[260px] px-6 py-3 text-[14px] font-medium inline-flex items-center justify-center gap-2 cursor-pointer"
+                className="primary-cta w-full px-5 py-3 text-[14px] font-medium inline-flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>
                   {tangutDoneCount === 0
@@ -766,7 +791,115 @@ export function HomePortalView({
                   className="bg-transparent border-0 p-0 cursor-pointer hover:underline font-medium"
                   style={{ color: 'var(--tangut)' }}
                 >
-                  十四槽位動詞模板 & {tangutVerbData.total} 動詞辭典
+                  動詞模板工坊
+                </button>
+              </div>
+            </div>
+          </section>
+
+          {/* ===================== CARD 6: CHINESE HISTORICAL PHONOLOGY (漢語音韻學) ===================== */}
+          <section className="apple-pillar-card apple-stagger-3 rounded-[24px] p-7 sm:p-8 flex flex-col justify-between gap-7">
+            <div className="space-y-6">
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[22px] font-semibold tracking-wider leading-none" style={{ color: 'var(--phonology)' }}>
+                    切韻・廣韻
+                  </span>
+                  <span
+                    className="text-[12px] font-medium tabular-nums"
+                    style={{ color: 'var(--text-muted)' }}
+                  >
+                    {zhPhonDoneCount} / {ZH_PHON_UNITS.length} 課
+                  </span>
+                </div>
+
+                <div className="h-[3px] rounded-full overflow-hidden" style={{ backgroundColor: 'var(--bg-subtle)' }}>
+                  <div
+                    className="h-full rounded-full"
+                    style={{
+                      width: `${Math.max(zhPhonPct, zhPhonDoneCount > 0 ? 4 : 0)}%`,
+                      backgroundColor: 'var(--phonology)',
+                      transition: 'width 320ms var(--ease-out)',
+                    }}
+                  />
+                </div>
+
+                <h2
+                  className="apple-heading text-[22px] font-semibold m-0 pt-1"
+                  style={{ color: 'var(--text-primary)' }}
+                >
+                  漢語音韻學（12 課）
+                </h2>
+                <p className="text-[13.5px] m-0 leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                  從反切、三十六字母與《韻鏡》出發，貫通《廣韻》37 聲母與 206 韻重紐、古今音變律、上古三十部至近代《中原音韻》。
+                </p>
+              </div>
+
+              <div className="pt-4 border-t" style={{ borderColor: 'var(--border-hairline)' }}>
+                <div className="text-[11px] font-medium tracking-wide uppercase" style={{ color: 'var(--text-muted)' }}>
+                  學習順序（緒論 → 第五章）
+                </div>
+                <GuidedSteps
+                  accentColor="var(--phonology)"
+                  steps={[
+                    {
+                      num: '1',
+                      text: '第 1–5 課：反切・韻圖・《廣韻》37 聲母與重紐',
+                      done: completedSet.has('zh-phon-u05'),
+                      current: zhPhonDoneCount < 5,
+                    },
+                    {
+                      num: '2',
+                      text:
+                        zhPhonDoneCount === 0
+                          ? '第 6–8 課：《廣韻》至普通話聲韻調演變規律'
+                          : `繼續第 ${nextZhPhonUnit.unitNumber} 課 · ${nextZhPhonUnit.titleZh}`,
+                      done: zhPhonDoneCount >= 8,
+                      current: zhPhonDoneCount >= 5 && zhPhonDoneCount < 8,
+                    },
+                    {
+                      num: '3',
+                      text: '第 9–12 課：上古三十部複聲母・近代《中原音韻》',
+                      done: completedSet.has('zh-phon-u12'),
+                      current: zhPhonDoneCount >= 8 && zhPhonDoneCount < ZH_PHON_UNITS.length,
+                    },
+                  ]}
+                />
+              </div>
+            </div>
+
+            <div className="space-y-3 pt-1">
+              <button
+                type="button"
+                onClick={() => onOpenZhPhonLesson(nextZhPhonUnit?.id || 'zh-phon-u01')}
+                className="primary-cta w-full px-5 py-3 text-[14px] font-medium inline-flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <span>
+                  {zhPhonDoneCount === 0
+                    ? '從音韻學第 1 課開始'
+                    : `繼續音韻學第 ${nextZhPhonUnit?.unitNumber} 課`}
+                </span>
+                <ArrowRight className="w-4 h-4 shrink-0" />
+              </button>
+
+              <div className="flex flex-wrap items-center justify-center gap-3 text-[12.5px]">
+                <button
+                  type="button"
+                  onClick={onOpenZhPhonSyllabus}
+                  className="bg-transparent border-0 p-0 inline-flex items-center gap-0.5 cursor-pointer hover:underline"
+                  style={{ color: 'var(--text-secondary)' }}
+                >
+                  <span>查看 12 課總覽</span>
+                  <ChevronRight className="w-3.5 h-3.5 opacity-70" />
+                </button>
+                <span className="opacity-25">·</span>
+                <button
+                  type="button"
+                  onClick={onOpenZhPhonStudio}
+                  className="bg-transparent border-0 p-0 cursor-pointer hover:underline font-medium"
+                  style={{ color: 'var(--phonology)' }}
+                >
+                  音變推演器 & 206 韻表
                 </button>
               </div>
             </div>
@@ -1025,6 +1158,21 @@ export function HomePortalView({
                 </div>
                 <div className="text-[11.5px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
                   8 大類 {PHILOLOGY_RESOURCES.length} 站辭典・語料・寫本
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onClick={onOpenZhPhonStudio}
+                className="pressable rounded-2xl px-4 py-3 text-left cursor-pointer space-y-0.5"
+                style={{ backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-hairline)' }}
+              >
+                <div className="text-[13px] font-medium inline-flex items-center gap-1.5" style={{ color: 'var(--text-primary)' }}>
+                  <Compass className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--phonology)' }} />
+                  <span>漢語音韻工坊</span>
+                </div>
+                <div className="text-[11.5px]" style={{ color: 'var(--text-muted)' }}>
+                  音變推演器 · 206 韻表 · 上古三十部
                 </div>
               </button>
 

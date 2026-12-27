@@ -32,6 +32,7 @@ import {
   SpokenTibetanSyllabusView,
   TangutSyllabusView,
   TibetanSyllabusView,
+  ZhPhonSyllabusView,
 } from './components/SyllabusView';
 import { SpokenTibetanStudioView } from './components/SpokenTibetanStudioView';
 import { TangutStudioView } from './components/TangutStudioView';
@@ -39,6 +40,8 @@ import { TangutWorkbenchView } from './components/TangutWorkbenchView';
 import { TibetanLexiconView } from './components/TibetanLexiconView';
 import { TibetanScriptStudioView } from './components/TibetanScriptStudioView';
 import { TibetanWorkbenchView, type TibetanSubMode } from './components/TibetanWorkbenchView';
+import { ZhPhonStudioView } from './components/ZhPhonStudioView';
+import { ZhPhonWorkbenchView } from './components/ZhPhonWorkbenchView';
 import { TextbookReaderView } from './components/reader/TextbookReaderView';
 import type { BuiltInToolLink } from './data/philology_resources';
 import { fetchLocalState, saveLocalState } from './utils/stateApi';
@@ -61,6 +64,7 @@ interface NavSnapshot {
   oldTibetanUnitId: string;
   spokenUnitId: string;
   tangutUnitId: string;
+  zhPhonUnitId: string;
   readerDocId?: string;
   readerPage?: number;
 }
@@ -79,6 +83,7 @@ const INITIAL_NAV: NavSnapshot = {
   oldTibetanUnitId: 'bo-ot-u01',
   spokenUnitId: 'bo-lh-u01',
   tangutUnitId: 'txg-u01',
+  zhPhonUnitId: 'zh-phon-u01',
   readerDocId: undefined,
   readerPage: undefined,
 };
@@ -124,6 +129,7 @@ function isSameNav(a: NavSnapshot, b: NavSnapshot): boolean {
     a.oldTibetanUnitId === b.oldTibetanUnitId &&
     a.spokenUnitId === b.spokenUnitId &&
     a.tangutUnitId === b.tangutUnitId &&
+    a.zhPhonUnitId === b.zhPhonUnitId &&
     a.readerDocId === b.readerDocId &&
     a.readerPage === b.readerPage
   );
@@ -223,6 +229,7 @@ export default function App() {
     oldTibetanUnitId,
     spokenUnitId,
     tangutUnitId,
+    zhPhonUnitId,
     readerDocId,
   } = current;
 
@@ -368,6 +375,10 @@ export default function App() {
   const openTangutLesson = (unitId?: string) =>
     pushNav({ view: 'tangut', ...(unitId ? { tangutUnitId: unitId } : {}) });
   const openTangutStudio = () => pushNav({ view: 'tangut_studio' });
+  const openZhPhonSyllabus = () => pushNav({ view: 'zh_phon_syllabus' });
+  const openZhPhonLesson = (unitId?: string) =>
+    pushNav({ view: 'zh_phon', ...(unitId ? { zhPhonUnitId: unitId } : {}) });
+  const openZhPhonStudio = () => pushNav({ view: 'zh_phon_studio' });
   const openResources = () => pushNav({ view: 'resources' });
   const openReader = (docId?: string, page?: number) =>
     pushNav({
@@ -394,31 +405,36 @@ export default function App() {
     | 'tibetan_classical'
     | 'tibetan_old'
     | 'tibetan_spoken'
-    | 'tangut' =
+    | 'tangut'
+    | 'chinese_phonology' =
     view === 'home' || view === 'resources'
       ? 'home'
       : view === 'reader'
         ? 'reader'
-        : view === 'txg_syllabus' || view === 'tangut' || view === 'tangut_studio'
-          ? 'tangut'
-          : view === 'bo_spoken_syllabus' || view === 'tibetan_spoken' || view === 'bo_spoken_studio'
-            ? 'tibetan_spoken'
-            : view === 'bo_ot_syllabus' || view === 'tibetan_old'
-              ? 'tibetan_old'
-              : view === 'bo_syllabus' || view === 'tibetan'
-                ? 'tibetan_classical'
-                : 'sanskrit';
+        : view === 'zh_phon_syllabus' || view === 'zh_phon' || view === 'zh_phon_studio'
+          ? 'chinese_phonology'
+          : view === 'txg_syllabus' || view === 'tangut' || view === 'tangut_studio'
+            ? 'tangut'
+            : view === 'bo_spoken_syllabus' || view === 'tibetan_spoken' || view === 'bo_spoken_studio'
+              ? 'tibetan_spoken'
+              : view === 'bo_ot_syllabus' || view === 'tibetan_old'
+                ? 'tibetan_old'
+                : view === 'bo_syllabus' || view === 'tibetan'
+                  ? 'tibetan_classical'
+                  : 'sanskrit';
 
   const activeAccent =
-    activeSpace === 'tangut'
-      ? 'var(--tangut)'
-      : activeSpace === 'tibetan_spoken'
-        ? 'var(--emerald)'
-        : activeSpace === 'tibetan_old'
-          ? '#a78bfa'
-          : activeSpace === 'tibetan_classical'
-            ? 'var(--tibetan)'
-            : 'var(--accent)';
+    activeSpace === 'chinese_phonology'
+      ? 'var(--phonology)'
+      : activeSpace === 'tangut'
+        ? 'var(--tangut)'
+        : activeSpace === 'tibetan_spoken'
+          ? 'var(--emerald)'
+          : activeSpace === 'tibetan_old'
+            ? '#a78bfa'
+            : activeSpace === 'tibetan_classical'
+              ? 'var(--tibetan)'
+              : 'var(--accent)';
 
   const navItems: Array<{ id: string; label: string; icon: typeof Home; active: boolean; isTool?: boolean; onClick: () => void }> =
     activeSpace === 'home' || activeSpace === 'reader'
@@ -429,9 +445,18 @@ export default function App() {
           { id: 'bo_ot', label: '古藏語', icon: Scroll, active: false, onClick: openOldTibetanSyllabus },
           { id: 'bo_spoken', label: '藏語口語', icon: MessageCircle, active: false, onClick: openSpokenSyllabus },
           { id: 'txg', label: '西夏語', icon: Layers, active: false, onClick: openTangutSyllabus },
+          { id: 'zh_phon', label: '漢語音韻', icon: Table2, active: false, onClick: openZhPhonSyllabus },
           { id: 'resources', label: '資源導航', icon: Compass, active: view === 'resources', isTool: true, onClick: openResources },
-          { id: 'reader', label: '教材閱讀器', icon: BookOpenText, active: view === 'reader', isTool: true, onClick: () => openReader() },
+          { id: 'reader', label: '閱讀器', icon: BookOpenText, active: view === 'reader', isTool: true, onClick: () => openReader() },
         ]
+      : activeSpace === 'chinese_phonology'
+        ? [
+            { id: 'home', label: '首頁', icon: Home, active: false, onClick: goHome },
+            { id: 'zh_phon_syllabus', label: '音韻路線 (12課)', icon: ListOrdered, active: view === 'zh_phon_syllabus', onClick: openZhPhonSyllabus },
+            { id: 'zh_phon_lessons', label: '1–12 音韻課堂', icon: BookOpen, active: view === 'zh_phon', onClick: () => openZhPhonLesson(zhPhonUnitId) },
+            { id: 'zh_phon_studio', label: '音變推演器與 206 韻表', icon: Table2, active: view === 'zh_phon_studio', onClick: openZhPhonStudio },
+            { id: 'reader', label: '教材閱讀器', icon: BookOpenText, active: false, isTool: true, onClick: () => openReader() },
+          ]
       : activeSpace === 'tangut'
         ? [
             { id: 'home', label: '首頁', icon: Home, active: false, onClick: goHome },
@@ -789,6 +814,9 @@ export default function App() {
             onOpenTangutSyllabus={openTangutSyllabus}
             onOpenTangutLesson={openTangutLesson}
             onOpenTangutStudio={openTangutStudio}
+            onOpenZhPhonSyllabus={openZhPhonSyllabus}
+            onOpenZhPhonLesson={openZhPhonLesson}
+            onOpenZhPhonStudio={openZhPhonStudio}
             onOpenReader={openReader}
             onOpenResources={openResources}
           />
@@ -997,6 +1025,34 @@ export default function App() {
           <TangutStudioView
             onBackToSyllabus={openTangutSyllabus}
             onStartLesson={openTangutLesson}
+          />
+        )}
+
+        {view === 'zh_phon_syllabus' && (
+          <ZhPhonSyllabusView
+            completedUnits={completedUnits}
+            onToggleComplete={toggleUnitCompleted}
+            onBackHome={goHome}
+            onOpenZhPhonLesson={openZhPhonLesson}
+            onOpenZhPhonStudio={openZhPhonStudio}
+          />
+        )}
+
+        {view === 'zh_phon' && (
+          <ZhPhonWorkbenchView
+            key={`zh-phon-${zhPhonUnitId}`}
+            initialUnitId={zhPhonUnitId}
+            completedUnits={completedUnits}
+            onToggleComplete={toggleUnitCompleted}
+            onBackToSyllabus={openZhPhonSyllabus}
+            onOpenStudio={openZhPhonStudio}
+          />
+        )}
+
+        {view === 'zh_phon_studio' && (
+          <ZhPhonStudioView
+            onBackToSyllabus={openZhPhonSyllabus}
+            onStartLesson={openZhPhonLesson}
           />
         )}
       </div>

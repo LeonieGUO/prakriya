@@ -1,7 +1,7 @@
 {
-  "name": "Prakriyā · 梵藏夏語文學互動學習平台",
+  "name": "Prakriyā · 梵藏夏與漢語音韻互動學習平台",
   "short_name": "Prakriyā",
-  "description": "Prakriyā — Local-First Interactive Learning Workbench for Sanskrit, Tibetan & Tangut Philology",
+  "description": "Prakriyā — Local-First Interactive Learning Workbench for Sanskrit, Tibetan, Tangut & Chinese Historical Phonology",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#09090b",

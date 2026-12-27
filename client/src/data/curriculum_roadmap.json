@@ -2591,6 +2591,255 @@
           "status": "complete"
         }
       ]
+    },
+    {
+      "id": "chinese_phonology",
+      "titleZh": "漢語音韻學系統課程（全 12 課：緒論・基礎・廣韻・古今演變・上古・近代）",
+      "titleEn": "Chinese Historical Phonology (12 Units: Foundations, Middle, Old & Early Mandarin)",
+      "descriptionZh": "依「緒論 → 音韻學基礎（反切・四聲・韻書・字母・等韻圖）→ 《廣韻》音系（37 聲母・206 韻・重紐）→ 《廣韻》與普通話比較 → 上古音三十部與複聲母 → 近代《中原音韻》與明清音韻史」循序編纂。",
+      "accentColor": "#2dd4bf",
+      "units": [
+        {
+          "id": "zh-phon-u01",
+          "track": "chinese_phonology",
+          "unitNumber": 1,
+          "stage": "foundation",
+          "titleZh": "緒論：什麼是音韻學、語音演變證據與漢語音韻史分期",
+          "titleEn": "Introduction: Scope, Evidence of Sound Change & Periodization",
+          "subtitleZh": "今音／古音／等韻三大分科、詩韻・諧聲・方言・域外漢字音與梵藏夏對音五大實證",
+          "estimatedHours": 2,
+          "objectivesZh": [
+            "區分音韻體系與單字語形，掌握上古、中古、近代、現代四期分期框架",
+            "能運用詩歌押韻、諧聲、方言、日韓越音與外語對音五大證據檢驗語音演變"
+          ],
+          "objectivesEn": [
+            "Distinguish phonological systems from lexical forms across the four historical periods",
+            "Apply rhyme, phonetic series, dialect, Sino-Xenic, and transcription evidence"
+          ],
+          "sourceMappings": [],
+          "status": "complete"
+        },
+        {
+          "id": "zh-phon-u02",
+          "track": "chinese_phonology",
+          "unitNumber": 2,
+          "stage": "foundation",
+          "titleZh": "音韻學基礎（上）：反切原理、四聲平仄與《切韻》《廣韻》體例",
+          "titleEn": "Foundations I: Fanqie, Four Tones & Rime Dictionaries",
+          "subtitleZh": "上字取聲下字取韻調、齊梁永明四聲、《廣韻》五卷 206 韻獨用同用與平水韻 106 韻",
+          "estimatedHours": 3,
+          "objectivesZh": [
+            "掌握反切基本原則與口唱規則，避免拿現代普通話生硬直拼古反切",
+            "理解《廣韻》上下平卷分立（非陰陽平）與 206 韻獨用／同用體例"
+          ],
+          "objectivesEn": [
+            "Decode Fanqie spellings accurately using historical voicing and division conditions",
+            "Navigate the 5-volume, 206-rime architecture of the Guangyun"
+          ],
+          "sourceMappings": [],
+          "status": "complete"
+        },
+        {
+          "id": "zh-phon-u03",
+          "track": "chinese_phonology",
+          "unitNumber": 3,
+          "stage": "foundation",
+          "titleZh": "音韻學基礎（下）：三十六字母與等韻圖（《韻鏡》《七音略》至《切韻指南》）",
+          "titleEn": "Foundations II: 36 Initials & Rime Tables (Yunjing to Qieyun Zhinan)",
+          "subtitleZh": "七音清濁四分、《韻鏡》43 轉 23 列 × 16 格座標讀法、內外轉與十六攝歸併",
+          "estimatedHours": 3,
+          "objectivesZh": [
+            "熟記宋代三十六字母的七音發音部位與全清／次清／全濁／次濁分類",
+            "學會閱讀《韻鏡》《七音略》43 轉座標網格與四等開合洪細概念"
+          ],
+          "objectivesEn": [
+            "Classify all 36 traditional initials by place and phonation type",
+            "Read Yunjing and Qiyinlüe rime tables across 43 turns, 4 grades, and 16 rime groups"
+          ],
+          "sourceMappings": [],
+          "status": "complete"
+        },
+        {
+          "id": "zh-phon-u04",
+          "track": "chinese_phonology",
+          "unitNumber": 4,
+          "stage": "elementary",
+          "titleZh": "《廣韻》音系（上）：音系性質、反切系聯法與三十七聲母系統",
+          "titleEn": "Guangyun Phonology I: System Nature, Fanqie Chaining & 37 Initials",
+          "subtitleZh": "《切韻序》綜合音系性質、陳澧反切系聯條例、切韻尚無輕唇、莊章俟分立與云匣合一",
+          "estimatedHours": 4,
+          "objectivesZh": [
+            "運用同用・互用・遞用系聯法與音位互補／對立檢驗析出《廣韻》三十七聲母",
+            "掌握端知對立、莊章對立、俟母獨立、禪 dʑ / 船 ʑ 與云匣合一之音位論證"
+          ],
+          "objectivesEn": [
+            "Derive the 37 Guangyun initials via Fanqie chaining and complementary distribution tests",
+            "Master the IPA values and structural contrasts of Middle Chinese initials"
+          ],
+          "sourceMappings": [],
+          "status": "complete"
+        },
+        {
+          "id": "zh-phon-u05",
+          "track": "chinese_phonology",
+          "unitNumber": 5,
+          "stage": "elementary",
+          "titleZh": "《廣韻》音系（下）：四聲相承、十六攝韻母、重紐音值與中古調值",
+          "titleEn": "Guangyun Phonology II: 61 Rime Series, 16 She, Chongniu & Tone Values",
+          "subtitleZh": "61 韻系與祭泰夬廢四獨去、純四等五韻、四等分布三鐵律、重紐 A/B 類與唐代調值實錄",
+          "estimatedHours": 4,
+          "objectivesZh": [
+            "掌握一二等絕不同韻、純四等五韻（齊先蕭青添）與東戈／麻庚跨等同韻規律",
+            "理解重紐八韻（唇牙喉音 A 類四等 vs B 類三等）的音值構擬與漢越音證據"
+          ],
+          "objectivesEn": [
+            "Apply the distributional rules governing Grades I–IV across all 61 rime series",
+            "Distinguish Chongniu A vs. B medial reconstructions and Tang tone descriptions"
+          ],
+          "sourceMappings": [],
+          "status": "complete"
+        },
+        {
+          "id": "zh-phon-u06",
+          "track": "chinese_phonology",
+          "unitNumber": 6,
+          "stage": "intermediate",
+          "titleZh": "《廣韻》與普通話比較（一）：聲母演變規律、普通話來源與例外文白",
+          "titleEn": "MC to Mandarin I: Initial Evolution, Origins & Literary/Colloquial Layers",
+          "subtitleZh": "濁音清化「平送仄不送」、輕唇化十韻、知莊章合流、尖團合流、《慧琳音義》與文白異讀",
+          "estimatedHours": 4,
+          "objectivesZh": [
+            "熟練運用濁音清化、輕唇音化、知莊章合流、尖團合流推導中古至現代聲母演變",
+            "能由普通話 f / j-q-x / zh-ch-sh 逆向溯源中古聲母並辨識常見例外與文白層次"
+          ],
+          "objectivesEn": [
+            "Derive Mandarin initials from Middle Chinese via voicing, labiodentalization, and palatalization laws",
+            "Trace modern reflexes back to historical categories and diagnose colloquial/literary doublets"
+          ],
+          "sourceMappings": [],
+          "status": "complete"
+        },
+        {
+          "id": "zh-phon-u07",
+          "track": "chinese_phonology",
+          "unitNumber": 7,
+          "stage": "intermediate",
+          "titleZh": "《廣韻》與普通話比較（二）：十六攝韻母演變、四呼形成與入聲文白",
+          "titleEn": "MC to Mandarin II: Final Evolution Across 16 She, Four Medials & Entering-Tone Doublets",
+          "subtitleZh": "入聲塞尾脫落、-m 併入 -n、見系開二生 -i-、開齊合撮四呼定型與宕江曾梗入聲文白異讀",
+          "estimatedHours": 4,
+          "objectivesZh": [
+            "掌握六韻尾歸二鼻尾、開合四等轉為四呼，以及見系開口二等增生 -i- 介音條件",
+            "熟練辨識十六攝舒入韻母對應與白讀複元音／文讀單元音之雙層規律"
+          ],
+          "objectivesEn": [
+            "Track coda mergers (-p/-t/-k loss, -m > -n) and the rise of the four Mandarin medial classes",
+            "Distinguish literary vs. colloquial entering-tone reflexes across the 16 rime groups"
+          ],
+          "sourceMappings": [],
+          "status": "complete"
+        },
+        {
+          "id": "zh-phon-u08",
+          "track": "chinese_phonology",
+          "unitNumber": 8,
+          "stage": "intermediate",
+          "titleZh": "《廣韻》與普通話比較（三）：平分陰陽、濁上變去與入派四聲",
+          "titleEn": "MC to Mandarin III: Tone Splits, Voiced-Rising Shift & Entering-Tone Redistribution",
+          "subtitleZh": "清濁制約四聲十二字訣、全濁上變去 vs 次濁上不變、全濁入陽次濁入去與方言聲調對照",
+          "estimatedHours": 3,
+          "objectivesZh": [
+            "精準運用清／全濁／次濁 × 平上去入矩陣推算任意中古字的現代普通話聲調",
+            "辨明「次濁上不變去」與「次濁平讀陰平」等高頻考點，並連結粵吳西南官話對照"
+          ],
+          "objectivesEn": [
+            "Predict Mandarin tones from Middle Chinese tone and initial voicing classes",
+            "Contrast Mandarin redistribution with Cantonese, Wu, and Southwestern Mandarin tone systems"
+          ],
+          "sourceMappings": [],
+          "status": "complete"
+        },
+        {
+          "id": "zh-phon-u09",
+          "track": "chinese_phonology",
+          "unitNumber": 9,
+          "stage": "advanced",
+          "titleZh": "上古音（上）：清代古韻學沿革與上古漢語三十部（陰陽入對轉）",
+          "titleEn": "Old Chinese I: Qing Historical Phonology & the 30 Old Chinese Rime Groups",
+          "subtitleZh": "陳第破葉音說、顧十→江十三→段十七（支脂之三分）→王力三十部、甲乙丙三大韻尾與六元音假說",
+          "estimatedHours": 4,
+          "objectivesZh": [
+            "理清清代古韻分部從十部演進至三十部的核心突破（支脂之三分、入聲獨立、陰陽對轉）",
+            "掌握上古三十部甲（舌根）、乙（舌尖）、丙（雙唇）三類對轉系統與擬音方法"
+          ],
+          "objectivesEn": [
+            "Trace the development of Old Chinese rime classification from 10 to 30 groups",
+            "Master yin-yang-ru correspondences across velar, alveolar, and labial coda series"
+          ],
+          "sourceMappings": [],
+          "status": "complete"
+        },
+        {
+          "id": "zh-phon-u10",
+          "track": "chinese_phonology",
+          "unitNumber": 10,
+          "stage": "advanced",
+          "titleZh": "上古音（下）：上古聲調起源、上古聲母系統與介音・複聲母問題",
+          "titleEn": "Old Chinese II: Tonogenesis (*-s / *-ʔ), Initials, *-r- Medial & Consonant Clusters",
+          "subtitleZh": "上古五調與 *-s/*-ʔ 生調、古無輕唇舌上、匣母二分、二等 *-r- 介音與 *Cl- / *sC- 複聲母",
+          "estimatedHours": 4,
+          "objectivesZh": [
+            "理解上古去聲 *-s 與上聲 *-ʔ 生調假說如何解釋《詩經》去入通押與四聲別義",
+            "熟練運用諧聲實證檢驗古無輕唇舌上、娘日歸泥、喻三歸匣、喻四歸定及複聲母"
+          ],
+          "objectivesEn": [
+            "Connect Old Chinese *-s / *-ʔ tonogenesis to Classical Chinese tonal derivation and Tibetan cognates",
+            "Evaluate xiesheng evidence for Old Chinese initials, *-r- medial, and *Cl- / *sC- clusters"
+          ],
+          "sourceMappings": [],
+          "status": "complete"
+        },
+        {
+          "id": "zh-phon-u11",
+          "track": "chinese_phonology",
+          "unitNumber": 11,
+          "stage": "advanced",
+          "titleZh": "近代音（上）：《中原音韻》聲母合流、四呼雛形、入聲變陰聲與十九韻部",
+          "titleEn": "Early Mandarin I: Zhongyuan Yinyun Initials, 19 Rime Groups & Entering-Tone Loss",
+          "subtitleZh": "1324 年元代大都音系：全濁清化、知照／泥娘／影喻合流、支思與車遮韻誕生及元曲押韻鐵證",
+          "estimatedHours": 3,
+          "objectivesZh": [
+            "掌握《中原音韻》二十聲母與十九韻部的六大合分規律（宕江合、曾梗合、支思・車遮獨立）",
+            "明確區分元代已變現象（濁清化・入變陰）與尚未發生現象（仍留 -m 尾・尚分尖團）"
+          ],
+          "objectivesEn": [
+            "Analyze the 20-initial and 19-rime system of the 1324 Zhongyuan Yinyun",
+            "Verify entering-tone merger into open syllables via Yuan drama rhyming evidence"
+          ],
+          "sourceMappings": [],
+          "status": "complete"
+        },
+        {
+          "id": "zh-phon-u12",
+          "track": "chinese_phonology",
+          "unitNumber": 12,
+          "stage": "advanced",
+          "titleZh": "近代音（下）：《中原音韻》四聲分化、明清等韻與近代音韻文化史",
+          "titleEn": "Early Mandarin II: Tone Splits, Ming–Qing Rime Culture & Phonetic Encounters",
+          "subtitleZh": "平分陰陽・濁上變去・入派三聲（對比北京話清入四分）、明代戲曲雅音、《西儒耳目資》與清代考據學誕生",
+          "estimatedHours": 3,
+          "objectivesZh": [
+            "精準對比《中原音韻》清入作上聲與現代普通話清入分派四聲之演變脈絡",
+            "從明清戲曲官話、梵文悉曇與拉丁拼音《西儒耳目資》交會視野理解傳統音韻學轉型"
+          ],
+          "objectivesEn": [
+            "Compare Yuan entering-tone tone redistribution with Modern Beijing Mandarin",
+            "Situate Ming–Qing rime tables within Sanskrit/Latin phonetic encounters and evidential philology"
+          ],
+          "sourceMappings": [],
+          "status": "complete"
+        }
+      ]
     }
   ]
 }
