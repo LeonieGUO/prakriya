@@ -1,18 +1,19 @@
 # Prakriyā · प्रक्रिया
 
-> **Prakriyā — Local-First Interactive Learning Workbench for Sanskrit, Tibetan & Tangut Philology**  
-> A self-contained desktop study platform (`client/` + `server/` Node.js app) combining structured step-by-step curricula across five classical and modern Asian languages, neural & native audio recordings, interactive morphology & sandhi labs, prosodic meter analysis, corpus dependency treebanks, Indo-European comparative tools, Leipzig Interlinear Gloss export (`LaTeX expex` & `Typst`), a 6-font Tibetan paleography suite, and a 14-slot Tangut verb template studio.
+> **Prakriyā — Local-First Interactive Learning Workbench for Sanskrit, Tibetan, Tangut & Chinese Historical Phonology**  
+> A self-contained desktop study platform (`client/` + `server/` Node.js app) combining structured step-by-step curricula across six classical and modern Asian philological tracks, neural & native audio recordings, interactive morphology & sandhi labs, prosodic meter analysis, corpus dependency treebanks, Indo-European comparative tools, Leipzig Interlinear Gloss export (`LaTeX expex` & `Typst`), a 6-font Tibetan paleography suite, a 14-slot Tangut verb template studio, and a Middle-to-Modern Chinese historical phonology sound-change lab.
 
 ---
 
-## Core Architecture & Navigation (v2.11.0)
+## Core Architecture & Navigation (v2.12.0)
 
-- **Five Dedicated Learning Pillars + Bilingual Document Reader + Online Resource Directory**:
+- **Six Dedicated Learning Pillars + Bilingual Document Reader + Online Resource Directory**:
   1. **Sanskrit (`संस्कृतम्`, 7-Step Script Bootcamp + 16 Core Units)** — Linear 23-step progression from Devanāgarī phonology, *mātrā* signs, and conjuncts (*saṃyuktākṣara*) to classical grammar, sandhi, compounds (*samāsa*), verbal morphology, meter (*chandas*), and treebank-backed readings.
   2. **Classical Literary Tibetan (`བོད་ཡིག་གསར་བཅད།`, Script Studio + 10 Units)** — Dedicated to post-reform Classical Literary & Buddhist Tibetan (8 grammar & reading units) plus Sanskrit–Tibetan Comparative Philology (2 units), paired with 6-script paleography, a historical-to-modern reading decoder, a verb conjugation center, and a lexicon & word-family studio.
   3. **Old Literary Tibetan (`བོད་ཡིག་རྙིང་པ།`, 20 Units)** — Standalone pre-reform Dunhuang & Imperial Tibetan track defaulting to *Qomolangma-Dunhuang* script, covering manuscript paleography, archaic orthography (*da drag*, inverted *gi gu*), non-syllabic derivation, verbal stem inflection, clause chaining, pragmatics, and annotated *Old Tibetan Annals* (`PT 1288`, `IOL Tib J 750`, `Or.8212/187`, `Dx 12851v`) readings.
   4. **Spoken Lhasa Tibetan (`ཁ་སྐད།`, 15 Units)** — Sequential modern colloquial curriculum focused on Lhasa tone & pronunciation rules, copular and existential evidentiality (*yin / red / yod / ʼdug / yod red*), past/imperfective evidential auxiliaries, honorifics (*zhe sa*), situational dialogues, flip flashcards, and spoken-vs-literary register contrasts.
   5. **Tangut (`𗼇𗟲`, 12 Units in 3 Parts)** — Standalone West Gyalrongic philological pillar progressing from historiography, script composition, and open-syllable phonology to nominal/verbal morphology, syntax, clause combination, and four-genre primary readings — powered by an offline **Tangut N4694** font and an interactive **14-Slot Verb Template & Curated Verb Studio**.
+  6. **Chinese Historical Phonology (`切韻・廣韻`, 12 Units)** — Standalone diachronic phonology track progressing from *fanqie* spelling, four tones, 36 traditional initials, and *Yunjing*/*Qiyinlüe* rime tables through the *Guangyun* 37-initial / 206-rime (*chongniu*) system, Middle-to-Mandarin sound-change laws, Old Chinese 30 rime groups & consonant clusters, to Early Mandarin *Zhongyuan Yinyun* and Ming–Qing rime culture — paired with an interactive **Sound-Change Simulator & 206-Rime Studio**.
 - **Learner-First Interface & Academic Ergonomics**:
   - **Context-Separated Navigation** tailored to each language pillar, with in-app **Back / Forward (`←` / `→`)** history navigation and sticky floating bottom 1-click **"Next Step →"** bars.
   - **Persistent Local Progress & Study State**: Per-unit completion tracking, progress bars, SM-2 spaced-repetition schedules, script toggles, and reading theme preferences stored locally in `data/prakriya_state.json`.
@@ -64,7 +65,17 @@
   - **Live Hierarchical Person-Agreement & A/B Stem Simulator** across `1SG/2SG/1PL/2PL/3 × 1SG/2SG/1PL/2PL/3/REFL`.
   - **222-Entry Curated Tangut Verb & Stem-Alternation Dictionary** (including all 67 alternating verbs with dual phonetic reconstructions, volitionality, directional prefixes, and Tibetan parallels) plus `《文海》` 8 positional terms and a Four-Corner `0–9` lookup guide.
 
-### 6. Philological Glossing, Local Document Reader & Online Resource Directory
+### 6. Chinese Historical Phonology (`切韻・廣韻` · 漢語音韻學)
+- **12-Unit Diachronic Chinese Phonology Curriculum**:
+  - **Foundations (Units 1–3)**: Periodization & evidence of sound change (rhymes, *xiesheng* series, dialects, Sino-Xenic readings, historical transcriptions), *fanqie* mechanics, Yongming four tones, *Qieyun*/*Guangyun* 206-rime exclusive/shared usage, 36 traditional initials, and *Yunjing*/*Qiyinlüe* 43-turn rime tables.
+  - **Middle Chinese *Guangyun* System (Units 4–5)**: Nature of the *Qieyun* diasystem, *fanqie* chaining (*xilian*), 37 Middle Chinese initials with IPA values, 61 rime series across 16 *she* (*Grades I–IV* laws), *chongniu* (重紐 A vs. B), and Tang tone values.
+  - **Middle Chinese → Modern Mandarin Evolution (Units 6–8)**: Devoicing (*ping* aspirated vs. *ze* unaspirated), labiodentalization, retroflex & palatal mergers (*jiantuan* merger), coda mergers (`-p/-t/-k` loss, `-m > -n`), literary/colloquial entering-tone doublets, tone splits, voiced-rising shift, and entering-tone redistribution.
+  - **Old Chinese & Early Mandarin (Units 9–12)**: Historical progression from 10 to 30 Old Chinese rime groups (*yin–yang–ru* correspondences), tonogenesis (`*-s` / `*-ʔ`), Old Chinese initials, `*-r-` medial & `*Cl-` / `*sC-` clusters, 1324 *Zhongyuan Yinyun* 20 initials & 19 rime groups, Yuan drama rhyming, and Ming–Qing phonetic encounters.
+- **Interactive Chinese Historical Phonology Studio (`漢語音韻互動工坊`)**:
+  - **Live Middle Chinese → Modern Mandarin Sound-Change Simulator**: Combine any of the 37 Middle Chinese initials × Open/Closed (*kaihe*) × Grades I–IV × Four Tones to derive the modern Mandarin reflex, four-*hu* medial class, and exact sound-change rules, alongside interactive *fanqie* practice cards.
+  - **Searchable *Guangyun* 206-Rime Table**: Complete 61 rime series aligned across *Ping*, *Shang*, *Qu*, and *Ru* tones with *she* filters and exclusive (`獨用`) vs. shared (`同用`) usage tags, plus the **Old Chinese 30-Group Matrix**.
+
+### 7. Philological Glossing, Local Document Reader & Online Resource Directory
 - **Online Philological Resource Directory (`梵學、藏學及佛教學在線資源導航`, 59 Sites across 8 Categories)**:
   - Structured, searchable directory of 59 curated scholarly websites across **Dictionaries** (Cologne Sanskrit Lexicon, Gandhari.org, CPD, DSAL Apte, Nitartha, Yalasoo, Ogihara, Rangjung Yeshe, DharmaMitra), **Texts & Corpora** (Ancient Buddhist Texts, SuttaCentral, UiO Bibliotheca Polyglotta, GRETIL, TITUS, DCS, CBETA, SAT, Jiaxing & Koryo Canons, BDRC, DSBC, 84000, rKTs, Adarshah), **Manuscripts** (Tokyo, Cambridge, PKU, OTDO), **Himalayan Art** (DataThangka, HAR), **Input/Parsing/Meter Tools** (PKU IME, Abkai, INRIA Heritage Reader & Grammar, Sanskrit Metres, Aksharamukha), **History of Indology** (*Persons of Indian Studies*), **Buddhist Studies** (DILA Glossaries, DDB, ITLR, Tokyo Abhidharma/Yogācāra Database, PKU FDict, Budaedu), and **Portals & Open Courses** (Tools for Buddhist Studies, Columbia, UBC, IE-CoR).
   - Supports instant fuzzy search, category & language-tag filtering, persistent starred favorites, modern HTTPS canonical links with legacy fallback, and 1-click jumps to Prakriyā's offline equivalents.

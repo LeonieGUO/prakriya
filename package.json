@@ -1,9 +1,9 @@
 {
   "name": "prakriya",
-  "version": "2.11.0",
+  "version": "2.12.0",
   "private": false,
   "license": "MIT",
-  "description": "Prakriyā — Local-First Interactive Learning Workbench for Sanskrit, Tibetan & Tangut Philology",
+  "description": "Prakriyā — Local-First Interactive Learning Workbench for Sanskrit, Tibetan, Tangut & Chinese Historical Phonology",
   "scripts": {
     "build": "npm --prefix client run build && npm --prefix server run build",
     "start": "npm --prefix server run start",
