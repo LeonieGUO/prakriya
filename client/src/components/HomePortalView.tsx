@@ -6,6 +6,7 @@ import {
   Check,
   ChevronDown,
   ChevronRight,
+  Compass,
   Database,
   Download,
   Feather,
@@ -18,6 +19,7 @@ import {
   Volume2,
 } from 'lucide-react';
 import roadmapData from '../data/curriculum_roadmap.json';
+import { PHILOLOGY_RESOURCES } from '../data/philology_resources';
 import lexiconData from '../data/sanskrit_lexicon.json';
 import tangutVerbData from '../data/tangut_verbs_curated.json';
 import verbinatorData from '../data/tibetan_verbinator.json';
@@ -30,6 +32,7 @@ import type { TibetanSubMode } from './TibetanWorkbenchView';
 export type AppView =
   | 'home'
   | 'reader'
+  | 'resources'
   | 'sa_syllabus'
   | 'devanagari'
   | 'lessons'
@@ -119,6 +122,7 @@ export function HomePortalView({
   onOpenTangutLesson,
   onOpenTangutStudio,
   onOpenReader,
+  onOpenResources,
 }: {
   completedUnits: string[];
   onOpenSanskritSyllabus: () => void;
@@ -137,6 +141,7 @@ export function HomePortalView({
   onOpenTangutLesson: (unitId?: string) => void;
   onOpenTangutStudio: () => void;
   onOpenReader: (docId?: string) => void;
+  onOpenResources: () => void;
 }) {
   const [toolsOpen, setToolsOpen] = useState(false);
   const [clearedBootcamp, setClearedBootcamp] = useState<string[]>(readClearedBootcampStages);
@@ -820,6 +825,15 @@ export function HomePortalView({
                 <Globe className="w-3 h-3" style={{ color: 'var(--tibetan)' }} />
                 <span>藏語線上語料與辭書</span>
               </button>
+              <button
+                type="button"
+                onClick={onOpenResources}
+                className="soft-cta px-3 py-1 text-[12px] inline-flex items-center gap-1.5 cursor-pointer font-medium"
+                style={{ color: 'var(--accent)', borderColor: 'var(--border-accent)' }}
+              >
+                <Compass className="w-3.5 h-3.5" />
+                <span>梵藏佛學資源導航 ({PHILOLOGY_RESOURCES.length} 站)</span>
+              </button>
             </div>
           </div>
 
@@ -832,6 +846,14 @@ export function HomePortalView({
               <BookOpenText className="w-4 h-4" />
               <span>開啟教材閱讀器</span>
               <ArrowRight className="w-4 h-4" />
+            </button>
+            <button
+              type="button"
+              onClick={onOpenResources}
+              className="soft-cta px-5 py-2.5 text-[13px] font-medium inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
+            >
+              <Compass className="w-4 h-4" style={{ color: 'var(--accent)' }} />
+              <span>梵藏佛學資源導航</span>
             </button>
           </div>
         </section>
@@ -988,6 +1010,21 @@ export function HomePortalView({
                 </div>
                 <div className="text-[11.5px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
                   14 槽位模板 · {tangutVerbData.total} 精校動詞
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onClick={onOpenResources}
+                className="pressable rounded-2xl px-4 py-3 text-left cursor-pointer space-y-0.5"
+                style={{ backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-hairline)' }}
+              >
+                <div className="text-[13px] font-medium inline-flex items-center gap-1.5" style={{ color: 'var(--text-primary)' }}>
+                  <Compass className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent)' }} />
+                  <span>梵藏佛學資源導航</span>
+                </div>
+                <div className="text-[11.5px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
+                  8 大類 {PHILOLOGY_RESOURCES.length} 站辭典・語料・寫本
                 </div>
               </button>
 

@@ -5,9 +5,9 @@
 
 ---
 
-## Core Architecture & Navigation (v2.10.0)
+## Core Architecture & Navigation (v2.11.0)
 
-- **Five Dedicated Learning Pillars + Bilingual Document Reader**:
+- **Five Dedicated Learning Pillars + Bilingual Document Reader + Online Resource Directory**:
   1. **Sanskrit (`संस्कृतम्`, 7-Step Script Bootcamp + 16 Core Units)** — Linear 23-step progression from Devanāgarī phonology, *mātrā* signs, and conjuncts (*saṃyuktākṣara*) to classical grammar, sandhi, compounds (*samāsa*), verbal morphology, meter (*chandas*), and treebank-backed readings.
   2. **Classical Literary Tibetan (`བོད་ཡིག་གསར་བཅད།`, Script Studio + 10 Units)** — Dedicated to post-reform Classical Literary & Buddhist Tibetan (8 grammar & reading units) plus Sanskrit–Tibetan Comparative Philology (2 units), paired with 6-script paleography, a historical-to-modern reading decoder, a verb conjugation center, and a lexicon & word-family studio.
   3. **Old Literary Tibetan (`བོད་ཡིག་རྙིང་པ།`, 20 Units)** — Standalone pre-reform Dunhuang & Imperial Tibetan track defaulting to *Qomolangma-Dunhuang* script, covering manuscript paleography, archaic orthography (*da drag*, inverted *gi gu*), non-syllabic derivation, verbal stem inflection, clause chaining, pragmatics, and annotated *Old Tibetan Annals* (`PT 1288`, `IOL Tib J 750`, `Or.8212/187`, `Dx 12851v`) readings.
@@ -64,7 +64,10 @@
   - **Live Hierarchical Person-Agreement & A/B Stem Simulator** across `1SG/2SG/1PL/2PL/3 × 1SG/2SG/1PL/2PL/3/REFL`.
   - **222-Entry Curated Tangut Verb & Stem-Alternation Dictionary** (including all 67 alternating verbs with dual phonetic reconstructions, volitionality, directional prefixes, and Tibetan parallels) plus `《文海》` 8 positional terms and a Four-Corner `0–9` lookup guide.
 
-### 6. Philological Glossing & Local Document Reader
+### 6. Philological Glossing, Local Document Reader & Online Resource Directory
+- **Online Philological Resource Directory (`梵學、藏學及佛教學在線資源導航`, 59 Sites across 8 Categories)**:
+  - Structured, searchable directory of 59 curated scholarly websites across **Dictionaries** (Cologne Sanskrit Lexicon, Gandhari.org, CPD, DSAL Apte, Nitartha, Yalasoo, Ogihara, Rangjung Yeshe, DharmaMitra), **Texts & Corpora** (Ancient Buddhist Texts, SuttaCentral, UiO Bibliotheca Polyglotta, GRETIL, TITUS, DCS, CBETA, SAT, Jiaxing & Koryo Canons, BDRC, DSBC, 84000, rKTs, Adarshah), **Manuscripts** (Tokyo, Cambridge, PKU, OTDO), **Himalayan Art** (DataThangka, HAR), **Input/Parsing/Meter Tools** (PKU IME, Abkai, INRIA Heritage Reader & Grammar, Sanskrit Metres, Aksharamukha), **History of Indology** (*Persons of Indian Studies*), **Buddhist Studies** (DILA Glossaries, DDB, ITLR, Tokyo Abhidharma/Yogācāra Database, PKU FDict, Budaedu), and **Portals & Open Courses** (Tools for Buddhist Studies, Columbia, UBC, IE-CoR).
+  - Supports instant fuzzy search, category & language-tag filtering, persistent starred favorites, modern HTTPS canonical links with legacy fallback, and 1-click jumps to Prakriyā's offline equivalents.
 - **Publication-Grade Leipzig Interlinear Gloss Blocks**: Word-aligned Devanāgarī, Tibetan, and Tangut Unicode with transliteration/phonetic transcription, small-caps grammatical tags, and Modern Chinese free translations, with 1-click export to **LaTeX (`expex`)** and **Typst**.
 - **3-Pane Bilingual Document Reader**: Resizable library & multi-level outline TOC with Scroll-Spy, 4-mode bilingual layout switcher, synchronized footnotes, personal notes & bookmarks, offline local PDF / Markdown / TXT import (`unpdf`) with original-PDF split view, `⌘K` diacritic- and script-insensitive full-text search, and open online philological directories.
 
