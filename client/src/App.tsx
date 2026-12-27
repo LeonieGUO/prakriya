@@ -50,6 +50,7 @@ interface NavSnapshot {
   tibetanUnitId: string;
   spokenUnitId: string;
   readerDocId?: string;
+  readerPage?: number;
 }
 
 const INITIAL_NAV: NavSnapshot = {
@@ -65,6 +66,7 @@ const INITIAL_NAV: NavSnapshot = {
   tibetanUnitId: 'bo-cl-u01',
   spokenUnitId: 'bo-lh-u01',
   readerDocId: undefined,
+  readerPage: undefined,
 };
 
 const THEME_STORAGE_KEY = 'prakriya_theme_v3';
@@ -106,7 +108,8 @@ function isSameNav(a: NavSnapshot, b: NavSnapshot): boolean {
     a.tibetanTrack === b.tibetanTrack &&
     a.tibetanUnitId === b.tibetanUnitId &&
     a.spokenUnitId === b.spokenUnitId &&
-    a.readerDocId === b.readerDocId
+    a.readerDocId === b.readerDocId &&
+    a.readerPage === b.readerPage
   );
 }
 
@@ -335,8 +338,12 @@ export default function App() {
   const openSpokenSyllabus = () => pushNav({ view: 'bo_spoken_syllabus' });
   const openSpokenLesson = (unitId?: string) =>
     pushNav({ view: 'tibetan_spoken', ...(unitId ? { spokenUnitId: unitId } : {}) });
-  const openReader = (docId?: string) =>
-    pushNav({ view: 'reader', ...(docId !== undefined ? { readerDocId: docId } : {}) });
+  const openReader = (docId?: string, page?: number) =>
+    pushNav({
+      view: 'reader',
+      ...(docId !== undefined ? { readerDocId: docId } : {}),
+      readerPage: page,
+    });
 
   const activeSpace: 'home' | 'reader' | 'sanskrit' | 'tibetan_literary' | 'tibetan_spoken' =
     view === 'home'
@@ -662,7 +669,11 @@ export default function App() {
         )}
 
         {view === 'reader' && (
-          <TextbookReaderView key={readerDocId || 'default'} initialDocId={readerDocId} />
+          <TextbookReaderView
+            key={`${readerDocId || 'default'}-${current.readerPage || 'auto'}`}
+            initialDocId={readerDocId}
+            initialPage={current.readerPage}
+          />
         )}
 
         {view === 'sa_syllabus' && (
@@ -702,6 +713,7 @@ export default function App() {
             onOpenSandhiLab={() => openTables('sandhi')}
             onOpenChandas={openChandas}
             onOpenCorpus={() => openTables('corpus')}
+            onOpenReader={openReader}
           />
         )}
 
@@ -755,6 +767,7 @@ export default function App() {
               onToggleComplete={toggleUnitCompleted}
               onBackToSyllabus={openTibetanSyllabus}
               onOpenScriptStudio={() => openTibetan('studio')}
+              onOpenReader={openReader}
             />
           ))}
 
@@ -778,6 +791,7 @@ export default function App() {
             onToggleComplete={toggleUnitCompleted}
             onBackToSyllabus={openSpokenSyllabus}
             onOpenScriptStudio={() => openTibetan('studio')}
+            onOpenReader={openReader}
           />
         )}
       </div>

@@ -64,9 +64,10 @@ import { ReaderSidebar } from './ReaderSidebar';
 
 interface TextbookReaderViewProps {
   initialDocId?: string;
+  initialPage?: number;
 }
 
-export function TextbookReaderView({ initialDocId }: TextbookReaderViewProps) {
+export function TextbookReaderView({ initialDocId, initialPage }: TextbookReaderViewProps) {
   const [loading, setLoading] = useState(true);
   const [loadingDoc, setLoadingDoc] = useState(false);
   const [error, setError] = useState('');
@@ -173,7 +174,7 @@ export function TextbookReaderView({ initialDocId }: TextbookReaderViewProps) {
   }, []);
 
   const openDocument = useCallback(
-    async (docId: string, jumpParagraphId?: string) => {
+    async (docId: string, jumpParagraphId?: string, jumpPage?: number) => {
       setLoadingDoc(true);
       setError('');
       setInDocQuery('');
@@ -190,7 +191,9 @@ export function TextbookReaderView({ initialDocId }: TextbookReaderViewProps) {
         }
 
         // Choose default best viewMode based on document type
-        if (doc.hasPdf && doc.pdfMeta?.needsOcr) {
+        if (jumpPage && doc.hasPdf) {
+          setViewMode(doc.pdfMeta?.needsOcr ? 'pdf' : 'split_pdf');
+        } else if (doc.hasPdf && doc.pdfMeta?.needsOcr) {
           setViewMode('pdf');
         } else {
           setViewMode('text');
@@ -201,11 +204,19 @@ export function TextbookReaderView({ initialDocId }: TextbookReaderViewProps) {
           doc.readingProgress,
           readLocalReaderProgress(doc.id),
         );
-        const startPage = freshest?.pdfPage || 1;
+        const startPage = jumpPage || freshest?.pdfPage || 1;
         setPdfPage(startPage);
         setPdfPageInput(String(startPage));
 
-        const targetParaId = jumpParagraphId || freshest?.paragraphId || null;
+        let resolvedParaId = jumpParagraphId || null;
+        if (!resolvedParaId && jumpPage) {
+          const pageMatch = doc.paragraphs.find((p) => {
+            const m = (p.pageRange || '').match(/\d+/);
+            return m && Number(m[0]) === jumpPage;
+          });
+          if (pageMatch) resolvedParaId = pageMatch.id;
+        }
+        const targetParaId = resolvedParaId || freshest?.paragraphId || null;
         if (targetParaId) {
           const targetIdx = doc.paragraphs.findIndex((p) => p.id === targetParaId);
           if (targetIdx >= 120) {
@@ -216,13 +227,20 @@ export function TextbookReaderView({ initialDocId }: TextbookReaderViewProps) {
             const el = document.getElementById(`reader-para-${targetParaId}`);
             el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
           }, 90);
-          if (!jumpParagraphId && freshest && freshest.paragraphIndex > 1) {
+          if (jumpPage) {
+            setRestoredToast(`已跳轉至教材第 ${jumpPage} 頁`);
+            setTimeout(() => setRestoredToast(null), 3200);
+          } else if (!jumpParagraphId && freshest && freshest.paragraphIndex > 1) {
             setRestoredToast(`已續讀至上次位置 §${freshest.paragraphIndex + 1}`);
             setTimeout(() => setRestoredToast(null), 3200);
           }
         } else {
           setActiveParagraphId(null);
           readerMainRef.current?.scrollTo({ top: 0 });
+          if (jumpPage) {
+            setRestoredToast(`已跳轉至原書 PDF 第 ${jumpPage} 頁`);
+            setTimeout(() => setRestoredToast(null), 3200);
+          }
         }
       } catch (err) {
         setError(err instanceof Error ? err.message : String(err));
@@ -251,12 +269,12 @@ export function TextbookReaderView({ initialDocId }: TextbookReaderViewProps) {
           data.documents.find((d) => d.id === 'online-columbia-sanskrit')?.id ||
           data.documents[0]?.id;
         if (preferred) {
-          return openDocument(preferred);
+          return openDocument(preferred, undefined, initialDocId && preferred === initialDocId ? initialPage : undefined);
         }
       })
       .catch((err) => setError(err instanceof Error ? err.message : String(err)))
       .finally(() => setLoading(false));
-  }, [initialDocId, refreshBootstrap, openDocument]);
+  }, [initialDocId, initialPage, refreshBootstrap, openDocument]);
 
   // Resizable Pane Splitter
   useEffect(() => {

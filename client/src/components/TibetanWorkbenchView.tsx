@@ -19,6 +19,12 @@ import verbinatorData from '../data/tibetan_verbinator.json';
 import { GlossBlock } from './GlossBlock';
 import { InlineRichText } from './InlineRichText';
 import { SourceMappingPanel } from './SourceMappingPanel';
+import { getUnitTextbookBundle } from '../data/textbook_matched_index';
+import {
+  InlineKnowledgeExamples,
+  TextbookExercisesSection,
+  TextbookReadingsSection,
+} from './TextbookMatchedSections';
 
 interface VerbinatorEntry {
   id: string;
@@ -67,6 +73,7 @@ export function TibetanWorkbenchView({
   onToggleComplete,
   onBackToSyllabus,
   onOpenScriptStudio,
+  onOpenReader,
 }: {
   initialTrack?: TibetanSubMode;
   initialUnitId?: string;
@@ -75,6 +82,7 @@ export function TibetanWorkbenchView({
   onToggleComplete?: (unitId: string) => void;
   onBackToSyllabus?: () => void;
   onOpenScriptStudio: () => void;
+  onOpenReader?: (docId: string, page?: number) => void;
 }) {
   const [subMode, setSubMode] = useState<TibetanSubMode>(scope === 'spoken' ? 'tibetan_lhasa' : initialTrack);
   const [selectedUnitId, setSelectedUnitId] = useState<string>(
@@ -144,21 +152,28 @@ export function TibetanWorkbenchView({
   }, [activeUnitIndex, trackUnits, subMode, scope]);
 
   const unitContent = activeUnit ? TIBETAN_UNITS_CONTENT[activeUnit.id] : undefined;
+  const textbookBundle = useMemo(
+    () => (activeUnit ? getUnitTextbookBundle(activeUnit.id) : undefined),
+    [activeUnit],
+  );
+  const matchedExamples = textbookBundle?.examples || [];
+  const matchedReadings = textbookBundle?.readings || [];
+  const matchedExercises = textbookBundle?.exercises || [];
 
   const steps = useMemo(() => {
-    const hasReadings = Boolean(unitContent?.readings && unitContent.readings.length > 0);
-    const hasDrills = Boolean(unitContent?.drills && unitContent.drills.length > 0);
+    const totalReadings = (unitContent?.readings?.length || 0) + matchedReadings.length;
+    const totalDrills = (unitContent?.drills?.length || 0) + matchedExercises.length;
     const arr: Array<{ key: TibetanStepKey; label: string; count?: number }> = [
       { key: 'grammar', label: '語法講解', count: unitContent?.grammarBlocks.length },
     ];
-    if (hasReadings) {
-      arr.push({ key: 'readings', label: '原典精讀', count: unitContent?.readings?.length });
+    if (totalReadings > 0) {
+      arr.push({ key: 'readings', label: '原典精讀', count: totalReadings });
     }
-    if (hasDrills) {
-      arr.push({ key: 'drills', label: '隨堂測驗', count: unitContent?.drills?.length });
+    if (totalDrills > 0) {
+      arr.push({ key: 'drills', label: '隨堂測驗', count: totalDrills });
     }
     return arr;
-  }, [unitContent]);
+  }, [unitContent, matchedReadings.length, matchedExercises.length]);
 
   const activeStepIndex = useMemo(() => {
     const idx = steps.findIndex((s) => s.key === activeStep);
@@ -645,39 +660,50 @@ export function TibetanWorkbenchView({
             {/* STEP 1: Grammar Blocks & Reference Tables */}
             {currentStep?.key === 'grammar' && (
               <div className="space-y-4">
-                {unitContent?.grammarBlocks.map((gb, i) => (
-                  <div
-                    key={i}
-                    className="rounded-2xl p-5 space-y-3"
-                    style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-hairline)' }}
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h2 className="text-[15.5px] font-semibold m-0 inline-flex items-center gap-2">
-                        <Layers className="w-4 h-4" style={{ color: accentVar }} />
-                        <span>{gb.titleZh}</span>
-                      </h2>
-                      <span className="font-mono text-[11px] px-2 py-0.5 rounded" style={{ backgroundColor: 'var(--bg-subtle)', color: 'var(--text-muted)' }}>
-                        {gb.badge}
-                      </span>
-                    </div>
-                    <p className="text-[13.5px] leading-relaxed whitespace-pre-line m-0" style={{ color: 'var(--text-secondary)' }}>
-                      <InlineRichText text={gb.bodyZh} />
-                    </p>
-                    {gb.pills && (
-                      <div className="flex flex-wrap gap-1.5 pt-1">
-                        {gb.pills.map((p, pi) => (
-                          <span
-                            key={pi}
-                            className="text-[12px] px-2.5 py-1 rounded-lg script-safe"
-                            style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)', border: '1px solid var(--border-accent)' }}
-                          >
-                            {p}
-                          </span>
-                        ))}
+                {unitContent?.grammarBlocks.map((gb, i) => {
+                  const blockExamples = matchedExamples.filter((ex) => ex.grammarBlockIndex === i);
+                  return (
+                    <div
+                      key={i}
+                      className="rounded-2xl p-5 space-y-3"
+                      style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-hairline)' }}
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <h2 className="text-[15.5px] font-semibold m-0 inline-flex items-center gap-2">
+                          <Layers className="w-4 h-4" style={{ color: accentVar }} />
+                          <span>{gb.titleZh}</span>
+                        </h2>
+                        <span className="font-mono text-[11px] px-2 py-0.5 rounded" style={{ backgroundColor: 'var(--bg-subtle)', color: 'var(--text-muted)' }}>
+                          {gb.badge}
+                        </span>
                       </div>
-                    )}
-                  </div>
-                ))}
+                      <p className="text-[13.5px] leading-relaxed whitespace-pre-line m-0" style={{ color: 'var(--text-secondary)' }}>
+                        <InlineRichText text={gb.bodyZh} />
+                      </p>
+                      {gb.pills && (
+                        <div className="flex flex-wrap gap-1.5 pt-1">
+                          {gb.pills.map((p, pi) => (
+                            <span
+                              key={pi}
+                              className="text-[12px] px-2.5 py-1 rounded-lg script-safe"
+                              style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)', border: '1px solid var(--border-accent)' }}
+                            >
+                              {p}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                      {blockExamples.length > 0 && (
+                        <InlineKnowledgeExamples
+                          examples={blockExamples}
+                          isTibetan
+                          tibetanClass={fontSpec.cssClass}
+                          onOpenReader={onOpenReader}
+                        />
+                      )}
+                    </div>
+                  );
+                })}
 
                 {unitContent?.tables?.map((tbl, ti) => (
                   <div
@@ -730,41 +756,56 @@ export function TibetanWorkbenchView({
                     objectivesZh={activeUnit.objectivesZh}
                     objectivesEn={activeUnit.objectivesEn}
                     sourceMappings={activeUnit.sourceMappings}
+                    onOpenReader={onOpenReader}
                   />
                 )}
               </div>
             )}
 
             {/* STEP 2 (optional): Annotated Readings */}
-            {currentStep?.key === 'readings' && unitContent?.readings && (
-              <div className="space-y-3">
-                <h2 className="text-[15.5px] font-semibold m-0 inline-flex items-center gap-2">
-                  <BookOpen className="w-4 h-4" style={{ color: accentVar }} />
-                  <span>原典精讀與逐詞標注（上方可隨時切換 6 種書體）</span>
-                </h2>
-                {unitContent.readings.map((r) => (
-                  <div key={r.id} className="space-y-2.5">
-                    <div className="text-[13.5px] font-semibold">{r.title}</div>
-                    <GlossBlock raw={r.rawGloss} scriptMode="both" tibetanClass={fontSpec.cssClass} />
-                    {r.noteZh && (
-                      <div className="rounded-xl px-4 py-2.5 text-[12.5px]" style={{ backgroundColor: 'var(--bg-subtle)', color: 'var(--text-secondary)' }}>
-                        <strong style={{ color: 'var(--accent)' }}>語法解讀：</strong>
-                        <InlineRichText text={r.noteZh} />
+            {currentStep?.key === 'readings' && (Boolean(unitContent?.readings?.length) || matchedReadings.length > 0) && (
+              <div className="space-y-4">
+                {unitContent?.readings && unitContent.readings.length > 0 && (
+                  <div className="space-y-3">
+                    <h2 className="text-[15.5px] font-semibold m-0 inline-flex items-center gap-2">
+                      <BookOpen className="w-4 h-4" style={{ color: accentVar }} />
+                      <span>原典精讀與逐詞標注（上方可隨時切換 6 種書體）</span>
+                    </h2>
+                    {unitContent.readings.map((r) => (
+                      <div key={r.id} className="space-y-2.5">
+                        <div className="text-[13.5px] font-semibold">{r.title}</div>
+                        <GlossBlock raw={r.rawGloss} scriptMode="both" tibetanClass={fontSpec.cssClass} />
+                        {r.noteZh && (
+                          <div className="rounded-xl px-4 py-2.5 text-[12.5px]" style={{ backgroundColor: 'var(--bg-subtle)', color: 'var(--text-secondary)' }}>
+                            <strong style={{ color: 'var(--accent)' }}>語法解讀：</strong>
+                            <InlineRichText text={r.noteZh} />
+                          </div>
+                        )}
+                        {r.sanskritParallel && (
+                          <div className="rounded-xl px-4 py-3 space-y-1" style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-accent)' }}>
+                            <div className="text-[11px] font-mono" style={{ color: 'var(--accent)' }}>
+                              梵語平行原典（Sanskrit Parallel）
+                            </div>
+                            <div className="devanagari-text text-[18px]">{r.sanskritParallel.dev}</div>
+                            <div className="iast-text text-[13px]" style={{ color: 'var(--text-secondary)' }}>
+                              {r.sanskritParallel.iast}
+                            </div>
+                          </div>
+                        )}
                       </div>
-                    )}
-                    {r.sanskritParallel && (
-                      <div className="rounded-xl px-4 py-3 space-y-1" style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-accent)' }}>
-                        <div className="text-[11px] font-mono" style={{ color: 'var(--accent)' }}>
-                          梵語平行原典（Sanskrit Parallel）
-                        </div>
-                        <div className="devanagari-text text-[18px]">{r.sanskritParallel.dev}</div>
-                        <div className="iast-text text-[13px]" style={{ color: 'var(--text-secondary)' }}>
-                          {r.sanskritParallel.iast}
-                        </div>
-                      </div>
-                    )}
+                    ))}
                   </div>
-                ))}
+                )}
+
+                {matchedReadings.length > 0 && (
+                  <TextbookReadingsSection
+                    unitId={activeUnit.id}
+                    readings={matchedReadings}
+                    isTibetan
+                    tibetanClass={fontSpec.cssClass}
+                    onOpenReader={onOpenReader}
+                  />
+                )}
               </div>
             )}
 
@@ -835,6 +876,16 @@ export function TibetanWorkbenchView({
                       );
                     })}
                   </div>
+                )}
+
+                {matchedExercises.length > 0 && (
+                  <TextbookExercisesSection
+                    unitId={activeUnit.id}
+                    exercises={matchedExercises}
+                    isTibetan
+                    tibetanClass={fontSpec.cssClass}
+                    onOpenReader={onOpenReader}
+                  />
                 )}
 
                 {/* Objectives Check Card */}
