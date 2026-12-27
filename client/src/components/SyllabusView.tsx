@@ -16,6 +16,7 @@ import {
 import roadmapData from '../data/curriculum_roadmap.json';
 import { BOOTCAMP_STAGES } from '../data/devanagari_bootcamp';
 import lexiconData from '../data/sanskrit_lexicon.json';
+import { SPOKEN_VOCAB_ITEMS, SPOKEN_VS_LITERARY_TRAPS } from '../data/spoken_tibetan_studio';
 import verbinatorData from '../data/tibetan_verbinator.json';
 import {
   readClearedBootcampStages,
@@ -783,12 +784,14 @@ export function SpokenTibetanSyllabusView({
   onToggleComplete,
   onBackHome,
   onOpenSpokenLesson,
+  onOpenSpokenStudio,
   onOpenScriptStudio,
 }: {
   completedUnits: string[];
   onToggleComplete: (unitId: string) => void;
   onBackHome: () => void;
   onOpenSpokenLesson: (unitId: string) => void;
+  onOpenSpokenStudio: () => void;
   onOpenScriptStudio: () => void;
 }) {
   const completedSet = useMemo(() => new Set(completedUnits), [completedUnits]);
@@ -802,6 +805,27 @@ export function SpokenTibetanSyllabusView({
     [completedSet, units],
   );
   const progressPct = Math.round((doneCount / Math.max(1, units.length)) * 100);
+
+  const spokenStages = [
+    {
+      id: 'sp-stage-1',
+      titleZh: '第一階段（U1–U5）· 拼讀發音、日常問候與示證繫詞基礎',
+      subtitleZh: 'Samuels Units 1–5 ＋ Tournadre L1–L6：發音與聲調、判斷繫詞 yin/red、存在繫詞 yod/ʼdug/yod red、方位與賓館會話',
+      range: [1, 5] as const,
+    },
+    {
+      id: 'sp-stage-2',
+      titleZh: '第二階段（U6–U10）· 動詞時體、茶館交際、時間、飲食與購物',
+      subtitleZh: 'Samuels Units 6–10 ＋ Tournadre L7–L15：現在進行與習慣、過去時四示證助動詞（pa yin/song/byung/bzhag）、鐘點數詞、餐廳點菜與殺價',
+      range: [6, 10] as const,
+    },
+    {
+      id: 'sp-stage-3',
+      titleZh: '第三階段（U11–U15）· 健康旅行、間接引語、敬語系統與口書對譯',
+      subtitleZh: 'Samuels Units 11–15 ＋ Tournadre L16–L35 & App. 1：生病看診、長途旅行、轉述示證 za/lo、完整敬語 zhe sa、古典書面 vs. 現代口語辨異',
+      range: [11, 15] as const,
+    },
+  ];
 
   return (
     <div className="max-w-4xl mx-auto px-5 sm:px-8 py-9 sm:py-12 space-y-10 apple-enter">
@@ -825,10 +849,10 @@ export function SpokenTibetanSyllabusView({
               className="apple-display text-[28px] sm:text-[34px] font-semibold m-0"
               style={{ color: 'var(--text-primary)' }}
             >
-              藏語口語學習路線
+              藏語口語學習路線（Samuels 全 15 課）
             </h1>
             <p className="text-[14px] m-0 prose-measure" style={{ color: 'var(--text-secondary)' }}>
-              現代拉薩話共 5 課：從聲調拼讀、示證繫詞到日常敬語與口書轉譯。
+              嚴格依 Jonathan Samuels《Colloquial Tibetan》全 15 課順序編纂，完整補充 Nicolas Tournadre《Manual of Standard Tibetan》示證、敬語與口書語域辨異；每課均附情景對話表與純口語翻轉詞卡。
             </p>
           </div>
 
@@ -868,77 +892,121 @@ export function SpokenTibetanSyllabusView({
         </div>
       </header>
 
-      <div className="apple-group-list">
-        {units.map((u) => {
-          const isDone = completedSet.has(u.id);
-          const isRecommended = nextUnit?.id === u.id;
-          return (
-            <div
-              key={u.id}
-              onClick={() => onOpenSpokenLesson(u.id)}
-              className="apple-list-row px-5 py-4 flex items-center justify-between gap-4 cursor-pointer"
-              style={isRecommended ? { backgroundColor: 'var(--success-soft)' } : undefined}
-            >
-              <div className="flex items-start gap-3.5 min-w-0 flex-1">
-                <CompletionToggle
-                  done={isDone}
-                  highlighted={isRecommended}
-                  accentColor="var(--emerald)"
-                  onClick={() => onToggleComplete(u.id)}
-                />
-
-                <div className="min-w-0 flex-1 space-y-0.5">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span
-                      className="text-[12px] font-medium tabular-nums"
-                      style={{ color: isRecommended ? 'var(--emerald)' : 'var(--text-muted)' }}
-                    >
-                      {String(u.unitNumber).padStart(2, '0')}
-                    </span>
-                    <span className="text-[15px] font-medium" style={{ color: 'var(--text-primary)' }}>
-                      {u.titleZh}
-                    </span>
-                    {isRecommended && (
-                      <span
-                        className="text-[11px] font-medium px-2 py-0.5 rounded-full"
-                        style={{
-                          backgroundColor: 'var(--bg-elevated)',
-                          color: 'var(--emerald)',
-                          border: '1px solid var(--success-border)',
-                        }}
-                      >
-                        接下來學這課
-                      </span>
-                    )}
-                  </div>
-                  <div className="text-[12.5px]" style={{ color: 'var(--text-muted)' }}>
-                    {u.subtitleZh}
-                  </div>
-                </div>
-              </div>
-
-              {isRecommended ? (
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    onOpenSpokenLesson(u.id);
-                  }}
-                  className="primary-cta px-4 py-1.5 text-[12.5px] font-medium inline-flex items-center gap-1 shrink-0 cursor-pointer"
-                >
-                  <span>開始學習</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
-              ) : (
-                <span
-                  className="inline-flex items-center gap-1 text-[12.5px] shrink-0"
-                  style={{ color: isDone ? 'var(--emerald)' : 'var(--text-muted)' }}
-                >
-                  <span>{isDone ? '複習' : '進入'}</span>
-                  <ChevronRight className="w-4 h-4 opacity-60" />
-                </span>
-              )}
+      {/* Spoken Vocab, Flashcards, 15-Unit Dialogues & Spoken-vs-Literary Traps Studio Card */}
+      <div
+        onClick={onOpenSpokenStudio}
+        className="paper-card rounded-[22px] p-5 flex flex-wrap items-center justify-between gap-4 cursor-pointer transition-all"
+        style={{ borderColor: 'var(--success-border)', backgroundColor: 'var(--success-soft)' }}
+      >
+        <div className="flex items-start gap-3.5 min-w-0">
+          <BookMarked className="w-5 h-5 shrink-0 mt-0.5" style={{ color: 'var(--emerald)' }} />
+          <div className="space-y-1">
+            <div className="text-[15.5px] font-semibold" style={{ color: 'var(--text-primary)' }}>
+              藏語口語詞彙表・翻轉詞卡・15 課情景對話・⚠️ 口書避坑對照
             </div>
+            <div className="text-[12.5px]" style={{ color: 'var(--text-secondary)' }}>
+              收錄 {SPOKEN_VOCAB_ITEMS.length} 個精選純口語與敬語詞卡（自動記錄掌握度）、Samuels U1–U15 完整情景對話（可遮中文/藏文演練）及 {SPOKEN_VS_LITERARY_TRAPS.length} 組古典書面語避坑警示。
+            </div>
+          </div>
+        </div>
+        <span
+          className="inline-flex items-center gap-1 text-[13px] font-semibold shrink-0"
+          style={{ color: 'var(--emerald)' }}
+        >
+          <span>開啟口語工坊</span>
+          <ArrowRight className="w-4 h-4" />
+        </span>
+      </div>
+
+      {/* 3-Stage Samuels 15-Unit List */}
+      <div className="space-y-8">
+        {spokenStages.map((st) => {
+          const stageUnits = units.filter((u) => u.unitNumber >= st.range[0] && u.unitNumber <= st.range[1]);
+          return (
+            <section key={st.id} className="space-y-2.5">
+              <div className="px-1">
+                <h2 className="apple-heading text-[15.5px] font-semibold m-0" style={{ color: 'var(--text-primary)' }}>
+                  {st.titleZh}
+                </h2>
+                <p className="text-[12.5px] m-0 mt-0.5" style={{ color: 'var(--text-muted)' }}>
+                  {st.subtitleZh}
+                </p>
+              </div>
+              <div className="apple-group-list">
+                {stageUnits.map((u) => {
+                  const isDone = completedSet.has(u.id);
+                  const isRecommended = nextUnit?.id === u.id;
+                  return (
+                    <div
+                      key={u.id}
+                      onClick={() => onOpenSpokenLesson(u.id)}
+                      className="apple-list-row px-5 py-4 flex items-center justify-between gap-4 cursor-pointer"
+                      style={isRecommended ? { backgroundColor: 'var(--success-soft)' } : undefined}
+                    >
+                      <div className="flex items-start gap-3.5 min-w-0 flex-1">
+                        <CompletionToggle
+                          done={isDone}
+                          highlighted={isRecommended}
+                          accentColor="var(--emerald)"
+                          onClick={() => onToggleComplete(u.id)}
+                        />
+
+                        <div className="min-w-0 flex-1 space-y-0.5">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span
+                              className="text-[12px] font-medium tabular-nums"
+                              style={{ color: isRecommended ? 'var(--emerald)' : 'var(--text-muted)' }}
+                            >
+                              {String(u.unitNumber).padStart(2, '0')}
+                            </span>
+                            <span className="text-[15px] font-medium" style={{ color: 'var(--text-primary)' }}>
+                              {u.titleZh}
+                            </span>
+                            {isRecommended && (
+                              <span
+                                className="text-[11px] font-medium px-2 py-0.5 rounded-full"
+                                style={{
+                                  backgroundColor: 'var(--bg-elevated)',
+                                  color: 'var(--emerald)',
+                                  border: '1px solid var(--success-border)',
+                                }}
+                              >
+                                接下來學這課
+                              </span>
+                            )}
+                          </div>
+                          <div className="text-[12.5px]" style={{ color: 'var(--text-muted)' }}>
+                            {u.subtitleZh}
+                          </div>
+                        </div>
+                      </div>
+
+                      {isRecommended ? (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onOpenSpokenLesson(u.id);
+                          }}
+                          className="primary-cta px-4 py-1.5 text-[12.5px] font-medium inline-flex items-center gap-1 shrink-0 cursor-pointer"
+                        >
+                          <span>開始學習</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </button>
+                      ) : (
+                        <span
+                          className="inline-flex items-center gap-1 text-[12.5px] shrink-0"
+                          style={{ color: isDone ? 'var(--emerald)' : 'var(--text-muted)' }}
+                        >
+                          <span>{isDone ? '複習' : '進入'}</span>
+                          <ChevronRight className="w-4 h-4 opacity-60" />
+                        </span>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
           );
         })}
       </div>

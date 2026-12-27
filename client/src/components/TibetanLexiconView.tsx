@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
 import {
+  AlertTriangle,
   ArrowLeft,
+  ArrowRight,
   BookOpen,
   Eye,
   EyeOff,
@@ -69,8 +71,10 @@ const FAMILY_GROUPS = ['all', 'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J'];
 
 export function TibetanLexiconView({
   onBackToSyllabus,
+  onOpenSpokenStudio,
 }: {
   onBackToSyllabus?: () => void;
+  onOpenSpokenStudio?: () => void;
 }) {
   const [tab, setTab] = useState<'core1638' | 'disyllabic' | 'families' | 'morphology'>('core1638');
   const [fontKey, setFontKey] = useState<TibetanFontKey>('uchen');
@@ -181,6 +185,32 @@ export function TibetanLexiconView({
             {maskMeanings ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
             <span>{maskMeanings ? '顯示全部釋義' : '開啟遮義自測模式'}</span>
           </button>
+        </div>
+
+        {/* Register Distinction Notice: Literary vs. Everyday Spoken Tibetan */}
+        <div
+          className="rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3 text-[12.5px]"
+          style={{ backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-accent)' }}
+        >
+          <div className="flex items-start gap-2.5 min-w-0 flex-1">
+            <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" style={{ color: 'var(--amber)' }} />
+            <div style={{ color: 'var(--text-secondary)' }}>
+              <strong style={{ color: 'var(--text-primary)' }}>語域提醒（書面語 vs. 現代口語）：</strong>
+              本詞庫收錄大量<strong>古典書面藏語（ཡིག་སྐད）與佛典文獻詞彙</strong>（特別是三/四級雙音節詞、張濟川詞族與古典虛詞如{' '}
+              <code>bdag / khyod / rnams / ci / shin tu / zas</code>）。若要練習<strong>日常拉薩口語會話</strong>，請優先使用專為口語編排的「純口語詞彙・詞卡與避坑表」，避免開口說出「文言文」！
+            </div>
+          </div>
+          {onOpenSpokenStudio && (
+            <button
+              type="button"
+              onClick={onOpenSpokenStudio}
+              className="soft-cta px-3 py-1.5 text-[12px] font-semibold inline-flex items-center gap-1 cursor-pointer shrink-0"
+              style={{ color: 'var(--emerald)', borderColor: 'var(--success-border)' }}
+            >
+              <span>前往純口語詞卡與避坑表</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          )}
         </div>
 
         {/* 4 Main Tabs */}

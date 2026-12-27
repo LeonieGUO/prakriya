@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
+  BookMarked,
   BookOpen,
   CheckCircle2,
   Circle,
@@ -14,10 +15,12 @@ import {
 import roadmapData from '../data/curriculum_roadmap.json';
 import { TIBETAN_UNITS_CONTENT } from '../data/tibetan_lessons_content';
 import { TIBETAN_FONTS, type TibetanFontKey } from '../data/tibetan_script_studio';
+import { SPOKEN_DIALOGUES, SPOKEN_VOCAB_ITEMS } from '../data/spoken_tibetan_studio';
 import verbinatorData from '../data/tibetan_verbinator.json';
 import { GlossBlock } from './GlossBlock';
 import { InlineRichText } from './InlineRichText';
 import { SourceMappingPanel } from './SourceMappingPanel';
+import { SpokenDialogueCard, SpokenVocabAndFlashcards } from './SpokenTibetanStudioView';
 import { TibetanVerbCenter } from './TibetanVerbCenter';
 import { getUnitTextbookBundle } from '../data/textbook_matched_index';
 import {
@@ -53,12 +56,12 @@ export type TibetanSubMode =
   | 'sa_bo_bridge'
   | 'verbinator';
 
-type TibetanStepKey = 'grammar' | 'readings' | 'drills';
+type TibetanStepKey = 'grammar' | 'dialogue' | 'vocab' | 'readings' | 'drills';
 
 const TRACK_TABS: Array<{ id: TibetanSubMode; label: string; color: string; isTool?: boolean }> = [
   { id: 'tibetan_classical', label: '① 古典藏語 (8)', color: '#34d399' },
   { id: 'tibetan_old', label: '② 古藏語 (4)', color: '#a78bfa' },
-  { id: 'tibetan_lhasa', label: '拉薩口語 (5)', color: '#38bdf8' },
+  { id: 'tibetan_lhasa', label: '拉薩口語 (15)', color: '#38bdf8' },
   { id: 'sa_bo_bridge', label: '③ 梵藏對勘 (2)', color: '#f59e0b' },
   { id: 'verbinator', label: `工具：動詞變位全表 (748+${ALL_VERBS.length})`, color: '#e7c98a', isTool: true },
 ];
@@ -73,6 +76,7 @@ export function TibetanWorkbenchView({
   onToggleComplete,
   onBackToSyllabus,
   onOpenScriptStudio,
+  onOpenSpokenStudio,
   onOpenReader,
 }: {
   initialTrack?: TibetanSubMode;
@@ -82,6 +86,7 @@ export function TibetanWorkbenchView({
   onToggleComplete?: (unitId: string) => void;
   onBackToSyllabus?: () => void;
   onOpenScriptStudio: () => void;
+  onOpenSpokenStudio?: () => void;
   onOpenReader?: (docId: string, page?: number) => void;
 }) {
   const [subMode, setSubMode] = useState<TibetanSubMode>(scope === 'spoken' ? 'tibetan_lhasa' : initialTrack);
@@ -154,20 +159,35 @@ export function TibetanWorkbenchView({
   const matchedReadings = textbookBundle?.readings || [];
   const matchedExercises = textbookBundle?.exercises || [];
 
+  const hasSpokenDialogue = useMemo(
+    () => Boolean(activeUnit && SPOKEN_DIALOGUES.some((d) => d.unitId === activeUnit.id)),
+    [activeUnit],
+  );
+  const spokenVocabCount = useMemo(
+    () => (activeUnit ? SPOKEN_VOCAB_ITEMS.filter((v) => v.unitId === activeUnit.id).length : 0),
+    [activeUnit],
+  );
+
   const steps = useMemo(() => {
     const totalReadings = (unitContent?.readings?.length || 0) + matchedReadings.length;
     const totalDrills = (unitContent?.drills?.length || 0) + matchedExercises.length;
     const arr: Array<{ key: TibetanStepKey; label: string; count?: number }> = [
       { key: 'grammar', label: '語法講解', count: unitContent?.grammarBlocks.length },
     ];
+    if (scope === 'spoken' && hasSpokenDialogue) {
+      arr.push({ key: 'dialogue', label: '情景對話', count: 1 });
+    }
+    if (scope === 'spoken' && spokenVocabCount > 0) {
+      arr.push({ key: 'vocab', label: '本課詞彙・詞卡', count: spokenVocabCount });
+    }
     if (totalReadings > 0) {
-      arr.push({ key: 'readings', label: '原典精讀', count: totalReadings });
+      arr.push({ key: 'readings', label: scope === 'spoken' ? '教材例讀' : '原典精讀', count: totalReadings });
     }
     if (totalDrills > 0) {
       arr.push({ key: 'drills', label: '隨堂測驗', count: totalDrills });
     }
     return arr;
-  }, [unitContent, matchedReadings.length, matchedExercises.length]);
+  }, [unitContent, matchedReadings.length, matchedExercises.length, scope, hasSpokenDialogue, spokenVocabCount]);
 
   const activeStepIndex = useMemo(() => {
     const idx = steps.findIndex((s) => s.key === activeStep);
@@ -267,18 +287,31 @@ export function TibetanWorkbenchView({
           ) : (
             <div className="flex items-center gap-2 text-[13px] font-semibold" style={{ color: 'var(--emerald)' }}>
               <span className="w-2 h-2 rounded-full" style={{ backgroundColor: 'var(--emerald)' }} />
-              <span>現代拉薩口語課堂（共 5 課 · 依序學習）</span>
+              <span>現代拉薩口語課堂（Samuels 全 15 課 ＋ Tournadre 補充）</span>
             </div>
           )}
 
-          <button
-            type="button"
-            onClick={onOpenScriptStudio}
-            className="soft-cta px-3 py-1.5 text-[12px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
-          >
-            <Feather className="w-3.5 h-3.5" />
-            <span>查看藏文字母與書體</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-1.5">
+            {scope === 'spoken' && onOpenSpokenStudio && (
+              <button
+                type="button"
+                onClick={onOpenSpokenStudio}
+                className="soft-cta px-3 py-1.5 text-[12px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
+                style={{ color: 'var(--emerald)', borderColor: 'var(--success-border)' }}
+              >
+                <BookMarked className="w-3.5 h-3.5" />
+                <span>全部口語詞卡・對話・避坑表</span>
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={onOpenScriptStudio}
+              className="soft-cta px-3 py-1.5 text-[12px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              <Feather className="w-3.5 h-3.5" />
+              <span>查看藏文字母與書體</span>
+            </button>
+          </div>
         </div>
 
         {/* Clean Compact Calligraphic Font Switcher */}
@@ -587,6 +620,20 @@ export function TibetanWorkbenchView({
                     onOpenReader={onOpenReader}
                   />
                 )}
+              </div>
+            )}
+
+            {/* SPOKEN STEP: Unit Situational Dialogue */}
+            {currentStep?.key === 'dialogue' && scope === 'spoken' && (
+              <div className="space-y-4">
+                <SpokenDialogueCard unitId={activeUnit.id} fontCssClass={fontSpec.cssClass} />
+              </div>
+            )}
+
+            {/* SPOKEN STEP: Unit Pure-Spoken Vocabulary & Flashcards */}
+            {currentStep?.key === 'vocab' && scope === 'spoken' && (
+              <div className="space-y-4">
+                <SpokenVocabAndFlashcards unitId={activeUnit.id} fontCssClass={fontSpec.cssClass} />
               </div>
             )}
 

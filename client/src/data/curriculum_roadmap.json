@@ -1247,9 +1247,9 @@
     },
     {
       "id": "tibetan_lhasa",
-      "titleZh": "現代拉薩藏語口語",
-      "titleEn": "Modern Lhasa Spoken Tibetan & Evidentiality",
-      "descriptionZh": "整合周季文《藏文拼音教材·拉薩音》、Tournadre《Manual of Standard Tibetan》、Gawne & Hill《Evidential Systems》、Samuels 與《拉薩口語讀本》，徹底打通聲調拼讀、示證範疇與敬語會話。",
+      "titleZh": "現代拉薩藏語口語（Samuels 全 15 課 ＋ Tournadre 補充）",
+      "titleEn": "Colloquial Standard Tibetan (Samuels Units 1–15 + Tournadre Supplements)",
+      "descriptionZh": "嚴格依 Jonathan Samuels《Colloquial Tibetan》(Routledge, 2014) 第 1–15 課教學順序編纂，並有機融入 Tournadre & Dorje《Manual of Standard Tibetan》與 Gawne & Hill (2017) 示證系統知識點；內建純口語詞彙表、閃卡記憶、15 課實境對話與「口語 vs. 古典書面語」避坑對照。",
       "accentColor": "#38bdf8",
       "units": [
         {
@@ -1257,153 +1257,489 @@
           "track": "tibetan_lhasa",
           "unitNumber": 1,
           "stage": "foundation",
-          "titleZh": "拉薩音拼讀法則與聲調生成系統（高／低調與送氣對立）",
-          "titleEn": "Lhasa Phonology, Spelling-to-Sound Rules & Tonogenesis",
-          "subtitleZh": "從古典拼寫一秒推導拉薩口語發音：基字清濁決定高低調、前上加字改高調與去送氣、韻尾變音（-d/-n/-l/-s 引起元音變音與降調）",
-          "estimatedHours": 5,
+          "titleZh": "音節、字母組合與多音節詞（Samuels U1）",
+          "titleEn": "Pronunciation, Alphabet & Unit 1: Syllables, Letter Combinations and Words",
+          "subtitleZh": "Samuels 導論＋U1（p.1–20）：送氣與高低聲調、基字與前後上下加字、特例拼讀；補充 Tournadre 附錄一浮動鼻音與連讀變音",
+          "estimatedHours": 4,
           "objectivesZh": [
-            "掌握周季文與 Tournadre 的拉薩音拼讀推導表（聲母清濁→高低調、上下前加字對聲調與送氣的影響）",
-            "掌握韻尾輔音（-g/-ng/-d/-n/-b/-m/-r/-l/-s）的弱化、鼻化與元音前移規則（如 a+d/n/l/s → ä/e, u → ü, o → ö）"
+            "掌握拉薩口語高低兩大調類、送氣對立與四個元音符號（Samuels Pronunciation & U1）",
+            "能辨識單音節拼合、db-/zl-/lh- 等常見例外與多音節連讀變音（Tournadre Appendix 1）",
+            "建立「古藏文拼寫 ↔ 現代口語讀音」的橋樑，避免照字面誤讀書面音"
           ],
           "objectivesEn": [
-            "Derive Lhasa tone (high/low) and aspiration directly from Tibetan orthography",
-            "Apply syllable-final consonant reduction and vowel fronting/umlaut rules"
+            "Master aspiration, high/low tones, 30 letters, and 4 vowels (Samuels Pronunciation & U1)",
+            "Decode single/multisyllabic clusters, db-/zl-/lh- exceptions, and spoken sandhi (Tournadre App. 1)",
+            "Bridge Tibetan orthography and modern spoken pronunciation accurately"
           ],
           "sourceMappings": [
             {
+              "source": "Samuels",
+              "label": "Pronunciation & Unit 1 (p.1–20)"
+            },
+            {
               "source": "Tournadre",
-              "label": "Pronunciation & Writing (p.31–75)"
+              "label": "Pronunciation & Writing (p.31–75) · Appendix 1 (p.395–402)"
             },
             {
               "source": "LhasaReader",
-              "label": "周季文《拉薩音》p.11–138"
+              "label": "周季文《拉薩音》拼音總則"
             }
           ],
-          "status": "planned"
+          "status": "complete"
         },
         {
           "id": "bo-lh-u02",
           "track": "tibetan_lhasa",
           "unitNumber": 2,
-          "stage": "elementary",
-          "titleZh": "拉薩話核心繫詞與示證範疇入門（yin / red / yod / ʼdug / yod red）",
-          "titleEn": "Copulas & Core Evidentiality (Egophoric, Factual, Testimonial)",
-          "subtitleZh": "現代藏語最核心語法特徵：為什麼「我是／他是」「我有／他有」必須依證據來源選用不同動詞",
-          "estimatedHours": 5,
+          "stage": "foundation",
+          "titleZh": "你好！身體好嗎？——問候、自介與基本身份句（Samuels U2）",
+          "titleEn": "Unit 2: བཀྲ་ཤིས་བདེ་ལེགས། བདེ་པོ་ཡིན་པས། (Hello. Are you well?)",
+          "subtitleZh": "Samuels U2（p.21–33）：日常問候、自我介紹、問安、身份判斷繫詞 yin / red 與疑問助詞 pas；補充 Tournadre L1–L2 預期規則",
+          "estimatedHours": 3,
           "objectivesZh": [
-            "區分判斷繫詞（yin 自知 vs. red 一般事實）與存在／所有繫詞（yod 自知 vs. ʼdug 親見感官 vs. yod red 普遍事實）",
-            "掌握疑問句中的「預期規則」（Anticipation Rule：問對方時預先採用對方回答時的自知示證詞）"
+            "熟練運用 bkra shis bde legs / bde po yin pas 等拉薩日常問候與回應",
+            "掌握判斷繫詞 yin（自我）／red（客觀）與否定 min / ma red，並區分口語與古典書面語",
+            "學會以「預期規則（Anticipation Rule）」向對方發問（khyed rang ... yin pas?）"
           ],
           "objectivesEn": [
-            "Contrast equative (yin/red) and existential (yod/ʼdug/yod red) evidential copulas",
-            "Apply the Anticipation Rule in Lhasa Tibetan questions"
+            "Exchange greetings, introduce yourself, and inquire about health",
+            "Use essential copulas yin / red and negations min / ma red accurately",
+            "Ask identity questions using the Tournadre anticipation rule (khyed rang ... yin pas?)"
           ],
           "sourceMappings": [
             {
+              "source": "Samuels",
+              "label": "Unit 2: Hello. Are you well? (p.21–33)"
+            },
+            {
               "source": "Tournadre",
-              "label": "L1–L6 (p.76–121)"
+              "label": "L1–L2 Greetings, Word Order & Essential Copulas (p.76–87)"
             },
             {
               "source": "GawneHill2017",
-              "label": "Ch. 1, Ch. 3 (Egophoric), Ch. 7 (Lhasa Predicates)"
-            },
-            {
-              "source": "Samuels",
-              "label": "Colloquial Tibetan Units 1–4"
+              "label": "Ch. 3 Egophoric Anticipation Rule"
             }
           ],
-          "status": "planned"
+          "status": "complete"
         },
         {
           "id": "bo-lh-u03",
           "track": "tibetan_lhasa",
           "unitNumber": 3,
-          "stage": "intermediate",
-          "titleZh": "動詞時體與示證助動詞全系統（song / byung / bzhag / gi ʼdug）",
-          "titleEn": "Tense-Aspect & Evidential Auxiliaries (Direct, Inferential & Egophoric Past/Present/Future)",
-          "subtitleZh": "完整掌握拉薩話過去／進行／將來時態與親見、受事（byung）、推斷（bzhag）等示證標記",
-          "estimatedHours": 6,
+          "stage": "foundation",
+          "titleZh": "你從哪裡來？——身份、領屬、數詞、疑問尾與星期（Samuels U3）",
+          "titleEn": "Unit 3: ཁྱེད་རང་ག་ནས་ཡིན། (Where are you from?)",
+          "subtitleZh": "Samuels U3（p.34–46）：姓名籍貫年齡、屬格領屬、基數詞、確認疑問尾與星期一至日；補充 Tournadre L3–L4 人稱代詞與從格 nas",
+          "estimatedHours": 3,
           "objectivesZh": [
-            "分辨過去時四大示證助動詞：pa yin（自主完成）、song（親見已發生）、byung（動作指向說話者）、bzhag（由結果推斷）",
-            "熟練運用進行／習慣體（gi yod / gi ʼdug / gi yod red）與將來體（gi yin / gi red）"
+            "詢問並回答姓名、出生地、國籍與年齡（ga nas yin / lo ga tshod yin）",
+            "掌握口語屬格（ngaʼi / khyed rang gi）表達領屬關係與疑問確認尾（red pas / yin pa）",
+            "熟記數詞 1–100+ 與藏語星期七日（gzaʼ zla ba ～ gzaʼ nyi ma）"
           ],
           "objectivesEn": [
-            "Differentiate past evidential auxiliaries (pa yin, song, byung, bzhag)",
-            "Form progressive, habitual, and future constructions with proper evidential selection"
+            "Ask and share personal details (name, birthplace, age)",
+            "Express possession with genitive, count numbers, and use question tags",
+            "State the seven days of the week and use ablative nas for origin"
           ],
           "sourceMappings": [
             {
-              "source": "Tournadre",
-              "label": "L7–L15 (p.122–211)"
+              "source": "Samuels",
+              "label": "Unit 3: Where are you from? (p.34–46)"
             },
             {
-              "source": "GawneHill2017",
-              "label": "Ch. 5–6 (song/byung), Ch. 8 (Inference)"
+              "source": "Tournadre",
+              "label": "L3–L4 Pronouns & Genitive (p.88–103) · L7 Numbers (p.131)"
             }
           ],
-          "status": "planned"
+          "status": "complete"
         },
         {
           "id": "bo-lh-u04",
           "track": "tibetan_lhasa",
           "unitNumber": 4,
-          "stage": "intermediate",
-          "titleZh": "敬語系統（zhe sa）與日常實境會話",
-          "titleEn": "Honorific System (zhe sa) & Colloquial Dialogues",
-          "subtitleZh": "身體／物品／飲食／動作敬語構詞法（sku-/phyag-/zhal-/gsung-/thugs-）與高頻日常會話",
-          "estimatedHours": 5,
+          "stage": "elementary",
+          "titleZh": "扎西在哪裡？——存在動詞、方位、領有與家庭成員（Samuels U4）",
+          "titleEn": "Unit 4: བཀྲ་ཤིས་ག་པར་འདུག (Where is Tashi?)",
+          "subtitleZh": "Samuels U4（p.47–61）：存在繫詞 yod / ʼdug / yod red、方位後置詞、表達「擁有」與家庭稱謂；補充 Tournadre L5–L6 四種示證語氣總覽",
+          "estimatedHours": 4,
           "objectivesZh": [
-            "掌握敬語前綴構詞規則與常見不規則普通語 ↔ 敬語詞對（如 za→bzhes, ʼgro→phebs, lag pa→phyag）",
-            "能在日常社交、請益、佛寺交流情境中正確使用敬語與謙語"
+            "精準區分存在繫詞 yod（自我領屬／熟悉）、ʼdug（當下目擊感官）與 yod red（普遍常識）",
+            "運用 ga par（哪裡）與方位後置詞（nang la / sgang la / ʼog la / mdun la）描述位置與指路",
+            "用「X la Y yod / ʼdug」表達「擁有」並熟記拉薩口語家庭稱謂（避開古典書面詞）"
           ],
           "objectivesEn": [
-            "Form honorific nouns/verbs via honorificizers (sku, phyag, zhal, gsung, thugs)",
-            "Conduct everyday and academic dialogues using natural Lhasa honorific registers"
+            "Distinguish existential verbs yod, ʼdug, and yod red across evidential moods",
+            "Ask locations, describe positions with postpositions, and give directions",
+            "Express possession ('to have') and name family members in colloquial speech"
           ],
           "sourceMappings": [
             {
-              "source": "Tournadre",
-              "label": "L16–L22 (p.212–254)"
-            },
-            {
-              "source": "LhasaReader",
-              "label": "拉薩口語讀本 會話單元"
-            },
-            {
               "source": "Samuels",
-              "label": "Colloquial Tibetan Units 5–10"
+              "label": "Unit 4: Where is Tashi? (p.47–61)"
+            },
+            {
+              "source": "Tournadre",
+              "label": "L5–L6 Oblique -la, Evidential Moods & Existentials (p.105–121)"
+            },
+            {
+              "source": "GawneHill2017",
+              "label": "Ch. 7 Lhasa Predicates (yod / ʼdug / yod red)"
             }
           ],
-          "status": "planned"
+          "status": "complete"
         },
         {
           "id": "bo-lh-u05",
           "track": "tibetan_lhasa",
           "unitNumber": 5,
-          "stage": "advanced",
-          "titleZh": "現代拉薩口語 ↔ 古典書面藏語雙軌轉譯訓練",
-          "titleEn": "Bridging Modern Lhasa Spoken & Classical Literary Tibetan",
-          "subtitleZh": "同義句雙軌對照：看懂書面典籍如何轉述為道地拉薩口語，打通口語與文獻閱讀",
-          "estimatedHours": 4,
+          "stage": "elementary",
+          "titleZh": "在旅舍——訂房、請求祈使、道別與形容詞比較（Samuels U5）",
+          "titleEn": "Unit 5: མགྲོན་ཁང་ལ་ཡོད་པ། (At the guesthouse)",
+          "subtitleZh": "Samuels U5（p.62–73）：旅舍訂房、禮貌請求與命令（rogs gnang / dang）、送客與留步告別語、形容詞比較級與最高級；補充 Tournadre L4 & L19",
+          "estimatedHours": 3,
           "objectivesZh": [
-            "系統比對書面語與拉薩口語在功能詞（las→las/nas、kyang→yang/ʼang、zes→zhes/zer）、動詞助詞與詞彙上的對應關係",
-            "練習將古典藏語短文改述為現代拉薩口語（兼練口語聽讀與書面精讀）"
+            "能在旅舍辦理入住、詢問房間設施與價格（mgron khang / khang mig）",
+            "運用祈使助詞（rogs gnang / dang）提出禮貌請求，區分道別語 ga ler phebs（慢走）與 ga ler bzhugs（留步）",
+            "用比較格 -las 與最高級 -shos 描述並比較事物特徵"
           ],
           "objectivesEn": [
-            "Map Classical literary particles and verbs to their Modern Lhasa spoken equivalents",
-            "Practice bidirectional paraphrasing between Classical texts and Spoken Lhasa"
+            "Book a hotel/guesthouse room and ask about amenities",
+            "Make polite requests/orders and use proper Tibetan farewell formulas",
+            "Use adjectives, comparatives (-las), and superlatives (-shos)"
           ],
           "sourceMappings": [
             {
-              "source": "Tournadre",
-              "label": "L23–L25 & Literary Bridge (p.255–275)"
+              "source": "Samuels",
+              "label": "Unit 5: At the guesthouse (p.62–73)"
             },
             {
-              "source": "LhasaReader",
-              "label": "拉薩口語讀本 進階對讀"
+              "source": "Tournadre",
+              "label": "L4 Bare Imperative (p.103) · L19 Imperative Markers (p.243)"
             }
           ],
-          "status": "planned"
+          "status": "complete"
+        },
+        {
+          "id": "bo-lh-u06",
+          "track": "tibetan_lhasa",
+          "unitNumber": 6,
+          "stage": "elementary",
+          "titleZh": "喜歡與不喜歡——好惡、程度副詞、時間「當……時」與感受（Samuels U6）",
+          "titleEn": "Unit 6: དགའ་མི་དགའ། (Likes and dislikes)",
+          "subtitleZh": "Samuels U6（p.74–88）：表達好惡（dgaʼ po）、情緒反應、程度副詞（zhe drag / dpe）、時間從句（dus）與親身體驗；補充 Tournadre L5 & L9",
+          "estimatedHours": 3,
+          "objectivesZh": [
+            "自然表達喜好、厭惡與當下感官反應（dgaʼ po yod / zhim po ʼdug）",
+            "掌握口語程度副詞（zhe drags 非常、tog tsam 一點點、ha cang）與感歎句",
+            "使用時間從句（V-dus「當……的時候」）描述親身體驗與經歷"
+          ],
+          "objectivesEn": [
+            "Talk about likes, dislikes, and immediate sensory reactions",
+            "Express degrees with colloquial intensifiers, negation, and exclamations",
+            "Construct temporal 'when' clauses (dus) and report ongoing experiences"
+          ],
+          "sourceMappings": [
+            {
+              "source": "Samuels",
+              "label": "Unit 6: Likes and dislikes (p.74–88)"
+            },
+            {
+              "source": "Tournadre",
+              "label": "L5 Connective yang (p.111) · L9 Present Auxiliaries & Sensory Experiencer"
+            }
+          ],
+          "status": "complete"
+        },
+        {
+          "id": "bo-lh-u07",
+          "track": "tibetan_lhasa",
+          "unitNumber": 7,
+          "stage": "elementary",
+          "titleZh": "茶館閒聊——日常動作動詞、自主過去時與作格助詞（Samuels U7）",
+          "titleEn": "Unit 7: ཇ་ཁང་ལ་སྐད་ཆ་ཅི་གྲོས་མོལ་གྲོས་ཤོད་པ། (Banter at the teahouse)",
+          "subtitleZh": "Samuels U7（p.89–101）：與朋友輕鬆聊天、動作動詞造句、自主過去時（pa yin / song / pa red）與作格（-s / gis）；補充 Tournadre L7–L8 動詞分類",
+          "estimatedHours": 4,
+          "objectivesZh": [
+            "掌握自主動作動詞的過去時示證結構：pa yin（自己做）、song（親眼目擊）、pa red（客觀陳述）",
+            "正確於及物自主動詞施事主語上標記作格（ngas / khyed rang gis / khong gis）",
+            "在茶館日常情境中自然進行非正式對話與問答"
+          ],
+          "objectivesEn": [
+            "Chat informally with friends using everyday action verbs",
+            "Describe intentional past actions with pa yin, song, and pa red",
+            "Apply the agentive/ergative particle (-s / gis) accurately"
+          ],
+          "sourceMappings": [
+            {
+              "source": "Samuels",
+              "label": "Unit 7: Banter at the teahouse (p.89–101)"
+            },
+            {
+              "source": "Tournadre",
+              "label": "L7 Past Tense (p.129) · L8 Verb Classes & Agentive -gis (p.141–145)"
+            },
+            {
+              "source": "GawneHill2017",
+              "label": "Ch. 6 Origin & Use of Lhasa song"
+            }
+          ],
+          "status": "complete"
+        },
+        {
+          "id": "bo-lh-u08",
+          "track": "tibetan_lhasa",
+          "unitNumber": 8,
+          "stage": "intermediate",
+          "titleZh": "幾點鐘？——時間、正在進行、未來約定、電話與「因為」（Samuels U8）",
+          "titleEn": "Unit 8: ཆུ་ཚོད་ག་ཚོད་ལ། (At what time? Making arrangements)",
+          "subtitleZh": "Samuels U8（p.102–116）：報時、現在進行時（gi yod / gi ʼdug）、未來計劃（gi yin / gi red）、電話用語、口語原因「tsang」與日期；補充 Tournadre L8–L10",
+          "estimatedHours": 4,
+          "objectivesZh": [
+            "熟練報時（chu tshod ga tshod）與表達日期、月份、約定時間",
+            "區分現在進行（gi yod / gi ʼdug）與未來計劃（gi yin / gi red）的示證用法",
+            "掌握藏語電話應對禮儀與口語因果連詞 tsang（區別於書面語 pas）"
+          ],
+          "objectivesEn": [
+            "Tell time, state calendar dates, and handle phone conversations",
+            "Use present progressive (gi yod / gi ʼdug) and future plans (gi yin / gi red)",
+            "Express causality with colloquial tsang ('because')"
+          ],
+          "sourceMappings": [
+            {
+              "source": "Samuels",
+              "label": "Unit 8: At what time? Making arrangements (p.102–116)"
+            },
+            {
+              "source": "Tournadre",
+              "label": "L8 Future Auxiliaries (p.145–146) · L9 Present Auxiliaries (p.154–158)"
+            }
+          ],
+          "status": "complete"
+        },
+        {
+          "id": "bo-lh-u09",
+          "track": "tibetan_lhasa",
+          "unitNumber": 9,
+          "stage": "intermediate",
+          "titleZh": "飲食與餐館——點餐、藏餐名錄、需求與多動詞連動句（Samuels U9）",
+          "titleEn": "Unit 9: ཁ་ལག་དང་ཟ་ཁང་གི་སྐོར། (Food and restaurants)",
+          "subtitleZh": "Samuels U9（p.117–130）：餐館點菜、常見藏餐飲品、表達需要與想望（dgos / ʼdod）、飲食文化與連動句（nas / byas nas / ga）；補充 Tournadre L8 & L15",
+          "estimatedHours": 4,
+          "objectivesZh": [
+            "掌握點餐核心會話與常見藏式餐飲詞彙（kha lag, mog mog, thug pa, bod ja, rtsam pa）",
+            "精準使用能願動詞 dgos（需要／想要）與 ʼdod（渴望）表達需求",
+            "用連接詞 nas / byas nas 與目的標記 ga 串連多個動作動詞構成長句"
+          ],
+          "objectivesEn": [
+            "Order confidently in a Tibetan restaurant and identify traditional dishes",
+            "Express wants and needs using dgos and ʼdod",
+            "Combine multiple action verbs in serial/purposive sentences"
+          ],
+          "sourceMappings": [
+            {
+              "source": "Samuels",
+              "label": "Unit 9: Food and restaurants (p.117–130)"
+            },
+            {
+              "source": "Tournadre",
+              "label": "L8 Invitation to a Meal (p.137) · L15 Dining & Modal Verbs"
+            }
+          ],
+          "status": "complete"
+        },
+        {
+          "id": "bo-lh-u10",
+          "track": "tibetan_lhasa",
+          "unitNumber": 10,
+          "stage": "intermediate",
+          "titleZh": "購物與議價——主動承擔、習慣動作與限定副詞（Samuels U10）",
+          "titleEn": "Unit 10: ཉོ་ཆ་རྒྱག་པ། (Shopping)",
+          "subtitleZh": "Samuels U10（p.131–146）：問價殺價、主動承擔結構（dgos「我來做！」）、習慣動作（gi yod red）、「只有／太過／是否」；補充 Tournadre L22–L23 市集對話",
+          "estimatedHours": 4,
+          "objectivesZh": [
+            "能流暢在拉薩市集問價、稱重與禮貌議價（ga tshod red / gong gcog）",
+            "掌握主動承擔句型（ngas byed dgos「我來辦」）與規律習慣體（gi yod / gi yod red）",
+            "靈活運用 ma gtogs（只有／除了）、drags（太……）與正反選擇疑問句"
+          ],
+          "objectivesEn": [
+            "Make purchases, ask prices, and bargain politely at Tibetan markets",
+            "Use volunteering constructions (dgos) and habitual aspect (gi yod red)",
+            "Apply colloquial adverbs for 'only', 'whether or not', and 'too/excessive'"
+          ],
+          "sourceMappings": [
+            {
+              "source": "Samuels",
+              "label": "Unit 10: Shopping (p.131–146)"
+            },
+            {
+              "source": "Tournadre",
+              "label": "L22–L23 Shopping & Bargaining Dialogues (p.255–268)"
+            }
+          ],
+          "status": "complete"
+        },
+        {
+          "id": "bo-lh-u11",
+          "track": "tibetan_lhasa",
+          "unitNumber": 11,
+          "stage": "intermediate",
+          "titleZh": "身體不適？——就醫、非自主動詞、身體部位與義務（Samuels U11）",
+          "titleEn": "Unit 11: བདེ་པོ་མི་འདུག་གས། (Aren't you well?)",
+          "subtitleZh": "Samuels U11（p.147–162）：看醫生描述病痛、非自主動詞與向心過去助詞 byung、人體部位普通與敬語詞、「必須／應該」；補充 Tournadre L8 & L34–L35",
+          "estimatedHours": 4,
+          "objectivesZh": [
+            "熟練向醫生描述症狀與身體感受（mgo na / chams pa phog / bde po mi ʼdug）",
+            "掌握非自主動詞與向心示證助動詞 byung（指向第一人稱或非自主親身經歷）",
+            "熟記身體部位普通語與敬語詞對照，並表達「必須／應該」（dgos / rgyu）"
+          ],
+          "objectivesEn": [
+            "Describe ailments and physical sensations to a doctor",
+            "Use non-intentional verbs with receptive egophoric byung",
+            "Name body parts (ordinary & honorific) and express obligation ('must/should')"
+          ],
+          "sourceMappings": [
+            {
+              "source": "Samuels",
+              "label": "Unit 11: Aren't you well? (p.147–162)"
+            },
+            {
+              "source": "Tournadre",
+              "label": "L8 Receptive byung (p.147) · L34–L35 Doctor Visit & Tibetan Medicine (p.343–356)"
+            },
+            {
+              "source": "GawneHill2017",
+              "label": "Ch. 5–6 Receptive byung & Experiential Predicates"
+            }
+          ],
+          "status": "complete"
+        },
+        {
+          "id": "bo-lh-u12",
+          "track": "tibetan_lhasa",
+          "unitNumber": 12,
+          "stage": "intermediate",
+          "titleZh": "旅行——天氣、推測語氣、能願、方式副詞與條件句（Samuels U12）",
+          "titleEn": "Unit 12: འགྲུལ་སྐྱོད་ཀྱི་སྐོར། (Travel)",
+          "subtitleZh": "Samuels U12（p.163–179）：安排行程、談天氣、不確定與推測（pa ʼdra / sa red / a yod）、能力許可（thub / shes / chog）、條件句 na；補充 Tournadre L19 & L29–L30",
+          "estimatedHours": 4,
+          "objectivesZh": [
+            "討論交通行程與高原天氣變化（gnam gshis / char pa / gangs）",
+            "表達推測、不確定與痕跡推斷（pa ʼdra / sa red / bzhag / a yod）",
+            "區分三種「能／可以」（thub 能力、shes 技能、chog 許可）並運用條件句（na）與方式副詞"
+          ],
+          "objectivesEn": [
+            "Discuss travel plans, transport, and weather conditions",
+            "Express uncertainty, probability, and inference (pa ʼdra, sa red, bzhag, a yod)",
+            "Distinguish thub / shes / chog ('can/may'), manner adverbs, and 'if' clauses (na)"
+          ],
+          "sourceMappings": [
+            {
+              "source": "Samuels",
+              "label": "Unit 12: Travel (p.163–179)"
+            },
+            {
+              "source": "Tournadre",
+              "label": "L19 Modal chog (p.245) · L29 Probability a yod/a yin (p.313) · L30 Manner (p.318)"
+            },
+            {
+              "source": "GawneHill2017",
+              "label": "Ch. 8 Inference & Deferred Evidence (bzhag)"
+            }
+          ],
+          "status": "complete"
+        },
+        {
+          "id": "bo-lh-u13",
+          "track": "tibetan_lhasa",
+          "unitNumber": 13,
+          "stage": "advanced",
+          "titleZh": "他說了什麼？——轉述引語、關係從句與兩類過去時（Samuels U13）",
+          "titleEn": "Unit 13: ག་རེ་ཟེར། (What did he say?)",
+          "subtitleZh": "Samuels U13（p.180–196）：傳話轉述（zer / 傳聞助詞 za）、關係從句（mkhan / sa / yag）、體驗過去（myong）與推斷過去（bzhag）、認知動詞 shes / ha go；補充 Tournadre L20 & L32",
+          "estimatedHours": 4,
+          "objectivesZh": [
+            "運用直接／間接引語（zer）與傳聞示證語尾 za 轉達他人話語",
+            "用名物化詞綴 mkhan（施事）、sa（處所）、yag（對象／工具）構成口語關係從句",
+            "區分兩種過去體驗（myong 曾經 vs bzhag 推斷結果），並掌握 shes（知道）與 ha go（明白）"
+          ],
+          "objectivesEn": [
+            "Pass on messages and report speech with zer and hearsay za",
+            "Build colloquial relative clauses with mkhan, sa, and yag",
+            "Contrast past experiential (myong) vs inferential (bzhag) and know/understand verbs"
+          ],
+          "sourceMappings": [
+            {
+              "source": "Samuels",
+              "label": "Unit 13: What did he say? (p.180–196)"
+            },
+            {
+              "source": "Tournadre",
+              "label": "L20 Nominalizers (p.247) · L32 Indirect Questions & stangs (p.331–332)"
+            }
+          ],
+          "status": "complete"
+        },
+        {
+          "id": "bo-lh-u14",
+          "track": "tibetan_lhasa",
+          "unitNumber": 14,
+          "stage": "advanced",
+          "titleZh": "恭敬交際——完整敬語體系、敬語引語與時間連接詞（Samuels U14）",
+          "titleEn": "Unit 14: གུས་ཞབས་ཐོག (Respectfully)",
+          "subtitleZh": "Samuels U14（p.197–215）：宗教與正式場合敬語、普通／敬語／謙語三層級、敬語動詞（phebs/bzhes/gnang/gsungs）與時間連接詞（sngon la / rjes la）；補充 Tournadre L16–L22 & L34",
+          "estimatedHours": 4,
+          "objectivesZh": [
+            "掌握與上師、長輩、陌生人對話的敬語系統（sku / gsung / thugs / phyag / zhal / zhabs 構詞法）",
+            "區分敬語（phebs / bzhes / gnang / gzigs）與謙語（zhu / phul / bcar）的正確適用對象",
+            "熟練「……可以嗎」（ʼgrig gi red pas）、yag 組合與時間連接詞（sngon la 之前、rjes la 之後、nas bzung 自從）"
+          ],
+          "objectivesEn": [
+            "Converse politely with religious teachers and senior figures using zhe sa",
+            "Distinguish ordinary, honorific, and humilific speech levels and quotes",
+            "Use permission phrases, yag-constructions, and time connectives (before/after/since)"
+          ],
+          "sourceMappings": [
+            {
+              "source": "Samuels",
+              "label": "Unit 14: Respectfully (p.197–215)"
+            },
+            {
+              "source": "Tournadre",
+              "label": "L16–L22 Honorific System (p.212–254) · L34 gong la / rjes la (p.345)"
+            }
+          ],
+          "status": "complete"
+        },
+        {
+          "id": "bo-lh-u15",
+          "track": "tibetan_lhasa",
+          "unitNumber": 15,
+          "stage": "advanced",
+          "titleZh": "換個視角——敬語微差、固定助詞、觀點表達與口書語域辨異（Samuels U15）",
+          "titleEn": "Unit 15: ཕྱོགས་གཞན་དག་ནས་བལྟས་ན…… (From another perspective...)",
+          "subtitleZh": "Samuels U15（p.216–233）：敬語避錯、肢體禮儀、固定助動詞、縮略問句、方位與表達觀點；補充 Tournadre Appendix 1 口語 vs 古典書面語詞彙界線總整",
+          "estimatedHours": 4,
+          "objectivesZh": [
+            "避開敬語常見誤區（絕不對自己用敬語、敬語謙語對象切勿顛倒）並理解藏族交際禮儀",
+            "熟練縮略問句、另一種條件式、動詞名詞化與表達個人觀點（bsam gyi ʼdug）",
+            "徹底釐清現代拉薩口語（kha skad）與古典書面藏語（yig skad）的詞彙與語法分水嶺（Tournadre App. 1）"
+          ],
+          "objectivesEn": [
+            "Master honorific nuances, avoid common mistakes, and express nuanced opinions",
+            "Use fixed auxiliaries, abbreviated questions, direction words, and nominalizations",
+            "Distinguish spoken colloquial vocabulary cleanly from classical literary-only words (Tournadre App. 1)"
+          ],
+          "sourceMappings": [
+            {
+              "source": "Samuels",
+              "label": "Unit 15: From another perspective... (p.216–233) & Grammar Summary"
+            },
+            {
+              "source": "Tournadre",
+              "label": "Appendix 1: Differences between Literary and Spoken Tibetan (p.395–405) · L31–L33"
+            }
+          ],
+          "status": "complete"
         }
       ]
     },

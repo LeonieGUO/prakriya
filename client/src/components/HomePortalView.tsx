@@ -36,6 +36,7 @@ export type AppView =
   | 'bo_syllabus'
   | 'tibetan'
   | 'bo_spoken_syllabus'
+  | 'bo_spoken_studio'
   | 'tibetan_spoken';
 
 export type LessonTabKey = 'overview' | 'phonetics' | 'grammar' | 'vocab' | 'readings' | 'drills';
@@ -102,6 +103,7 @@ export function HomePortalView({
   onOpenTibetan,
   onOpenSpokenSyllabus,
   onOpenSpokenLesson,
+  onOpenSpokenStudio,
   onOpenReader,
 }: {
   completedUnits: string[];
@@ -114,6 +116,7 @@ export function HomePortalView({
   onOpenTibetan: (section: 'studio' | 'lessons' | 'verbinator', track?: TibetanSubMode, unitId?: string) => void;
   onOpenSpokenSyllabus: () => void;
   onOpenSpokenLesson: (unitId?: string) => void;
+  onOpenSpokenStudio?: () => void;
   onOpenReader: (docId?: string) => void;
 }) {
   const [toolsOpen, setToolsOpen] = useState(false);
@@ -436,28 +439,28 @@ export function HomePortalView({
                   藏語口語
                 </h2>
                 <p className="text-[13.5px] m-0 leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                  現代拉薩話專線：從高低聲調拼讀、核心繫詞、助動詞到日常敬語會話。
+                  嚴格依 Samuels《Colloquial Tibetan》全 15 課編纂，補充 Tournadre《Manual of Standard Tibetan》示證、敬語與口書避坑知識點。
                 </p>
               </div>
 
               <div className="pt-4 border-t" style={{ borderColor: 'var(--border-hairline)' }}>
                 <div className="text-[11px] font-medium tracking-wide uppercase" style={{ color: 'var(--text-muted)' }}>
-                  學習順序
+                  學習順序（Samuels U1–U15）
                 </div>
                 <GuidedSteps
                   accentColor="var(--emerald)"
                   steps={[
-                    { num: '1', text: '第 1 課掌握拉薩聲調與拼讀', done: completedSet.has('bo-lh-u01'), current: !completedSet.has('bo-lh-u01') },
+                    { num: '1', text: '第 1–5 課：拉薩發音、問候與示證繫詞', done: completedSet.has('bo-lh-u05'), current: spokenDoneCount < 5 },
                     {
                       num: '2',
                       text:
                         spokenDoneCount === 0
-                          ? '第 2–4 課學示證繫詞與敬語'
+                          ? '第 6–12 課：時體、飲食購物與旅行對話'
                           : `繼續第 ${nextSpokenUnit.unitNumber} 課 · ${nextSpokenUnit.titleZh}`,
-                      done: spokenDoneCount >= 4,
-                      current: completedSet.has('bo-lh-u01') && spokenDoneCount < SPOKEN_TIBETAN_UNITS.length,
+                      done: spokenDoneCount >= 12,
+                      current: spokenDoneCount >= 5 && spokenDoneCount < 12,
                     },
-                    { num: '3', text: '第 5 課銜接口語與書面語轉譯', done: completedSet.has('bo-lh-u05') },
+                    { num: '3', text: '第 13–15 課：轉述、敬語與口書對譯＋詞卡', done: completedSet.has('bo-lh-u15'), current: spokenDoneCount >= 12 && spokenDoneCount < SPOKEN_TIBETAN_UNITS.length },
                   ]}
                 />
               </div>
@@ -477,16 +480,29 @@ export function HomePortalView({
                 <ArrowRight className="w-4 h-4 shrink-0" />
               </button>
 
-              <div className="flex items-center justify-center gap-4 text-[12.5px]">
+              <div className="flex flex-wrap items-center justify-center gap-3 text-[12.5px]">
                 <button
                   type="button"
                   onClick={onOpenSpokenSyllabus}
                   className="bg-transparent border-0 p-0 inline-flex items-center gap-0.5 cursor-pointer hover:underline"
                   style={{ color: 'var(--text-secondary)' }}
                 >
-                  <span>查看 5 課目錄</span>
+                  <span>查看 15 課目錄</span>
                   <ChevronRight className="w-3.5 h-3.5 opacity-70" />
                 </button>
+                {onOpenSpokenStudio && (
+                  <>
+                    <span className="opacity-25">·</span>
+                    <button
+                      type="button"
+                      onClick={onOpenSpokenStudio}
+                      className="bg-transparent border-0 p-0 cursor-pointer hover:underline font-medium"
+                      style={{ color: 'var(--emerald)' }}
+                    >
+                      詞卡・對話・避坑
+                    </button>
+                  </>
+                )}
                 <span className="opacity-25">·</span>
                 <button
                   type="button"

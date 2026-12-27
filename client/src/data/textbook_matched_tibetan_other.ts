@@ -3,7 +3,7 @@ import type { UnitTextbookBundle } from './textbook_matched_types';
 /**
  * Multi-Textbook Matched Examples, Readings & Exercises for:
  * - Old Literary Tibetan (bo-ot-u01..u04) — Joanna Bialek (2026)
- * - Modern Lhasa Spoken Tibetan (bo-lh-u01..u05) — Tournadre & Dorje, Gawne & Hill (2017), Samuels, 周季文/拉薩口語讀本
+ * - Modern Lhasa Spoken Tibetan (bo-lh-u01..u15) — Samuels《Colloquial Tibetan》U1–U15, Tournadre & Dorje《Manual of Standard Tibetan》, Gawne & Hill (2017), 周季文《拉薩音》
  * - Sanskrit–Tibetan Bridge (bridge-u01..u02) — LuoHong, Bandeng_SKT2025, Bialek2022, Bentor
  */
 export const TEXTBOOK_MATCHED_TIBETAN_OTHER: Record<string, UnitTextbookBundle> = {
@@ -226,7 +226,7 @@ export const TEXTBOOK_MATCHED_TIBETAN_OTHER: Record<string, UnitTextbookBundle> 
   },
 
   // =========================================================================
-  // MODERN LHASA SPOKEN TIBETAN (bo-lh-u01..u05)
+  // MODERN LHASA SPOKEN TIBETAN (bo-lh-u01..u15 — SAMUELS U1–U15 + TOURNADRE)
   // =========================================================================
   'bo-lh-u01': {
     unitId: 'bo-lh-u01',
@@ -234,41 +234,40 @@ export const TEXTBOOK_MATCHED_TIBETAN_OTHER: Record<string, UnitTextbookBundle> 
       {
         id: 'bolh1-ex1',
         grammarBlockIndex: 0,
-        source: 'Tournadre',
-        sourceRef: 'Tournadre & Dorje《Manual of Standard Tibetan》p.35–58',
-        readerPage: 44,
-        script: 'ཀ (ká 高平) vs. ག (kha 低升) · གངས (khang 高降) vs. བསྒྲུབས (trup 高降)',
+        source: 'Samuels',
+        sourceRef: 'Samuels《Colloquial Tibetan》Unit 1 Alphabet & Syllables p.1–20',
+        script: 'ཀ (ká 高平) vs. ག (kha 低升) · གངས (khang 低降) vs. བསྒྲུབས (trup 高降)',
         translit: 'ka [ká 高調] vs. ga [kʰà 低調] · gangs [kʰàŋ] vs. bsgrubs [ʈúp 高降]',
-        translationZh: '拉薩話聲調生成示範：清基字→高調，單寫濁基字→低調送氣，帶前後加字的濁基字→低調不送氣',
-        analysisZh: 'Tournadre 拼讀核心三律：① 清輔音基字（如 `ཀ ཁ ཅ ཆ ཏ ཐ པ ཕ`）一律讀**高調**；② 鼻音與半元音單寫為低調（如 `ང་ ngà`），加上上／前加字立刻拉成**高調**（如 `ལྔ་ ngá`「五」、`སྣ་ ná`「鼻」）；③ 韻尾 `-d / -s / -l / -n` 會令元音發生**變音（umlaut：a→ä, o→ö, u→ü）**！',
+        translationZh: '拉薩話聲調生成示範：清基字→高調，單寫濁基字→低調送氣，帶前／上加字的濁基字→低調不送氣',
+        analysisZh: 'Samuels U1 拼讀核心三律：① 清輔音基字（`ཀ ཁ ཅ ཆ ཏ ཐ པ ཕ`）一律讀**高調**；② 鼻音單寫為低調（`ང་ ngà`），加上／前加字立刻拉成**高調**（`ལྔ་ ngá`「五」、`སྣ་ ná`「鼻」）；③ 韻尾 `-d / -s / -l / -n` 觸發**元音前移變音（umlaut：a→ä, o→ö, u→ü）**。',
       },
       {
         id: 'bolh1-ex2',
-        grammarBlockIndex: 0,
+        grammarBlockIndex: 1,
         source: 'LhasaReader',
-        sourceRef: '周季文《藏文拼音教材・拉薩音》p.25–68',
+        sourceRef: '周季文《藏文拼音教材・拉薩音》& Tournadre App. 1',
         readerDocId: 'book-lh-zhou-jiwen',
-        script: 'བོད → phö̀ (西藏) · ཆོས → chö́ (法) · ལྷ་ས → lhäsa / lhása (拉薩) · སྐད → kä́ (語言)',
-        translit: 'bod [pʰø̀ʔ] · chos [tɕʰǿʔ] · lha sa [l̥ása] · skad [kɛ́ʔ]',
-        translationZh: '西藏 · 佛法 · 拉薩 · 語言',
-        analysisZh: '周季文《拉薩音》必背變音四組：`a + d/s/n/l → ä/e`（`skad → kä́`）；`o + d/s/n/l → ö`（`bod → phö̀`, `chos → chö́`）；`u + d/s/n/l → ü`（`bdud → dǜ`）！',
+        script: 'བོད → phö̀ (西藏) · ཆོས → chö́ (法) · ལྷ་ས → lhäsa / lhása (拉薩) · དགེ་འདུན → ge-ndün (僧伽)',
+        translit: 'bod [pʰø̀ʔ] · chos [tɕʰǿʔ] · lha sa [l̥ása] · dge ʼdun [gendỹ]',
+        translationZh: '西藏 · 佛法 · 拉薩 · 僧伽（詞中浮動鼻音 ʼ- 向前音節補尾！）',
+        analysisZh: 'Tournadre 與周季文共同強調的連讀關鍵：雙音節詞中，第二音節的 `འ / མ / ར` 前加字會化作第一音節的鼻尾音或邊音（`dge ʼdun → gendün`、`bcu gnyis → chugnyi`），絕不可逐字僵讀！',
       },
     ],
     readings: [
       {
         id: 'bolh1-tr1',
         source: 'Tournadre',
-        sourceRef: 'Tournadre《Manual of Standard Tibetan》L1 Greeting & Place Names p.76–79',
+        sourceRef: 'Tournadre《Manual of Standard Tibetan》Phonology & L1 p.35–78',
         readerPage: 78,
-        titleZh: 'Tournadre 第 1 課拼音讀本：拉薩日常問候與地名發音實演',
+        titleZh: 'Samuels U1 × Tournadre L1 拼讀實演：拉薩日常問候與地名讀音',
         linkedTopics: ['高／低調辨識', '前加字靜音與變音', '拉薩語序 SOV'],
         rawGloss: `\\num (LH1.T1)
-\\ex Tournadre L1 p.78 拉薩入門會話
+\\ex Samuels U1 × Tournadre L1 拉薩入門拼讀句
 \\gla བཀྲ་ཤིས་ བདེ་ལེགས ། ཁྱེད་རང་ ག་ནས་ ཡིན་ པ ། ང་ ལྷ་ས་ ནས་ ཡིན །
 \\glb bkra.shis bde.legs | khyed.rang ga.nas yin pa | nga lha.sa nas yin |
 \\glc 吉祥(trashi) 安樂(dele) | 您(khyerang) 何處-從(khane) 是.EGO Q | 我(nga) 拉薩(lhasa) 從 是.EGO |
 \\ft 扎西德勒（您好）！請問您是哪裡人？——我是拉薩人。`,
-        walkthroughZh: '逐音節聽出拼寫與讀音的規則轉換：`bkra`（前加 `b-` 靜音，`k+r` 捲舌化讀 `tra` 高調）、`shis`（尾 `-s` 使 `i` 拉長變調 `shi:`）、`bde`（前加 `b-` 使濁 `d` 不送氣讀低調 `de`）、`legs`（讀 `le:`）！',
+        walkthroughZh: '逐音節聽出拼寫與讀音的規則轉換：`bkra`（前加 `b-` 靜音，`k+r` 捲舌化讀 `tra` 高調）、`shis`（尾 `-s` 使 `i` 拉長讀 `shi:`）、`bde`（前加 `b-` 使濁 `d` 不送氣讀低調 `de`）、`legs`（讀 `le:`）！',
       },
     ],
     exercises: [
@@ -289,18 +288,6 @@ export const TEXTBOOK_MATCHED_TIBETAN_OTHER: Record<string, UnitTextbookBundle> 
         answer: 'ང་ 為低調（ngà），ལྔ་ 因加上加字 ལ 變為高調（ngá）',
         explanationZh: '鼻音（`ང ཉ ན མ`）單寫天生低調，但只要戴上任何上加字或前加字（`ལྔ`、`སྣ`、`དམར`），聲帶立刻繃緊轉為**高調**！',
       },
-      {
-        id: 'bolh1-exer2',
-        source: 'LhasaReader',
-        sourceRef: '周季文《拉薩音》變音練習',
-        readerDocId: 'book-lh-zhou-jiwen',
-        kind: 'parse',
-        linkedTopicZh: '韻尾 `-d / -s` 引發元音變音（a→ä, o→ö, u→ü）',
-        promptZh: '寫出這四個超高頻詞在拉薩話中的實際發音特徵（聲調＋是否變音）：`བོད (bod)`、`སྐད (skad)`、`ཡུལ (yul)`、`ཆོས (chos)`',
-        stimulusScript: 'བོད · སྐད · ཡུལ · ཆོས',
-        answer: 'phö̀ (低調變音ö) · kä́ (高調變音ä) · yǜl (低調變音ü) · chö́ (高調變音ö)',
-        explanationZh: '四個韻尾全屬於前化音 `d / s / l`，因此 `o→ö`, `a→ä`, `u→ü` 全部觸發變音；`བ` 單寫濁唇音讀低調送氣 `ph-`！',
-      },
     ],
   },
 
@@ -310,82 +297,54 @@ export const TEXTBOOK_MATCHED_TIBETAN_OTHER: Record<string, UnitTextbookBundle> 
       {
         id: 'bolh2-ex1',
         grammarBlockIndex: 0,
-        source: 'Tournadre',
-        sourceRef: 'Tournadre《Manual of Standard Tibetan》L2–L5 p.82–112',
-        readerPage: 109,
-        script: 'ང་སློབ་ཕྲུག་ཡིན། (Ego 自我) · ཁོང་དགེ་རྒན་རེད། (Factual 客觀) · ང་ལ་དེབ་ཡོད། (我有) · ཅོག་ཙེའི་སྒང་ལ་དེབ་འདུག (目擊桌上有書)',
-        translit: 'nga slob phrug yin / · khong dge rgan red / · nga la deb yod / · cog tseʼi sgang la deb ʼdug /',
-        translationZh: '我是學生。他是老師。我有書。桌上（我親眼看到）有本書。',
-        analysisZh: 'Tournadre 第 1–5 課與 Gawne & Hill 2017 的示證四宮格：① 判斷繫詞：`yin`（自我已知）vs. `red`（客觀事實）；② 存在繫詞：`yod`（自我領屬／熟悉）vs. `ʼdug`（親眼目擊感官發現）vs. `yod red`（普遍常識，如「拉薩有很多寺院」）！',
+        source: 'Samuels',
+        sourceRef: 'Samuels《Colloquial Tibetan》Unit 2 Hello. Are you well? p.21–33',
+        script: 'ང་སློབ་ཕྲུག་ཡིན། (Ego 自我) · ཁོང་དགེ་རྒན་རེད། (Factual 客觀) · བདེ་པོ་ཡིན་པས། (您好嗎？)',
+        translit: 'nga slob phrug yin / · khong dge rgan red / · bde po yin pas /',
+        translationZh: '我是學生。他是老師。您好嗎？',
+        analysisZh: 'Samuels 第 2 課核心：判斷繫詞 `yin`（自知 Egophoric，否定 `min`）vs. `red`（客觀事實 Factual，否定 `ma red`）。切記口語「您」說 `ཁྱེད་རང (khyed rang)`，切勿用古典書面語的 `ཁྱོད (khyod)`！',
       },
       {
         id: 'bolh2-ex2',
-        grammarBlockIndex: 0,
+        grammarBlockIndex: 1,
         source: 'GawneHill2017',
-        sourceRef: 'Gawne & Hill 2017 Ch. 3 & Ch. 7 (Anticipation Rule) p.194',
+        sourceRef: 'Tournadre L1–L2 & Gawne & Hill 2017 Ch. 7 (Anticipation Rule) p.194',
         readerPage: 194,
-        script: 'ཁྱེད་རང་བོད་པ་ཡིན་པས། (問句預期對方答 yin，故問句先用 yin!) → ལགས་ཡིན། ང་བོད་པ་ཡིན།',
+        script: 'ཁྱེད་རང་བོད་པ་ཡིན་པས། → ལགས་ཡིན། ང་བོད་པ་ཡིན།',
         translit: 'khyed rang bod pa yin pas / → lags yin / nga bod pa yin /',
         translationZh: '請問您是藏族嗎？——是的，我是藏族。',
-        analysisZh: '拉薩話最迷人的**預期規則（Anticipation Rule）**：向第二人稱「你」提問時，問話者要站在對方的立場「預支」對方回答時會用的繫詞！因為對方會答 `yin`，所以問「你是嗎」也用 **`yin pas`**（不用 *red pas）！',
+        analysisZh: '拉薩話最迷人的**預期規則（Anticipation Rule）**：向第二人稱「您」提問時，須預先使用對方回答時會用的自知繫詞 **`yin pas`**（而非 *red pas）！',
       },
     ],
     readings: [
       {
         id: 'bolh2-tr1',
         source: 'Tournadre',
-        sourceRef: 'Tournadre L4–L5 Dialogue p.100–110',
-        readerPage: 105,
-        titleZh: 'Tournadre 第 4–5 課會話：自我介紹、國籍與示證繫詞實演',
-        linkedTopics: ['判斷繫詞 yin / red', '預期規則 yin pas', '普遍常識 yod red'],
+        sourceRef: 'Tournadre《Manual of Standard Tibetan》L1–L2 Greeting & Copulas p.78–86',
+        readerPage: 82,
+        titleZh: 'Tournadre L1–L2 會話對讀：初次見面問候與身份介紹',
+        linkedTopics: ['判斷繫詞 yin / red', '預期規則 yin pas', '稱謂後綴 lags'],
         rawGloss: `\\num (LH2.T1)
-\\ex Tournadre L4–5 實境會話（p.105 改編對讀）
-\\gla ངའི་ མིང་ ལ་ བཀྲ་ཤིས་ ཟེར་ གྱི་ཡོད ། ཕ་རན་སི་ ལ་ ལྷ་ས་ ནང་བཞིན་ གངས་རི་ མང་པོ་ ཡོད་རེད་ པས །
-\\glb nga-ʼi ming la bkra.shis zer gyi.yod | pha.ran.si la lha.sa nang.bzhin gangs.ri mang.po yod.red pas |
-\\glc 我-GEN 名字 DAT 扎西 稱呼 IPFV.EGO | 法國 LOC 拉薩 如 雪山 很多 EX.FACT Q |
-\\ft 我的名字叫扎西。法國也像拉薩一樣有很多雪山嗎？`,
-        walkthroughZh: '精準體驗三種示證選擇：說自己名字用自我已知 `gyi yod`；問法國的地理常識（既非親眼剛發現也非個人領屬）用普遍常識繫詞 **`yod red`**！',
-      },
-      {
-        id: 'bolh2-tr2',
-        source: 'Samuels',
-        sourceRef: 'Samuels《Colloquial Tibetan》Units 1–4',
-        titleZh: 'Samuels《Colloquial Tibetan》第 3 單元：目擊發現 `ʼdug` vs. 自我領屬 `yod`',
-        linkedTopics: ['目擊感官 ʼdug', '否定 mi ʼdug / med'],
-        rawGloss: `\\num (LH2.S1)
-\\ex Samuels Units 3–4 示證對比會話
-\\gla དཀར་ཡོལ་ ནང་ ལ་ ཇ་ འདུག་ གས ། ལགས་ མི་འདུག ། དཀར་ཡོལ་ སྟོང་པ་ རེད །
-\\glb dkar.yol nang la ja ʼdug gas | lags mi.ʼdug | dkar.yol stong.pa red |
-\\glc 茶碗 內 LOC 茶 EX.SENS Q | 敬語 NEG.EX.SENS | 茶碗 空 COP.FACT |
-\\ft （看看）茶碗裡面有茶嗎？——沒有呢（我看見空了），茶碗是空的。`,
-        walkthroughZh: '茶碗裡有沒有茶需要「親眼看一眼才知道」，因此問句用 `ʼdug gas`、回答「看過了沒有」用 `mi ʼdug`（絕不用表示個人長期沒有的 `med`）！',
+\\ex Tournadre L1–2 實境問候（p.82 改編對讀）
+\\gla བཀྲ་ཤིས་ བདེ་ལེགས ། ཁྱེད་རང་ བདེ་པོ་ ཡིན་ པས ། ལགས་ ཡིན ། ཁོང་ དགེ་རྒན་ རེད་ པས །
+\\glb bkra.shis bde.legs | khyed.rang bde.po yin pas | lags yin | khong dge.rgan red pas |
+\\glc 吉祥 安樂 | 您 健康 COP.EGO Q | 敬語 COP.EGO | 他(敬) 老師 COP.FACT Q |
+\\ft 您好！請問您身體好嗎？——挺好的。請問那位是老師嗎？`,
+        walkthroughZh: '同段話精準對比兩個問句：直接問「您」用預期規則 `yin pas`；詢問第三人稱「那位」則回歸客觀事實繫詞 `red pas`！',
       },
     ],
     exercises: [
       {
         id: 'bolh2-exer1',
-        source: 'GawneHill2017',
-        sourceRef: 'Gawne & Hill 2017 Ch. 7 Evidential Selection Quiz',
-        readerPage: 205,
-        kind: 'mcq',
-        linkedTopicZh: '四種存在繫詞（`yod / ʼdug / yod red / med`）情境選擇',
-        promptZh: '你剛走進朋友的房間，突然發現桌上有兩隻貓（事前不知，親眼看見），應該用哪一個存在繫詞？',
-        options: ['འདུག (ʼdug · 目擊感官)', 'ཡོད (yod · 自我領屬)', 'ཡོད་རེད (yod red · 普遍常識)', 'ཡིན (yin · 自我判斷)'],
-        answer: 'འདུག (ʼdug · 目擊感官)',
-        explanationZh: '透過當下五官直接目擊的新發現（mirative / testimonial）在拉薩話裡一律用 `འདུག (ʼdug)`；若那兩隻貓是你自己養的，才用 `yod`！',
-      },
-      {
-        id: 'bolh2-exer2',
         source: 'Tournadre',
-        sourceRef: 'Tournadre L4 Anticipation Rule Drill p.98',
-        readerPage: 98,
-        kind: 'translate_to_target',
-        linkedTopicZh: '預期規則（Anticipation Rule）問句造句',
-        promptZh: '用拉薩口語翻譯問句與回答：「請問您有時間（དུས་ཚོད dus tshod）嗎？——有，我有時間。」',
-        answer: 'ཁྱེད་རང་ལ་དུས་ཚོད་ཡོད་པས། — ལགས་ཡོད། ང་ལ་དུས་ཚོད་ཡོད།',
-        answerScript: 'ཁྱེད་རང་ལ་དུས་ཚོད་ཡོད་པས། — ལགས་ཡོད། ང་ལ་དུས་ཚོད་ཡོད།',
-        answerTranslit: 'khyed rang la dus tshod yod pas / — lags yod / nga la dus tshod yod /',
-        explanationZh: '問對方有沒有時間，預期對方會回答 `yod`（自我擁有的時間），因此問句也要提前用 `yod pas`！',
+        sourceRef: 'Tournadre L2 Anticipation Rule Drill',
+        readerPage: 85,
+        kind: 'mcq',
+        linkedTopicZh: '預期規則（Anticipation Rule）繫詞選擇',
+        promptZh: '當面禮貌詢問一位新認識的藏族朋友「您是老師嗎？」，句尾應選哪組繫詞？',
+        options: ['ཡིན་པས། (yin pas)', 'རེད་པས། (red pas)', 'འདུག་གས། (ʼdug gas)', 'ཡིན་ནོ། (yin no)'],
+        answer: 'ཡིན་པས། (yin pas)',
+        explanationZh: '對方回答「我是老師」會用自知繫詞 `yin`，故提問時必須用 `yin pas`；`yin no` 則是純古典書面語終結助詞，口語絕不說！',
       },
     ],
   },
@@ -396,55 +355,37 @@ export const TEXTBOOK_MATCHED_TIBETAN_OTHER: Record<string, UnitTextbookBundle> 
       {
         id: 'bolh3-ex1',
         grammarBlockIndex: 0,
-        source: 'Tournadre',
-        sourceRef: 'Tournadre L7–L14 Past & Imperfective Auxiliaries p.125–200',
-        readerPage: 134,
-        script: 'ངས་ཁ་ལག་བཟས་པ་ཡིན། (自主做了) · ཁོང་ཕེབས་སོང་། (親眼目擊他走了) · ཆར་པ་བབས་བཞག (看地濕推斷剛下過雨) · ངའི་ལག་པ་ན་བྱུང་། (非自主親歷我手痛了)',
-        translit: 'ngas kha lag bzas pa yin / · khong phebs song / · char pa babs bzhag / · ngaʼi lag pa na byung /',
-        translationZh: '我吃過飯了。他離開了（我親眼見）。剛下過雨（從地面痕跡推知）。我手痛了（我親身經歷）。',
-        analysisZh: '過去時四大示證助動詞黃金四分法：`pa yin`（自我自主行動）、`song`（親眼目擊他者或客觀變化）、`byung`（朝向「我」發生或「我」的非自主體驗）、`bzhag`（憑結果痕跡推斷 inferential）！',
+        source: 'Samuels',
+        sourceRef: 'Samuels《Colloquial Tibetan》Unit 3 Where are you from? p.34–46',
+        script: 'ཁྱེད་རང་ག་ནས་ཡིན། · ངའི་མིང་ལ་བཀྲ་ཤིས་ཟེར་གྱི་ཡོད། · དེ་རིང་གཟའ་ཟླ་བ་རེད།',
+        translit: 'khyed rang ga nas yin / · ngaʼi ming la bkra shis zer gyi yod / · de ring gzaʼ zla ba red /',
+        translationZh: '您是哪裡人？· 我的名字叫扎西。· 今天是星期一。',
+        analysisZh: 'Samuels 第 3 課四大要點：從格 `ག་ནས (ga nas)` 問籍貫、屬格 `ངའི (ngaʼi)` 表領屬、口語疑問詞 `ག་རེ (ga re「什麼」)` 取代古典 `ཅི (ci)`，以及星期七日（`གཟའ་ཟླ་བ` 月曜＝週一至 `གཟའ་ཉི་མ` 日曜＝週日）。',
       },
       {
         id: 'bolh3-ex2',
-        grammarBlockIndex: 0,
-        source: 'GawneHill2017',
-        sourceRef: 'Gawne & Hill 2017 Ch. 5–6 (song vs. byung) & Ch. 8 (bzhag) p.168',
-        readerPage: 168,
-        script: 'ཁོང་གིས་ང་ལ་དེབ་གཅིག་གནང་བྱུང་། (動作指向我 → byung) vs. ཁོང་གིས་བཀྲ་ཤིས་ལ་དེབ་གཅིག་གནང་སོང་། (動作指向他人 → song)',
-        translit: 'khong gis nga la deb gcig gnang byung / vs. khong gis bkra shis la deb gcig gnang song /',
-        translationZh: '他送了我一本書（指向第一人稱用 byung）vs. 他送了扎西一本書（我目擊他給別人用 song）',
-        analysisZh: 'Gawne & Hill 專章揭示 `byung`（原義「來到／出現」）的「向心性（egophoric receptive）」：只要動作的受益者或經歷者是「我」，即使施事是第三人稱，過去助動詞也必用 `byung`！',
-      },
-    ],
-    readings: [
-      {
-        id: 'bolh3-tr1',
+        grammarBlockIndex: 1,
         source: 'Tournadre',
-        sourceRef: 'Tournadre L11–L13 Narrative & Evidential Shift p.178',
-        readerPage: 178,
-        titleZh: 'Tournadre 第 11–13 課：拉薩口語過去時四助動詞實境對讀',
-        linkedTopics: ['pa yin 自我自主過去', 'song 目擊過去', 'bzhag 結果推斷', 'gi ʼdug 正在目擊'],
-        rawGloss: `\\num (LH3.T1)
-\\ex Tournadre L11–13 示證切換短篇
-\\gla ཁ་སང་ ང་ ཁྲོམ་ ལ་ ཕྱིན་ པ་ཡིན ། དེ་རིང་ ཕྱི་ལོགས་ ལ་ གངས་ མང་པོ་ བབས་ བཞག །
-\\glb kha.sang nga khrom la phyin pa.yin | de.ring phyi.logs la gangs mang.po babs bzhag |
-\\glc 昨天 我 市場 DAT 去.PST PST.EGO | 今天 外面 LOC 雪 很多 降.PST PST.INFER |
-\\ft 昨天我去市場了（我自己主動去的）；今天外面（一看滿地白雪）下了好大的雪啊！`,
-        walkthroughZh: '看說話者如何瞬間切換語氣：昨天自己去逛街是親身自主行為 → `phyin pa yin`；早上推開窗看見滿地積雪，並沒親眼看它整夜下，而是憑積雪痕跡推斷 → **`babs bzhag`**！',
+        sourceRef: 'Tournadre《Manual of Standard Tibetan》L3–L4 Pronouns & Numerals p.88–98',
+        readerPage: 92,
+        script: 'ང་ཚོ (我們) · ཁྱེད་རང་ཚོ (你們) · ཁོང་ཚོ (他們) ← 口語複數一律加 ཚོ (tsho)，不用古典 རྣམས (rnams)！',
+        translit: 'nga tsho · khyed rang tsho · khong tsho',
+        translationZh: '我們 · 你們 · 他們（現代拉薩口語人稱複數）',
+        analysisZh: 'Tournadre 特別提醒初學者：現代口語名詞與代詞的複數後綴是 **`ཚོ (tsho)`**；古典佛典裡的 `རྣམས (rnams)`、`དག (dag)`、`ཅག (cag)` 在日常對話中會顯得像說文言文！',
       },
     ],
+    readings: [],
     exercises: [
       {
         id: 'bolh3-exer1',
-        source: 'GawneHill2017',
-        sourceRef: 'Gawne & Hill 2017 Ch. 6 & 8 Evidential Contrast Quiz',
-        readerPage: 232,
+        source: 'Samuels',
+        sourceRef: 'Samuels Unit 3 Question Words & Register Quiz',
         kind: 'mcq',
-        linkedTopicZh: '`pa yin` / `song` / `byung` / `bzhag` 精準辨析',
-        promptZh: '早上起來看到廚房桌上的茶杯空了，知道室友剛才把茶喝完了（沒親眼看到過程），句末應選哪個助動詞？',
-        options: ['བཞག (bzhag · 痕跡推斷)', 'སོང (song · 親眼目擊過程)', 'པ་ཡིན (pa yin · 我自己喝的)', 'བྱུང (byung · 指向我的體驗)'],
-        answer: 'བཞག (bzhag · 痕跡推斷)',
-        explanationZh: '`bzhag`（口語讀作 `shaʼ`）專表「沒親眼看到動作過程，但看到了留下的現場證據（inferential / deferred evidence）」！',
+        linkedTopicZh: '口語疑問詞 `ག་རེ` vs. 古典 `ཅི`',
+        promptZh: '在拉薩街頭問「這是什麼？」，最自然道地的口語說法是？',
+        options: ['འདི་ག་རེ་རེད། (ʼdi ga re red)', 'འདི་ཅི་ཡིན་ནམ། (ʼdi ci yin nam)', 'འདི་གང་ཡིན་ནོ།', 'འདི་ཇི་ལྟར་རེད།'],
+        answer: 'འདི་ག་རེ་རེད། (ʼdi ga re red)',
+        explanationZh: '口語「什麼」必說 `ག་རེ (ga re)`；`ཅི་ཡིན་ནམ (ci yin nam)` 是純古典書面疑問句！',
       },
     ],
   },
@@ -455,45 +396,53 @@ export const TEXTBOOK_MATCHED_TIBETAN_OTHER: Record<string, UnitTextbookBundle> 
       {
         id: 'bolh4-ex1',
         grammarBlockIndex: 0,
+        source: 'Samuels',
+        sourceRef: 'Samuels《Colloquial Tibetan》Unit 4 Where is Tashi? p.47–61',
+        script: 'ང་ལ་དེབ་ཡོད། (我有書 · 自知) · ཅོག་ཙེའི་སྒང་ལ་དེབ་འདུག (親眼看到桌上有書) · བོད་ལ་གཡག་མང་པོ་ཡོད་རེད། (常識：西藏有很多犛牛)',
+        translit: 'nga la deb yod / · cog tseʼi sgang la deb ʼdug / · bod la g.yag mang po yod red /',
+        translationZh: '我有書。· 桌上有書（我親眼見）。· 西藏有很多犛牛（客觀常識）。',
+        analysisZh: 'Samuels 第 4 課導入拉薩話最核心的存在繫詞三分法：`ཡོད (yod)` 自知／個人領屬、`འདུག (ʼdug)` 當下親見感官、`ཡོད་རེད (yod red)` 普遍事實常識！',
+      },
+      {
+        id: 'bolh4-ex2',
+        grammarBlockIndex: 1,
         source: 'Tournadre',
-        sourceRef: 'Tournadre L16–L22 Honorific System (zhe sa) p.212–250',
-        readerPage: 215,
-        script: 'ཕེབས (去/來 HON ← འགྲོ/ཡོང) · བཞེས (吃/喝/拿 HON ← ཟ/འཐུང) · གསུངས (說 HON ← བཤད) · གཟིགས (看 HON ← ལྟ) · ཕྱག་དེབ (書 HON ← དེབ)',
-        translit: 'phebs · bzhes · gsungs · gzigs · phyag deb',
-        translationZh: '蒞臨／前往 · 享用 · 宣說 · 閱覽 · 尊書（手 phyag ＋ 書 deb）',
-        analysisZh: '拉薩話敬語（`ཞེ་ས zhe sa`）構詞極有規律：身體與日用品前冠上核心敬語名詞（如手 **`ཕྱག phyag`** → `phyag deb` 書、`phyag dngul` 錢；口 **`ཞལ zhal`** → `zhal lag` 飯菜；身 **`སྐུ sku`** → `sku gzugs` 身體）！且**永遠不可對自己使用敬語**！',
+        sourceRef: 'Tournadre L5–L6 Oblique -la & Locative Postpositions p.104–116',
+        readerPage: 109,
+        script: 'ནང་ལ (裡面) · སྒང་ལ (上面) · འོག་ལ (下面) · མདུན་ལ (前面) · རྒྱབ་ལ (後面) · འཁྲིས་ལ (旁邊)',
+        translit: 'nang la · sgang la · ʼog la · mdun la · rgyab la · ʼkhris la',
+        translationZh: '在……裡面／上面／下面／前面／後面／旁邊（口語萬用方位結構：N + 屬格 + 方位詞 + la）',
+        analysisZh: '相較古典書面語多樣的終點格（`su/tu/du/ru/-r`），現代拉薩口語幾乎全由 **`ལ (la)`** 一統天下，配六大方位詞即可描述所有空間位置！',
       },
     ],
     readings: [
       {
         id: 'bolh4-tr1',
-        source: 'Tournadre',
-        sourceRef: 'Tournadre L22–L23 Market & Shopping Dialogue p.256',
-        readerPage: 256,
-        titleZh: 'Tournadre 拉薩市集對話：買蘋果殺價與敬語交際（p.256 原典）',
-        linkedTopics: ['市集日常敬語', '數詞量詞與價格', '條件句 na'],
-        rawGloss: `\\num (LH4.T1)
-\\ex Tournadre p.256 市集實境會話（Lobzang 與攤販）
-\\gla ཨ་ཅག་ལགས ། ཀུ་ཤུ་ ག་ཚོད་ རེད ། རྒྱ་མ་ གཅིག་ ལ་ སྒོར་མོ་ བཞི་ རེད ། ག་ཚོད་ བཞེས་ ག །
-\\glb a.cag.lags | ku.shu ga.tshod red | rgya.ma gcig la sgor.mo bzhi red | ga.tshod bzhes ga |
-\\glc 大姊-HON | 蘋果 多少 COP.FACT | 斤 一 DAT 元 四 COP.FACT | 多少 買.HON FUT.Q |
-\\ft 大姊您好，蘋果多少錢？——四塊錢一斤。您要買多少？`,
-        walkthroughZh: '極道地的拉薩生活口語！攤販對顧客買東西用萬能敬語動詞 **`བཞེས (bzhes)`**（可表吃、喝、買、收受）；顧客稱呼女性攤販用親切敬稱 **`ཨ་ཅག་ལགས (a cag lags)`**（大姊您好）！',
+        source: 'Samuels',
+        sourceRef: 'Samuels Unit 4 Evidential Contrast Dialogue',
+        titleZh: 'Samuels 第 4 課對讀：目擊發現 `ʼdug` vs. 自我領屬 `yod`',
+        linkedTopics: ['目擊感官 ʼdug', '否定 mi ʼdug / med', '方位詞 nang la'],
+        rawGloss: `\\num (LH4.S1)
+\\ex Samuels U4 示證存在對比會話
+\\gla དཀར་ཡོལ་ ནང་ ལ་ ཇ་ འདུག་ གས ། ལགས་ མི་འདུག ། དཀར་ཡོལ་ སྟོང་པ་ རེད །
+\\glb dkar.yol nang la ja ʼdug gas | lags mi.ʼdug | dkar.yol stong.pa red |
+\\glc 茶碗 內 LOC 茶 EX.SENS Q | 敬語 NEG.EX.SENS | 茶碗 空 COP.FACT |
+\\ft （看一眼）茶碗裡有茶嗎？——沒有（我看到空了），茶碗是空的。`,
+        walkthroughZh: '看茶碗裡有沒有茶需要「親眼看一眼」，因此問句用 `ʼdug gas`、回答「看過了沒有」用 `mi ʼdug`（絕不用表示個人長期沒有的 `med`）！',
       },
     ],
     exercises: [
       {
         id: 'bolh4-exer1',
-        source: 'Samuels',
-        sourceRef: 'Samuels《Colloquial Tibetan》Units 6–8 Honorific Drill',
-        kind: 'transform',
-        linkedTopicZh: '普通語 → 拉薩敬語（zhe sa）替換練習',
-        promptZh: '把以下普通說法改寫成對尊長使用的敬語句：`ཁྱེད་རང་ཇ་འཐུང་གི་ཡིན་པས།`（您要喝茶嗎？）',
-        stimulusScript: 'ཁྱེད་རང་ཇ་འཐུང་གི་ཡིན་པས།',
-        answer: 'ཁྱེད་རང་གསོལ་ཇ་བཞེས་ཀྱི་ཡིན་པས།',
-        answerScript: 'ཁྱེད་རང་གསོལ་ཇ་བཞེས་ཀྱི་ཡིན་པས།',
-        answerTranslit: 'khyed rang gsol ja bzhes kyi yin pas /',
-        explanationZh: '「茶」`ja` → 敬語 `གསོལ་ཇ (gsol ja)`；「喝」`ʼthung` → 敬語 `བཞེས (bzhes)`；注意 `bzhes` 尾音 `-s` 讓後方的進行助詞由 `gi` 依韻尾連音變為 `kyi`！',
+        source: 'GawneHill2017',
+        sourceRef: 'Gawne & Hill 2017 Ch. 7 Evidential Selection Quiz',
+        readerPage: 205,
+        kind: 'mcq',
+        linkedTopicZh: '存在繫詞 `yod / ʼdug / yod red` 精準辨析',
+        promptZh: '推開朋友房門突然看到窗台上有兩隻貓（當下親眼新發現），句尾存在繫詞應選？',
+        options: ['འདུག (ʼdug · 目擊感官)', 'ཡོད (yod · 自我領屬)', 'ཡོད་རེད (yod red · 普遍常識)', 'ཡིན (yin · 自知判斷)'],
+        answer: 'འདུག (ʼdug · 目擊感官)',
+        explanationZh: '透過當下五官親見的新發現一律用 `འདུག (ʼdug)`；若是你自己養的貓，才用自知繫詞 `ཡོད (yod)`。',
       },
     ],
   },
@@ -504,24 +453,501 @@ export const TEXTBOOK_MATCHED_TIBETAN_OTHER: Record<string, UnitTextbookBundle> 
       {
         id: 'bolh5-ex1',
         grammarBlockIndex: 0,
+        source: 'Samuels',
+        sourceRef: 'Samuels《Colloquial Tibetan》Unit 5 At the guesthouse p.62–73',
+        script: 'ཁང་མིག་སྟོང་པ་ཡོད་པས། · བཞུགས་རོགས་གནང་། (請坐) · ག་ལེར་ཕེབས། (慢走) · ག་ལེར་བཞུགས། (留步)',
+        translit: 'khang mig stong pa yod pas / · bzhugs rogs gnang / · ga ler phebs / · ga ler bzhugs /',
+        translationZh: '有空房嗎？· 請坐。· 慢走（對離開者說）。· 留步／再見（對留下者說）。',
+        analysisZh: 'Samuels 第 5 課三大實用口語：禮貌請求萬用尾 **`རོགས་གནང (rogs gnang)`**、形容詞比較級 **`ལས (las「比…」)`**，以及藏語道別黃金分工——離開的人說 `ག་ལེར་བཞུགས`（請留步），留下的人說 `ག་ལེར་ཕེབས`（請慢走）！',
+      },
+      {
+        id: 'bolh5-ex2',
+        grammarBlockIndex: 1,
         source: 'Tournadre',
-        sourceRef: 'Tournadre L23–L25 Literary Bridge p.255–275',
-        readerPage: 262,
-        script: '口語：ངས་དེབ་འདི་བཀླགས་པ་ཡིན།  ↔  書面：བདག་གིས་གླེགས་བམ་འདི་བཀླགས་སོ། །',
-        translit: 'Spoken: ngas deb ʼdi bklags pa yin / ↔ Literary: bdag gis glegs bam ʼdi bklags so /',
-        translationZh: '我讀了這本書（現代拉薩口語 vs. 古典書面藏語）',
-        analysisZh: '三大對譯轉換一眼掌握：① 人稱代詞 `nga → bdag`；② 詞彙雅化 `deb → glegs bam`（經函）；③ 句尾把口語示證助動詞 `pa yin` 換回古典無示證的**終結助詞 `so`**！',
+        sourceRef: 'Tournadre L4 & L19 Adjectives & Comparatives p.102, 234',
+        readerPage: 234,
+        script: 'ཁང་མིག་འདི་དེ་ལས་ཆེ་བ་འདུག (這間房比那間大) · ཆེན་པོ (大) → ཆེ་བ (更大)',
+        translit: 'khang mig ʼdi de las che ba ʼdug / · chen po → che ba',
+        translationZh: '（我看過了）這間房比那間更大。',
+        analysisZh: '口語比較句公式：`A + B + ལས (las) + 形容詞詞幹 + བ/པ (ba/pa) + 示證詞`；注意看房親眼比較用 `འདུག`！',
+      },
+    ],
+    readings: [],
+    exercises: [
+      {
+        id: 'bolh5-exer1',
+        source: 'Samuels',
+        sourceRef: 'Samuels Unit 5 Leave-taking Drill',
+        kind: 'mcq',
+        linkedTopicZh: '藏語道別語（離開者 vs. 留下者）',
+        promptZh: '你作客完畢準備起身離開藏族朋友家，你應該對留在屋裡的主人說哪句道別語？',
+        options: ['ག་ལེར་བཞུགས། (ga ler bzhugs — 請您留步)', 'ག་ལེར་ཕེབས། (ga ler phebs — 請您慢走)', 'ཕེབས་པར་དགའ་བསུ་ཞུ།', 'གཟིམ་འཇགས་གནང་།'],
+        answer: 'ག་ལེར་བཞུགས། (ga ler bzhugs — 請您留步)',
+        explanationZh: '`bzhugs` 是「坐／留」的敬語，所以離開的人要對留下來的主人說 `ga ler bzhugs`；主人則回送 `ga ler phebs`（慢走）！',
+      },
+    ],
+  },
+
+  'bo-lh-u06': {
+    unitId: 'bo-lh-u06',
+    examples: [
+      {
+        id: 'bolh6-ex1',
+        grammarBlockIndex: 0,
+        source: 'Samuels',
+        sourceRef: 'Samuels《Colloquial Tibetan》Unit 6 Likes and dislikes p.74–88',
+        script: 'ང་བོད་ཇ་ལ་དགའ་པོ་ཡོད། (我喜歡酥油茶) · བོད་ཇ་ཞིམ་པོ་ཞེ་དྲགས་འདུག (這杯酥油茶真好喝！)',
+        translit: 'nga bod ja la dgaʼ po yod / · bod ja zhim po zhe drags ʼdug /',
+        translationZh: '我喜歡酥油茶。· 這酥油茶好喝極了！',
+        analysisZh: 'Samuels 第 6 課口語精髓：表達「喜歡 X」用 `X + ལ + དགའ་པོ་ཡོད`；程度副詞「非常」口語說 **`ཞེ་དྲགས (zhe drags)`** 且必須放在**形容詞之後**（古典書面語的 `ཤིན་ཏུ shin tu` 置於形容詞前，口語不用）！',
+      },
+      {
+        id: 'bolh6-ex2',
+        grammarBlockIndex: 1,
+        source: 'Tournadre',
+        sourceRef: 'Tournadre L5 & L9 Endopathic States & Temporal Clauses p.108, 152',
+        readerPage: 152,
+        script: 'དགུན་ཁ་སླེབས་དུས་ལྷ་ས་གྲང་མོ་ཡོད་རེད། (冬天來的時候，拉薩很冷)',
+        translit: 'dgun kha slebs dus lha sa grang mo yod red /',
+        translationZh: '冬天來的時候，拉薩（通常）很冷。',
+        analysisZh: '口語時間從句「當……的時候」直接用動詞詞幹後接 **`དུས (dus)`**（讀 `tü:`）；描述當地季節常識用 `yod red`，若此刻你正凍得發抖則說 `grang mo ʼdug`！',
+      },
+    ],
+    readings: [],
+    exercises: [
+      {
+        id: 'bolh6-exer1',
+        source: 'Samuels',
+        sourceRef: 'Samuels Unit 6 Degree Adverb Order Quiz',
+        kind: 'mcq',
+        linkedTopicZh: '拉薩口語程度副詞 `ཞེ་དྲགས (zhe drags)` 語序',
+        promptZh: '用道地拉薩話稱讚「這道菜非常好吃（當下剛嚐一口）」，哪一句語序與示證詞都完全正確？',
+        options: [
+          'ཁ་ལག་འདི་ཞིམ་པོ་ཞེ་དྲགས་འདུག (zhim po zhe drags ʼdug)',
+          'ཁ་ལག་འདི་ཤིན་ཏུ་ཞིམ་པོ་ཡིན་ནོ།',
+          'ཁ་ལག་འདི་ཞེ་དྲགས་ཞིམ་པོ་ཡོད།',
+          'ཟས་འདི་རབ་ཏུ་ཞིམ་མོ།',
+        ],
+        answer: 'ཁ་ལག་འདི་ཞིམ་པོ་ཞེ་དྲགས་འདུག (zhim po zhe drags ʼdug)',
+        explanationZh: '飯菜口語說 `kha lag`（不說古典 `zas`），`zhe drags` 置於形容詞 `zhim po` 之後，當下嚐到的味覺感官配 `ʼdug`！',
+      },
+    ],
+  },
+
+  'bo-lh-u07': {
+    unitId: 'bo-lh-u07',
+    examples: [
+      {
+        id: 'bolh7-ex1',
+        grammarBlockIndex: 0,
+        source: 'Samuels',
+        sourceRef: 'Samuels《Colloquial Tibetan》Unit 7 Banter at the teahouse p.89–101',
+        script: 'ངས་ཁ་སང་ཁ་ལག་བཟས་པ་ཡིན། (我昨天吃了飯 · 自主) · ཁོང་ཇ་ཁང་ལ་ཕེབས་སོང་། (親眼看到他進茶館了)',
+        translit: 'ngas kha sang kha lag bzas pa yin / · khong ja khang la phebs song /',
+        translationZh: '我昨天吃飯了。· 他去茶館了（我親眼見）。',
+        analysisZh: 'Samuels 第 7 課切入拉薩口語過去時核心框架：第一人稱自主做完用 **`པ་ཡིན (pa yin)`**，親眼目睹他人動作完成用 **`སོང (song)`**，客觀獲知他人做過用 **`པ་རེད (pa red)`**；及物過去句主語加作格（`ང་→ངས`）！',
+      },
+      {
+        id: 'bolh7-ex2',
+        grammarBlockIndex: 1,
+        source: 'Tournadre',
+        sourceRef: 'Tournadre L7–L8 Ergative & Past Auxiliaries p.125–145',
+        readerPage: 134,
+        script: 'ཁ་སང་ང་གྲོགས་པོ་དང་མཉམ་དུ་ཇ་ཁང་ལ་ཕྱིན་པ་ཡིན། (不及物動作「去」主語不加作格！)',
+        translit: 'kha sang nga grogs po dang mnyam du ja khang la phyin pa yin /',
+        translationZh: '昨天我和朋友一起去茶館了。',
+        analysisZh: 'Tournadre L7 重點：不及物位移動詞 `ཕྱིན (phyin「去」)` 的主語維持通格 `ང་ (nga)`；「和某人一起」口語必背固定片語 **`དང་མཉམ་དུ (dang mnyam du)`**！',
       },
     ],
     readings: [
       {
-        id: 'bolh5-tr1',
+        id: 'bolh7-tr1',
         source: 'Tournadre',
-        sourceRef: 'Tournadre L25 Literary–Spoken Parallel Passage p.270',
+        sourceRef: 'Tournadre L11 Past Evidential Shift p.178',
+        readerPage: 178,
+        titleZh: 'Samuels U7 × Tournadre L11 對讀：自主過去 `pa yin` vs. 痕跡推斷 `bzhag`',
+        linkedTopics: ['pa yin 自我自主過去', 'bzhag 結果推斷', '不及物主語通格'],
+        rawGloss: `\\num (LH7.T1)
+\\ex Tournadre L11 過去示證切換短篇
+\\gla ཁ་སང་ ང་ ཁྲོམ་ ལ་ ཕྱིན་ པ་ཡིན ། དེ་རིང་ ཕྱི་ལོགས་ ལ་ གངས་ མང་པོ་ བབས་ བཞག །
+\\glb kha.sang nga khrom la phyin pa.yin | de.ring phyi.logs la gangs mang.po babs bzhag |
+\\glc 昨天 我 市場 DAT 去.PST PST.EGO | 今天 外面 LOC 雪 很多 降.PST PST.INFER |
+\\ft 昨天我去市場了（我自己主動去的）；今天外面（一看滿地白雪）下了好大的雪啊！`,
+        walkthroughZh: '對比同一段口語中的兩種過去示證：昨天自己去逛街是自主親歷 → `phyin pa yin`；今早看到滿地白雪推斷夜裡下雪 → `babs bzhag`！',
+      },
+    ],
+    exercises: [
+      {
+        id: 'bolh7-exer1',
+        source: 'GawneHill2017',
+        sourceRef: 'Gawne & Hill 2017 Ch. 5–6 Past Evidentials Quiz',
+        readerPage: 168,
+        kind: 'mcq',
+        linkedTopicZh: '過去時示證助動詞 `pa yin / song / pa red / bzhag` 選擇',
+        promptZh: '你在茶館裡親眼看見朋友扎西剛喝完甜茶起身走了，向旁邊的人說「扎西走了」，句尾該用？',
+        options: ['ཕྱིན་སོང་། (phyin song · 親眼目睹)', 'ཕྱིན་པ་ཡིན། (phyin pa yin · 自己自主)', 'ཕྱིན་བྱུང་། (phyin byung · 朝向我)', 'ཕྱིན་ཏོ། (phyin to · 古典書面)'],
+        answer: 'ཕྱིན་སོང་། (phyin song · 親眼目睹)',
+        explanationZh: '親眼看見第三人稱動作發生並完成，拉薩口語必用目擊過去助動詞 `སོང (song)`！',
+      },
+    ],
+  },
+
+  'bo-lh-u08': {
+    unitId: 'bo-lh-u08',
+    examples: [
+      {
+        id: 'bolh8-ex1',
+        grammarBlockIndex: 0,
+        source: 'Samuels',
+        sourceRef: 'Samuels《Colloquial Tibetan》Unit 8 At what time? Making arrangements p.102–116',
+        script: 'ཆུ་ཚོད་ག་ཚོད་རེད། (現在幾點？) · ང་ལས་ཀ་བྱེད་ཀྱི་ཡོད། (我正在工作) · སང་ཉིན་ང་འགྲོ་གི་ཡིན། (明天我要去)',
+        translit: 'chu tshod ga tshod red / · nga las ka byed kyi yod / · sang nyin nga ʼgro gi yin /',
+        translationZh: '現在幾點？· 我正在工作。· 明天我會去。',
+        analysisZh: 'Samuels 第 8 課一次串起現在進行（`གི་ཡོད / གི་འདུག`）與將來計劃（`གི་ཡིན / གི་རེད`），並引入口語最高頻原因連詞 **`ཙང (tsang「因為」)`**（不要在口語說古典書面的 `པས / ཕྱིར`）！',
+      },
+      {
+        id: 'bolh8-ex2',
+        grammarBlockIndex: 1,
+        source: 'Tournadre',
+        sourceRef: 'Tournadre L8–L9 Imperfective & Future Negatives p.140–158',
+        readerPage: 146,
+        script: '肯定：འགྲོ་གི་ཡིན (我要去) → 否定：འགྲོ་གི་མིན (我不去) · འགྲོ་གི་འདུག (他正去) → འགྲོ་གི་མི་འདུག',
+        translit: 'ʼgro gi yin → ʼgro gi min · ʼgro gi ʼdug → ʼgro gi mi ʼdug',
+        translationZh: '我要去 ↔ 我不去 · （看見）他在去 ↔ 他沒在去',
+        analysisZh: '口語進行體與將來體的否定全部落在**句尾助動詞**上：`yin→min`, `red→ma red`, `yod→med`, `ʼdug→mi ʼdug`，前面的 `gi / kyi / gyi` 依動詞韻尾變化但口語常統一讀作輕音 `ki`！',
+      },
+    ],
+    readings: [],
+    exercises: [
+      {
+        id: 'bolh8-exer1',
+        source: 'Samuels',
+        sourceRef: 'Samuels Unit 8 Causal Conjunction Drill',
+        kind: 'mcq',
+        linkedTopicZh: '現代口語原因連詞 `ཙང (tsang)` vs. 古典書面',
+        promptZh: '拉薩口語說「因為今天有事（ལས་ཀ་ཡོད），我不能去」，連接原因子句最道地的口語連詞是？',
+        options: ['ཙང (tsang — ལས་ཀ་ཡོད་ཙང་…)', 'པའི་ཕྱིར (paʼi phyir — 佛典書面)', 'སླད་དུ (slad du — 古雅書面)', 'ཏེ (te — 古典順承)'],
+        answer: 'ཙང (tsang — ལས་ཀ་ཡོད་ཙང་…)',
+        explanationZh: '`ཙང (tsang)` 是拉薩口語獨有的「因為……所以……」標記（可直接接於 `yod / red / ʼdug` 之後），說出口立刻像母語者！',
+      },
+    ],
+  },
+
+  'bo-lh-u09': {
+    unitId: 'bo-lh-u09',
+    examples: [
+      {
+        id: 'bolh9-ex1',
+        grammarBlockIndex: 0,
+        source: 'Samuels',
+        sourceRef: 'Samuels《Colloquial Tibetan》Unit 9 Food and restaurants p.117–130',
+        script: 'ང་ལ་བོད་ཇ་གཅིག་དགོས། (我要一杯酥油茶) · མོག་མོག་ཟ་གར་འགྲོ་གི་ཡིན། (我要去吃藏式餃子)',
+        translit: 'nga la bod ja gcig dgos / · mog mog za gar ʼgro gi yin /',
+        translationZh: '我要一杯酥油茶。· 我要去吃莫莫（藏式餃子）。',
+        analysisZh: 'Samuels 第 9 課點餐神器：① 表想要／需要某物用 `ང་ལ + N + དགོས (dgos)`；② 表「去／來做某事（目的連動）」在動詞後接 **`གར (gar / kar)`** 再加 `འགྲོ / ཡོང`（如 `ཟ་གར་འགྲོ` 去吃、`ཉོ་གར་འགྲོ` 去買）！',
+      },
+      {
+        id: 'bolh9-ex2',
+        grammarBlockIndex: 1,
+        source: 'Tournadre',
+        sourceRef: 'Tournadre L8 & L15 Tibetan Cuisine & Modal dgos p.148, 206',
+        readerPage: 206,
+        script: 'ཞལ་ལག་ (飯菜 HON ← ཁ་ལག) · གསོལ་ཇ (茶 HON ← ཇ) · རྩམ་པ (糌粑) · ཐུག་པ (麵湯)',
+        translit: 'zhal lag · gsol ja · rtsam pa · thug pa',
+        translationZh: '飯菜（敬）· 茶（敬）· 糌粑 · 藏麵／湯麵',
+        analysisZh: '藏人好客，去別人家做客時主人會不斷添茶說 `གསོལ་ཇ་བཞེས་རོགས་གནང`（請多喝茶），不想再喝記得客氣說 `འགྲིག་སོང་ཐུགས་རྗེ་ཆེ`（夠了謝謝）並留半碗茶！',
+      },
+    ],
+    readings: [],
+    exercises: [
+      {
+        id: 'bolh9-exer1',
+        source: 'Samuels',
+        sourceRef: 'Samuels Unit 9 Purposive -gar Construction Drill',
+        kind: 'transform',
+        linkedTopicZh: '目的連動句 `V + གར (gar) + འགྲོ`',
+        promptZh: '把「吃飯 `ཁ་ལག་ཟ`」與「去 `འགྲོ`」組合成拉薩口語「我正要去吃飯」：',
+        stimulusScript: 'ང་ + ཁ་ལག་ཟ + འགྲོ',
+        answer: 'ང་ཁ་ལག་ཟ་གར་འགྲོ་གི་ཡོད།',
+        answerScript: 'ང་ཁ་ལག་ཟ་གར་འགྲོ་གི་ཡོད།',
+        answerTranslit: 'nga kha lag za gar ʼgro gi yod /',
+        explanationZh: '動詞詞幹後接目的後綴 `གར (gar)`（表「為了去做…」），再接位移主動詞 `ʼgro gi yod`（正在去）！',
+      },
+    ],
+  },
+
+  'bo-lh-u10': {
+    unitId: 'bo-lh-u10',
+    examples: [
+      {
+        id: 'bolh10-ex1',
+        grammarBlockIndex: 0,
+        source: 'Samuels',
+        sourceRef: 'Samuels《Colloquial Tibetan》Unit 10 Shopping p.131–146',
+        script: 'འདི་གོང་ག་ཚོད་རེད། (這多少錢？) · གོང་ཏོག་ཙམ་ཆག་རོགས་གནང་། (請便宜一點) · འདི་གོང་ཆེ་དྲགས་འདུག (這太貴了！)',
+        translit: 'ʼdi gong ga tshod red / · gong tog tsam chag rogs gnang / · ʼdi gong che drags ʼdug /',
+        translationZh: '這多少錢？· 請便宜一點。· 這太貴了！',
+        analysisZh: 'Samuels 第 10 課市集實戰三寶：口語「一點點」必說 **`ཏོག་ཙམ (tog tsam)`**（勿說古典 `ཅུང་ཟད cung zad`）；「太……了（過度）」在形容詞詞幹後直接加 **`དྲགས (drags)`**（`ཆེ་དྲགས` 太大／太貴、`མང་དྲགས` 太多）！',
+      },
+      {
+        id: 'bolh10-ex2',
+        grammarBlockIndex: 1,
+        source: 'Tournadre',
+        sourceRef: 'Tournadre L22–L23 Market & Shopping Dialogue p.256',
+        readerPage: 256,
+        script: 'རྒྱ་མ་གཅིག་ལ་སྒོར་མོ་བཞི་རེད། · ག་ཚོད་བཞེས་ག (您要買多少？)',
+        translit: 'rgya ma gcig la sgor mo bzhi red / · ga tshod bzhes ga /',
+        translationZh: '一斤四塊錢。· 您要買多少？',
+        analysisZh: '拉薩市集計價固定格式：`[計量單位] + ལ (la) + [價格] + རེད`；攤販問顧客「買」一律用敬語動詞 `བཞེས (bzhes)`！',
+      },
+    ],
+    readings: [
+      {
+        id: 'bolh10-tr1',
+        source: 'Tournadre',
+        sourceRef: 'Tournadre L22–L23 Market & Shopping Dialogue p.256',
+        readerPage: 256,
+        titleZh: 'Tournadre 拉薩市集實境對讀：買蘋果問價與敬語交際（p.256 原典）',
+        linkedTopics: ['市集日常敬語', '計量與價格表達', '敬語買 bzhes'],
+        rawGloss: `\\num (LH10.T1)
+\\ex Tournadre p.256 市集實境會話（Lobzang 與攤販）
+\\gla ཨ་ཅག་ལགས ། ཀུ་ཤུ་ ག་ཚོད་ རེད ། རྒྱ་མ་ གཅིག་ ལ་ སྒོར་མོ་ བཞི་ རེད ། ག་ཚོད་ བཞེས་ ག །
+\\glb a.cag.lags | ku.shu ga.tshod red | rgya.ma gcig la sgor.mo bzhi red | ga.tshod bzhes ga |
+\\glc 大姊-HON | 蘋果 多少 COP.FACT | 斤 一 DAT 元 四 COP.FACT | 多少 買.HON FUT.Q |
+\\ft 大姊您好，蘋果多少錢？——四塊錢一斤。您要買多少？`,
+        walkthroughZh: '地道拉薩市集會話：稱呼女性攤販用親切敬稱 **`ཨ་ཅག་ལགས (a cag lags)`**，賣家問顧客「買」用萬能敬語 `བཞེས (bzhes)`！',
+      },
+    ],
+    exercises: [
+      {
+        id: 'bolh10-exer1',
+        source: 'Samuels',
+        sourceRef: 'Samuels Unit 10 Excessive -drags Drill',
+        kind: 'mcq',
+        linkedTopicZh: '「太……（過度）」後綴 `དྲགས (drags)` 與口語「一點點」',
+        promptZh: '在八廓街買東西想說「太貴了，請便宜一點點」，下列哪個組合全為道地拉薩口語？',
+        options: [
+          'གོང་ཆེ་དྲགས་འདུག ཏོག་ཙམ་ཆག་རོགས་གནང་། (che drags / tog tsam)',
+          'གོང་ཤིན་ཏུ་ཆེའོ། ཅུང་ཟད་ཆག་པར་མཛོད།',
+          'གོང་ཆེན་པོ་རྣམས་འདུག',
+          'གོང་ཅི་ཙམ་ཡིན་ནམ།',
+        ],
+        answer: 'གོང་ཆེ་དྲགས་འདུག ཏོག་ཙམ་ཆག་རོགས་གནང་། (che drags / tog tsam)',
+        explanationZh: '`che drags`（太貴）＋ `tog tsam`（一點點）＋ `rogs gnang`（請）是八廓街逛街最高頻黃金句型！',
+      },
+    ],
+  },
+
+  'bo-lh-u11': {
+    unitId: 'bo-lh-u11',
+    examples: [
+      {
+        id: 'bolh11-ex1',
+        grammarBlockIndex: 0,
+        source: 'Samuels',
+        sourceRef: 'Samuels《Colloquial Tibetan》Unit 11 Arenʼt you well? p.147–162',
+        script: 'ངའི་མགོ་ན་བྱུང་། (我頭疼了 · 非自主) · ཁོང་གིས་ང་ལ་སྨན་གནང་བྱུང་། (他給了我藥 · 動作指向我)',
+        translit: 'ngaʼi mgo na byung / · khong gis nga la sman gnang byung /',
+        translationZh: '我頭疼了。· 他給了我藥。',
+        analysisZh: 'Samuels 第 11 課與 Gawne & Hill 2017 Ch. 6 共同聚焦 **`བྱུང (byung)`**：凡「非自主身體感受發生在我身上」（`ན་བྱུང` 生病了、`ཆམ་པ་ཕོག་བྱུང` 感冒了）或「他人動作指向我」（給我、告訴我），過去助動詞必用 `byung`，絕不可用表自主行為的 `pa yin`！',
+      },
+      {
+        id: 'bolh11-ex2',
+        grammarBlockIndex: 1,
+        source: 'GawneHill2017',
+        sourceRef: 'Tournadre L8 & L34–L35 · Gawne & Hill 2017 Ch. 6 (byung vs. song) p.168',
+        readerPage: 168,
+        script: 'ཁོང་གིས་ང་ལ་དེབ་གཅིག་གནང་བྱུང་། (給我 → byung) vs. ཁོང་གིས་བཀྲ་ཤིས་ལ་དེབ་གཅིག་གནང་སོང་། (給別人 → song)',
+        translit: 'khong gis nga la deb gcig gnang byung / vs. khong gis bkra shis la deb gcig gnang song /',
+        translationZh: '他送了我一本書（向心用 byung）vs. 他送了扎西一本書（我目擊他給別人用 song）',
+        analysisZh: '記住這組最小對立對：`byung` 永遠帶「朝向說話者（我）」的方向箭頭，而 `song` 則是「向外／他者親見」！',
+      },
+    ],
+    readings: [],
+    exercises: [
+      {
+        id: 'bolh11-exer1',
+        source: 'Samuels',
+        sourceRef: 'Samuels Unit 11 Non-Volitional byung Quiz',
+        kind: 'mcq',
+        linkedTopicZh: '非自主動詞與向心助動詞 `བྱུང (byung)`',
+        promptZh: '你想告訴醫生「我昨天感冒了（ཆམ་པ་ཕོག）」，句尾為什麼不能用 `པ་ཡིན (pa yin)`，而必須用哪一個助動詞？',
+        options: [
+          'བྱུང (byung — 感冒是非自主發生在自己身上的體驗)',
+          'པ་ཡིན (pa yin — 因為主語是「我」)',
+          'སོང (song — 因為是昨天發生的)',
+          'གི་ཡིན (gi yin — 表達將來意圖)',
+        ],
+        answer: 'བྱུང (byung — 感冒是非自主發生在自己身上的體驗)',
+        explanationZh: '說 `*champa phok pa yin` 會聽起來像「我昨天**故意**讓自己感冒的」！生病、忘記、跌倒等非自主經歷第一人稱一律用 **`བྱུང (byung)`**！',
+      },
+    ],
+  },
+
+  'bo-lh-u12': {
+    unitId: 'bo-lh-u12',
+    examples: [
+      {
+        id: 'bolh12-ex1',
+        grammarBlockIndex: 0,
+        source: 'Samuels',
+        sourceRef: 'Samuels《Colloquial Tibetan》Unit 12 Travel p.163–179',
+        script: 'ཐུབ (能力能) · ཤེས (會某技能) · ཆོག (被允許可以) · སང་ཉིན་ཆར་པ་བབས་ན་ང་འགྲོ་གི་མིན། (明天如果下雨我就不去)',
+        translit: 'thub · shes · chog · sang nyin char pa babs na nga ʼgro gi min /',
+        translationZh: '能（力所能及）· 會（習得技能）· 可以（許可）· 如果明天下雨我就不去了。',
+        analysisZh: 'Samuels 第 12 課旅行核心語法：區分中文一個「能／會」對應的三個藏語情態動詞——`ཐུབ (thub)` 體力客觀能力、`ཤེས (shes)` 學來的技能（會說藏語）、`ཆོག (chog)` 規則許可（可以拍照嗎）；條件從句一律用動詞後接 **`ན (na)`**！',
+      },
+      {
+        id: 'bolh12-ex2',
+        grammarBlockIndex: 1,
+        source: 'Tournadre',
+        sourceRef: 'Tournadre L29–L30 Epistemic Modality & Doubt (a yod / sa red) p.312',
+        readerPage: 312,
+        script: 'དེ་རིང་གངས་འབབ་ས་རེད། (看天色今天大概會下雪) · ཁོང་ཕེབས་ཨ་ཡོང་། (他會來嗎？大概不會吧)',
+        translit: 'de ring gangs ʼbab sa red / · khong phebs a yong /',
+        translationZh: '今天看樣子要下雪了。· 他會不會來呢？（表懷疑不太確定）',
+        analysisZh: 'Tournadre L29 語氣進階：`ས་རེད (sa red)` 表「很有可能／看來要……」，疑問前綴 **`ཨ (a-)`**（`ཨ་ཡོད / ཨ་ཡོང`）則帶強烈的修辭懷疑感（「難道真有嗎？」）！',
+      },
+    ],
+    readings: [],
+    exercises: [
+      {
+        id: 'bolh12-exer1',
+        source: 'Samuels',
+        sourceRef: 'Samuels Unit 12 Three Kinds of "Can" Quiz',
+        kind: 'mcq',
+        linkedTopicZh: '三種「能／會／可以」（`thub / shes / chog`）辨析',
+        promptZh: '進入寺院想禮貌問「這裡可以拍照（པར་རྒྱག）嗎？」，應該選哪個情態動詞？',
+        options: ['ཆོག (chog — 允許／可以)', 'ཤེས (shes — 懂得技術)', 'ཐུབ (thub — 體力勝任)', 'དགོས (dgos — 必須)'],
+        answer: 'ཆོག (chog — 允許／可以)',
+        explanationZh: '詢問規則是否允許用 `ཆོག (chog)`（`འདིར་པར་བརྒྱབ་ན་ཆོག་གི་རེད་པས།`）；若用 `shes` 則變成問「我懂不懂怎麼按快門」！',
+      },
+    ],
+  },
+
+  'bo-lh-u13': {
+    unitId: 'bo-lh-u13',
+    examples: [
+      {
+        id: 'bolh13-ex1',
+        grammarBlockIndex: 0,
+        source: 'Samuels',
+        sourceRef: 'Samuels《Colloquial Tibetan》Unit 13 What did he say? p.180–196',
+        script: 'ཁོང་སང་ཉིན་ཕེབས་ཀྱི་རེད་ཟེར། (聽說他明天會來) · བོད་སྐད་བསླབ་མཁན་གྱི་སློབ་ཕྲུག (學藏語的學生)',
+        translit: 'khong sang nyin phebs kyi red zer / · bod skad bslab mkhan gyi slob phrug /',
+        translationZh: '聽說他明天會來。· 學藏語的學生（施事關係從句 `མཁན mkhan`）。',
+        analysisZh: 'Samuels 第 13 課三大中高級里程碑：① 口語轉述／傳聞標記 **`ཟེར (zer)` / `ཟ (za)` / `ལོ (lo)`**（取代古典書面 `ཞེས zhes`）；② 關係名詞化詞綴 **`མཁན (mkhan)`**（指人／施事）、**`ས (sa)`**（指地點／受事）、**`ཡག (yag)`**（指事物／工具）；③ 比較單純過去 `song` vs. 結果推斷 `bzhag`！',
+      },
+      {
+        id: 'bolh13-ex2',
+        grammarBlockIndex: 1,
+        source: 'Tournadre',
+        sourceRef: 'Tournadre L20 & L32 Reported Speech & Asking Meanings p.244, 345',
+        readerPage: 244,
+        script: 'ཚིག་འདིའི་དོན་དག་ག་རེ་རེད། (這個詞是什麼意思？) · འདི་བོད་སྐད་ལ་ག་རེ་ཟེར་གྱི་རེད། (這個用藏語怎麼說？)',
+        translit: 'tshig ʼdiʼi don dag ga re red / · ʼdi bod skad la ga re zer gyi red /',
+        translationZh: '這個詞的意思是什麼？· 這個用藏語叫什麼？',
+        analysisZh: '自學藏語最萬能的兩句救命問句：問詞義用 `དོན་དག་ག་རེ་རེད`，問某事物藏語怎麼說用 `བོད་སྐད་ལ་ག་རེ་ཟེར་གྱི་རེད`！',
+      },
+    ],
+    readings: [],
+    exercises: [
+      {
+        id: 'bolh13-exer1',
+        source: 'Samuels',
+        sourceRef: 'Samuels Unit 13 Relative Clauses (-mkhan / -sa / -yag) Quiz',
+        kind: 'mcq',
+        linkedTopicZh: '口語三大關係詞綴 `mkhan / sa / yag`',
+        promptZh: '拉薩口語中，「吃飯的地方（餐廳）」與「寫字用的東西（筆）」應分別用哪組關係詞綴構成？',
+        options: [
+          '地方用 ས (sa：ཟ་ས) · 事物／工具用 ཡག (yag：འབྲི་ཡག)',
+          '地方用 མཁན (mkhan) · 事物用 ས (sa)',
+          '兩者一律用古典的 བྱ་བ (bya ba)',
+          '兩者一律用 རྣམས (rnams)',
+        ],
+        answer: '地方用 ས (sa：ཟ་ས) · 事物／工具用 ཡག (yag：འབྲི་ཡག)',
+        explanationZh: '拉薩口語關係化三劍客：`མཁན (mkhan)` 指「做動作的人」、`ས (sa)` 指「地點／對象」、`ཡག (yag)` 指「未完成動作的事物或工具」；後兩者是純口語核心，古典書面語幾乎不見 `yag`！',
+      },
+    ],
+  },
+
+  'bo-lh-u14': {
+    unitId: 'bo-lh-u14',
+    examples: [
+      {
+        id: 'bolh14-ex1',
+        grammarBlockIndex: 0,
+        source: 'Samuels',
+        sourceRef: 'Samuels《Colloquial Tibetan》Unit 14 Respectfully p.197–215',
+        script: 'ཕེབས (去/來 HON ← འགྲོ/ཡོང) · བཞེས (吃/喝/拿 HON ← ཟ/འཐུང) · གསུངས (說 HON ← བཤད) · གཟིགས (看 HON ← ལྟ)',
+        translit: 'phebs · bzhes · gsungs · gzigs',
+        translationZh: '蒞臨／前往 · 享用／購買 · 宣說 · 閱覽（拉薩四大核心敬語動詞）',
+        analysisZh: 'Samuels 第 14 課系統講解拉薩話敬語（`ཞེ་ས zhe sa`）與謙語（`དམའ་འབེབས`）：對上師、長輩與客人的行為必用敬語，而自己對尊長所作之動作（如奉茶、致謝、請問）則用謙語動詞 **`ཞུ (zhu)`** / **`ཕུལ (phul)`**（如 `ཐུགས་རྗེ་ཆེ་ཞུ` 謹致謝忱）！',
+      },
+      {
+        id: 'bolh14-ex2',
+        grammarBlockIndex: 1,
+        source: 'Tournadre',
+        sourceRef: 'Tournadre L16–L22 Honorificizers (sku/phyag/zhal/gsung/thugs) p.212–250',
+        readerPage: 215,
+        script: 'སྐུ་གཟུགས (身) · ཕྱག་དེབ (書) · ཞལ་ལག (飯) · གསུང་སྐད (語) · ཐུགས་རྗེ (心/恩) · + གནང (萬能敬語輕動詞)',
+        translit: 'sku gzugs · phyag deb · zhal lag · gsung skad · thugs rje · + gnang',
+        translationZh: '六大敬語詞頭與萬能敬語動詞 `གནང (gnang)` 構詞法',
+        analysisZh: '掌握五大敬語前綴（`sku` 身、`phyag` 手/器物、`zhal` 口/面、`gsung` 語、`thugs` 心）加萬能動詞 `གནང (gnang)`，即可舉一反三批量理解與生成 80% 以上的拉薩敬語詞彙！',
+      },
+    ],
+    readings: [],
+    exercises: [
+      {
+        id: 'bolh14-exer1',
+        source: 'Samuels',
+        sourceRef: 'Samuels Unit 14 Plain → Honorific Transformation Drill',
+        kind: 'transform',
+        linkedTopicZh: '普通語 → 拉薩敬語（zhe sa）替換練習',
+        promptZh: '把普通說法改寫成對尊長使用的敬語句：`ཁྱེད་རང་ཇ་འཐུང་གི་ཡིན་པས།`（您要喝茶嗎？）',
+        stimulusScript: 'ཁྱེད་རང་ཇ་འཐུང་གི་ཡིན་པས།',
+        answer: 'ཁྱེད་རང་གསོལ་ཇ་བཞེས་ཀྱི་ཡིན་པས།',
+        answerScript: 'ཁྱེད་རང་གསོལ་ཇ་བཞེས་ཀྱི་ཡིན་པས།',
+        answerTranslit: 'khyed rang gsol ja bzhes kyi yin pas /',
+        explanationZh: '「茶」`ja` → 敬語 `གསོལ་ཇ (gsol ja)`；「喝」`ʼthung` → 敬語 `བཞེས (bzhes)`；`bzhes` 尾音 `-s` 讓後方的助詞由 `gi` 變為 `kyi`！',
+      },
+    ],
+  },
+
+  'bo-lh-u15': {
+    unitId: 'bo-lh-u15',
+    examples: [
+      {
+        id: 'bolh15-ex1',
+        grammarBlockIndex: 0,
+        source: 'Samuels',
+        sourceRef: 'Samuels《Colloquial Tibetan》Unit 15 From another perspective... p.216–233',
+        script: 'ངའི་བསམ་པར (依我看來) · ཕྱོགས་གཞན་དག་ནས་བལྟས་ན (從另一角度看) · ཡིན་དགོས (應該是…)',
+        translit: 'ngaʼi bsam par · phyogs gzhan dag nas bltas na · yin dgos',
+        translationZh: '依我之見 · 從另一個角度來看…… · （表達觀點與委婉立場）',
+        analysisZh: 'Samuels 收官第 15 課聚焦高階交際：如何避免「對自己誤用敬語」的尷尬錯誤、用 `ངའི་བསམ་པར` 委婉陳述觀點、掌握口語縮略問句，以及靈活切換自己與他人的示證視角！',
+      },
+      {
+        id: 'bolh15-ex2',
+        grammarBlockIndex: 1,
+        source: 'Tournadre',
+        sourceRef: 'Tournadre Appendix 1 & L25 Literary vs. Spoken Tibetan p.262–275',
+        readerPage: 262,
+        script: '口語：ངས་དེབ་འདི་བཀླགས་པ་ཡིན།  ↔  書面：བདག་གིས་གླེགས་བམ་འདི་བཀླགས་སོ། །',
+        translit: 'Spoken: ngas deb ʼdi bklags pa yin / ↔ Literary: bdag gis glegs bam ʼdi bklags so /',
+        translationZh: '我讀了這本書（現代拉薩口語 ཁ་སྐད vs. 古典書面藏語 ཡིག་སྐད）',
+        analysisZh: 'Tournadre 附錄一總結口書四大轉換：① 代詞 `nga ↔ bdag`、`khyed rang ↔ khyod`；② 複數 `tsho ↔ rnams/dag`；③ 詞彙 `deb ↔ glegs bam`、`kha lag ↔ zas`、`ga re ↔ ci`；④ 句尾示證助動詞 `pa yin / song ↔ 終結助詞 so/to/ngo`！',
+      },
+    ],
+    readings: [
+      {
+        id: 'bolh15-tr1',
+        source: 'Tournadre',
+        sourceRef: 'Tournadre L25 & App. 1 Literary–Spoken Parallel Passage p.270',
         readerPage: 270,
-        titleZh: 'Tournadre 第 25 課：拉薩口語 ↔ 古典書面雙軌對讀',
-        linkedTopics: ['口語助動詞 → 書面終結助詞', '副動詞 byas nas → te / nas', '書面雅詞對譯'],
-        rawGloss: `\\num (LH5.T1)
+        titleZh: 'Samuels U15 × Tournadre 附錄一：拉薩口語 ↔ 古典書面雙軌對讀',
+        linkedTopics: ['口語助動詞 → 書面終結助詞', '複數 tsho ↔ rnams', '書面雅詞對譯'],
+        rawGloss: `\\num (LH15.T1)
 \\ex 拉薩口語與古典書面語同義轉換示範
 \\gla བླ་མས་ ཆོས་ གསུངས་ ནས་ སློབ་མ་ ཚོ་ དགའ་པོ་ བྱུང་ སོང་ །
 \\glb bla.ma-s chos gsungs nas slob.ma tsho dgaʼ.po byung song |
@@ -532,9 +958,9 @@ export const TEXTBOOK_MATCHED_TIBETAN_OTHER: Record<string, UnitTextbookBundle> 
     ],
     exercises: [
       {
-        id: 'bolh5-exer1',
+        id: 'bolh15-exer1',
         source: 'Tournadre',
-        sourceRef: 'Tournadre L25 Spoken-to-Literary Conversion Drill',
+        sourceRef: 'Tournadre App. 1 Spoken-to-Literary Conversion Drill',
         readerPage: 272,
         kind: 'transform',
         linkedTopicZh: '拉薩口語 ↔ 古典書面雙軌互譯',

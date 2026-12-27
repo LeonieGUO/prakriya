@@ -28,6 +28,7 @@ import {
   SpokenTibetanSyllabusView,
   TibetanSyllabusView,
 } from './components/SyllabusView';
+import { SpokenTibetanStudioView } from './components/SpokenTibetanStudioView';
 import { TibetanLexiconView } from './components/TibetanLexiconView';
 import { TibetanScriptStudioView } from './components/TibetanScriptStudioView';
 import { TibetanWorkbenchView, type TibetanSubMode } from './components/TibetanWorkbenchView';
@@ -339,6 +340,7 @@ export default function App() {
   const openSpokenSyllabus = () => pushNav({ view: 'bo_spoken_syllabus' });
   const openSpokenLesson = (unitId?: string) =>
     pushNav({ view: 'tibetan_spoken', ...(unitId ? { spokenUnitId: unitId } : {}) });
+  const openSpokenStudio = () => pushNav({ view: 'bo_spoken_studio' });
   const openReader = (docId?: string, page?: number) =>
     pushNav({
       view: 'reader',
@@ -351,7 +353,7 @@ export default function App() {
       ? 'home'
       : view === 'reader'
         ? 'reader'
-        : view === 'bo_spoken_syllabus' || view === 'tibetan_spoken'
+        : view === 'bo_spoken_syllabus' || view === 'tibetan_spoken' || view === 'bo_spoken_studio'
           ? 'tibetan_spoken'
           : view === 'bo_syllabus' || view === 'tibetan'
             ? 'tibetan_literary'
@@ -431,10 +433,17 @@ export default function App() {
               { id: 'bo_spoken_syllabus', label: '口語路線', icon: ListOrdered, active: view === 'bo_spoken_syllabus', onClick: openSpokenSyllabus },
               {
                 id: 'bo_spoken_lessons',
-                label: '1–5 口語課堂',
+                label: '1–15 口語課堂',
                 icon: MessageCircle,
                 active: view === 'tibetan_spoken',
                 onClick: () => openSpokenLesson(spokenUnitId),
+              },
+              {
+                id: 'bo_spoken_studio',
+                label: '詞卡・對話・避坑',
+                icon: BookMarked,
+                active: view === 'bo_spoken_studio',
+                onClick: openSpokenStudio,
               },
               {
                 id: 'bo_studio_ref',
@@ -446,8 +455,8 @@ export default function App() {
               },
               {
                 id: 'bo_spoken_lexicon',
-                label: '詞庫與詞族',
-                icon: BookMarked,
+                label: '書面詞庫與詞族',
+                icon: ScrollText,
                 active: false,
                 isTool: true,
                 onClick: () => openTibetan('lexicon'),
@@ -681,6 +690,7 @@ export default function App() {
             onOpenTibetan={openTibetan}
             onOpenSpokenSyllabus={openSpokenSyllabus}
             onOpenSpokenLesson={openSpokenLesson}
+            onOpenSpokenStudio={openSpokenStudio}
             onOpenReader={openReader}
           />
         )}
@@ -775,7 +785,10 @@ export default function App() {
               onStartSpokenLesson1={() => openSpokenLesson('bo-lh-u01')}
             />
           ) : tibetanSection === 'lexicon' ? (
-            <TibetanLexiconView onBackToSyllabus={openTibetanSyllabus} />
+            <TibetanLexiconView
+              onBackToSyllabus={openTibetanSyllabus}
+              onOpenSpokenStudio={openSpokenStudio}
+            />
           ) : (
             <TibetanWorkbenchView
               key={`${tibetanSection}-${tibetanTrack}-${tibetanUnitId}`}
@@ -796,7 +809,15 @@ export default function App() {
             onToggleComplete={toggleUnitCompleted}
             onBackHome={goHome}
             onOpenSpokenLesson={openSpokenLesson}
+            onOpenSpokenStudio={openSpokenStudio}
             onOpenScriptStudio={() => openTibetan('studio')}
+          />
+        )}
+
+        {view === 'bo_spoken_studio' && (
+          <SpokenTibetanStudioView
+            onBackToSyllabus={openSpokenSyllabus}
+            onOpenSpokenLesson={openSpokenLesson}
           />
         )}
 
@@ -810,6 +831,7 @@ export default function App() {
             onToggleComplete={toggleUnitCompleted}
             onBackToSyllabus={openSpokenSyllabus}
             onOpenScriptStudio={() => openTibetan('studio')}
+            onOpenSpokenStudio={openSpokenStudio}
             onOpenReader={openReader}
           />
         )}
