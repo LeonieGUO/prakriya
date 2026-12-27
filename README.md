@@ -3,7 +3,7 @@
 > **Prakriyā — Interactive Sanskrit & Tibetan Philological Learning Platform for beginners**  
 > Local-first desktop study platform (`client/` + `server/` Node.js app) combining structured step-by-step syllabi, native audio recordings, interactive paradigms, Chandas prosodic analysis, DCS & Universal Dependencies treebanks, offline multi-script transliteration, Leipzig Interlinear Gloss export (`LaTeX expex` & `Typst`), and a 6-font Tibetan paleography suite.
 
-## Core Architecture & Navigation (v2.5.1)
+## Core Architecture & Navigation (v2.6.0)
 
 - **Three Dedicated Learning Spaces on the Home Page + Bilingual Textbook Reader**:
   1. **Sanskrit (`संस्कृतम्`, 16 Units)** — Sequential 4-stage curriculum from phonology & script to classical readings, integrated with **DCS**, **Universal Dependencies**, **Chandojñānam**, **IE-CoR v1.1**, and **Sanscript / Aksharamukha**.
@@ -33,6 +33,7 @@
 - **16-Unit Sequential Sanskrit Curriculum (U01–U16)**:
   - Synthesizes Walter Maurer (*The Sanskrit Language*), Robert & Sally Goldman (*Devavāṇīpraveśikā*), Medhā Michika (*Arsha Vidya Gurukulam*), McComas Taylor (*Little Red Book*), 葉少勇《梵語寶典》, UBC Sanskrit Learning Tools, and Columbia Introductory Sanskrit.
   - Organized into 4 progressive stages (*Sound & Script* → *Elementary Grammar* → *Intermediate Morphology & Samāsa* → *Advanced Tenses & Readings*) with 6 structured tabs per lesson (*Overview*, *Phonetics & Sandhi*, *Grammar & Paradigms*, *Lesson Glossary*, *Readings & Recitations*, *Exercises* + optional collapsible **J. S. Speijer *Sanskrit Syntax*** notes).
+  - **Multi-Textbook Matched Examples, Readings & Exercises Across All 35 Learning Units**: Every grammar knowledge point embeds curated textbook-matched example sentences with inline morphological breakdowns and 1-click deep-links to the corresponding page in the local Bilingual Textbook Reader; every lesson's *Readings* and *Exercises* tabs include textbook-filtered Leipzig interlinear passages, auto-graded MCQs, and active-recall translation / sandhi / transformation / parsing drills with step-by-step knowledge-point explanations.
   - **Unit-Matched DCS & UD Treebank Sentences** embedded directly in *Readings* (Units 3–16) and an embedded **Chandas Prosody Analyzer** inside Lesson 16 (*Classical Meter & Readings*).
 - **Sanskrit Grammar Reference (`語法參考`)**:
   - **9 Interactive Nominal & Verbal Paradigm Tables** (click any inflected form to inspect stem + ending decomposition) & **Interactive Color-Coded Sandhi Lab (`互動彩色連音實驗室`)**:

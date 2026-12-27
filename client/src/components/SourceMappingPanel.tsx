@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
-import { BookOpen, ChevronDown, ExternalLink, Globe, Languages, X } from 'lucide-react';
+import { BookOpen, BookOpenText, ChevronDown, ExternalLink, Globe, Languages, X } from 'lucide-react';
 import { resolveSourceExcerpt, SOURCE_CATALOG } from '../data/textbook_excerpts';
+import { SOURCE_TO_READER_DOC } from '../data/textbook_matched_types';
 
 export interface SourceMappingItem {
   source: string;
@@ -15,6 +16,7 @@ export function SourceMappingPanel({
   objectivesEn,
   sourceMappings,
   rightAction,
+  onOpenReader,
 }: {
   unitId: string;
   unitTitleZh: string;
@@ -23,6 +25,7 @@ export function SourceMappingPanel({
   objectivesEn: string[];
   sourceMappings: SourceMappingItem[];
   rightAction?: React.ReactNode;
+  onOpenReader?: (docId: string, page?: number) => void;
 }) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
@@ -152,6 +155,19 @@ export function SourceMappingPanel({
             </div>
 
             <div className="flex items-center gap-2 shrink-0">
+              {onOpenReader && SOURCE_TO_READER_DOC[activeMapping.source] && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const m = activeMapping.label.match(/p\.?\s*(\d+)/i);
+                    onOpenReader(SOURCE_TO_READER_DOC[activeMapping.source], m ? Number(m[1]) : undefined);
+                  }}
+                  className="soft-cta px-3 py-1 text-[12px] font-medium inline-flex items-center gap-1 cursor-pointer"
+                >
+                  <BookOpenText className="w-3.5 h-3.5" />
+                  <span>在閱讀器開啟原書</span>
+                </button>
+              )}
               {activeExcerpt.url && (
                 <a
                   href={activeExcerpt.url}

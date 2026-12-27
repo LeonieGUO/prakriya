@@ -36,6 +36,12 @@ import { InlineRichText } from './InlineRichText';
 import { InteractiveSandhiLab } from './InteractiveSandhiLab';
 import { ALL_SANSKRIT_LEXICON } from './MasterLexiconView';
 import { SourceMappingPanel } from './SourceMappingPanel';
+import { getUnitTextbookBundle } from '../data/textbook_matched_index';
+import {
+  InlineKnowledgeExamples,
+  TextbookExercisesSection,
+  TextbookReadingsSection,
+} from './TextbookMatchedSections';
 
 const SANSKRIT_UNITS = roadmapData.tracks.find((t) => t.id === 'sanskrit_core')?.units || [];
 const ALL_RICH_UNITS = { ...RICH_SANSKRIT_UNITS, ...RICH_SANSKRIT_UNITS_ADVANCED };
@@ -64,6 +70,7 @@ export function LessonWorkbenchView({
   onOpenSandhiLab,
   onOpenChandas,
   onOpenCorpus,
+  onOpenReader,
 }: {
   scriptMode: 'devanagari' | 'iast' | 'both';
   initialUnitId?: string;
@@ -78,6 +85,7 @@ export function LessonWorkbenchView({
   onOpenSandhiLab?: () => void;
   onOpenChandas?: (verse?: string) => void;
   onOpenCorpus?: () => void;
+  onOpenReader?: (docId: string, page?: number) => void;
 }) {
   const [selectedUnitId, setSelectedUnitId] = useState(initialUnitId);
   const [activeTab, setActiveTab] = useState<LessonTabKey>(initialTab);
@@ -118,6 +126,10 @@ export function LessonWorkbenchView({
   };
 
   const richContent = ALL_RICH_UNITS[unit.id];
+  const textbookBundle = useMemo(() => getUnitTextbookBundle(unit.id), [unit.id]);
+  const matchedExamples = textbookBundle?.examples || [];
+  const matchedReadings = textbookBundle?.readings || [];
+  const matchedExercises = textbookBundle?.exercises || [];
   const unitSandhi = useMemo(() => {
     const exact = ALL_SANDHI_RULES.filter((r) => r.unitId === unit.id);
     return exact.length > 0 ? exact : ALL_SANDHI_RULES.slice(0, 6);
@@ -151,11 +163,11 @@ export function LessonWorkbenchView({
       ...(unitVocab.length > 0
         ? [{ key: 'vocab' as LessonTabKey, label: '本課詞彙', icon: BookOpen, count: unitVocab.length }]
         : []),
-      { key: 'readings', label: '原典精讀', icon: FileText, count: richContent?.readings.length },
-      { key: 'drills', label: '課後測驗', icon: GraduationCap, count: richContent?.drills.length },
+      { key: 'readings', label: '原典精讀', icon: FileText, count: (richContent?.readings.length || 0) + matchedReadings.length },
+      { key: 'drills', label: '課後測驗', icon: GraduationCap, count: (richContent?.drills.length || 0) + matchedExercises.length },
     ];
     return all;
-  }, [unitSandhi.length, unitParadigms.length, unitVocab.length, richContent?.readings.length, richContent?.drills.length]);
+  }, [unitSandhi.length, unitParadigms.length, unitVocab.length, richContent?.readings.length, richContent?.drills.length, matchedReadings.length, matchedExercises.length]);
 
   const activeStepIndex = useMemo(() => {
     const idx = tabs.findIndex((t) => t.key === activeTab);
@@ -418,6 +430,7 @@ export function LessonWorkbenchView({
               objectivesZh={unit.objectivesZh}
               objectivesEn={unit.objectivesEn}
               sourceMappings={unit.sourceMappings}
+              onOpenReader={onOpenReader}
               rightAction={
                 <button
                   type="button"
@@ -481,32 +494,42 @@ export function LessonWorkbenchView({
           <div className="space-y-4">
             {richContent && (
               <>
-                {richContent.grammarBlocks.map((gb, i) => (
-                  <div key={i} className="paper-card rounded-xl p-5 sm:p-6 space-y-2.5">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h3 className="text-[16px] font-semibold m-0">{gb.titleZh}</h3>
-                      <span className="font-mono text-[11px] px-2 py-0.5 rounded" style={{ backgroundColor: 'var(--bg-subtle)', color: 'var(--text-muted)' }}>
-                        {gb.badge}
-                      </span>
-                    </div>
-                    <p className="text-[14px] leading-7 whitespace-pre-line m-0" style={{ color: 'var(--text-secondary)' }}>
-                      <InlineRichText text={gb.bodyZh} />
-                    </p>
-                    {gb.formula && (
-                      <div className="flex flex-wrap gap-2 pt-1.5">
-                        {gb.formula.map((f, fi) => (
-                          <span
-                            key={fi}
-                            className="script-safe text-[13px] px-3 py-1 rounded-lg"
-                            style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)', border: '1px solid var(--border-accent)' }}
-                          >
-                            {f}
-                          </span>
-                        ))}
+                {richContent.grammarBlocks.map((gb, i) => {
+                  const blockExamples = matchedExamples.filter((ex) => ex.grammarBlockIndex === i);
+                  return (
+                    <div key={i} className="paper-card rounded-xl p-5 sm:p-6 space-y-2.5">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <h3 className="text-[16px] font-semibold m-0">{gb.titleZh}</h3>
+                        <span className="font-mono text-[11px] px-2 py-0.5 rounded" style={{ backgroundColor: 'var(--bg-subtle)', color: 'var(--text-muted)' }}>
+                          {gb.badge}
+                        </span>
                       </div>
-                    )}
-                  </div>
-                ))}
+                      <p className="text-[14px] leading-7 whitespace-pre-line m-0" style={{ color: 'var(--text-secondary)' }}>
+                        <InlineRichText text={gb.bodyZh} />
+                      </p>
+                      {gb.formula && (
+                        <div className="flex flex-wrap gap-2 pt-1.5">
+                          {gb.formula.map((f, fi) => (
+                            <span
+                              key={fi}
+                              className="script-safe text-[13px] px-3 py-1 rounded-lg"
+                              style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)', border: '1px solid var(--border-accent)' }}
+                            >
+                              {f}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                      {blockExamples.length > 0 && (
+                        <InlineKnowledgeExamples
+                          examples={blockExamples}
+                          scriptMode={scriptMode}
+                          onOpenReader={onOpenReader}
+                        />
+                      )}
+                    </div>
+                  );
+                })}
 
                 {/* Pāṇinian Step-by-Step Derivation Flows */}
                 {richContent.paninianFlows?.map((flow, fi) => (
@@ -738,6 +761,15 @@ export function LessonWorkbenchView({
               </div>
             ))}
 
+            {matchedReadings.length > 0 && (
+              <TextbookReadingsSection
+                unitId={unit.id}
+                readings={matchedReadings}
+                scriptMode={scriptMode}
+                onOpenReader={onOpenReader}
+              />
+            )}
+
             {/* Unit-matched DCS & Universal Dependencies Treebank Sentences */}
             {ALL_TREEBANK_ENTRIES.some((e) => e.unitId === unit.id) && (
               <div className="pt-2 space-y-3">
@@ -862,6 +894,14 @@ export function LessonWorkbenchView({
                   );
                 })}
               </div>
+            )}
+
+            {matchedExercises.length > 0 && (
+              <TextbookExercisesSection
+                unitId={unit.id}
+                exercises={matchedExercises}
+                onOpenReader={onOpenReader}
+              />
             )}
 
             {/* Optional Collapsible Speijer Syntax Reference (Collapsed by default for clean focus) */}
