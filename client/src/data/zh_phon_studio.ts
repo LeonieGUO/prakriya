@@ -373,3 +373,103 @@ export const FANQIE_PRACTICE_CARDS = [
   { char: '家', fanqie: '古牙切', upper: '古（見母・全清）', lower: '牙（麻二開口平）', modern: 'jiā', trapZh: '見母開口二等獨生 -i- 介音並顎化，故現代讀 jiā 而非 gā！' },
   { char: '白', fanqie: '傍陌切', upper: '傍（並母・全濁）', lower: '陌（陌二開口入）', modern: 'bái / bó', trapZh: '全濁並母入聲遵守「仄不送」→ b- 與「全濁入陽」→ 陽平；文讀 bó、白讀 bái。' },
 ];
+
+export interface OcTlDiagnosticRow {
+  series: string;
+  ipa: string;
+  shared: string;
+  duanZhi: '+' | '-';
+  zhangChangChan: '+' | '-';
+  shuChuan: '+' | '-';
+  xinXie: '+' | '-';
+  yiMu: '+' | '-';
+  examples: string;
+  paleographyNote: string;
+}
+
+export const OC_TL_DIAGNOSTIC: OcTlDiagnosticRow[] = [
+  {
+    series: '*T- 系（齒齦舌塞音）',
+    ipa: '*t, *tʰ, *d',
+    shared: '透・定・徹・澄（共有）',
+    duanZhi: '+',
+    zhangChangChan: '+',
+    shuChuan: '-',
+    xinXie: '-',
+    yiMu: '-',
+    examples: '垂、東、帶、單、旦、刀、登、氐、帝、中、舟、主、專',
+    paleographyNote: '見端・知或章・昌・禪即判屬 *T- 系；結合出土文字可考定「戴」為上古 *t- 系。',
+  },
+  {
+    series: '*L- 系（邊音與邊音複輔音）',
+    ipa: '*l, *l̥ (及複輔音)',
+    shared: '透・定・徹・澄（共有）',
+    duanZhi: '-',
+    zhangChangChan: '-',
+    shuChuan: '+',
+    xinXie: '+',
+    yiMu: '+',
+    examples: '兌、由、余、易、甬、攸、予、俞（清邊音 *l̥- 兼涉曉母）',
+    paleographyNote: '見書・船・心・邪・以即判屬 *L- 系；結合出土簡帛與諧聲分布可考定「禿」為 *l̥- 系。',
+  },
+];
+
+export interface OcFrontierCard {
+  id: string;
+  title: string;
+  formula: string;
+  evolution: string;
+  examples: string;
+  note: string;
+}
+
+export const OC_FRONTIER_CARDS: OcFrontierCard[] = [
+  {
+    id: 'ab-vowels',
+    title: '六元音系統與 A/B 類音節（無 *-j- 介音）',
+    formula: '*a, *e, *i, *o, *u, *ə × 9 韻尾 → 132 嚴格韻母',
+    evolution: 'A 類（一二四等：*tˤa / 長元音 aa）vs. B 類（三等：*ta / 短元音 a）',
+    examples: '都 *tˤa :: 諸 *ta ｜ 梵 ka/kha/ga → 迦佉伽 ｜ 藏 drug/dgu/phur → 六九飛',
+    note: '三等字佔《切韻》52%，且漢代梵漢對音與藏漢同源詞均無 -j-，證三等介音為漢末至六朝後起。',
+  },
+  {
+    id: 'uvulars',
+    title: '小舌塞音（喉牙交諧之鑰）',
+    formula: '*q / *qʰ / *ɢ（對立於真喉塞 *ʔ 與舌根 *k/*kʰ/*ɡ）',
+    evolution: '*q- → 影 ｜ *qʰ- → 曉 ｜ *ɢ- → 匣・云・以',
+    examples: '阿/可、影/京、翁/公、畏/鬼、呼/乎、王 *ɢwaŋ、營 *ɢweŋ',
+    note: '上古影母一分為二（真喉塞 vs. 小舌 *q-），自然解釋為何大批喉音字與見系牙音密切諧聲。',
+  },
+  {
+    id: 'gl-chain',
+    title: '小舌流介音 *ɢl- 演變鏈',
+    formula: '*ɢl- → ɦl- → l- / d-',
+    evolution: '三等演變為以母 / 邪母；一二等塞化為定母',
+    examples: '浴 *ɢlok（谷）、容 *ɢloŋ（公）、邪 *ɢla（牙）、談 *ɢlaam（炎）、唐 *ɢlaaŋ（庚）',
+    note: '一條統一音變鏈即貫通中古以母、邪母、定母與見系／云母諧聲偏旁的深層聯繫。',
+  },
+  {
+    id: 'rl-medials',
+    title: '流介音 *-r- 與早期消失的 *-l-',
+    formula: '*-r-（存續至中古分化）｜ *-l-（先秦兩漢早期脫落）',
+    evolution: '*-r- → 二等韻、重紐 B 類、知莊組；*-l- 留痕於簡帛異文與諧聲',
+    examples: '各/洛、監/藍；清華簡「誦 *loŋs」通「訟 *ɢloŋs」；上博簡「夜」讀為「捨」',
+    note: '將合口 -w-（限牙喉）與 -r- 歸入聲母系統後，上古韻母結構大幅簡化並高度對應漢藏比較材料。',
+  },
+  {
+    id: 's-preinitial',
+    title: '七類 s- 冠音複聲母',
+    formula: '*sp-, *sm-, *st-, *sn-, *sk-, *sŋ-, *sq-',
+    evolution: '依後接輔音部位演變為心・生・精清・邪母等',
+    examples: '蘇 *sŋaa（魚）、色 *sŋrək（疑）、千 *sn̥iin（人）、旬 *sɢwin（勻）、喪 *smaŋ（亡）',
+    note: 's- 前冠音多具使動／派生構詞功能，與古典藏語及西夏語 *s- 前綴形成跨語族平行對應。',
+  },
+  {
+    id: 'nasal-stop-preinitial',
+    title: '鼻冠音（m-/N-）與塞冠音（p-/t-/k-）',
+    formula: '*m-C / *N-C（次濁・清濁交替）｜ *p-C / *t-C / *k-C（次音節前冠）',
+    evolution: '帶央元音前冠脫落或融合，形成跨部位諧聲與簡帛通假',
+    examples: '貉 *mɡraak（各）；烹 *p-qhraaŋ（亨）、針 *t-kəm（咸）、車 *t-kha、川 *t-khon（坤）、赤 *t-qhak（郝）、祇 *k-de（氏）',
+    note: '次音節塞冠音完美解釋「針從咸」「赤郝互諧」「川坤帛書通假」等傳統單聲母難以解釋的跨部位諧聲。',
+  },
+];
