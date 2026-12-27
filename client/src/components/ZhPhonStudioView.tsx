@@ -12,6 +12,8 @@ import {
   FANQIE_PRACTICE_CARDS,
   GUANGYUN_206_SERIES,
   MC_37_INITIALS,
+  OC_FRONTIER_CARDS,
+  OC_TL_DIAGNOSTIC,
   OLD_CHINESE_30_GROUPS,
   deriveMandarinReflex,
   type McGrade,
@@ -113,7 +115,7 @@ export function ZhPhonStudioView({
             中古→普通話音變推演器、《廣韻》206 韻獨用同用總表與上古三十部
           </h1>
           <p className="text-[13.5px] m-0 max-w-3xl leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-            自由組合中古三十七聲母、開合四等與平上去入四聲，即時推導現代普通話讀音與觸發音變律；並內建完整 61 韻系（206 韻）獨用／同用檢索表與上古三十部陰陽入對轉矩陣。
+            自由組合中古三十七聲母、開合四等與平上去入四聲，即時推導現代普通話讀音與觸發音變律；並內建完整 61 韻系（206 韻）獨用／同用檢索表，以及上古三十部對轉矩陣、<code>*T-</code>／<code>*L-</code> 諧聲診斷與小舌音・複聲母前沿速查。
           </p>
         </div>
 
@@ -122,7 +124,7 @@ export function ZhPhonStudioView({
             [
               { id: 'simulator', label: '① 中古→現代音變推演器 & 反切實戰', icon: Compass },
               { id: 'guangyun', label: '② 《廣韻》206 韻獨用同用總表 (61 韻系)', icon: Table2 },
-              { id: 'old_early', label: '③ 上古三十部對轉矩陣 & 三十七聲母總覽', icon: Grid3X3 },
+              { id: 'old_early', label: '③ 上古三十部・*T-/*L- 診斷與複聲母前沿', icon: Grid3X3 },
             ] as const
           ).map((t) => {
             const Icon = t.icon;
@@ -512,6 +514,106 @@ export function ZhPhonStudioView({
                 ))}
               </tbody>
             </table>
+          </section>
+
+          {/* *T- vs *L- Xiesheng Diagnostic Matrix */}
+          <section className="paper-card rounded-[22px] p-5 sm:p-6 space-y-4 overflow-x-auto">
+            <div>
+              <h2 className="apple-heading text-[18px] font-semibold m-0" style={{ color: 'var(--text-primary)' }}>
+                上古 <code>*T-</code> 系（齒齦塞音）vs. <code>*L-</code> 系（邊音）諧聲類型六變量診斷表
+              </h2>
+              <p className="text-[12.5px] m-0 mt-0.5" style={{ color: 'var(--text-muted)' }}>
+                兩系雖共享中古「透定徹澄」，但透過「端知・章昌禪」對立於「書船・心邪・以」即可精準區分並回饋出土古文字考釋。
+              </p>
+            </div>
+            <table className="w-full border-collapse text-[13px]">
+              <thead>
+                <tr style={{ borderBottom: '1.5px solid var(--border-subtle)' }}>
+                  {['上古諧聲類型', '共有聲母', '端・知', '章・昌・禪', '書・船', '心・邪', '以母 (j-)', '代表聲系與古文字考釋'].map((h) => (
+                    <th key={h} className="text-left py-2.5 px-2.5 font-semibold" style={{ color: 'var(--phonology)' }}>
+                      {h}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {OC_TL_DIAGNOSTIC.map((row, idx) => (
+                  <tr
+                    key={row.series}
+                    style={{
+                      borderBottom: '1px solid var(--border-hairline)',
+                      backgroundColor: idx % 2 === 1 ? 'var(--bg-subtle)' : 'transparent',
+                    }}
+                  >
+                    <td className="py-3 px-2.5">
+                      <div className="font-semibold" style={{ color: 'var(--text-primary)' }}>{row.series}</div>
+                      <div className="font-mono text-[11.5px] mt-0.5" style={{ color: 'var(--phonology)' }}>{row.ipa}</div>
+                    </td>
+                    <td className="py-3 px-2.5 text-[12px]" style={{ color: 'var(--text-secondary)' }}>{row.shared}</td>
+                    {([row.duanZhi, row.zhangChangChan, row.shuChuan, row.xinXie, row.yiMu] as const).map((mark, mIdx) => (
+                      <td key={mIdx} className="py-3 px-2.5 text-center">
+                        <span
+                          className="inline-flex items-center justify-center w-6 h-6 rounded-full font-mono text-[13px] font-bold"
+                          style={{
+                            backgroundColor: mark === '+' ? 'var(--phonology-soft)' : 'var(--bg-card)',
+                            color: mark === '+' ? 'var(--phonology)' : 'var(--text-muted)',
+                            border: `1px solid ${mark === '+' ? 'var(--phonology)' : 'var(--border-hairline)'}`,
+                          }}
+                        >
+                          {mark === '+' ? '＋' : '－'}
+                        </span>
+                      </td>
+                    ))}
+                    <td className="py-3 px-2.5 space-y-1 max-w-xs">
+                      <div className="text-[12.5px] font-medium" style={{ color: 'var(--text-primary)' }}>{row.examples}</div>
+                      <div className="text-[11.5px] leading-relaxed" style={{ color: 'var(--text-muted)' }}>{row.paleographyNote}</div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </section>
+
+          {/* Old Chinese Frontier Reference Cards */}
+          <section className="paper-card rounded-[22px] p-5 sm:p-6 space-y-4">
+            <div>
+              <h2 className="apple-heading text-[18px] font-semibold m-0" style={{ color: 'var(--text-primary)' }}>
+                上古六元音・A/B 類音節、小舌音與五大複輔音前冠速查
+              </h2>
+              <p className="text-[12.5px] m-0 mt-0.5" style={{ color: 'var(--text-muted)' }}>
+                彙整現代上古音構擬核心框架（對應第 9–10 課前沿專論），便於對照梵漢譯音、藏漢同源詞與出土戰國簡帛異文。
+              </p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              {OC_FRONTIER_CARDS.map((card) => (
+                <div
+                  key={card.id}
+                  className="rounded-2xl p-4 space-y-2"
+                  style={{ backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-hairline)' }}
+                >
+                  <div className="text-[14.5px] font-semibold" style={{ color: 'var(--text-primary)' }}>
+                    {card.title}
+                  </div>
+                  <div
+                    className="font-mono text-[12px] px-2.5 py-1 rounded-lg inline-block"
+                    style={{ backgroundColor: 'var(--phonology-soft)', color: 'var(--phonology)' }}
+                  >
+                    {card.formula}
+                  </div>
+                  <div className="text-[12.5px]" style={{ color: 'var(--text-secondary)' }}>
+                    <span className="font-semibold" style={{ color: 'var(--text-primary)' }}>演變規則：</span>
+                    {card.evolution}
+                  </div>
+                  <div className="text-[12.5px]" style={{ color: 'var(--text-secondary)' }}>
+                    <span className="font-semibold" style={{ color: 'var(--text-primary)' }}>代表實例：</span>
+                    {card.examples}
+                  </div>
+                  <div className="text-[11.5px] leading-relaxed pt-1 border-t" style={{ color: 'var(--text-muted)', borderColor: 'var(--border-hairline)' }}>
+                    {card.note}
+                  </div>
+                </div>
+              ))}
+            </div>
           </section>
         </div>
       )}

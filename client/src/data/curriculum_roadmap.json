@@ -2596,7 +2596,7 @@
       "id": "chinese_phonology",
       "titleZh": "漢語音韻學系統課程（全 12 課：緒論・基礎・廣韻・古今演變・上古・近代）",
       "titleEn": "Chinese Historical Phonology (12 Units: Foundations, Middle, Old & Early Mandarin)",
-      "descriptionZh": "依「緒論 → 音韻學基礎（反切・四聲・韻書・字母・等韻圖）→ 《廣韻》音系（37 聲母・206 韻・重紐）→ 《廣韻》與普通話比較 → 上古音三十部與複聲母 → 近代《中原音韻》與明清音韻史」循序編纂。",
+      "descriptionZh": "依「緒論 → 音韻學基礎（反切・四聲・韻書・字母・等韻圖）→ 《廣韻》音系（37 聲母・206 韻・重紐）→ 《廣韻》與普通話比較 → 上古音三十部、六元音 A/B 類、*T-/*L- 諧聲類型、小舌音與五大複聲母前冠 → 近代《中原音韻》與明清音韻史」循序編纂。",
       "accentColor": "#2dd4bf",
       "units": [
         {
@@ -2764,17 +2764,17 @@
           "track": "chinese_phonology",
           "unitNumber": 9,
           "stage": "advanced",
-          "titleZh": "上古音（上）：清代古韻學沿革與上古漢語三十部（陰陽入對轉）",
-          "titleEn": "Old Chinese I: Qing Historical Phonology & the 30 Old Chinese Rime Groups",
-          "subtitleZh": "陳第破葉音說、顧十→江十三→段十七（支脂之三分）→王力三十部、甲乙丙三大韻尾與六元音假說",
+          "titleZh": "上古音（上）：清代古韻學沿革、上古三十部與六元音 A/B 類音節",
+          "titleEn": "Old Chinese I: Qing Historical Phonology, 30 Rime Groups & Six-Vowel A/B Syllables",
+          "subtitleZh": "陳第破葉音說、顧十→王力三十部、甲乙丙三大韻尾、六元音 132 韻母、三等介音後起論與咽化／長短元音說",
           "estimatedHours": 4,
           "objectivesZh": [
-            "理清清代古韻分部從十部演進至三十部的核心突破（支脂之三分、入聲獨立、陰陽對轉）",
-            "掌握上古三十部甲（舌根）、乙（舌尖）、丙（雙唇）三類對轉系統與擬音方法"
+            "理清清代古韻分部從十部演進至三十部的核心突破（支脂之三分、入聲獨立、陰陽對轉）與甲乙丙三類韻尾系統",
+            "掌握現代上古六元音（*a/*e/*i/*o/*u/*ə）框架，並能運用梵漢對音與藏漢同源詞論證中古三等 *-j- 後起及 A/B 類對立"
           ],
           "objectivesEn": [
-            "Trace the development of Old Chinese rime classification from 10 to 30 groups",
-            "Master yin-yang-ru correspondences across velar, alveolar, and labial coda series"
+            "Trace the development of Old Chinese rime classification from 10 to 30 groups and master yin-yang-ru correspondences",
+            "Apply the six-vowel framework and Sanskrit/Tibetan comparative evidence for secondary *-j- and Type A/B syllables"
           ],
           "sourceMappings": [],
           "status": "complete"
@@ -2784,17 +2784,17 @@
           "track": "chinese_phonology",
           "unitNumber": 10,
           "stage": "advanced",
-          "titleZh": "上古音（下）：上古聲調起源、上古聲母系統與介音・複聲母問題",
-          "titleEn": "Old Chinese II: Tonogenesis (*-s / *-ʔ), Initials, *-r- Medial & Consonant Clusters",
-          "subtitleZh": "上古五調與 *-s/*-ʔ 生調、古無輕唇舌上、匣母二分、二等 *-r- 介音與 *Cl- / *sC- 複聲母",
+          "titleZh": "上古音（下）：生調論、上古聲母、*T-/*L- 諧聲類型、小舌音與五大複聲母",
+          "titleEn": "Old Chinese II: Tonogenesis, *T-/*L- Typology, Uvulars & Pre-Initial Clusters",
+          "subtitleZh": "*-s/*-ʔ 生調、古無輕唇舌上、*T- vs *L- 六變量診斷、小舌音 *q/*qʰ/*ɢ 與 *ɢl-、七類 s- 冠音及鼻／塞冠音",
           "estimatedHours": 4,
           "objectivesZh": [
-            "理解上古去聲 *-s 與上聲 *-ʔ 生調假說如何解釋《詩經》去入通押與四聲別義",
-            "熟練運用諧聲實證檢驗古無輕唇舌上、娘日歸泥、喻三歸匣、喻四歸定及複聲母"
+            "理解上古去聲 *-s 與上聲 *-ʔ 生調假說、傳統古聲母命題，並能以六變量區分 *T-（舌塞音）與 *L-（邊音）諧聲類型",
+            "掌握小舌塞音 *q/*qʰ/*ɢ、*ɢl- 演變鏈、流介音 *-r-/*-l- 與 s-/m-/N-/p-/t-/k- 前冠複聲母及出土簡帛實證"
           ],
           "objectivesEn": [
-            "Connect Old Chinese *-s / *-ʔ tonogenesis to Classical Chinese tonal derivation and Tibetan cognates",
-            "Evaluate xiesheng evidence for Old Chinese initials, *-r- medial, and *Cl- / *sC- clusters"
+            "Connect Old Chinese *-s / *-ʔ tonogenesis to Classical Chinese tonal derivation and diagnose *T- vs. *L- xiesheng series",
+            "Reconstruct uvulars (*q/*qʰ/*ɢ, *ɢl-), *-r-/*-l- medials, and s-/m-/N-/p-/t-/k- pre-initial clusters with excavated-text evidence"
           ],
           "sourceMappings": [],
           "status": "complete"
