@@ -3,7 +3,7 @@
   "version": "2.10.0",
   "private": false,
   "license": "MIT",
-  "description": "Prakriyā — Interactive Sanskrit, Tibetan & Tangut Philological Learning Platform for beginners",
+  "description": "Prakriyā — Local-First Interactive Learning Workbench for Sanskrit, Tibetan & Tangut Philology",
   "scripts": {
     "build": "npm --prefix client run build && npm --prefix server run build",
     "start": "npm --prefix server run start",
