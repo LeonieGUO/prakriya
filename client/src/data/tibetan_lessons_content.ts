@@ -1,10 +1,11 @@
 /**
- * Phase 4 Complete Content for ALL 19 Tibetan & Sanskrit–Tibetan Bridge Units:
+ * Phase 4 Complete Content for ALL 29 Tibetan & Sanskrit–Tibetan Bridge Units:
  * - Classical Tibetan (8 units: bo-cl-u01..u08) — Bialek 2022, Hahn, Bentor, Hill Verbinator 2000
  * - Old Literary Tibetan (4 units: bo-ot-u01..u04) — Bialek 2026 (1,100p)
- * - Modern Lhasa Spoken & Evidentiality (5 units: bo-lh-u01..u05) — Tournadre, 周季文, Gawne & Hill 2017
+ * - Modern Lhasa Spoken & Evidentiality (15 units: bo-lh-u01..u15) — Samuels《Colloquial Tibetan》U1–U15 + Tournadre & Dorje《Manual of Standard Tibetan》+ Gawne & Hill 2017
  * - Sanskrit–Tibetan Comparative Bridge (2 units: bridge-u01..u02) — sGra sbyor bam po gnyis pa / Mahāvyutpatti
  */
+import { SPOKEN_TIBETAN_SAMUELS_LESSONS } from './spoken_tibetan_lessons_samuels';
 
 export interface TibetanLessonTable {
   titleZh: string;
@@ -446,159 +447,9 @@ export const TIBETAN_UNITS_CONTENT: Record<string, TibetanLessonContent> = {
   },
 
   // =========================================================================
-  // TRACK 5: MODERN LHASA SPOKEN & EVIDENTIALITY (5 UNITS)
+  // TRACK 5: MODERN LHASA SPOKEN (15 UNITS — SAMUELS U1–U15 + TOURNADRE)
   // =========================================================================
-  'bo-lh-u01': {
-    unitId: 'bo-lh-u01',
-    grammarBlocks: [
-      {
-        titleZh: '拉薩話拼讀與聲調生成律（Tonogenesis：從古拼寫一秒推導現代拉薩音）',
-        badge: '周季文《拉薩音》· Tournadre p.31–75',
-        bodyZh:
-          '現代拉薩話雖然脫落了古代前加字與上加字，但這些「不發音的字母」全部轉化成了**高／低聲調與送氣對立**！掌握四大鐵律即可從任何古典藏文直接讀出標準拉薩音：\n1. **基字決定原始聲調**：第一行（ཀ ཅ ཏ པ ཙ）、第二行（ཁ ཆ ཐ ཕ ཚ）、ཤ ས ཧ ཨ → **高調（High）**；第三行濁音（ག ཇ ད བ ཛ）、鼻音（ང ཉ ན མ）與 ཞ ཟ འ ཡ ར ལ → **低調（Low）**。\n2. **前加字與上加字把濁音／鼻音「拉成高調並去送氣」**：例如單獨 `ང` 讀低調 `ngà`，但 `སྔ / རྔ / ལྔ` 變**高調 `ngá`**；單獨 `ག` 讀低送氣 `khà`，加上前加 `བག` 或上加 `རྒ` 變低不送氣 `kà`！\n3. **韻尾決定舒促調與元音變音（Umlaut）**：韻尾 `-ད -ན -ལ -ས (-d/-n/-l/-s)` 會使前方元音前移變圓：`a → ä [ɛ]`, `u → ü [y]`, `o → ö [ø]`（例如 `བོད bod` 讀作 `phö`、`ཆོས chos` 讀作 `chö`、`དུས dus` 讀作 `thü`）！',
-        pills: ['高調：清塞音 + 帶前/上加之鼻音', '低調：濁塞音/鼻音/流音', '韻尾 d/n/l/s → a→ä, u→ü, o→ö'],
-      },
-    ],
-    tables: [
-      {
-        titleZh: '拉薩話韻尾元音變音（Umlaut）高頻範例（周季文 & Tournadre）',
-        sourceRef: 'Tournadre p.36–48 · 周季文《拉薩音》',
-        headers: ['藏文拼寫', 'Wylie', '拉薩口語發音', '聲調與變音規則說明'],
-        rows: [
-          ['བོད', 'bod', 'phö̀ (低降)', '濁基字 བ → 低調送氣 ph-；韻尾 ད 使 o → ö'],
-          ['ཆོས', 'chos', 'chö́ (高降)', '清送氣 ཆ → 高調；韻尾 ས 使 o → ö'],
-          ['དུས', 'dus', 'thǜ (低降)', '濁基字 ད → 低調送氣 th-；韻尾 ས 使 u → ü'],
-          ['བལ', 'bal', 'phä̀ (低長)', '濁基字 བ → 低調；韻尾 ལ 使 a → ä 並拉長'],
-          ['སྐད', 'skad', 'kä́ (高降)', '上加 ས + ཀ → 高調不送氣 k-；韻尾 ད 使 a → ä'],
-          ['ལྔ', 'lnga', 'ngá (高平)', '鼻音 ང 本為低調，加上加 ལ 立刻轉為高調！'],
-        ],
-      },
-    ],
-    drills: [
-      {
-        id: 'bolh-1-d1',
-        promptZh: '依拉薩話拼讀規則，單詞「བོད (bod「西藏」)」與「ཆོས (chos「佛法」)」的元音 o 受到韻尾 ད / ས 影響後會讀成什麼音？',
-        options: ['前圓唇元音 ö（類似德語 ö / 漢語「約」的圓唇前元音）', '保持純後元音 o 不變', '變成長元音 ā', '鼻化為 ong'],
-        answer: '前圓唇元音 ö（類似德語 ö / 漢語「約」的圓唇前元音）',
-        explanationZh: '齒音韻尾 -d, -n, -l, -s 是拉薩話觸發元音前移（Umlaut）的總開關：a→ä、u→ü、o→ö！',
-      },
-    ],
-  },
-  'bo-lh-u02': {
-    unitId: 'bo-lh-u02',
-    grammarBlocks: [
-      {
-        titleZh: '拉薩藏語核心語法：繫詞與示證範疇（Evidentiality）',
-        badge: 'Tournadre L1–6 · Gawne & Hill 2017 Ch. 1, 3, 7',
-        bodyZh:
-          '現代拉薩藏語表達「是」或「有」時，**必須以不同繫詞標示說話者的資訊來源（示證範疇）**：\n• **判斷繫詞（「是…」）**：\n  - `ཡིན (yin)`：**自知（Egophoric）** — 用於第一人稱「我是…」或與自身直接相關之陳述。\n  - `རེད (red)`：**客觀事實（Factual）** — 用於第二、三人稱陳述與一般常識。\n• **存在／領屬繫詞（「在…／有…」）**：\n  - `ཡོད (yod)`：**自知（Egophoric）** — 如「我有錢／我住在拉薩」。\n  - `འདུག (ʼdug)`：**親見感官（Testimonial / Sensory）** — 說話者當下親眼所見或親耳所聞（如「桌上有一本書」「外面在下雨」）。\n  - `ཡོད་རེད (yod red)`：**普遍事實（Factual）** — 非當下直接感官所見之客觀常識（如「西藏有很多犛牛」）。\n• **疑問句預期規則（Anticipation Rule）**：詢問對方「你是學生嗎？」時，須預先選用對方回答時將使用的自知繫詞 **`ཡིན་པས (yin pas)`**，而不使用 `red pas`。',
-        pills: ['yin 自知是 vs. red 客觀是', 'yod 自知有 vs. ʼdug 親見有 vs. yod red 事實有', '疑問句預期規則（Anticipation Rule）'],
-      },
-    ],
-    tables: [
-      {
-        titleZh: '拉薩藏語核心示證繫詞對照表（Tournadre & Gawne/Hill 2017）',
-        sourceRef: 'Tournadre L1–6 · Gawne & Hill 2017 Ch. 7',
-        headers: ['類別', '自知 Egophoric', '親見感官 Testimonial', '客觀事實 Factual', '否定形'],
-        rows: [
-          ['判斷「是」', 'ཡིན (yin)', '（語境少用）', 'རེད (red)', 'མིན (min) / མ་རེད (ma red)'],
-          ['存在「在／有」', 'ཡོད (yod)', 'འདུག (ʼdug)', 'ཡོད་རེད (yod red)', 'མེད (med) / མི་འདུག / ཡོད་མ་རེད'],
-        ],
-      },
-    ],
-    drills: [
-      {
-        id: 'bolh-2-d1',
-        promptZh: '你打開窗戶「親眼看見」外面的庭院裡有一隻狗，用道地拉薩話說「院子裡有狗」句尾應該用哪個示證詞？',
-        options: ['འདུག (ʼdug — 親見感官示證)', 'ཡོད (yod — 自知示證)', 'ཡིན (yin — 自知判斷)', 'ཡོད་རེད (yod red — 一般常識)'],
-        answer: 'འདུག (ʼdug — 親見感官示證)',
-        explanationZh: '透過當下視覺、聽覺等直接感官新發現的事實，必用感官示證詞 `འདུག (ʼdug)`！',
-      },
-      {
-        id: 'bolh-2-d2',
-        promptZh: '依拉薩話疑問句的「預期規則（Anticipation Rule）」，當面問朋友「你是藏族嗎？」應選哪個繫詞？',
-        options: ['ཁྱེད་རང་བོད་པ་ཡིན་པས། (yin pas)', 'ཁྱེད་རང་བོད་པ་རེད་པས། (red pas)', 'ཁྱེད་རང་བོད་པ་འདུག་གས། (ʼdug gas)', 'ཁྱེད་རང་བོད་པ་བྱུང་ངས། (byung ngas)'],
-        answer: 'ཁྱེད་རང་བོད་པ་ཡིན་པས། (yin pas)',
-        explanationZh: '對方回答「我是藏族」會用自知繫詞 `yin`，因此提問時就必須預期使用 `yin pas`！',
-      },
-    ],
-  },
-  'bo-lh-u03': {
-    unitId: 'bo-lh-u03',
-    grammarBlocks: [
-      {
-        titleZh: '動詞時體與過去時四大示證助動詞（pa yin / song / byung / bzhag）',
-        badge: 'Tournadre L7–15 · Gawne & Hill 2017 Ch. 5–6, 8',
-        bodyZh:
-          '拉薩話把動詞詞幹簡化（口語常僅剩過去／現在兩形），並靠句尾的**示證助動詞**同時表達「時體＋證據來源」：\n1. **自主完成 `པ་ཡིན (pa yin)`**：「我（刻意）做了某事」（`ངས་དེབ་བཀླགས་པ་ཡིན` 我讀了這本書）。\n2. **親見發生 `སོང (song)`**：「我親眼看見他走了／下雨了」（`ཁོང་ཕེབས་སོང` 他剛剛走了）。\n3. **受事指向說話者 `བྱུང (byung)`**：「某事發生在我身上／朝向我而來」（`ང་ལ་ཡི་གེ་འབྱོར་བྱུང` 我收到信了、`ང་ན་བྱུང` 我生病了）。\n4. **結果推斷 `བཞག (bzhag)`**：「我沒親眼看見過程，但從現場痕跡推斷出已發生」（`ཆར་པ་བབས་བཞག` 地是濕的，看來剛下過雨！）。',
-        pills: ['pa yin 自知自主', 'song 親見完成', 'byung 指向自身', 'bzhag 痕跡推斷'],
-      },
-    ],
-    drills: [
-      {
-        id: 'bolh-3-d1',
-        promptZh: '早上起床發現地面全濕了（你睡著沒親眼看到下雨），用拉薩話說「看來下過雨了」，句尾應用哪個推斷示證助動詞？',
-        options: ['བཞག (bzhag — 結果推斷)', 'སོང (song — 親眼目睹)', 'པ་ཡིན (pa yin — 自己刻意作)', 'གི་ཡོད (gi yod — 習慣進行)'],
-        answer: 'བཞག (bzhag — 結果推斷)',
-        explanationZh: 'Gawne & Hill 2017 Ch. 5 & 8 重點：`bzhag`（原義「放置」）語法化為「由現存結果推斷（Inferential Perfect）」示證助動詞！',
-      },
-    ],
-  },
-  'bo-lh-u04': {
-    unitId: 'bo-lh-u04',
-    grammarBlocks: [
-      {
-        titleZh: '拉薩話敬語系統（ཞེ་ས zhe sa）構詞律與高頻會話對照',
-        badge: 'Tournadre L16–22 · Samuels · 拉薩口語讀本',
-        bodyZh:
-          '藏語敬語極具系統性：對上師、長輩或賓客說話時，只需替換核心**敬語詞頭（Honorificizers）**即可批量造出敬語名詞：\n• 身體相關 → `སྐུ (sku-)`（`ལུས→སྐུ་གཟུགས` 身體、`པར→སྐུ་པར` 照片）\n• 手部與器具 → `ཕྱག (phyag-)`（`ལག་པ→ཕྱག` 手、`དཔེ་ཆ→ཕྱག་དཔེ` 經書、`དངུལ→ཕྱག་དངུལ` 錢）\n• 口與飲食 → `ཞལ (zhal-)`（`ཁ→ཞལ` 口、`གདོང→ཞལ་རས` 臉、`ཇ→གསོལ་ཇ` 茶）\n• 言語 → `གསུང (gsung-)`（`སྐད→གསུང་སྐད` 語言）；心意 → `ཐུགས (thugs-)`（`སེམས→ཐུགས` 心）。\n敬語動詞則可由名詞＋`གནང (gnang「賜予／行」)` 萬能構成！',
-        pills: ['sku 身體', 'phyag 手/器物', 'zhal 口/面', 'gsung 語', 'thugs 心', '+ gnang 萬能敬語動詞'],
-      },
-    ],
-    drills: [
-      {
-        id: 'bolh-4-d1',
-        promptZh: '普通語「འགྲོ (ʼgro「去」)」與「ཟ (za「吃」)」在拉薩敬語（zhe sa）中分別是？',
-        options: ['ཕེབས (phebs) / བཞེས (bzhes)', 'གསུངས (gsungs) / གཟིགས (gzigs)', 'བཞུགས (bzhugs) / མཁྱེན (mkhyen)', 'གནང (gnang) / མཛད (mdzad)'],
-        answer: 'ཕེབས (phebs) / བཞེས (bzhes)',
-        explanationZh: '拉薩日常最高頻敬語動詞：`phebs`（來／去，如 ག་ལེར་ཕེབས 慢走！）、`bzhes`（吃／喝／接受，如 གསོལ་ཇ་བཞེས 請用茶！）。',
-      },
-    ],
-  },
-  'bo-lh-u05': {
-    unitId: 'bo-lh-u05',
-    grammarBlocks: [
-      {
-        titleZh: '古典書面藏語 ↔ 現代拉薩口語雙軌對應總表',
-        badge: 'Tournadre L23–25 · 拉薩口語讀本',
-        bodyZh:
-          '學完古典藏語再學拉薩話（或反之），最常卡關在「功能詞與常用動詞替換」。掌握這張對照表，即可將佛典文獻自然轉述為流利拉薩口語：',
-      },
-    ],
-    tables: [
-      {
-        titleZh: '古典書面語 vs. 現代拉薩口語高頻詞彙與功能詞對照',
-        sourceRef: 'Tournadre L23–25',
-        headers: ['語義', '古典書面藏語', '現代拉薩口語', '備註'],
-        rows: [
-          ['說／稱為', 'སྨྲ / ཟེར / ཞེས', 'ལབ (lab) / ཟེར (zer)', '口語引語標記常簡作 zer / se'],
-          ['看／讀', 'ལྟ / ཀློག', 'ལྟ (lta) / ཀློག (klog)', '口語現在進行加 gi ʼdug / gi yod'],
-          ['現在進行體', 'བཞིན་པ / ཅིང་ཡོད', 'གི་འདུག / གི་ཡོད', '拉薩核心進行標記 gi (+示證詞)'],
-          ['做／行', 'བྱེད (byed)', 'བྱེད (byed → che)', '口語常配輕動詞結構'],
-          ['非常／很', 'ཤིན་ཏུ / རབ་ཏུ', 'ཞེ་དྲགས (zhe drags) / དཔེ', '地道拉薩副詞（置於形容詞後！）'],
-        ],
-      },
-    ],
-    drills: [
-      {
-        id: 'bolh-5-d1',
-        promptZh: '古典藏語副詞「ཤིན་ཏུ (shin tu「非常」)」置於形容詞之前，而現代拉薩口語最道地的「ཞེ་དྲགས (zhe drags「非常」)」通常放在哪裡？',
-        options: ['形容詞之後（如 ཡག་པོ་ཞེ་དྲགས་འདུག「好極了！」）', '整個句子最開頭', '動詞與示證詞之間不可出現', '僅用於否定句'],
-        answer: '形容詞之後（如 ཡག་པོ་ཞེ་དྲགས་འདུག「好極了！」）',
-        explanationZh: '拉薩話高頻口語特色：`yag po zhe drags ʼdug`（yakpo shedrak du!「真棒！」），程度副詞置於形容詞後。',
-      },
-    ],
-  },
+  ...SPOKEN_TIBETAN_SAMUELS_LESSONS,
 
   // =========================================================================
   // TRACK 6: SANSKRIT–TIBETAN COMPARATIVE PHILOLOGY BRIDGE (2 UNITS)
