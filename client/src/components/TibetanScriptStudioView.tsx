@@ -8,6 +8,7 @@ import {
   TIBETAN_PRACTICE_PASSAGES,
   type TibetanFontKey,
 } from '../data/tibetan_script_studio';
+import { TibetanReadingLab } from './TibetanReadingLab';
 
 export function TibetanScriptStudioView({
   onBackToSyllabus,
@@ -18,7 +19,7 @@ export function TibetanScriptStudioView({
   onStartClassicalLesson1?: () => void;
   onStartSpokenLesson1?: () => void;
 } = {}) {
-  const [mode, setMode] = useState<'alphabet' | 'clusters' | 'quiz' | 'passages'>('alphabet');
+  const [mode, setMode] = useState<'alphabet' | 'reading' | 'clusters' | 'quiz' | 'passages'>('alphabet');
   const [activeFont, setActiveFont] = useState<TibetanFontKey>('ume_betsu');
   const [selectedLetter, setSelectedLetter] = useState(TIBETAN_30_LETTERS[0]);
   const [tierFilter, setTierFilter] = useState<string>('all');
@@ -34,7 +35,7 @@ export function TibetanScriptStudioView({
   const [picked, setPicked] = useState<string | null>(null);
   const [score, setScore] = useState({ ok: 0, total: 0 });
 
-  const switchMode = (next: 'alphabet' | 'clusters' | 'quiz' | 'passages') => {
+  const switchMode = (next: 'alphabet' | 'reading' | 'clusters' | 'quiz' | 'passages') => {
     setMode(next);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -117,8 +118,9 @@ export function TibetanScriptStudioView({
           <div className="apple-segmented inline-flex items-center gap-0.5 max-w-full overflow-x-auto">
             {[
               { key: 'alphabet' as const, label: '① 認 30 字母與六體' },
-              { key: 'clusters' as const, label: '② 學音節拼讀結構' },
-              { key: 'quiz' as const, label: '③ 做書體認字測驗' },
+              { key: 'reading' as const, label: '② 古今音折合與拼讀' },
+              { key: 'clusters' as const, label: '③ 學音節結構與寫本' },
+              { key: 'quiz' as const, label: '④ 做書體認字測驗' },
             ].map((m) => (
               <button
                 key={m.key}
@@ -257,6 +259,9 @@ export function TibetanScriptStudioView({
           </div>
         </div>
       )}
+
+      {/* Mode 1.5: Tibetan Historical-to-Modern Reading & Sandhi Lab */}
+      {mode === 'reading' && <TibetanReadingLab fontCssClass={fontSpec.cssClass} />}
 
       {/* Mode 2: 7-Part Syllable Anatomy, Buddhist Terms & Old Tibetan */}
       {mode === 'clusters' && (

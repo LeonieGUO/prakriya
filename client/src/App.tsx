@@ -28,6 +28,7 @@ import {
   SpokenTibetanSyllabusView,
   TibetanSyllabusView,
 } from './components/SyllabusView';
+import { TibetanLexiconView } from './components/TibetanLexiconView';
 import { TibetanScriptStudioView } from './components/TibetanScriptStudioView';
 import { TibetanWorkbenchView, type TibetanSubMode } from './components/TibetanWorkbenchView';
 import { TextbookReaderView } from './components/reader/TextbookReaderView';
@@ -35,7 +36,7 @@ import { fetchLocalState, saveLocalState } from './utils/stateApi';
 
 type ThemeId = 'obsidian' | 'sepia' | 'ivory';
 type ScriptMode = 'both' | 'devanagari' | 'iast';
-type TibetanSection = 'studio' | 'lessons' | 'verbinator';
+type TibetanSection = 'studio' | 'lessons' | 'verbinator' | 'lexicon';
 
 interface NavSnapshot {
   view: AppView;
@@ -409,11 +410,19 @@ export default function App() {
               },
               {
                 id: 'bo_verbinator',
-                label: '動詞查詢',
+                label: '動詞變位表',
                 icon: Database,
                 active: view === 'tibetan' && tibetanSection === 'verbinator',
                 isTool: true,
                 onClick: () => openTibetan('verbinator', 'verbinator'),
+              },
+              {
+                id: 'bo_lexicon',
+                label: '詞庫與詞族',
+                icon: BookMarked,
+                active: view === 'tibetan' && tibetanSection === 'lexicon',
+                isTool: true,
+                onClick: () => openTibetan('lexicon'),
               },
               { id: 'reader', label: '教材閱讀器', icon: BookOpenText, active: false, isTool: true, onClick: () => openReader() },
             ]
@@ -429,11 +438,19 @@ export default function App() {
               },
               {
                 id: 'bo_studio_ref',
-                label: '藏文字母表',
+                label: '拼讀與字母',
                 icon: Feather,
                 active: false,
                 isTool: true,
                 onClick: () => openTibetan('studio'),
+              },
+              {
+                id: 'bo_spoken_lexicon',
+                label: '詞庫與詞族',
+                icon: BookMarked,
+                active: false,
+                isTool: true,
+                onClick: () => openTibetan('lexicon'),
               },
               { id: 'reader', label: '教材閱讀器', icon: BookOpenText, active: false, isTool: true, onClick: () => openReader() },
             ];
@@ -757,6 +774,8 @@ export default function App() {
               onStartClassicalLesson1={() => openTibetan('lessons', 'tibetan_classical', 'bo-cl-u01')}
               onStartSpokenLesson1={() => openSpokenLesson('bo-lh-u01')}
             />
+          ) : tibetanSection === 'lexicon' ? (
+            <TibetanLexiconView onBackToSyllabus={openTibetanSyllabus} />
           ) : (
             <TibetanWorkbenchView
               key={`${tibetanSection}-${tibetanTrack}-${tibetanUnitId}`}
