@@ -35,6 +35,8 @@ export type AppView =
   | 'tables'
   | 'bo_syllabus'
   | 'tibetan'
+  | 'bo_ot_syllabus'
+  | 'tibetan_old'
   | 'bo_spoken_syllabus'
   | 'bo_spoken_studio'
   | 'tibetan_spoken';
@@ -42,10 +44,11 @@ export type AppView =
 export type LessonTabKey = 'overview' | 'phonetics' | 'grammar' | 'vocab' | 'readings' | 'drills';
 
 const SANSKRIT_UNITS = roadmapData.tracks.find((t) => t.id === 'sanskrit_core')?.units || [];
-const LITERARY_TIBETAN_TRACKS = roadmapData.tracks.filter((t) =>
-  ['tibetan_classical', 'tibetan_old', 'sa_bo_bridge'].includes(t.id),
+const CLASSICAL_TIBETAN_TRACKS = roadmapData.tracks.filter((t) =>
+  ['tibetan_classical', 'sa_bo_bridge'].includes(t.id),
 );
-const LITERARY_TIBETAN_UNITS = LITERARY_TIBETAN_TRACKS.flatMap((t) => t.units);
+const CLASSICAL_TIBETAN_UNITS = CLASSICAL_TIBETAN_TRACKS.flatMap((t) => t.units);
+const OLD_TIBETAN_UNITS = roadmapData.tracks.find((t) => t.id === 'tibetan_old')?.units || [];
 const SPOKEN_TIBETAN_UNITS = roadmapData.tracks.find((t) => t.id === 'tibetan_lhasa')?.units || [];
 
 function GuidedSteps({
@@ -101,6 +104,8 @@ export function HomePortalView({
   onOpenTables,
   onOpenTibetanSyllabus,
   onOpenTibetan,
+  onOpenOldTibetanSyllabus,
+  onOpenOldTibetanLesson,
   onOpenSpokenSyllabus,
   onOpenSpokenLesson,
   onOpenSpokenStudio,
@@ -114,6 +119,8 @@ export function HomePortalView({
   onOpenTables: (subTab?: ReferenceTabKey) => void;
   onOpenTibetanSyllabus: () => void;
   onOpenTibetan: (section: 'studio' | 'lessons' | 'verbinator', track?: TibetanSubMode, unitId?: string) => void;
+  onOpenOldTibetanSyllabus: () => void;
+  onOpenOldTibetanLesson: (unitId?: string) => void;
   onOpenSpokenSyllabus: () => void;
   onOpenSpokenLesson: (unitId?: string) => void;
   onOpenSpokenStudio?: () => void;
@@ -141,24 +148,35 @@ export function HomePortalView({
   const sanskritDoneCount = sanskritAction.lessonDoneCount;
   const sanskritPct = sanskritAction.overallPct;
 
-  // 2. Literary Tibetan Progress (Classical 8 + Old 4 + Bridge 2 = 14)
-  const literaryDoneCount = useMemo(
-    () => LITERARY_TIBETAN_UNITS.filter((u) => completedSet.has(u.id)).length,
+  // 2. Classical Literary Tibetan Progress (Classical 8 + Bridge 2 = 10)
+  const classicalDoneCount = useMemo(
+    () => CLASSICAL_TIBETAN_UNITS.filter((u) => completedSet.has(u.id)).length,
     [completedSet],
   );
-  const nextLiteraryUnit = useMemo(
-    () => LITERARY_TIBETAN_UNITS.find((u) => !completedSet.has(u.id)) || LITERARY_TIBETAN_UNITS[0],
+  const nextClassicalUnit = useMemo(
+    () => CLASSICAL_TIBETAN_UNITS.find((u) => !completedSet.has(u.id)) || CLASSICAL_TIBETAN_UNITS[0],
     [completedSet],
   );
-  const nextLiteraryTrack = useMemo(
+  const nextClassicalTrack = useMemo(
     () =>
-      (LITERARY_TIBETAN_TRACKS.find((t) => t.units.some((u) => u.id === nextLiteraryUnit?.id))?.id ||
+      (CLASSICAL_TIBETAN_TRACKS.find((t) => t.units.some((u) => u.id === nextClassicalUnit?.id))?.id ||
         'tibetan_classical') as TibetanSubMode,
-    [nextLiteraryUnit],
+    [nextClassicalUnit],
   );
-  const literaryPct = Math.round((literaryDoneCount / Math.max(1, LITERARY_TIBETAN_UNITS.length)) * 100);
+  const classicalPct = Math.round((classicalDoneCount / Math.max(1, CLASSICAL_TIBETAN_UNITS.length)) * 100);
 
-  // 3. Spoken Lhasa Tibetan Progress (5 units)
+  // 3. Old Literary Tibetan Progress (Bialek 2026 — 20 Chapters)
+  const oldTibetanDoneCount = useMemo(
+    () => OLD_TIBETAN_UNITS.filter((u) => completedSet.has(u.id)).length,
+    [completedSet],
+  );
+  const nextOldTibetanUnit = useMemo(
+    () => OLD_TIBETAN_UNITS.find((u) => !completedSet.has(u.id)) || OLD_TIBETAN_UNITS[0],
+    [completedSet],
+  );
+  const oldTibetanPct = Math.round((oldTibetanDoneCount / Math.max(1, OLD_TIBETAN_UNITS.length)) * 100);
+
+  // 4. Spoken Lhasa Tibetan Progress (Samuels 15 units)
   const spokenDoneCount = useMemo(
     () => SPOKEN_TIBETAN_UNITS.filter((u) => completedSet.has(u.id)).length,
     [completedSet],
@@ -199,8 +217,8 @@ export function HomePortalView({
           </p>
         </header>
 
-        {/* Three Calm, High-Craft Monolithic Course Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+        {/* Four Calm, High-Craft Monolithic Course Cards (2x2 Balanced Grid) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
           {/* ===================== CARD 1: SANSKRIT ===================== */}
           <section className="apple-pillar-card apple-stagger-1 rounded-[24px] p-7 sm:p-8 flex flex-col justify-between gap-7">
             <div className="space-y-6">
@@ -299,19 +317,19 @@ export function HomePortalView({
             </div>
           </section>
 
-          {/* ===================== CARD 2: LITERARY TIBETAN ===================== */}
+          {/* ===================== CARD 2: CLASSICAL LITERARY TIBETAN ===================== */}
           <section className="apple-pillar-card apple-stagger-2 rounded-[24px] p-7 sm:p-8 flex flex-col justify-between gap-7">
             <div className="space-y-6">
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
                   <span className="tib-ume-betsu text-[24px] leading-none" style={{ color: 'var(--tibetan)' }}>
-                    བོད་ཡིག
+                    བོད་ཡིག་གསར་བཅད།
                   </span>
                   <span
                     className="text-[12px] font-medium tabular-nums"
                     style={{ color: 'var(--text-muted)' }}
                   >
-                    {literaryDoneCount} / {LITERARY_TIBETAN_UNITS.length} 課
+                    {classicalDoneCount} / {CLASSICAL_TIBETAN_UNITS.length} 課
                   </span>
                 </div>
 
@@ -319,7 +337,7 @@ export function HomePortalView({
                   <div
                     className="h-full rounded-full"
                     style={{
-                      width: `${Math.max(literaryPct, literaryDoneCount > 0 ? 4 : 0)}%`,
+                      width: `${Math.max(classicalPct, classicalDoneCount > 0 ? 4 : 0)}%`,
                       backgroundColor: 'var(--tibetan)',
                       transition: 'width 320ms var(--ease-out)',
                     }}
@@ -330,10 +348,10 @@ export function HomePortalView({
                   className="apple-heading text-[22px] font-semibold m-0 pt-1"
                   style={{ color: 'var(--text-primary)' }}
                 >
-                  書面藏語
+                  古典藏語書面語
                 </h2>
                 <p className="text-[13.5px] m-0 leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-                  從 30 個字母與六體書法起步，循序讀懂古典佛典藏語、敦煌古藏語與梵藏對勘。
+                  專攻釐定新語後的標準古典書面與佛典藏語：30 字母六體、古典語法 (8) 與梵藏對勘 (2)，獨立於古藏語。
                 </p>
               </div>
 
@@ -344,17 +362,17 @@ export function HomePortalView({
                 <GuidedSteps
                   accentColor="var(--tibetan)"
                   steps={[
-                    { num: '1', text: '認識 30 個字母與六種書體', done: literaryDoneCount > 0, current: literaryDoneCount === 0 },
+                    { num: '1', text: '認識 30 個字母、拼讀與六種書體', done: classicalDoneCount > 0, current: classicalDoneCount === 0 },
                     {
                       num: '2',
                       text:
-                        literaryDoneCount === 0
-                          ? '古典 (8) → 古藏 (4) → 梵藏對勘 (2)'
-                          : `繼續第 ${nextLiteraryUnit.unitNumber} 課 · ${nextLiteraryUnit.titleZh}`,
-                      done: literaryDoneCount === LITERARY_TIBETAN_UNITS.length,
-                      current: literaryDoneCount > 0 && literaryDoneCount < LITERARY_TIBETAN_UNITS.length,
+                        classicalDoneCount === 0
+                          ? '古典藏語 (8 課) → 梵藏對勘 (2 課)'
+                          : `繼續第 ${nextClassicalUnit.unitNumber} 課 · ${nextClassicalUnit.titleZh}`,
+                      done: classicalDoneCount === CLASSICAL_TIBETAN_UNITS.length,
+                      current: classicalDoneCount > 0 && classicalDoneCount < CLASSICAL_TIBETAN_UNITS.length,
                     },
-                    { num: '3', text: '搭配 Verbinator 動詞表讀原典', done: literaryDoneCount === LITERARY_TIBETAN_UNITS.length },
+                    { num: '3', text: '748 變化動詞 + Verbinator 與詞族工坊', done: classicalDoneCount === CLASSICAL_TIBETAN_UNITS.length },
                   ]}
                 />
               </div>
@@ -364,16 +382,16 @@ export function HomePortalView({
               <button
                 type="button"
                 onClick={() =>
-                  literaryDoneCount === 0
+                  classicalDoneCount === 0
                     ? onOpenTibetan('studio')
-                    : onOpenTibetan('lessons', nextLiteraryTrack, nextLiteraryUnit?.id)
+                    : onOpenTibetan('lessons', nextClassicalTrack, nextClassicalUnit?.id)
                 }
                 className="primary-cta w-full px-5 py-3 text-[14px] font-medium inline-flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>
-                  {literaryDoneCount === 0
+                  {classicalDoneCount === 0
                     ? '從字母與書體開始'
-                    : `繼續第 ${nextLiteraryUnit?.unitNumber} 課`}
+                    : `繼續第 ${nextClassicalUnit?.unitNumber} 課`}
                 </span>
                 <ArrowRight className="w-4 h-4 shrink-0" />
               </button>
@@ -385,10 +403,10 @@ export function HomePortalView({
                   className="bg-transparent border-0 p-0 inline-flex items-center gap-0.5 cursor-pointer hover:underline"
                   style={{ color: 'var(--text-secondary)' }}
                 >
-                  <span>查看 14 課目錄</span>
+                  <span>查看 10 課目錄</span>
                   <ChevronRight className="w-3.5 h-3.5 opacity-70" />
                 </button>
-                {literaryDoneCount === 0 && (
+                {classicalDoneCount === 0 && (
                   <>
                     <span className="opacity-25">·</span>
                     <button
@@ -397,10 +415,108 @@ export function HomePortalView({
                       className="bg-transparent border-0 p-0 cursor-pointer hover:underline"
                       style={{ color: 'var(--text-muted)' }}
                     >
-                      直接看第 1 課
+                      直接看古典第 1 課
                     </button>
                   </>
                 )}
+              </div>
+            </div>
+          </section>
+
+          {/* ===================== CARD 3: OLD LITERARY TIBETAN (BIALEK 2026) ===================== */}
+          <section className="apple-pillar-card apple-stagger-2 rounded-[24px] p-7 sm:p-8 flex flex-col justify-between gap-7">
+            <div className="space-y-6">
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="tib-dunhuang text-[25px] leading-none" style={{ color: '#a78bfa' }}>
+                    བོད་ཡིག་རྙིང་པ།
+                  </span>
+                  <span
+                    className="text-[12px] font-medium tabular-nums"
+                    style={{ color: 'var(--text-muted)' }}
+                  >
+                    {oldTibetanDoneCount} / {OLD_TIBETAN_UNITS.length} 章
+                  </span>
+                </div>
+
+                <div className="h-[3px] rounded-full overflow-hidden" style={{ backgroundColor: 'var(--bg-subtle)' }}>
+                  <div
+                    className="h-full rounded-full"
+                    style={{
+                      width: `${Math.max(oldTibetanPct, oldTibetanDoneCount > 0 ? 4 : 0)}%`,
+                      backgroundColor: '#a78bfa',
+                      transition: 'width 320ms var(--ease-out)',
+                    }}
+                  />
+                </div>
+
+                <h2
+                  className="apple-heading text-[22px] font-semibold m-0 pt-1"
+                  style={{ color: 'var(--text-primary)' }}
+                >
+                  古藏語專區（Bialek 2026）
+                </h2>
+                <p className="text-[13.5px] m-0 leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
+                  與古典藏語徹底獨立！嚴格依 Joanna Bialek《Old Literary Tibetan》(Brill, 2026) 全 20 章編纂，預設敦煌古體，精研吐蕃《大事紀年》與原生語法。
+                </p>
+              </div>
+
+              <div className="pt-4 border-t" style={{ borderColor: 'var(--border-hairline)' }}>
+                <div className="text-[11px] font-medium tracking-wide uppercase" style={{ color: 'var(--text-muted)' }}>
+                  學習順序（Bialek 2026 Ch. 1–20）
+                </div>
+                <GuidedSteps
+                  accentColor="#a78bfa"
+                  steps={[
+                    { num: '1', text: 'Part 1（Ch.1–2）：《大事紀年》寫本與標注', done: completedSet.has('bo-ot-u02'), current: oldTibetanDoneCount < 2 },
+                    {
+                      num: '2',
+                      text:
+                        oldTibetanDoneCount === 0
+                          ? 'Ch.3–11：音韻、正字 Table 68、派生與動詞四幹'
+                          : `繼續第 ${nextOldTibetanUnit.unitNumber} 章 · ${nextOldTibetanUnit.titleZh.replace(/^第 \d+ 章 · /, '')}`,
+                      done: oldTibetanDoneCount >= 11,
+                      current: oldTibetanDoneCount >= 2 && oldTibetanDoneCount < 11,
+                    },
+                    { num: '3', text: 'Ch.12–20：十格、配價、複句篇章、語用與職官', done: completedSet.has('bo-ot-u20'), current: oldTibetanDoneCount >= 11 && oldTibetanDoneCount < OLD_TIBETAN_UNITS.length },
+                  ]}
+                />
+              </div>
+            </div>
+
+            <div className="space-y-3 pt-1">
+              <button
+                type="button"
+                onClick={() => onOpenOldTibetanLesson(nextOldTibetanUnit?.id || 'bo-ot-u01')}
+                className="primary-cta w-full px-5 py-3 text-[14px] font-medium inline-flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <span>
+                  {oldTibetanDoneCount === 0
+                    ? '從 Bialek 第 1 章開始'
+                    : `繼續古藏語第 ${nextOldTibetanUnit?.unitNumber} 章`}
+                </span>
+                <ArrowRight className="w-4 h-4 shrink-0" />
+              </button>
+
+              <div className="flex flex-wrap items-center justify-center gap-3 text-[12.5px]">
+                <button
+                  type="button"
+                  onClick={onOpenOldTibetanSyllabus}
+                  className="bg-transparent border-0 p-0 inline-flex items-center gap-0.5 cursor-pointer hover:underline"
+                  style={{ color: 'var(--text-secondary)' }}
+                >
+                  <span>查看 20 章目錄</span>
+                  <ChevronRight className="w-3.5 h-3.5 opacity-70" />
+                </button>
+                <span className="opacity-25">·</span>
+                <button
+                  type="button"
+                  onClick={() => onOpenReader('book-bo-bialek-2026-old')}
+                  className="bg-transparent border-0 p-0 cursor-pointer hover:underline font-medium"
+                  style={{ color: '#a78bfa' }}
+                >
+                  開啟 Bialek 原書 PDF
+                </button>
               </div>
             </div>
           </section>

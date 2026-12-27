@@ -2,13 +2,13 @@ import type { UnitTextbookBundle } from './textbook_matched_types';
 
 /**
  * Multi-Textbook Matched Examples, Readings & Exercises for:
- * - Old Literary Tibetan (bo-ot-u01..u04) — Joanna Bialek (2026)
+ * - Old Literary Tibetan (bo-ot-u01..u20) — Joanna Bialek《Old Literary Tibetan》(Brill, 2026, Ch. 1–20)
  * - Modern Lhasa Spoken Tibetan (bo-lh-u01..u15) — Samuels《Colloquial Tibetan》U1–U15, Tournadre & Dorje《Manual of Standard Tibetan》, Gawne & Hill (2017), 周季文《拉薩音》
  * - Sanskrit–Tibetan Bridge (bridge-u01..u02) — LuoHong, Bandeng_SKT2025, Bialek2022, Bentor
  */
 export const TEXTBOOK_MATCHED_TIBETAN_OTHER: Record<string, UnitTextbookBundle> = {
   // =========================================================================
-  // OLD LITERARY TIBETAN (bo-ot-u01..u04)
+  // OLD LITERARY TIBETAN (bo-ot-u01..u20 — BIALEK 2026 CH. 1–20)
   // =========================================================================
   'bo-ot-u01': {
     unitId: 'bo-ot-u01',
@@ -17,55 +17,43 @@ export const TEXTBOOK_MATCHED_TIBETAN_OTHER: Record<string, UnitTextbookBundle> 
         id: 'boot1-ex1',
         grammarBlockIndex: 0,
         source: 'Bialek2026',
-        sourceRef: 'Bialek 2026 Ch. 4–5 Script & Orthography p.201–319',
-        readerPage: 250,
-        script: 'གྱུརད་ཏོ (古典 གྱུར་ཏོ) · མྱི་ / མྱེད (古典 མི་ / མེད) · དམྱིག (古典 མིག) · གྱྀ / ནྀ (反寫 gi gu)',
-        translit: 'gyurd to · myi / myed · dmyig · gyI / nI',
-        translationZh: '成為了 · 人／沒有 · 眼睛 · 屬格／話題助詞（古寫本正字）',
-        analysisZh: 'Bialek 2026 第 4–5 章系統論證：古藏語並非「拼寫不規範」，而是忠實記錄了吐蕃時期尚未脫落的語音特徵——例如 `da drag` (`-d`) 清楚解釋了為何古典藏語 `gyur`、`phyin`、`bstan` 後方接的終結助詞仍是 `to`（而非 *ro/*no）！',
-      },
-      {
-        id: 'boot1-ex2',
-        grammarBlockIndex: 0,
-        source: 'Bialek2026',
-        sourceRef: 'Bialek 2026 Ch. 5 Palatalisation & ʼa chung p.295',
-        readerPage: 295,
-        script: 'བཙན་པོའ · དགའ་བའྀ · ཐམས་ཅད་ཀྱྀས',
-        translit: 'btsan poʼ · dgaʼ baʼI · thams cad kyIs',
-        translationZh: '贊普 · 歡喜之 · 一切（作格）',
-        analysisZh: '吐蕃碑銘與敦煌卷子中，開音節詞尾常保留後加字 `འ (-ʼ)`（`btsan poʼ`），而唇音 `m` 遇前高元音 `i/e` 發生顎化記作 `my-`（`myi`, `myed`, `mying`）！',
+        sourceRef: 'Bialek 2026 Ch. 1 Manuscripts & Microstructure p.25–59 (PDF p.61)',
+        readerPage: 61,
+        script: 'OTA-I (PT 1288 + IOL Tib J 750) · OTA-II (Or.8212/187) · OTA-III (Dx 12851v) · 結尾公式 ལོ་གཆིག (lo gčig)',
+        translit: 'PT 1288 (641–655) + IOL Tib J 750 (655–747) · Or.8212/187 (743–765) · Dx 12851v',
+        translationZh: '《吐蕃大事紀年》三大傳本系統與每年條目固定結語「計一年」',
+        analysisZh: 'Bialek 2026 第 1 章透過互校四件敦煌寫本，證明 OTA 並非單人著作，而是跨越 114 年的吐蕃官署逐年檔案彙編成 α-version 母本後再經地方抄寫。',
       },
     ],
     readings: [
       {
         id: 'boot1-tr1',
         source: 'Bialek2026',
-        sourceRef: 'Bialek 2026 Ch. 1 Old Tibetan Annals & Inscriptions p.62–90',
+        sourceRef: 'Bialek 2026 Ch. 1–2 Old Tibetan Annals PT 1288 (PDF p.78)',
         readerPage: 78,
-        titleZh: 'Bialek 2026 吐蕃編年史《大事紀年》開篇古正字精讀（PT 1288）',
-        linkedTopics: ['da drag 存古', 'myi / myed 顎化', '吐蕃官職詞彙'],
+        titleZh: 'Bialek 2026 吐蕃《大事紀年》開篇官職與古正字實演（PT 1288）',
+        linkedTopics: ['OTA-I 編年格式', 'da drag 存古', '吐蕃大相頭銜'],
         rawGloss: `\\num (OT1.B1)
 \\ex 敦煌吐蕃《大事紀年》(PT 1288 · Bialek 2026 語料)
 \\gla བཙན་པོ་ ཁྲི་སྲོང་རྩན་ གྱྀས་ བློན་ཆེ་ མགར་སྟོང་རྩན་ ཡུལ་ཟུང་ བསྐོསད་ ཏོ །
 \\glb btsan.po khri.srong.rtsan gyIs blon.che mgar.stong.rtsan yul.zung bskosd to |
 \\glc 贊普 赤松贊 ERG 大相 噶爾東贊 域松 任命.PST SFP |
 \\ft 贊普松贊干布任命噶爾·東贊域松為大相。`,
-        walkthroughZh: '在單句吐蕃史料裡同時觀察三項古正字特徵：① 屬／作格帶反寫 gi gu（`gyIs`）；② 動詞 `bskosd to` 顯性寫出 `da drag` (`-d`) 並支配後方終結助詞 `to`；③ 吐蕃專有頭銜 `btsan po`（贊普）與 `blon che`（大論／大相）。',
+        walkthroughZh: '在單句吐蕃史料裡一次辨認三項古寫本指紋：① 反寫 gi gu（`gyIs`）；② 顯性 `da drag`（`bskosd`）支配 `to`；③ 吐蕃專有官職 `bcan po`（贊普）與 `blon čhe`（大論）。',
       },
     ],
     exercises: [
       {
         id: 'boot1-exer1',
         source: 'Bialek2026',
-        sourceRef: 'Bialek 2026 Ch. 5 Orthography Conversion Drill',
-        readerPage: 280,
-        kind: 'transform',
-        linkedTopicZh: '古藏語寫本拼寫 → 標準古典藏語轉寫',
-        promptZh: '將下列敦煌古藏語詞形還原為標準古典藏語拼寫：`མྱི་མྱེད་པ`、`གསོལད་ཏོ`、`བསྟནད་པ`、`དམྱིག`',
-        stimulusScript: 'མྱི་མྱེད་པ · གསོལད་ཏོ · བསྟནད་པ · དམྱིག',
-        answer: 'མི་མེད་པ · གསོལ་ཏོ · བསྟན་པ · མིག',
-        answerScript: 'མི་མེད་པ · གསོལ་ཏོ · བསྟན་པ · མིག',
-        explanationZh: '去唇音顎化 `my- → m-`（並去掉古前加 `d-` 於 `dmyig → mig`），刪去已不書寫的 `da drag` `-d`（但留意古典藏語在 `gsol to` 中仍沿用 `to`！）。',
+        sourceRef: 'Bialek 2026 Ch. 1 Stemma & Dating Check (PDF p.95)',
+        readerPage: 95,
+        kind: 'mcq',
+        linkedTopicZh: 'OTA 三大傳本寫本編號辨識',
+        promptZh: '《吐蕃大事紀年》第二傳本（OTA-II，記載 743–765 CE）的英國圖書館寫本編號是？',
+        options: ['Or.8212/187', 'PT 1288', 'IOL Tib J 750', 'Dx 12851v'],
+        answer: 'Or.8212/187',
+        explanationZh: 'PT 1288 + IOL Tib J 750 屬 OTA-I；Or.8212/187 屬 OTA-II；Dx 12851v 屬 OTA-III。',
       },
     ],
   },
@@ -77,48 +65,27 @@ export const TEXTBOOK_MATCHED_TIBETAN_OTHER: Record<string, UnitTextbookBundle> 
         id: 'boot2-ex1',
         grammarBlockIndex: 0,
         source: 'Bialek2026',
-        sourceRef: 'Bialek 2026 Ch. 6–10 Phonology & Derivation p.320–507',
-        readerPage: 410,
-        script: 'འཁོར (自動：旋轉) ↔ སྐོར (他動：使旋轉) · འགྱུར (變為) ↔ སྒྱུར (翻譯／轉變之)',
-        translit: 'ʼkhor (intr.) ↔ skor (tr., *s-khor) · ʼgyur (intr.) ↔ sgyur (tr., *s-gyur)',
-        translationZh: '旋轉 ↔ 使旋轉（繞轉）· 變化 ↔ 使轉變／翻譯',
-        analysisZh: 'Bialek 2026 第 8–10 章核心論題——**非音節派生（Non-Syllabic Derivation）**：古藏語藉由上加使動前綴 `s-` 把自動詞轉為他動使役動詞（`ʼgyur → sgyur`），同時引發聲母清濁與送氣的系統性音位交替！',
+        sourceRef: 'Bialek 2026 Ch. 2 PT 1288 ll.11–12 p.63 (PDF p.100)',
+        readerPage: 100,
+        script: 'བཙན་མོ་མུན་ཆང་ཀོང་ཅོ། མགར་སྟོང་རྩན་ཡུལ་ཟུང་གྱྀས་སྤྱན་དྲངས་ཏེ་བོད་ཡུལ་དུ་གཤེགས་སོ།',
+        translit: 'bcan+mo mun_čhaṅ koṅ_čo / mgar stoṅ_rcan yul_zuṅ=gyīs spyan+draṅste bod+yul=du gśegso /',
+        translationZh: '（642/3 年）贊蒙文成公主由噶爾·東贊域松迎請，蒞臨吐蕃之地。',
+        analysisZh: '完整對照 Bialek 第 2 章五種語素界標：`bcan+mo`（`+` 派生幹）、`mun_čhaṅ`（`_` 單一專名）、`yul_zuṅ=gyīs`（`=` 附著詞素）、`gśegso`（`:` 融合終結尾）。',
       },
     ],
-    readings: [
-      {
-        id: 'boot2-tr1',
-        source: 'Bialek2026',
-        sourceRef: 'Bialek 2026 Ch. 9–10 Derivational Morphology p.450',
-        readerPage: 450,
-        titleZh: 'Bialek 2026 古藏語動詞配對與名物派生原典例句',
-        linkedTopics: ['前綴 s- 使動派生', '前綴 ʼ- 自動／去及物化', '名詞化詞綴'],
-        rawGloss: `\\num (OT2.B1)
-\\ex 古藏語自他動詞語素對照（Bialek 2026）
-\\gla བདག་ གྱྀས་ འཁོར་ལོ་ བསྐོརད་ པས་ འཁོར་ལོ་ རང་ འཁོར་ ཏོ །
-\\glb bdag gyIs ʼkhor.lo bskord pas ʼkhor.lo rang ʼkhor to |
-\\glc 我 ERG 輪.ABS 轉動.CAUS.PST CONV 輪.ABS 自 旋轉.INTR SFP |
-\\ft 因我轉動法輪，法輪遂自行旋轉。`,
-        walkthroughZh: '同根雙形同句現身：他動使役 `bskord`（帶上加 `s-` ＋ 過去前加 `b-` ＋ `da drag`）支配作格主語 `bdag gyIs`；自動不及物 `ʼkhor`（帶 `ʼ-`）則配通格主語 `ʼkhor lo`！',
-      },
-    ],
+    readings: [],
     exercises: [
       {
         id: 'boot2-exer1',
         source: 'Bialek2026',
-        sourceRef: 'Bialek 2026 Ch. 8 Causative s-Prefix Quiz',
-        readerPage: 420,
-        kind: 'mcq',
-        linkedTopicZh: '古藏語 `s-` 使動前綴形態交替',
-        promptZh: '下列哪一組動詞展示了古藏語「`ʼ-`（自動）↔ `s-`（使動他動）」的歷史形態派生？',
-        options: [
-          'འགྲུབ (ʼgrub 自行成就) ↔ སྒྲུབ (sgrub 修持使成)',
-          'ཡིན (yin 是) ↔ ཡོད (yod 有)',
-          'བདག (bdag 我) ↔ ཁྱོད (khyod 你)',
-          'ཆོས (chos 法) ↔ དགེ (dge 善)',
-        ],
-        answer: 'འགྲུབ (ʼgrub 自行成就) ↔ སྒྲུབ (sgrub 修持使成)',
-        explanationZh: '漢藏語系古老的 `*s-` 使動前綴在藏語中完美保存於上加字 `ས (s-)`：`ʼgrub`（事成）→ `sgrub`（使之成＝修持成就）；`ʼgyur`（變）→ `sgyur`（使之變＝翻譯）。',
+        sourceRef: 'Bialek 2026 Ch. 2 Morphological Annotation Conventions (PDF p.98)',
+        readerPage: 98,
+        kind: 'parse',
+        linkedTopicZh: '解讀 Bialek 2026 形態標注語素界標',
+        promptZh: '說明 Bialek 第 2 章標注 `bśīg=go` 與 `bkumo` (`pfv:kill:fnl`) 兩者在符號上分別標示了什麼拼寫差異？',
+        stimulusScript: 'བཤྀག་གོ (bśīg=go) vs. བཀུམོ (bkumo)',
+        answer: 'bśīg=go 以音節點分寫（附著 `=`），bkumo 則將動詞尾 -m 與終結附著 -o 連寫融合（`:`）',
+        explanationZh: 'Bialek 用 `=` 標明獨立分寫的附著詞素，用 `:` 標明書寫上已融合為單一音節的形態邊界！',
       },
     ],
   },
@@ -130,48 +97,32 @@ export const TEXTBOOK_MATCHED_TIBETAN_OTHER: Record<string, UnitTextbookBundle> 
         id: 'boot3-ex1',
         grammarBlockIndex: 0,
         source: 'Bialek2026',
-        sourceRef: 'Bialek 2026 Ch. 11–16 Simple Clause & Valency p.508–837',
-        readerPage: 620,
-        script: 'རྒྱལ་པོས་བློན་པོ་ལ་ཡུལ་གནང་ངོ་། ། (三價授與句 [ERG – DAT – ABS])',
-        translit: 'rgyal pos blon po la yul gnang ngo /',
-        translationZh: '國王將封地賞賜給大臣。',
-        analysisZh: 'Bialek 2026 第 14–16 章將古藏語簡單句嚴格按配價（Valency）分類：一價 `[ABS]`、二價及物 `[ERG – ABS]`、二價體驗 `[ABS – DAT]` 與三價授與 `[ERG – DAT – ABS]`。',
+        sourceRef: 'Bialek 2026 Ch. 3 Text Grammar Introduction p.157–163 (PDF p.193)',
+        readerPage: 193,
+        script: '「人們既不那樣說話，也不那樣思考，他們只是那樣書寫。」(Goody 2000: 113)',
+        translit: 'Text Grammar = Corpus-driven systemic description of Old Literary Tibetan',
+        translationZh: '文本語法：立足真實傳世書面語料，揭示音、詞、句、篇的有機關聯',
+        analysisZh: '第 3 章確立全書 Part 2 治學總綱：書面語擁有獨立於口語的結構規範，研究死語言必須以封閉真實語料（OTA）為唯一出發點。',
       },
     ],
-    readings: [
-      {
-        id: 'boot3-tr1',
-        source: 'Bialek2026',
-        sourceRef: 'Bialek 2026 Ch. 15–16 Grammatical Relations p.740',
-        readerPage: 740,
-        titleZh: 'Bialek 2026 古藏語配價格局：唐蕃會盟碑盟誓句（821–823 CE）',
-        linkedTopics: ['作格施事 ERG', '配價框架', '古藏語句法關係'],
-        rawGloss: `\\num (OT3.B1)
-\\ex 拉薩大昭寺前《唐蕃會盟碑》名句（Bialek 2026 碑銘語料）
-\\gla བོད་ དང་ རྒྱ་ གཉིས་ ཀྱིས་ མཛའ་བ་ ཆེན་པོ་ བཙུགས་ ཏེ །
-\\glb bod dang rgya gnyis kyis mdzaʼ.ba chen.po btsugs te |
-\\glc 吐蕃 COM 唐朝 二 ERG 友好盟誓 大 建立.PST CONV |
-\\ft 吐蕃與大唐兩國締結大盟，永敦和好……`,
-        walkthroughZh: '碑銘體精練嚴整：`bod dang rgya gnyis`（伴隨格並列主語）整體掛上作格 `kyis`，支配通格受事 `mdzaʼ ba chen po`（大友好盟約）與及物動詞過去幹 `btsugs`（建立）。',
-      },
-    ],
+    readings: [],
     exercises: [
       {
         id: 'boot3-exer1',
         source: 'Bialek2026',
-        sourceRef: 'Bialek 2026 Ch. 14 Valency Frame Exercise',
-        readerPage: 680,
+        sourceRef: 'Bialek 2026 Ch. 3 Methodology Review (PDF p.195)',
+        readerPage: 195,
         kind: 'mcq',
-        linkedTopicZh: '古藏語三價動詞配價格框架',
-        promptZh: '古藏語授與類三價動詞（如 `stsol` 賜予、`gtong` 派遣/贈送）的標準格位配價框架是？',
+        linkedTopicZh: '文本語法的系統觀',
+        promptZh: 'Bialek 2026 引用 Givón「語法子系統猶如生物體器官」的比喻，意在強調？',
         options: [
-          '[ERG（施事）– DAT（領受者 la）– ABS（所贈物 ∅）]',
-          '[ABS – ABS – ABS]',
-          '[GEN – EL – DEL]',
-          '[LOC – ERG – TERM]',
+          '音韻、形態、句法與篇章彼此高度連動，不可割裂孤立描寫',
+          '古藏語語法只須背誦單詞表',
+          '所有藏語方言的語法完全一致',
+          '語法研究不必參考原始寫本',
         ],
-        answer: '[ERG（施事）– DAT（領受者 la）– ABS（所贈物 ∅）]',
-        explanationZh: '施事者帶作格（ERG），領受對象帶與格 `la`（DAT），而所交付的具體事物保持零標記通格（ABS）。',
+        answer: '音韻、形態、句法與篇章彼此高度連動，不可割裂孤立描寫',
+        explanationZh: '例如 `da drag` 同時關聯正字（Ch.5）、形態音位（Ch.8）與動詞完成幹（Ch.11）。',
       },
     ],
   },
@@ -183,44 +134,619 @@ export const TEXTBOOK_MATCHED_TIBETAN_OTHER: Record<string, UnitTextbookBundle> 
         id: 'boot4-ex1',
         grammarBlockIndex: 0,
         source: 'Bialek2026',
-        sourceRef: 'Bialek 2026 Ch. 17–20 Complex Sentences & Discourse p.838–1033',
-        readerPage: 880,
-        script: 'བོད་ཡུལ་དུ་བོད་སྐྱིད་རྒྱ་ཡུལ་དུ་རྒྱ་སྐྱིད་པར་བྱའོ། །',
-        translit: 'bod yul du bod skyid rgya yul du rgya skyid par byaʼo /',
-        translationZh: '使蕃人在蕃境安樂，唐人在唐土安樂。',
-        analysisZh: '出自拉薩《唐蕃會盟碑》（821–823）千古名句！兩個對稱分句共用末端的分析式使動義務結構 `par byaʼo`（「應當使其如此」），是古藏語篇章對仗（parallelism）的巔峰範本。',
+        sourceRef: 'Bialek 2026 Ch. 4 Script & Phonetics p.164, 253 (PDF p.200, 290)',
+        readerPage: 200,
+        script: '晚期笈多／悉曇體藍本 → 820s 始定型 30 字母序（w 插入 ཛ 與 ཞ 間）',
+        translit: 'PT 2169 / PT 3601 foliation (820s–840s) → terminus ante quem for Sum ču pa 30-letter order',
+        translationZh: '從敦煌《大般若經》葉碼序考訂《三十頌》三十字母定型於 9 世紀 20 年代',
+        analysisZh: '此考證直接打破「吞彌桑布扎於 7 世紀一次寫定《三十頌》」的傳統傳說，展示古文書學對語法史的強大檢證力。',
+      },
+    ],
+    readings: [],
+    exercises: [
+      {
+        id: 'boot4-exer1',
+        source: 'Bialek2026',
+        sourceRef: 'Bialek 2026 Ch. 4 Alphabet Ordering Drill (PDF p.289)',
+        readerPage: 289,
+        kind: 'mcq',
+        linkedTopicZh: '古藏文字母來源與排序演變',
+        promptZh: 'Bialek 第 4 章指出藏文字母創制的直接印度文字模型是？',
+        options: ['晚期笈多體與悉曇體（Late Gupta & Siddhamātṛkā）', '現代天城體（Devanāgarī）', '南印度泰米爾文', '波斯阿拉伯字母'],
+        answer: '晚期笈多體與悉曇體（Late Gupta & Siddhamātṛkā）',
+        explanationZh: '參見 van Schaik (2011) 與 Bialek 2026 Ch. 4 p.164，7 世紀吐蕃直接取法北印度晚期笈多／悉曇體。',
+      },
+    ],
+  },
+
+  'bo-ot-u05': {
+    unitId: 'bo-ot-u05',
+    examples: [
+      {
+        id: 'boot5-ex1',
+        grammarBlockIndex: 0,
+        source: 'Bialek2026',
+        sourceRef: 'Bialek 2026 Ch. 5 Table 68 OLT vs. CT Orthography p.282 (PDF p.319)',
+        readerPage: 291,
+        script: 'གཆིག (CT གཅིག) · མྱི་ / མྱེད (CT མི་ / མེད) · མདའད (CT མདད) · གྱུརད་ཏོ (CT གྱུར་ཏོ)',
+        translit: 'gčhig · myi / myed · mdaɣd · gyurd to · phagi (CT phag gi)',
+        translationZh: 'Bialek Table 68 典型古藏語正字標本（前加配送氣、唇音顎化、-ɣ 後加綴、da drag、附著連寫）',
+        analysisZh: '第 5 章系統論證：古藏語並非「拼寫混亂」，而是遵循一套比古典藏語更貼近早期吐蕃語音的嚴整正字規範！',
+      },
+    ],
+    readings: [],
+    exercises: [
+      {
+        id: 'boot5-exer1',
+        source: 'Bialek2026',
+        sourceRef: 'Bialek 2026 Ch. 5 Orthography Conversion Drill (PDF p.318)',
+        readerPage: 318,
+        kind: 'transform',
+        linkedTopicZh: '古藏語寫本拼寫 → 標準古典藏語轉寫',
+        promptZh: '將下列敦煌古藏語詞形還原為標準古典藏語拼寫：`མྱི་མྱེད་པ`、`གསོལད་ཏོ`、`བསྟནད་པ`、`དམྱིག`',
+        stimulusScript: 'མྱི་མྱེད་པ · གསོལད་ཏོ · བསྟནད་པ · དམྱིག',
+        answer: 'མི་མེད་པ · གསོལ་ཏོ · བསྟན་པ · མིག',
+        answerScript: 'མི་མེད་པ · གསོལ་ཏོ · བསྟན་པ · མིག',
+        explanationZh: '去唇音顎化 `my- → m-`（並去掉古前加 `d-` 於 `dmyig → mig`），刪去已不書寫的 `da drag` `-d`（古典 `gsol to` 仍遺留 `to`）。',
+      },
+    ],
+  },
+
+  'bo-ot-u06': {
+    unitId: 'bo-ot-u06',
+    examples: [
+      {
+        id: 'boot6-ex1',
+        grammarBlockIndex: 0,
+        source: 'Bialek2026',
+        sourceRef: 'Bialek 2026 Ch. 6 Phonology & Table 82 p.310–311 (PDF p.347)',
+        readerPage: 347,
+        script: 'ཀོང་ཅོ (MC 公主) · ཁ་གན (OTurk 可汗) · ག་ཏུན (OTurk 可敦) · 中古伊朗語尾 -ɣ → OLT -g',
+        translit: 'koṅ čo · kha gan · ga tun · MI -ɣ → OLT -g',
+        translationZh: 'OTA 外來專名對音（中古漢語、古突厥語、中古伊朗語）與韻尾 -ɣ 零音值證據',
+        analysisZh: '透過 Table 82 跨語系對音，不僅能重建 7–8 世紀吐蕃音位系統，更一舉證明音節尾 `-ɣ` 純作開音節佔位符號！',
+      },
+    ],
+    readings: [],
+    exercises: [
+      {
+        id: 'boot6-exer1',
+        source: 'Bialek2026',
+        sourceRef: 'Bialek 2026 Ch. 6 Loanword Phonotactics Check (PDF p.348)',
+        readerPage: 348,
+        kind: 'mcq',
+        linkedTopicZh: '外來人名破例音群',
+        promptZh: '在 OTA 中，為了盡量貼近外語原音，哪類外來詞最常出現藏語本土絕不容許的罕見複輔音群（如 `ɣgw-`, `hyw-`, `myw-`）？',
+        options: ['外來人名（Personal Names）', '日常飲食普通名詞', '本土動詞詞根', '格附著詞素'],
+        answer: '外來人名（Personal Names）',
+        explanationZh: 'Bialek §6.4.2 指出：地名與族稱較快同化於本土音節配列，唯獨人名力求忠實摹寫外語讀音而破例出現超常輔音群！',
+      },
+    ],
+  },
+
+  'bo-ot-u07': {
+    unitId: 'bo-ot-u07',
+    examples: [
+      {
+        id: 'boot7-ex1',
+        grammarBlockIndex: 1,
+        source: 'Bialek2026',
+        sourceRef: 'Bialek 2026 Ch. 7 Word Classes & Clitics p.342–346 (PDF p.382)',
+        readerPage: 382,
+        script: '敬語類詞：སྤྱན (spyan) · ཕྱག (phyag) · དབུ (dbu) ｜ 附著詞素：=gyis, =la, =du, =ni',
+        translit: 'Honorific Classifiers + Transcategorial Case Clitics & Discourse Clitics',
+        translationZh: '古藏語敬語類詞與跨範疇附著詞素系統',
+        analysisZh: 'Bialek 強調格附著詞素（Case Clitics）掛在整個 NP 末尾（群屈折），絕不改變名詞自身詞形，且能直接接於動詞充當副動詞標記。',
+      },
+    ],
+    readings: [],
+    exercises: [
+      {
+        id: 'boot7-exer1',
+        source: 'Bialek2026',
+        sourceRef: 'Bialek 2026 Ch. 7 Clitics Classification (PDF p.383)',
+        readerPage: 383,
+        kind: 'mcq',
+        linkedTopicZh: '格附著詞素 vs. 篇章附著詞素',
+        promptZh: '在 Bialek 2026 第 7 章的詞類分類中，`=ni`（焦點/話題）與 `=kyaṅ`（添加）歸屬於哪一類？',
+        options: ['篇章附著詞素（Discourse Clitics）', '動詞四幹屈折詞綴', '敬語類詞（Honorific Classifiers）', '數詞量詞'],
+        answer: '篇章附著詞素（Discourse Clitics）',
+        explanationZh: '第 7 章 §7.10 將附著詞素清晰二分：格附著詞素（Case Clitics）與篇章附著詞素（Discourse Clitics）。',
+      },
+    ],
+  },
+
+  'bo-ot-u08': {
+    unitId: 'bo-ot-u08',
+    examples: [
+      {
+        id: 'boot8-ex1',
+        grammarBlockIndex: 0,
+        source: 'Bialek2026',
+        sourceRef: 'Bialek 2026 Ch. 8 Morphonology Summary p.370 (PDF p.407)',
+        readerPage: 407,
+        script: '響音尾 (-ŋ/-n/-m/-r/-l/-V/-ɣ) → =źiṅ / =gyi ｜ 阻音尾 (-g/-d/-b/-s) → =čiṅ / =śiṅ / =kyi',
+        translit: 'Sonorants vs. Obstruents boundary + complete assimilation after -s (=su, =śiṅ)',
+        translationZh: '附著詞素形態音位同化大律：響音 vs. 阻音分界與 -s 尾完全同化',
+        analysisZh: '掌握響音 vs. 阻音這條總分水嶺，再記住 `-ɣ` 表現完全等同元音，古藏語幾乎所有助詞變體都能推導而非死記！',
+      },
+    ],
+    readings: [],
+    exercises: [
+      {
+        id: 'boot8-exer1',
+        source: 'Bialek2026',
+        sourceRef: 'Bialek 2026 Ch. 8 Clitic Assimilation Quiz (PDF p.406)',
+        readerPage: 406,
+        kind: 'mcq',
+        linkedTopicZh: '韻尾 `-s` 與 `-ɣ` 的形態音位表現',
+        promptZh: '依 Bialek 2026 第 8 章（p.370），開音節後加 `-ɣ`（如 `mdaɣ`, `bkaɣ`）在決定後方附著詞素變體時表現如同哪一類音？',
+        options: ['純元音（歸入響音組）', '清阻音 `-s`', '清塞音 `-g`', '雙唇塞音 `-b`'],
+        answer: '純元音（歸入響音組）',
+        explanationZh: 'Bialek 指出凡有資料可驗之處，詞尾 `-ɣ` 皆觸發與開音節元音完全相同的形態音位變化，反駁其具輔音 `[ɣ]` 音值之說。',
+      },
+    ],
+  },
+
+  'bo-ot-u09': {
+    unitId: 'bo-ot-u09',
+    examples: [
+      {
+        id: 'boot9-ex1',
+        grammarBlockIndex: 0,
+        source: 'Bialek2026',
+        sourceRef: 'Bialek 2026 Ch. 9 Non-syllabic Derivation p.374–436 (PDF p.407, 473)',
+        readerPage: 410,
+        script: 'འཁོར (自動：旋轉) ↔ སྐོར (他動：使旋轉) · འགྱུར (變) ↔ སྒྱུར (翻譯) · སྲས (sras < *s+ᶰra+s 環綴)',
+        translit: 'ɣkhor ↔ skor · ɣgyur ↔ sgyur · sras (< √ra + circumfix s—s)',
+        translationZh: '使動前綴 s-、自動前綴 ɣ- 與名詞化環綴 s—s 經典構詞標本',
+        analysisZh: 'Bialek 第 9 章詳析前綴、後綴與 5 個古老 `s—s` 環綴名詞（`sras`, `sdiṅs`, `smos`, `sribs`, `srubs`），為漢藏歷史比較提供珍貴化石！',
       },
     ],
     readings: [
       {
-        id: 'boot4-tr1',
+        id: 'boot9-tr1',
         source: 'Bialek2026',
-        sourceRef: 'Bialek 2026 Ch. 1–2 Textual Study & Annotation p.110',
-        readerPage: 110,
-        titleZh: 'Bialek 2026 敦煌《吐蕃贊普傳記》（PT 1287）史料篇章精讀',
-        linkedTopics: ['複句篇章銜接', '古藏語萊比錫標註體例', '省略同指論元'],
-        rawGloss: `\\num (OT4.B1)
+        sourceRef: 'Bialek 2026 Ch. 9 Derivational Morphology (PDF p.450)',
+        readerPage: 450,
+        titleZh: 'Bialek 2026 古藏語 `s-` 使動 vs. `ɣ-` 自動同根對比原典例句',
+        linkedTopics: ['前綴 s- 使動派生', '前綴 ɣ- 自動／減價', 'da drag 過去幹'],
+        rawGloss: `\\num (OT9.B1)
+\\ex 古藏語自他動詞語素對照（Bialek 2026）
+\\gla བདག་ གྱྀས་ འཁོར་ལོ་ བསྐོརད་ པས་ འཁོར་ལོ་ རང་ འཁོར་ ཏོ །
+\\glb bdag gyIs ʼkhor.lo bskord pas ʼkhor.lo rang ʼkhor to |
+\\glc 我 ERG 輪.ABS 轉動.CAUS.PST CONV 輪.ABS 自 旋轉.INTR SFP |
+\\ft 因我轉動法輪，法輪遂自行旋轉。`,
+        walkthroughZh: '同根雙形同句現身：他動使役 `bskord`（帶上加 `s-` ＋ 過去前加 `b-` ＋ `da drag`）支配作格主語 `bdag gyIs`；自動不及物 `ʼkhor`（帶 `ɣ-`）則配通格主語 `ʼkhor lo`！',
+      },
+    ],
+    exercises: [
+      {
+        id: 'boot9-exer1',
+        source: 'Bialek2026',
+        sourceRef: 'Bialek 2026 Ch. 9 Causative s-Prefix Quiz (PDF p.420)',
+        readerPage: 420,
+        kind: 'mcq',
+        linkedTopicZh: '古藏語 `s-` 使動前綴形態交替',
+        promptZh: '下列哪一組動詞展示了古藏語「`ɣ-`（自動）↔ `s-`（使動他動）」的歷史形態派生？',
+        options: [
+          'འགྲུབ (ɣgrub 自行成就) ↔ སྒྲུབ (sgrub 修持使成)',
+          'ཡིན (yin 是) ↔ ཡོད (yod 有)',
+          'བདག (bdag 我) ↔ ཁྱོད (khyod 你)',
+          'ཆོས (chos 法) ↔ དགེ (dge 善)',
+        ],
+        answer: 'འགྲུབ (ɣgrub 自行成就) ↔ སྒྲུབ (sgrub 修持使成)',
+        explanationZh: '漢藏語系古老的 `*s-` 使動前綴在藏語中完美保存於上加字 `ས (s-)`：`ɣgrub`（事成）→ `sgrub`（使之成）。',
+      },
+    ],
+  },
+
+  'bo-ot-u10': {
+    unitId: 'bo-ot-u10',
+    examples: [
+      {
+        id: 'boot10-ex1',
+        grammarBlockIndex: 1,
+        source: 'Bialek2026',
+        sourceRef: 'Bialek 2026 Ch. 10 Other Derivations & Borrowings p.437–470 (PDF p.506)',
+        readerPage: 506,
+        script: 'བག་མ (bag ma「新娘」< 借詞 bag + 詞綴 =ma) · དབྱར་འདུན (dbyar+ɣdun「夏盟」偏正複合)',
+        translit: 'bag ma (only confirmed common-noun borrowing in OTA) · dbyar+ɣdun (compound)',
+        translationZh: 'OTA 複合構詞與唯一確認的普通名詞借詞 `bag ma`',
+        analysisZh: '吐蕃時代官書詞彙以本土派生與複合為主，`kha gan`、`ga tun` 僅作專名頭銜，`bag ma` 是難得融入普通名詞系統的借詞例。',
+      },
+    ],
+    readings: [],
+    exercises: [
+      {
+        id: 'boot10-exer1',
+        source: 'Bialek2026',
+        sourceRef: 'Bialek 2026 Ch. 10 Derivation Types Check (PDF p.485)',
+        readerPage: 485,
+        kind: 'mcq',
+        linkedTopicZh: '古藏語音節派生與複合詞',
+        promptZh: '古藏語名詞 `bcan+po`（贊普）與 `bcan+mo`（王妃／贊蒙）屬於 Bialek 第 10 章哪種構詞方式？',
+        options: ['音節派生（Syllabic Derivation，藉 =po / =mo 標示陰陽性）', '非音節環綴 s—s', '外來語音譯', '重疊構詞'],
+        answer: '音節派生（Syllabic Derivation，藉 =po / =mo 標示陰陽性）',
+        explanationZh: '相較第 9 章無元音輔音前／後綴，`=po / =mo / =pa / =ma` 屬於獨立成音節的音節派生詞綴（§10.1）。',
+      },
+    ],
+  },
+
+  'bo-ot-u11': {
+    unitId: 'bo-ot-u11',
+    examples: [
+      {
+        id: 'boot11-ex1',
+        grammarBlockIndex: 1,
+        source: 'Bialek2026',
+        sourceRef: 'Bialek 2026 Ch. 11 Inflexion & Table 148 p.471, 518 (PDF p.507, 555)',
+        readerPage: 555,
+        script: '√ʑag: འཇོག / བཞག / གཞག / ཞོགས · √ʦal: འཚོལ / བཙལད / བཙལ / ཚོལད',
+        translit: 'ɣǰog / bźag / gźag / †źogs · ɣchol / bcald / bcal / chold (Table 148)',
+        translationZh: 'Bialek Table 148 動詞四幹屈折（v1–v4）與元音交替模式 4',
+        analysisZh: 'OTA 中零分析式動詞結構，所有體與祈使功能全由四幹屈折直接承擔；注意 `bcald`、`chold` 忠實保留 `da drag` `-d`！',
+      },
+    ],
+    readings: [],
+    exercises: [
+      {
+        id: 'boot11-exer1',
+        source: 'Bialek2026',
+        sourceRef: 'Bialek 2026 Ch. 11 Verb Stems Check (PDF p.554)',
+        readerPage: 554,
+        kind: 'mcq',
+        linkedTopicZh: '古藏語動詞四幹（v1/v2/v3/v4）對應功能',
+        promptZh: '依 Bialek 2026 第 11 章的標準四幹代碼，`v1 / v2 / v3 / v4` 分別對應哪四個動詞詞幹？',
+        options: [
+          'v1 未完成 (npfv) / v2 完成 (pfv) / v3 未來義務 / v4 祈使 (imp)',
+          'v1 單數 / v2 雙數 / v3 複數 / v4 敬語',
+          'v1 第一人稱 / v2 第二人稱 / v3 第三人稱 / v4 無人稱',
+          'v1 自知 / v2 親見 / v3 推斷 / v4 傳聞',
+        ],
+        answer: 'v1 未完成 (npfv) / v2 完成 (pfv) / v3 未來義務 / v4 祈使 (imp)',
+        explanationZh: 'Bialek 用中性標號 `v1–v4` 取代容易誤導的印歐時態名，精準刻畫藏語動詞以「體（pfv vs. npfv）」為核心的屈折系統。',
+      },
+    ],
+  },
+
+  'bo-ot-u12': {
+    unitId: 'bo-ot-u12',
+    examples: [
+      {
+        id: 'boot12-ex1',
+        grammarBlockIndex: 1,
+        source: 'Bialek2026',
+        sourceRef: 'Bialek 2026 Ch. 12 Event Nominalisation p.603 (PDF p.640)',
+        readerPage: 640,
+        script: 'བྲུང་པ་སེང་གོ་མོན་བུ་བཆུག་པའྀ་རྩིས (ITJ 750: 211–212)',
+        translit: 'bruṅ+pa seṅ_go mon_bu bčhug=paɣī rcis',
+        translationZh: '關於任命牧官僧果蒙布一事之計帳清冊',
+        analysisZh: '典型吐蕃檔案事件名詞化結構：整句動詞謂語 `bčhug` 加上名詞化 `=pa` 與屬格 `=ɣī`，整體作為定語修飾中心名詞 `rcis`（計帳）！',
+      },
+    ],
+    readings: [],
+    exercises: [
+      {
+        id: 'boot12-exer1',
+        source: 'Bialek2026',
+        sourceRef: 'Bialek 2026 Ch. 12 Case Distinction Quiz (PDF p.570)',
+        readerPage: 570,
+        kind: 'mcq',
+        linkedTopicZh: '離格（Elative `=nas`）vs. 界格（Delative `=las`）',
+        promptZh: '在 Bialek 2026 第 12 章的精細格位分類中，`=nas` 與 `=las` 分別命名為何？',
+        options: [
+          '`=nas` 離格（Elative，從內部而出）／ `=las` 界格（Delative，從表面分離與比較基準）',
+          '兩者全稱作格（Ergative）',
+          '`=nas` 屬格 ／ `=las` 終點格',
+          '兩者僅用於現代拉薩口語',
+        ],
+        answer: '`=nas` 離格（Elative，從內部而出）／ `=las` 界格（Delative，從表面分離與比較基準）',
+        explanationZh: 'Bialek 透過空間語義精準區分 Elative（內部出離 `=nas`）與 Delative（表面分離與比較 `=las`），遠較統稱「從格」精確。',
+      },
+    ],
+  },
+
+  'bo-ot-u13': {
+    unitId: 'bo-ot-u13',
+    examples: [
+      {
+        id: 'boot13-ex1',
+        grammarBlockIndex: 1,
+        source: 'Bialek2026',
+        sourceRef: 'Bialek 2026 Ch. 13 Compound Verbs p.679 (PDF p.716)',
+        readerPage: 716,
+        script: 'དཀུ་འཔེལ (顯露) · མཇལ་དུམ (會盟和解) · བསྣན་བསྐྱེད (增添) · ཕྱི་དལ (遲延)',
+        translit: 'dku ɣpel · mǰal dum · bsnan bskyed · phyi dal (only 4 true compound verbs in OLT)',
+        translationZh: '古藏語 394 個複合詞中僅存的 4 個真正複合動詞',
+        analysisZh: '前三者源自副動詞從屬凝結（如 `*mǰald čiṅ ɣdum > mǰal dum`），第四個 `phyi dal` 則屬並列複合。',
+      },
+    ],
+    readings: [],
+    exercises: [
+      {
+        id: 'boot13-exer1',
+        source: 'Bialek2026',
+        sourceRef: 'Bialek 2026 Ch. 13 Light Verbs & Incorporation (PDF p.702)',
+        readerPage: 702,
+        kind: 'mcq',
+        linkedTopicZh: '輕動詞結構（Light Verb Construction）',
+        promptZh: 'PT 1288 序篇中的 `bkyon phab`（「嚴加斥責」，字面「降下責難」）中，`phab`（降下）屬於哪一類動詞用法？',
+        options: ['輕動詞（Light Verb, LV），與名詞 `bkyon` 共同構成複合謂詞', '現代拉薩示證助動詞', '自動不及物繫詞', '外來借用動詞'],
+        answer: '輕動詞（Light Verb, LV），與名詞 `bkyon` 共同構成複合謂詞',
+        explanationZh: 'Bialek 在 Ch. 2 與 §13.7 中將此類語義虛化、承擔謂語句法框架的動詞專門標注為 `LV`（Light Verb）。',
+      },
+    ],
+  },
+
+  'bo-ot-u14': {
+    unitId: 'bo-ot-u14',
+    examples: [
+      {
+        id: 'boot14-ex1',
+        grammarBlockIndex: 0,
+        source: 'Bialek2026',
+        sourceRef: 'Bialek 2026 Ch. 14 Simple Clause & Valency p.680–745 (PDF p.716)',
+        readerPage: 738,
+        script: 'རྒྱལ་པོས་བློན་པོ་ལ་ཡུལ་གནང་ངོ་། ། (三價雙及物句 [ERG – ALL – ABS])',
+        translit: 'rgyal pos blon po la yul gnang ngo /',
+        translationZh: '國王將封地賞賜給大臣。',
+        analysisZh: 'Bialek 第 14 章嚴格劃分簡單句七大陳述句型，其中雙及物授與句為 `[ERG – ALL – ABS]`，無人稱句則完全無需虛設主語！',
+      },
+    ],
+    readings: [
+      {
+        id: 'boot14-tr1',
+        source: 'Bialek2026',
+        sourceRef: 'Bialek 2026 Ch. 14–16 Grammatical Relations & Inscriptions (PDF p.740)',
+        readerPage: 740,
+        titleZh: 'Bialek 2026 古藏語及物句格局：拉薩《唐蕃會盟碑》盟誓名句（821–823 CE）',
+        linkedTopics: ['作格施事 ERG', '伴隨並列主語 COM', '及物完成句'],
+        rawGloss: `\\num (OT14.B1)
+\\ex 拉薩大昭寺前《唐蕃會盟碑》名句（Bialek 2026 碑銘語料）
+\\gla བོད་ དང་ རྒྱ་ གཉིས་ ཀྱིས་ མཛའ་བ་ ཆེན་པོ་ བཙུགས་ ཏེ །
+\\glb bod dang rgya gnyis kyis mdzaʼ.ba chen.po btsugs te |
+\\glc 吐蕃 COM 唐朝 二 ERG 友好盟誓 大 建立.PST CONV |
+\\ft 吐蕃與大唐兩國締結大盟，永敦和好……`,
+        walkthroughZh: '碑銘體精練嚴整：`bod dang rgya gnyis`（伴隨格並列主語）整體掛上作格 `kyis`（群屈折！），支配通格受事 `mdzaʼ ba chen po` 與過去幹 `btsugs`！',
+      },
+    ],
+    exercises: [
+      {
+        id: 'boot14-exer1',
+        source: 'Bialek2026',
+        sourceRef: 'Bialek 2026 Ch. 14 Valency Frame Exercise (PDF p.739)',
+        readerPage: 739,
+        kind: 'mcq',
+        linkedTopicZh: '古藏語雙及物動詞配價框架',
+        promptZh: '古藏語授與類雙及物動詞（如 `scol` 賜予、`phul` 呈獻）的標準格位配價框架是？',
+        options: [
+          '[ERG（施事）– ALL（領受者 =la）– ABS（所贈物 ∅）]',
+          '[ABS – ABS – ABS]',
+          '[GEN – EL – DEL]',
+          '[INESS – ERG – TERM]',
+        ],
+        answer: '[ERG（施事）– ALL（領受者 =la）– ABS（所贈物 ∅）]',
+        explanationZh: '施事者帶作格（ERG），領受對象帶向格 `=la`（ALL），所交付的具體事物保持零標記通格（ABS）。',
+      },
+    ],
+  },
+
+  'bo-ot-u15': {
+    unitId: 'bo-ot-u15',
+    examples: [
+      {
+        id: 'boot15-ex1',
+        grammarBlockIndex: 1,
+        source: 'Bialek2026',
+        sourceRef: 'Bialek 2026 Ch. 15 Autocausative vs. Causative p.766 (PDF p.803)',
+        readerPage: 803,
+        script: 'དབྱར་འདུན་ཟུ་སྤུག་དུ་འདུས། (ITJ 750:100) · པོ་བྲང་འཕོས་ཏེ། (ITJ 750:163) · འཚལ ↔ སྩོལ',
+        translit: 'dbyar+ɣdun zu_spug=du ɣdus / · po_braṅ ɣphoste / · ɣchal (2-val) ↔ scol (3-val)',
+        translationZh: '夏盟聚於祖布。· 王庭遷徙。· 二價自致 ɣchal（祈求）↔ 三價使動 scol（賜予）',
+        analysisZh: '三句真實 OTA 語料集中示範 `ɣ-` 自致構式（減價、無外力施事）與 `s-` 使動構式（增價引入外部施事）的鏡像對稱！',
+      },
+    ],
+    readings: [],
+    exercises: [
+      {
+        id: 'boot15-exer1',
+        source: 'Bialek2026',
+        sourceRef: 'Bialek 2026 Ch. 15 Applicative Construction Check (PDF p.798)',
+        readerPage: 798,
+        kind: 'mcq',
+        linkedTopicZh: '施用構式（Applicative）與增價機制',
+        promptZh: '在 Bialek 2026 第 15 章的五大配價改變構式中，哪一種專門把「外圍狀語（如地點／受益成分）」提升納入動詞核心論元結構中成為賓語？',
+        options: ['施用構式（Applicative）', '被動構式（Passive）', '反被動構式（Antipassive）', '自致構式（Autocausative）'],
+        answer: '施用構式（Applicative）',
+        explanationZh: '被動、反被動、自致皆為減價；使動引入新施事主語，施用（Applicative）則引入外圍狀語成為施用賓語！',
+      },
+    ],
+  },
+
+  'bo-ot-u16': {
+    unitId: 'bo-ot-u16',
+    examples: [
+      {
+        id: 'boot16-ex1',
+        grammarBlockIndex: 1,
+        source: 'Bialek2026',
+        sourceRef: 'Bialek 2026 Ch. 16 Mapping Hierarchy p.800 (PDF p.837)',
+        readerPage: 837,
+        script: '語法關係：Subject > Object > Indirect Object > Oblique ｜ 語義角色：AGT > STIM > EXP > REC/BEN > PAT',
+        translit: 'Context-dependent mapping of Semantic Roles to Grammatical Relations in OLT',
+        translationZh: '古藏語語義角色→語法關係的經驗映射總律',
+        analysisZh: '語法關係的指派具「語境相依性」：同一語義角色（如 REC）在有無 AGT 共存時，會對應不同的語法關係槽位！',
+      },
+    ],
+    readings: [],
+    exercises: [
+      {
+        id: 'boot16-exer1',
+        source: 'Bialek2026',
+        sourceRef: 'Bialek 2026 Ch. 16 Subjecthood Diagnostics (PDF p.805)',
+        readerPage: 805,
+        kind: 'mcq',
+        linkedTopicZh: '古藏語主語（Subject）的句法判準',
+        promptZh: '即使古藏語動詞沒有人稱一致且採作格標記，Bialek 第 16 章仍藉哪項核心句法現象證實古藏語具備「主語（Subject）」範疇？',
+        options: [
+          '跨小句同指省略（零回指）與副動詞分句控制中，及物施事 A 與不及物主語 S 表現高度一致',
+          '每個句子都必須加上英語 it 般的虛設主語',
+          '主語永遠不可帶作格 `=gyis`',
+          '主語永遠放在動詞之後',
+        ],
+        answer: '跨小句同指省略（零回指）與副動詞分句控制中，及物施事 A 與不及物主語 S 表現高度一致',
+        explanationZh: '形態作格（A=ERG, S/P=ABS）並不妨礙句法層面存在由 A 與 S 共同擔綱的主語樞紐（Subject pivot）！',
+      },
+    ],
+  },
+
+  'bo-ot-u17': {
+    unitId: 'bo-ot-u17',
+    examples: [
+      {
+        id: 'boot17-ex1',
+        grammarBlockIndex: 1,
+        source: 'Bialek2026',
+        sourceRef: 'Bialek 2026 Ch. 17 Complex Clauses & Nested Quotation p.886 (PDF p.923)',
+        readerPage: 839,
+        script: 'སླར་མའྀ་གན་དུ་འོངས་ནས … ད་དུང་ཚོལ་དུ་འགྲོ་དགོས་ཀྱིས … ཆེས་མཆི་ནས',
+        translit: 'slar ma=ɣī gan=du ɣoṅs=nas … da_duṅ chol=du ɣgro dgos=kyis … =čes mčhi=nas',
+        translationZh: '回到母親身邊之後，說道：「……我還必須再去尋找……」說罷……',
+        analysisZh: '單一敦煌長句內串聯了 `=nas` 順承小句鏈、`chol=du ɣgro` 目的從句、`dgos=kyis` 原因副動詞與雙層嵌套引語 `=čhes zer … =čes mčhi`！',
+      },
+    ],
+    readings: [
+      {
+        id: 'boot17-tr1',
+        source: 'Bialek2026',
+        sourceRef: 'Bialek 2026 Ch. 17 & PT 1287 Old Tibetan Chronicle (PDF p.850)',
+        readerPage: 850,
+        titleZh: 'Bialek 2026 敦煌《吐蕃贊普傳記》（PT 1287）史料複句精讀',
+        linkedTopics: ['副動詞小句鏈 =nas', '古藏語主語轉換', '吐蕃崩逝委婉語'],
+        rawGloss: `\\num (OT17.B1)
 \\ex 敦煌《吐蕃編年傳記》(PT 1287 · 經典古藏語複句)
 \\gla བཙན་པོ་ དགུང་ དུ་ གཤེགས་ ནས་ སྲས་ གཅུང་ གྱྀས་ རྒྱལ་སྲྀད་ བཟུང་ ངོ་ །
 \\glb btsan.po dgung du gshegs nas sras gcung gyIs rgyal.srId bzung ngo |
 \\glc 贊普 天穹 TERM 逝去.HON CONV 王子 幼弟 ERG 王政 執掌.PST SFP |
 \\ft 贊普賓天（崩逝）之後，幼子繼承執掌了吐蕃王政。`,
-        walkthroughZh: '留意吐蕃宮廷史料專用委婉敬語：`dgung du gshegs`（字面「往歸天穹」＝贊普崩逝），透過順承副動詞 `nas` 銜接下一分句的新主語 `sras gcung gyIs`（主語轉換 switch-reference 在藏語中以顯性作格標出）！',
+        walkthroughZh: '觀察吐蕃宮廷委婉語 `dgung du gshegs`（歸天穹＝崩逝），經由 `=nas` 順承分句切換至新主語 `sras gcung gyIs`（主語轉換以顯性作格標出）！',
       },
     ],
     exercises: [
       {
-        id: 'boot4-exer1',
+        id: 'boot17-exer1',
         source: 'Bialek2026',
-        sourceRef: 'Bialek 2026 Ch. 19 Discourse Analysis Exercise',
+        sourceRef: 'Bialek 2026 Ch. 17 Purposive Clause Drill (PDF p.904)',
+        readerPage: 904,
+        kind: 'mcq',
+        linkedTopicZh: '古藏語目的從句（Purposive Clause）標記',
+        promptZh: '敦煌古藏語例句 `chol=du ɣgro`（「去尋找」）中，連接「尋找」與「去」的目的從句標記是哪個格附著詞素？',
+        options: ['終點格 `=du`（Terminative）', '作格 `=gyis`（Ergative）', '伴隨格 `=daṅ`（Comitative）', '界格 `=las`（Delative）'],
+        answer: '終點格 `=du`（Terminative）',
+        explanationZh: '跨範疇附著詞素 `=du` 接於名詞表終點，接於動詞直接構成目的從句（Purposive Clause, §17.5）！',
+      },
+    ],
+  },
+
+  'bo-ot-u18': {
+    unitId: 'bo-ot-u18',
+    examples: [
+      {
+        id: 'boot18-ex1',
+        grammarBlockIndex: 0,
+        source: 'Bialek2026',
+        sourceRef: 'Bialek 2026 Ch. 18 Discourse & Table 189 p.888, 952 (PDF p.925, 989)',
+        readerPage: 925,
+        script: 'བོད་བོད་ཡུལ་ན་སྐྱིད། རྒྱ་རྒྱ་ཡུལ་ན་སྐྱིད། · 話題焦點 =ni · 篇章延續 =ste / =źiṅ / =nas / =na',
+        translit: 'bod bod yul na skyid / rgya rgya yul na skyid / (Parallel topic-comment discourse)',
+        translationZh: '蕃人於蕃土安樂，漢人於漢土安樂。（典型古藏語篇章對仗與話題前置）',
+        analysisZh: '第 18 章揭示古藏語「主語顯著＋話題顯著」雙重體質，並透過 Table 189 完整映射四大連接詞（`=ste, =źiṅ, =nas, =na`）在同指延續與主語轉換中的角色。',
+      },
+    ],
+    readings: [],
+    exercises: [
+      {
+        id: 'boot18-exer1',
+        source: 'Bialek2026',
+        sourceRef: 'Bialek 2026 Ch. 18 Discourse Analysis Exercise (PDF p.960)',
         readerPage: 960,
         kind: 'translate_to_zh',
-        linkedTopicZh: '《唐蕃會盟碑》經典古藏語翻譯',
+        linkedTopicZh: '《唐蕃會盟碑》經典古藏語對仗篇章翻譯',
         promptZh: '翻譯並解析會盟碑結語名句：`བོད་བོད་ཡུལ་ན་སྐྱིད། རྒྱ་རྒྱ་ཡུལ་ན་སྐྱིད།`',
         stimulusScript: 'བོད་བོད་ཡུལ་ན་སྐྱིད། རྒྱ་རྒྱ་ཡུལ་ན་སྐྱིད།',
         stimulusTranslit: 'bod bod yul na skyid / rgya rgya yul na skyid /',
         answer: '蕃人於蕃土安樂，漢人於漢土安樂。',
-        explanationZh: '高度精練的古藏語韻律對句：`na` 表處所位格，形容詞謂語 `skyid`（「安樂」）直接作句末謂詞，省略繫詞與終結助詞以強化銘文莊嚴感。',
+        explanationZh: '高度精練的古藏語話題對仗句：`na` 表內位格（Inessive），謂語形容詞 `skyid` 直接收尾，省略繫詞以顯銘文莊嚴。',
+      },
+    ],
+  },
+
+  'bo-ot-u19': {
+    unitId: 'bo-ot-u19',
+    examples: [
+      {
+        id: 'boot19-ex1',
+        grammarBlockIndex: 1,
+        source: 'Bialek2026',
+        sourceRef: 'Bialek 2026 Ch. 19 Pragmatics & Red Tallies p.953–967 (PDF p.1004)',
+        readerPage: 1004,
+        script: 'ཁྲམ་དམར་པོ (紅冊／特級機要木牘) vs. ཁྲམ་སྐྱ (素冊／常規檔冊) · ཞུགས་ལོང་དམར་པོ (紅烽燧)',
+        translit: 'khram dmar po vs. khram skya · źugs loṅ dmar po',
+        translationZh: '紅冊 vs. 素冊 · 紅烽燧（古藏語顏色文化範疇化）',
+        analysisZh: '中亞出土塗紅吐蕃實物文書與文本記載互證：`dmar po`（紅）是標示最高機要／危機警報的文化標記，`skya` 則表無標常規。',
+      },
+    ],
+    readings: [],
+    exercises: [
+      {
+        id: 'boot19-exer1',
+        source: 'Bialek2026',
+        sourceRef: 'Bialek 2026 Ch. 19 Honorification vs. Humiliation (PDF p.990)',
+        readerPage: 990,
+        kind: 'mcq',
+        linkedTopicZh: '古藏語敬語 vs. 謙語語用辨析',
+        promptZh: '在吐蕃史料中，描述附庸部族向吐蕃朝廷「朝拜頂禮」寫作 `pyag ɣcal`，而描述王妃或贊普「蒞臨」寫作 `gśegs`，兩者分別體現？',
+        options: [
+          '`pyag ɣcal` 屬謙語化（Humiliation，下對上），`gśegs` 屬敬語化（Honorification，尊稱上位者）',
+          '兩者全屬現代拉薩口語粗俗語',
+          '`gśegs` 是謙語，`ɣcal` 是無尊卑中性詞',
+          '兩者皆無語用尊卑色彩',
+        ],
+        answer: '`pyag ɣcal` 屬謙語化（Humiliation，下對上），`gśegs` 屬敬語化（Honorification，尊稱上位者）',
+        explanationZh: '第 19 章強調敬語（抬高施事／尊長）與謙語（降抑下位者對上位之動作）是兩套方向互補的語用機制！',
+      },
+    ],
+  },
+
+  'bo-ot-u20': {
+    unitId: 'bo-ot-u20',
+    examples: [
+      {
+        id: 'boot20-ex1',
+        grammarBlockIndex: 0,
+        source: 'Bialek2026',
+        sourceRef: 'Bialek 2026 Ch. 20 Lexicology & Phraseology p.969, 988 (PDF p.1006, 1025)',
+        readerPage: 1006,
+        script: 'གཡུལ་སྤྲད (交戰) · མདའད་བཏང (辦國葬) · བག་མར་བཏང (嫁女和親) · འ་ཞ་ཡུལ (吐谷渾地)',
+        translit: 'g.yul sprad · mda(ɣ)d btaṅ · bag mar btaṅ · ɣa źa → ɣa źa yul',
+        translationZh: '《大事紀年》四大核心固定搭配與「族稱＋yul」地名構造律',
+        analysisZh: '搭配第 20 章職官（`bcan po`、`blon čhen po`、`źaṅ`）與附錄 1–2（外來專名構擬、藏語方言分類），即具備直接研讀全篇吐蕃編年史與碑銘的完整素養！',
+      },
+    ],
+    readings: [],
+    exercises: [
+      {
+        id: 'boot20-exer1',
+        source: 'Bialek2026',
+        sourceRef: 'Bialek 2026 Ch. 20 Phraseology Translation Drill (PDF p.1006)',
+        readerPage: 1006,
+        kind: 'parse',
+        linkedTopicZh: '吐蕃《大事紀年》高頻搭配詞組精準釋義',
+        promptZh: '寫出以下四個 OTA 高頻固定搭配的準確史學漢譯：`g.yul sprad`、`mda(ɣ)d btaṅ`、`bro scal`、`blon čhen phor bčug`',
+        stimulusScript: 'གཡུལ་སྤྲད · མདའད་བཏང · བྲོ་སྩལ · བློན་ཆེན་ཕོར་བཅུག',
+        answer: '交戰（開戰）· 舉行喪葬儀式（國葬）· 盟誓宣誓 · 任命／拜為大論（大相）',
+        explanationZh: '這四組見於 Bialek 2026 §20.1 p.969，在《大事紀年》各年條目中反覆出現，必須整組熟記不可拆字直譯！',
       },
     ],
   },
