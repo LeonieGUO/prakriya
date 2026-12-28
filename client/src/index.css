@@ -120,13 +120,18 @@
 }
 
 @font-face {
+  font-family: "NotoSerifTibetan";
+  src: url("../fonts/NotoSerifTibetan.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "PrakriyaTibetan";
-  src:
-    url("../fonts/Qomolangma-UchenSarchen.woff2") format("woff2"),
-    local("Kailasa"),
-    url("../fonts/Qomolangma-Betsu.woff2") format("woff2");
+  src: url("../fonts/NotoSerifTibetan.ttf") format("truetype");
   unicode-range: U+0F00-0FFF;
-  font-weight: 400 700;
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
@@ -135,15 +140,16 @@
    Dedicated Script Typography (ZERO letter-spacing, calibrated line-height)
    ========================================================================= */
 .tib-uchen {
-  font-family: "QomolangmaUchen", "Kailasa", "Noto Serif Tibetan", serif !important;
+  font-family: "NotoSerifTibetan", "Kailasa", "QomolangmaUchen", sans-serif !important;
   letter-spacing: 0 !important;
   line-height: 2.15;
   font-variant-ligatures: normal;
+  font-feature-settings: "ccmp" 1, "mark" 1, "mkmk" 1, "abvs" 1, "blws" 1;
   text-rendering: optimizeLegibility;
 }
 
 .tib-ume-betsu {
-  font-family: "QomolangmaBetsu", "QomolangmaUchen", serif !important;
+  font-family: "QomolangmaBetsu", "NotoSerifTibetan", "Kailasa", sans-serif !important;
   letter-spacing: 0 !important;
   line-height: 2.15;
   font-variant-ligatures: normal;
@@ -151,7 +157,7 @@
 }
 
 .tib-ume-tsuring {
-  font-family: "QomolangmaTsuring", "QomolangmaBetsu", serif !important;
+  font-family: "QomolangmaTsuring", "QomolangmaBetsu", "NotoSerifTibetan", sans-serif !important;
   letter-spacing: 0 !important;
   line-height: 2.35;
   font-variant-ligatures: normal;
@@ -159,7 +165,7 @@
 }
 
 .tib-khyug {
-  font-family: "QomolangmaChuyig", "QomolangmaBetsu", serif !important;
+  font-family: "QomolangmaChuyig", "QomolangmaBetsu", "NotoSerifTibetan", sans-serif !important;
   letter-spacing: 0 !important;
   line-height: 2.25;
   font-variant-ligatures: normal;
@@ -167,7 +173,7 @@
 }
 
 .tib-drutsa {
-  font-family: "QomolangmaDrutsa", "QomolangmaBetsu", serif !important;
+  font-family: "QomolangmaDrutsa", "QomolangmaBetsu", "NotoSerifTibetan", sans-serif !important;
   letter-spacing: 0 !important;
   line-height: 2.15;
   font-variant-ligatures: normal;
@@ -175,7 +181,7 @@
 }
 
 .tib-dunhuang {
-  font-family: "QomolangmaDunhuang", "QomolangmaUchen", serif !important;
+  font-family: "QomolangmaDunhuang", "NotoSerifTibetan", "Kailasa", sans-serif !important;
   letter-spacing: 0 !important;
   line-height: 2.05;
   font-variant-ligatures: normal;
@@ -191,9 +197,9 @@
 }
 
 .iast-text {
-  font-family: "CharisSIL", "Gentium Plus", Georgia, serif;
+  font-family: "PrakriyaTibetan", "PrakriyaDevanagari", "PrakriyaTangut", "CharisSIL", "Gentium Plus", Georgia, serif;
   letter-spacing: 0 !important;
-  font-feature-settings: "ccmp" 1, "mark" 1, "mkmk" 1;
+  font-feature-settings: "ccmp" 1, "mark" 1, "mkmk" 1, "abvs" 1, "blws" 1;
   text-rendering: optimizeLegibility;
 }
 
@@ -482,13 +488,13 @@
 }
 
 :root {
-  --font-display: "PrakriyaTangut", "PrakriyaBrahmi", -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang TC", "Inter", "Noto Sans TC", sans-serif;
-  --font-editorial: "PrakriyaTangut", "PrakriyaBrahmi", -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang TC", "Noto Sans TC", "Inter", sans-serif;
-  --font-serif-accent: "PrakriyaTangut", "Cormorant Garamond", "Baskerville", "Georgia", "Noto Serif TC", "Songti TC", serif;
-  --font-ui: "PrakriyaTangut", "PrakriyaBrahmi", -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Inter", "Noto Sans TC", sans-serif;
-  --font-mono: "PrakriyaTangut", "PrakriyaBrahmi", "PrakriyaTibetan", "PrakriyaDevanagari", "CharisSIL", "SF Mono", "JetBrains Mono", ui-monospace, monospace;
-  --font-source-stack: "PrakriyaTangut", "PrakriyaBrahmi", "PrakriyaTibetan", "PrakriyaDevanagari", "CharisSIL", "Gentium Plus", "Tiro Devanagari Sanskrit", "PingFang TC", "Noto Sans TC", sans-serif;
-  --font-zh-stack: "PrakriyaTangut", "PrakriyaBrahmi", "PrakriyaTibetan", "PrakriyaDevanagari", -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "CharisSIL", sans-serif;
+  --font-display: "PrakriyaTibetan", "PrakriyaTangut", "PrakriyaBrahmi", "PrakriyaDevanagari", -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang TC", "Inter", "Noto Sans TC", sans-serif;
+  --font-editorial: "PrakriyaTibetan", "PrakriyaTangut", "PrakriyaBrahmi", "PrakriyaDevanagari", -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang TC", "Noto Sans TC", "Inter", sans-serif;
+  --font-serif-accent: "PrakriyaTibetan", "PrakriyaTangut", "Cormorant Garamond", "Baskerville", "Georgia", "Noto Serif TC", "Songti TC", serif;
+  --font-ui: "PrakriyaTibetan", "PrakriyaTangut", "PrakriyaBrahmi", "PrakriyaDevanagari", -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang TC", "Inter", "Noto Sans TC", sans-serif;
+  --font-mono: "PrakriyaTibetan", "PrakriyaTangut", "PrakriyaBrahmi", "PrakriyaDevanagari", "CharisSIL", "SF Mono", "JetBrains Mono", ui-monospace, monospace;
+  --font-source-stack: "PrakriyaTibetan", "PrakriyaTangut", "PrakriyaBrahmi", "PrakriyaDevanagari", "CharisSIL", "Gentium Plus", "Tiro Devanagari Sanskrit", "PingFang TC", "Noto Sans TC", sans-serif;
+  --font-zh-stack: "PrakriyaTibetan", "PrakriyaTangut", "PrakriyaBrahmi", "PrakriyaDevanagari", -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "CharisSIL", sans-serif;
 }
 
 * {
@@ -937,13 +943,13 @@ body,
 }
 
 .leipzig-glb {
-  font-family: "CharisSIL", "Gentium Plus", Georgia, serif;
+  font-family: "PrakriyaTibetan", "PrakriyaDevanagari", "CharisSIL", "Gentium Plus", Georgia, serif;
   font-size: 0.92rem;
   line-height: 1.44;
   color: var(--text-primary);
   opacity: 0.92;
   letter-spacing: 0 !important;
-  font-feature-settings: "ccmp" 1, "mark" 1, "mkmk" 1;
+  font-feature-settings: "ccmp" 1, "mark" 1, "mkmk" 1, "abvs" 1, "blws" 1;
 }
 
 .leipzig-glc {

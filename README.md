@@ -29,7 +29,7 @@ flowchart LR
 
 ---
 
-## Six Dedicated Learning Pillars (v2.14.0)
+## Six Dedicated Learning Pillars (v2.14.1)
 
 Prakriyā organizes the four-language philological training pipeline into **six dedicated learning spaces**, complemented by a **Bilingual Local Document Reader** and an **Online Philological Resource Directory**:
 
@@ -75,7 +75,7 @@ Prakriyā organizes the four-language philological training pipeline into **six 
 
 ### 4. Spoken Lhasa Tibetan (`ཁ་སྐད།`)
 - **15-Unit Sequential Colloquial Curriculum**: Covers Lhasa pronunciation & tones, copular/existential/past evidentials (*yin / red / yod / ʼdug / yod red / pa yin / song / byung / bzhag*), modals, conditionals, reported speech (*zer / za / lo*), honorifics (*zhe sa*), and spoken (*kha skad*) vs. classical literary (*yig skad*) diglossia.
-- **Spoken Studio**: **109 curated spoken & honorific flip flashcards**, **15 unit-matched situational dialogues** (hide-Chinese / hide-Tibetan toggles), and **26 spoken-vs-literary register traps**.
+- **Spoken Studio & Companion Audio**: **109 curated spoken & honorific flip flashcards**, **15 unit-matched Samuels situational dialogues** (hide-Chinese / hide-Tibetan toggles + CD1/CD2 track index & local MP3 shadowing player for `data/lhasa_audio/samuels/`), **all 41 *Manual of Standard Tibetan* lesson dialogues** paired with **88 official Shambhala Publications SoundCloud studio recordings** (10 Intro phonology tracks + 78 Normal & Slow-speed dialogue tracks), and **26 spoken-vs-literary register traps**.
 
 ### 5. Tangut (`𗼇𗟲` · 西夏語)
 - **3-Part, 12-Unit Systematic Curriculum**:
@@ -144,6 +144,6 @@ Prakriyā builds upon the open-source digital philology, linguistics, and typogr
 
 ### Open-Source Fonts & Software Stack
 - **Tangut N4694 Unicode Font (`Tangut_N4694_V17.woff2`)** — Offline Unicode Tangut (`U+17000–U+18AFF`) typeface.
-- **Qomolangma Tibetan Unicode Font Suite** — Six calligraphic Tibetan Unicode typefaces (*Uchen*, *Ume Betsu*, *Ume Tshugs ring*, *Khyug yig*, *Drutsa*, *Dunhuang*).
+- **[Noto Serif Tibetan](https://github.com/notofonts/tibetan)** (`SIL OFL 1.1`) & **Qomolangma Tibetan Unicode Font Suite** — OpenType-shaped Uchen default plus six calligraphic Tibetan Unicode typefaces (*Uchen*, *Ume Betsu*, *Ume Tshugs ring*, *Khyug yig*, *Drutsa*, *Dunhuang*).
 - **[Tiro Devanagari Sanskrit](https://github.com/TiroTypeworks/Indigo)** & **[Charis SIL](https://software.sil.org/charis/)** — Scholarly Devanāgarī and IAST/IPA serif fonts.
 - **Web & Philology Stack** — [React](https://react.dev/), [TypeScript](https://www.typescriptlang.org/), [Vite](https://vite.dev/), [Tailwind CSS](https://tailwindcss.com/), [Express](https://expressjs.com/), [Lucide Icons](https://lucide.dev/), and the [Leipzig Glossing Rules](https://www.eva.mpg.de/lingua/resources/glossing-rules.php).

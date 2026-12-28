@@ -2,6 +2,8 @@
 raw_materials/
 data/raw_outlines/
 data/reader_library/
+data/lhasa_audio/
+data/tts_cache/
 scripts/sync_and_audit_*.py
 scripts/ingest_local_textbooks.*
 client/node_modules/

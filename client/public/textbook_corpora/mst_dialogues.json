@@ -1,0 +1,4199 @@
+{
+  "source": "Tournadre & Dorje — Manual of Standard Tibetan (Lessons 1–41 Dialogues)",
+  "generatedAt": "2026-12-28T18:15:24.786613+00:00",
+  "totalLessons": 41,
+  "totalLines": 546,
+  "lessons": [
+    {
+      "lesson": 1,
+      "titleTib": "འདི་ག་རེ་རེད།",
+      "titleEn": "What's this?",
+      "titleZh": "這是什麼？",
+      "sceneZh": "看著西藏地圖展開對話，學習藏語「主—賓—動」基本語序、判斷動詞「རེད་ re'」、指示代詞（འདི་/དེ་/ཕ་གི་）、疑問代詞「ག་རེ་」與敬語「ལགས་」。",
+      "lines": [
+        {
+          "speaker": "ཉི་མ་ (尼瑪)",
+          "tib": "འདི་ག་རེ་རེད།",
+          "wylie": "'di ga re red/",
+          "lhasa": "di khare re'",
+          "zh": "這是什麼？"
+        },
+        {
+          "speaker": "ཟླ་བ་ (達瓦)",
+          "tib": "འདི་བོད་རེད།",
+          "wylie": "'di bod red/",
+          "lhasa": "di phö' re'",
+          "zh": "這是西藏。"
+        },
+        {
+          "speaker": "ཉི་མ་ (尼瑪)",
+          "tib": "འདི་ལྷ་ས་རེད།",
+          "wylie": "'di lha sa red/",
+          "lhasa": "di lhasa re'",
+          "zh": "這是拉薩。"
+        },
+        {
+          "speaker": "ཟླ་བ་ (達瓦)",
+          "tib": "དེ་གཞིས་ཀ་རྩེ་རེད་པས།",
+          "wylie": "de gzhis ka rtse red pas/",
+          "lhasa": "de shikatse re'-pä'",
+          "zh": "那是日喀則嗎？"
+        },
+        {
+          "speaker": "ཉི་མ་ (尼瑪)",
+          "tib": "ལགས་རེད། གཞིས་ཀ་རྩེ་རེད།",
+          "wylie": "lags red/ gzhis ka rtse red/",
+          "lhasa": "la' re', shikatse re'",
+          "zh": "是的，是日喀則。"
+        }
+      ]
+    },
+    {
+      "lesson": 2,
+      "titleTib": "ཁོང་སུ་རེད།",
+      "titleEn": "Who's that?",
+      "titleZh": "那位是誰？",
+      "sceneZh": "詢問人物姓名與身分職業，介紹人稱代詞與複數標記「ཚོ་ tsho」、否定詞「མ་」、疑問助詞「ངས་/གས་/པས་」及「སུ་ su（誰）」。",
+      "lines": [
+        {
+          "speaker": "ཉི་མ་ (尼瑪)",
+          "tib": "ཁོང་སུ་རེད།",
+          "wylie": "khong su red/",
+          "lhasa": "khong su rä'",
+          "zh": "那位是誰？"
+        },
+        {
+          "speaker": "ཟླ་བ་ (達瓦)",
+          "tib": "ཁོང་བློ་བཟང་རེད།",
+          "wylie": "khong blo bzang red/",
+          "lhasa": "khong losang re'",
+          "zh": "他是洛桑。"
+        },
+        {
+          "speaker": "ཉི་མ་ (尼瑪)",
+          "tib": "ཚེ་རིང་སུ་རེད།",
+          "wylie": "tshe ring su red/",
+          "lhasa": "tshering su rä'",
+          "zh": "誰是次仁？"
+        },
+        {
+          "speaker": "ཟླ་བ་ (達瓦)",
+          "tib": "ཚེ་རིང་ཁོང་རེད།",
+          "wylie": "tshe ring khong red/",
+          "lhasa": "tshering khong re'",
+          "zh": "他就是次仁。"
+        },
+        {
+          "speaker": "ཉི་མ་ (尼瑪)",
+          "tib": "ཁོང་ཚོ་སུ་རེད།",
+          "wylie": "khong tsho su red/",
+          "lhasa": "khongtso su rä'",
+          "zh": "他們是誰？"
+        },
+        {
+          "speaker": "ཟླ་བ་ (達瓦)",
+          "tib": "ཁོང་ཚོ་སླབ་གྲྭ་བ་(སློབ་གྲྭ་བ་)རེད།",
+          "wylie": "khong tsho slab grwa ba (slob grwa ba) red/",
+          "lhasa": "khongtso laptrawa re'",
+          "zh": "他們是學生。"
+        },
+        {
+          "speaker": "ཉི་མ་ (尼瑪)",
+          "tib": "བློ་བཟང་དགེ་རྒན་རེད་པས།",
+          "wylie": "blo bzang dge rgan red pas/",
+          "lhasa": "losang kekän re'-pä'",
+          "zh": "洛桑是老師嗎？"
+        },
+        {
+          "speaker": "ཟླ་བ་ (達瓦)",
+          "tib": "དགེ་རྒན་མ་རེད། སླབ་གྲྭ་བ་(སློབ་གྲྭ་བ་)རེད།",
+          "wylie": "dge rgan ma red/ slab grwa ba (slob grwa ba) red/",
+          "lhasa": "kekän mare', laptrawa re'",
+          "zh": "不是，他不是老師，他是學生。"
+        }
+      ]
+    },
+    {
+      "lesson": 3,
+      "titleTib": "ཁ་པར།",
+      "titleEn": "The telephone",
+      "titleZh": "打電話",
+      "sceneZh": "透過電話寒暄對話，學習第一人稱自知動詞「ཡིན་ yin」、期待原則、形容詞置於名詞之後的語序，以及存在動詞「འདུག་ tu'」。",
+      "lines": [
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "ཧལོ་(ལགས)",
+          "wylie": "ha lo (lags)",
+          "lhasa": "lo:",
+          "zh": "喂？"
+        },
+        {
+          "speaker": "རྡོ་རྗེ་ (多吉)",
+          "tib": "བཀྲ་ཤིས་བདེ་ལེགས།",
+          "wylie": "bkra shis bde legs/",
+          "lhasa": "trashi tele'",
+          "zh": "扎西德勒（您好）！"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "བཀྲ་ཤིས་བདེ་ལེགས།",
+          "wylie": "bkra shis bde legs/",
+          "lhasa": "trashi tele'",
+          "zh": "扎西德勒（您好）！"
+        },
+        {
+          "speaker": "རྡོ་རྗེ་ (多吉)",
+          "tib": "ཐུབ་བསྟན་ལགས་ཡིན་པས།",
+          "wylie": "thub bstan lags yin pas/",
+          "lhasa": "thuptän-la' yin-pä'",
+          "zh": "請問是圖登嗎？"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "ལགས་མན་(མིན་) ཁྱེད་རང་སུ་ཡིན་པ།",
+          "wylie": "lags man (min) khyed rang su yin pa/",
+          "lhasa": "la' män, khyerang su yin-pa",
+          "zh": "不是，請問您是哪位？"
+        },
+        {
+          "speaker": "རྡོ་རྗེ་ (多吉)",
+          "tib": "ང་རྡོ་རྗེ་ཡིན། ཁྱེད་རང་སུ་ཡིན་ན(ནམ)།",
+          "wylie": "nga rdo rje yin/ khyed rang su yin na (nam)/",
+          "lhasa": "nga torce yin, khyerang su yin-na",
+          "zh": "我是多吉，請問您是哪位呢？"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "ཨ་ལའི། དགོངས་དག་རྡོ་རྗེ་ལགས། ང་བློ་བཟང་ཡིན། སྐུ་གཟུགས་བདེ་པོ་ཡིན་པས།",
+          "wylie": "a la'i/ dgongs dag rdo rje lags/ nga blo bzang yin/ sku gzugs bde po yin pas/",
+          "lhasa": "alai! kongta' torce-la', nga losang yin, kusu' tepo yin-pä'",
+          "zh": "啊呀！抱歉多吉，我是洛桑。您身體好嗎？"
+        },
+        {
+          "speaker": "རྡོ་རྗེ་ (多吉)",
+          "tib": "ལགས་ཡིན། ཐུབ་བསྟན་ལགས་འདུག་གས།",
+          "wylie": "lags yin/ thub bstan lags 'dug gas/",
+          "lhasa": "la' yin, thuptän-la' tu'-kä'",
+          "zh": "我很好，謝謝。圖登在嗎？"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "ལགས་མི་འདུག",
+          "wylie": "lags mi 'dug",
+          "lhasa": "la' mintu'",
+          "zh": "他不在。"
+        },
+        {
+          "speaker": "རྡོ་རྗེ་ (多吉)",
+          "tib": "འོ་ན་ཐུགས་རྗེ་ཆེ། རྗེས་མར་མཇལ་ཡོང་།",
+          "wylie": "'o na thugs rje che/ rjes mar mjal yong /",
+          "lhasa": "ona thukce che, cemar cä:-yong",
+          "zh": "那好，謝謝，回頭見。"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "རྗེས་མར་མཇལ་ཡོང་།",
+          "wylie": "rjes mar mjal yong /",
+          "lhasa": "cemar cä:-yong",
+          "zh": "再見，回頭見。"
+        }
+      ]
+    },
+    {
+      "lesson": 4,
+      "titleTib": "ཡར་ཕེབས།",
+      "titleEn": "Come in!",
+      "titleZh": "請進！",
+      "sceneZh": "朋友登門拜訪並引見父母的日常會話，介紹藏語格位系統總論、屬格「གི་ -ki」及其變體、通格與動詞祈使語氣。",
+      "lines": [
+        {
+          "speaker": "སྒྲོལ་དཀར་ (卓嘎)",
+          "tib": "འདི་ངའི་ཁང་པ་རེད། ཡར་ཕེབས།",
+          "wylie": "'di nga'i khang pa red/ yar phebs/",
+          "lhasa": "di ngä' khangpa re', yar phep",
+          "zh": "這是我們家，請進！"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "ཁོང་སུ་རེད།",
+          "wylie": "khong su red/",
+          "lhasa": "khong su rä'",
+          "zh": "那位是誰？"
+        },
+        {
+          "speaker": "སྒྲོལ་དཀར་ (卓嘎)",
+          "tib": "ངའི་པཱ་ལགས་རེད། པཱ་ལགས། ཁོང་ངའི་གྲོགས་པོ་བློ་བཟང་ལགས་རེད། བཀྲ་ཤིས་ལགས་ཀྱི་བུ་རེད།",
+          "wylie": "nga'i pA lags red/ pA lags/ khong nga'i grogs po blo bzang lags red/ bkra shis lags kyi bu red/",
+          "lhasa": "ngä' päla' re', päla', khong ngä' throkpo losang-la' re', trashi-la'-ki phu re'",
+          "zh": "是我父親。爸爸，這位是我朋友洛桑，他是扎西的兒子。"
+        },
+        {
+          "speaker": "པ་ཕ་ (爸爸)",
+          "tib": "ཡར་ཕེབས། བཞུགས་གདན་འཇགས།",
+          "wylie": "yar phebs/ bzhugs gdan 'jags/",
+          "lhasa": "yar phep, shutänca'",
+          "zh": "請進，請坐。"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "ཐུགས་རྗེ་ཆེ།",
+          "wylie": "thugs rje che/",
+          "lhasa": "thukce che",
+          "zh": "謝謝。"
+        },
+        {
+          "speaker": "སྒྲོལ་དཀར་ (卓嘎)",
+          "tib": "འདི་ངའི་ཨ་མ་ལགས་རེད།",
+          "wylie": "'di nga'i a ma lags red/",
+          "lhasa": "di ngä' ama-la' re'",
+          "zh": "這位是我母親。"
+        },
+        {
+          "speaker": "ཨ་མ་ (媽媽)",
+          "tib": "ཕྱག་ཕེབས་གནང་བྱུང་།",
+          "wylie": "phyag phebs gnang byung /",
+          "lhasa": "chape' nang-cung",
+          "zh": "歡迎光臨！"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "བཀྲ་ཤིས་བདེ་ལེགས།",
+          "wylie": "bkra shis bde legs/",
+          "lhasa": "trashi tele'",
+          "zh": "您好！"
+        }
+      ]
+    },
+    {
+      "lesson": 5,
+      "titleTib": "དེབ་མང་པོ་ཡོད།",
+      "titleEn": "I have many books",
+      "titleZh": "我有很多書",
+      "sceneZh": "聊起藏書、雜誌與喜馬拉雅各地的動物與山川，學習斜格「ལ་ -la」、證據語氣（evidential moods）、連接詞「ཡང་」以及「ཡོད་རེད་」與「ཡོད་」的區別。",
+      "lines": [
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "དེབ་ཡོད་པས།",
+          "wylie": "deb yod pas/",
+          "lhasa": "thep yö'-pä'",
+          "zh": "你有書嗎？"
+        },
+        {
+          "speaker": "སྒྲོལ་དཀར་ (卓嘎)",
+          "tib": "དེབ་མང་པོ་ཡོད།",
+          "wylie": "deb mang po yod/",
+          "lhasa": "thep mangpo yö'",
+          "zh": "我有很多書。"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "བོད་ཡིག་རེད་པས།",
+          "wylie": "bod yig red pas/",
+          "lhasa": "phö'yi' re'-pä'",
+          "zh": "是藏文書嗎？"
+        },
+        {
+          "speaker": "སྒྲོལ་དཀར་ (卓嘎)",
+          "tib": "མང་ཆེ་བ་བོད་ཡིག་རེད། ད་དུང་རྒྱ་ཡིག་དང་དབྱིན་ཇིའི་ཡི་གེ་ཡའི་(ཡང་)ཡོད།",
+          "wylie": "mang che ba bod yig red/ da dung rgya yig dang dbyin ji'i yi ge ya'i (yang) yod/",
+          "lhasa": "mang chewa phö'yi' re', thatung kyayi'-tang yinci yike yä: yö'",
+          "zh": "大部分是藏文的，另外我也有中文和英文書。"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "དེབ་འདི་ག་རེ་རེད།",
+          "wylie": "deb 'di ga re red/",
+          "lhasa": "thep di khare rä'",
+          "zh": "這本書是什麼？"
+        },
+        {
+          "speaker": "སྒྲོལ་དཀར་ (卓嘎)",
+          "tib": "འདི་ཨ་མེ་རི་ཀའི་དུས་དེབ་རེད།",
+          "wylie": "'di a me ri ka'i dus deb red/",
+          "lhasa": "di amerikä: thütep re'",
+          "zh": "這是一本美國雜誌。"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "ཨ་མེ་རི་ཀར་གཡག་དང་བྱ་རྒོད་ཡོད་རེད་པས།",
+          "wylie": "a me ri kar g.yag dang bya rgod yod red pas/",
+          "lhasa": "amerikar ya'-tang chakö' yo:re'-pä'",
+          "zh": "美國有犛牛和禿鷲嗎？"
+        },
+        {
+          "speaker": "སྒྲོལ་དཀར་ (卓嘎)",
+          "tib": "གཡག་ཡོད་མ་རེད། ཡིན་ནའི་(ཡིན་ན་ཡང་)བྱ་རྒོད་ཡོད་རེད། རྟ་དང་ལུག་དང་བ་ཕྱུགས་ཡའི་(ཀྱང་)ཡོད་རེད།",
+          "wylie": "g.yag yod ma red/ yin na'i (yin na yang) bya rgod yod red/ rta dang lug dang ba phyugs ya'i (kyang) yod red/",
+          "lhasa": "ya' yo:mare' yinnä: chakö' yo:re', ta-tang lu'-tang phacu' yä: yo:re'",
+          "zh": "沒有犛牛，不過有禿鷲，還有馬、綿羊和黃牛。"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "རི་མཐོ་པོ་ཡོད་རེད་པས།",
+          "wylie": "ri mtho po yod red pas/",
+          "lhasa": "ri thopo yo:re'-pä'",
+          "zh": "那裡有高山嗎？"
+        },
+        {
+          "speaker": "སྒྲོལ་དཀར་ (卓嘎)",
+          "tib": "ཡོད་རེད།",
+          "wylie": "yod red/",
+          "lhasa": "yo:re'",
+          "zh": "有的。"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "ལ་དྭགས་ལ་གཡག་འདུག་གས།",
+          "wylie": "la dwags la g.yag 'dug gas/",
+          "lhasa": "lata'-la ya' tu'-kä'",
+          "zh": "拉達克有犛牛嗎？"
+        },
+        {
+          "speaker": "སྒྲོལ་དཀར་ (卓嘎)",
+          "tib": "ལ་དྭགས་ལ་གཡག་འདུག ད་དུང་ཟངས་དཀར་དང་འབྲས་ལྗོངས་དང་འབྲུག་ཡུལ་ལ་འདུག བོད་རིགས་ཀྱི་ལུང་པ་མང་ཆེ་བ་ལ་ཡོད་རེད།",
+          "wylie": "la dwags la g.yag 'dug / da dung zangs dkar dang 'bras ljongs dang 'brug yul la 'dug / bod rigs kyi lung pa mang che ba la yod red/",
+          "lhasa": "lata'-la ya' tu', thatung sangkar-tang träncong-tang truyü:-la tu', phö'ri'-ki lungpa mang chewa-la yo:re'",
+          "zh": "拉達克有犛牛，另外在贊斯卡、錫金和不丹也都有；多數藏族居住的地區都有。"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "ལ་དྭགས་ལ་ར་དང་། ལུག་དང་། བོང་གུ་(བོང་བུ་)ལ་སོགས་པ་འདུག་གས།",
+          "wylie": "la dwags la ra dang / lug dang / bong gu (bong bu) la sogs pa 'dug gas/",
+          "lhasa": "lata'-la ra-tang lu'-tang phongku lasokpa tu'-kä'",
+          "zh": "拉達克有山羊、綿羊和驢子這些動物嗎？"
+        },
+        {
+          "speaker": "སྒྲོལ་དཀར་ (卓嘎)",
+          "tib": "འདུག་མང་པོ་འདུག",
+          "wylie": "'dug mang po 'dug",
+          "lhasa": "tu' mangpo tu'",
+          "zh": "有，有很多。"
+        }
+      ]
+    },
+    {
+      "lesson": 6,
+      "titleTib": "ནང་མིའི་པར།",
+      "titleEn": "Family photo",
+      "titleZh": "全家福照片",
+      "sceneZh": "翻看家庭照片並介紹親屬稱謂，學習單數不定冠詞「ཅིག་ ci'」、具體交際語境的重要性，以及揭示語氣「རེད་བཞག་ re'-sha'」。",
+      "lines": [
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "ཨོ། ཕ་གའི་(ཕ་གིར་)པར་ཅིག་འདུག",
+          "wylie": "o/ pha ga'i (pha gir) par cig 'dug",
+          "lhasa": "o, phakä: par ci' tu'",
+          "zh": "喔，那邊有一張照片。"
+        },
+        {
+          "speaker": "སྒྲོལ་དཀར་ (卓嘎)",
+          "tib": "ཕ་གི་ངའི་པར་རེད།",
+          "wylie": "pha gi nga'i par red/",
+          "lhasa": "phaki ngä: par re'",
+          "zh": "那是我的照片。"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "པར་གཞན་དག་ཡོད་པས།",
+          "wylie": "par gzhan dag yod pas/",
+          "lhasa": "par shänta' yö'-pä'",
+          "zh": "你還有其他照片嗎？"
+        },
+        {
+          "speaker": "སྒྲོལ་དཀར་ (卓嘎)",
+          "tib": "ང་ཚོའི་ནང་མིའི་པར་ཡོད།",
+          "wylie": "nga tsho'i nang mi'i par yod/",
+          "lhasa": "ngatsö: nangmi: par yö'",
+          "zh": "我有我們家人的照片。"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "ག་པར་ཡོད་རེད།",
+          "wylie": "ga par yod red/",
+          "lhasa": "khapar yo:rä'",
+          "zh": "放在哪裡呢？"
+        },
+        {
+          "speaker": "སྒྲོལ་དཀར་ (卓嘎)",
+          "tib": "ཕ་གའི་(ཕ་གིར་)ཡོད་རེད།",
+          "wylie": "pha ga'i (pha gir) yod red/",
+          "lhasa": "phakä: yo:re'",
+          "zh": "就在那邊。"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "འདི་སུ་རེད།",
+          "wylie": "'di su red/",
+          "lhasa": "di su rä'",
+          "zh": "這是誰？"
+        },
+        {
+          "speaker": "སྒྲོལ་དཀར་ (卓嘎)",
+          "tib": "མི་གཞོན་གཞོན་དེ་ངའི་ཇོ་ལགས་རེད། འདི་ངའི་འོག་མ་རེད། ལྟོ། འདི་ངའི་རྨོ་ལགས་རེད་བཞག",
+          "wylie": "mi gzhon gzhon de nga'i jo lags red/ 'di nga'i 'og ma red/ lto/ 'di nga'i rmo lags red bzhag",
+          "lhasa": "mi shönshön de ngä: chola' re', di ngä: okma re', to, di ngä: mola' re'-sha'",
+          "zh": "那個年輕人是我哥哥，這是我妹妹。你看，這位是我奶奶！"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "ཁྱེད་རང་ལ་པར་ཆས་ཡོད་པས།",
+          "wylie": "khyed rang la par chas yod pas/",
+          "lhasa": "khyerang-la parcä' yö'-pä'",
+          "zh": "你有照相機嗎？"
+        },
+        {
+          "speaker": "སྒྲོལ་དཀར་ (卓嘎)",
+          "tib": "ངར་པར་ཆས་མེད། རྨོ་ལགས་ལ་ཡོད་རེད།",
+          "wylie": "ngar par chas med/ rmo lags la yod red/",
+          "lhasa": "ngar parcä' me', mola'-la yo:re'",
+          "zh": "我沒有照相機，奶奶有。"
+        }
+      ]
+    },
+    {
+      "lesson": 7,
+      "titleTib": "ག་པར་ཕེབས་པ།",
+      "titleEn": "Where did you go?",
+      "titleZh": "你去哪裡了？",
+      "sceneZh": "詢問昨天外出逛公園與家中近況，學習後置詞語序、過去式助詞（པ་རེད་ pare'、པ་ཡིན་ payin、སོང་ song）及基數與序數詞。",
+      "lines": [
+        {
+          "speaker": "ཟླ་བ་ (達瓦)",
+          "tib": "ཁྱེད་རང་ཁའི་ས་(ཁ་སང་)ག་པར་ཕེབས་པ།",
+          "wylie": "khyed rang kha'i sa (kha sang) ga par phebs pa/",
+          "lhasa": "khyerang khäsa khapar phep-pa",
+          "zh": "你昨天去哪裡了？"
+        },
+        {
+          "speaker": "ཉི་མ་ (尼瑪)",
+          "tib": "ཁའི་ས་(ཁ་སང་)གླིང་གར་ཕྱིན་པ་ཡིན།",
+          "wylie": "kha'i sa (kha sang) gling gar phyin pa yin/",
+          "lhasa": "khäsa lingkar chin-payin",
+          "zh": "昨天我去公園了。"
+        },
+        {
+          "speaker": "ཟླ་བ་ (達瓦)",
+          "tib": "སུ་མཉམ་པོ་ཕེབས་པ།",
+          "wylie": "su mnyam po phebs pa/",
+          "lhasa": "su nyampo phep-pa",
+          "zh": "你跟誰一起去的？"
+        },
+        {
+          "speaker": "ཉི་མ་ (尼瑪)",
+          "tib": "སྤུ་གུ་ཚོ་(ཕྲུ་གུ་ཚོ་)མཉམ་པོ་ཕྱིན་པ་ཡིན།",
+          "wylie": "spu gu tsho (phru gu tsho) mnyam po phyin pa yin/",
+          "lhasa": "puku-tso nyampo chin-payin",
+          "zh": "我和孩子們一起去的。"
+        },
+        {
+          "speaker": "ཟླ་བ་ (達瓦)",
+          "tib": "སྒྲོལ་དཀར་ལགས་ཕེབས་སོང་ངས།",
+          "wylie": "sgrol dkar lags phebs song ngas/",
+          "lhasa": "trökar-la' phep-song-ngä'",
+          "zh": "卓嘎來了嗎？"
+        },
+        {
+          "speaker": "ཉི་མ་ (尼瑪)",
+          "tib": "ཁོང་ནང་ལ་བཞུགས་སོང་།",
+          "wylie": "khong nang la bzhugs song /",
+          "lhasa": "khong nang-la shu'-song",
+          "zh": "她留在家裡。"
+        },
+        {
+          "speaker": "ཟླ་བ་ (達瓦)",
+          "tib": "ཨ་མ་ལགས་ནང་ལ་བཞུགས་པ་རེད་པས།",
+          "wylie": "a ma lags nang la bzhugs pa red pas/",
+          "lhasa": "amala' nang-la shu'-pare'-pä'",
+          "zh": "你母親留在家裡嗎？"
+        },
+        {
+          "speaker": "ཉི་མ་ (尼瑪)",
+          "tib": "མ་རེད། གླིང་སྐོར་ལ་ཕེབས་པ་རེད།",
+          "wylie": "ma red/ gling skor la phebs pa red/",
+          "lhasa": "mare', lingkor-la phep-pare'",
+          "zh": "沒有，她去轉林廓（轉經道）了。"
+        },
+        {
+          "speaker": "ཟླ་བ་ (達瓦)",
+          "tib": "གླིང་ག་དེའི་ནང་ལ་ག་རེ་འདུག",
+          "wylie": "gling ga de'i nang la ga re 'dug",
+          "lhasa": "lingka de' nang-la khare tu'",
+          "zh": "那個公園裡面有什麼？"
+        },
+        {
+          "speaker": "ཉི་མ་ (尼瑪)",
+          "tib": "གླིང་གའི་ནང་ལ་མེ་ཏོག་དང་ཆུ་རྫིང་མང་པོ་འདུག ཆུའི་ནང་ལ་ཉ་མང་པོ་འདུག ཉ་དེ་ཚོ་སྙིང་རྗེ་པོ་ཞེ་དྲགས་འདུག",
+          "wylie": "gling ga'i nang la me tog dang chu rdzing mang po 'dug / chu'i nang la nya mang po 'dug / nya de tsho snying rje po zhe drags 'dug",
+          "lhasa": "lingkä: nang-la meto'-tang chütsing mangpo tu', chü: nang-la nya mangpo tu', nya detso nying cepo shetra' tu'",
+          "zh": "公園裡有很多花和池塘，池水裡有好多魚，那些魚非常可愛。"
+        }
+      ]
+    },
+    {
+      "lesson": 8,
+      "titleTib": "གསོལ་ཚིགས་བཏང་བ།",
+      "titleEn": "Invitation to a meal",
+      "titleZh": "受邀用餐",
+      "sceneZh": "在親友家作客用餐的對話，介紹自主與非自主動詞分類、施事格「གིས་ -ki'」、將來式助詞「གི་རེད་ / གི་ཡིན་」以及過去接受體「བྱུང་ -cung」。",
+      "lines": [
+        {
+          "speaker": "ཨ་མ་ (媽媽)",
+          "tib": "ཞལ་ལག་མཉེས་པོ་གནང་གོ",
+          "wylie": "zhal lag mnyes po gnang go",
+          "lhasa": "shä:la' nyepo nangko",
+          "zh": "請慢用！"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "ཐུགས་རྗེ་ཆེ། དེ་འདྲའི་བྲོ་བ་ཆེ་བ་ལ་ཨ། ཁྱེད་རང་གིས་བཟོས་གནང་པས།",
+          "wylie": "thugs rje che/ de 'dra'i bro ba che ba la a/ khyed rang gis bzos gnang pas/",
+          "lhasa": "thukce che thenträ: throwa chewala a! khyerang-ki' sö' nang-pä'",
+          "zh": "謝謝！味道真是太香了！這些菜是您做的嗎？"
+        },
+        {
+          "speaker": "ཨ་མ་ (媽媽)",
+          "tib": "ངས་སྣེ་ཁ་གཅིག་བཟོས་པ་ཡིན།",
+          "wylie": "ngas sne kha gcig bzos pa yin/",
+          "lhasa": "ngä' neka ci' sö'-payin",
+          "zh": "我做了一道菜。"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "ག་གི་བཟོས་གནང་པ།",
+          "wylie": "ga gi bzos gnang pa/",
+          "lhasa": "khaki sö' nang-pa",
+          "zh": "您做的是哪一道？"
+        },
+        {
+          "speaker": "ཨ་མ་ (媽媽)",
+          "tib": "འདི་ངས་བཟོས་པ་ཡིན། འདི་ཚོ་བུ་མོས་བཟོས་པ་རེད།",
+          "wylie": "'di ngas bzos pa yin/ 'di tsho bu mos bzos pa red/",
+          "lhasa": "di ngä' sö'-payin, ditso phumö' sö'-pare'",
+          "zh": "這道是我做的，這些是我女兒做的。"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "དངོས་གནས་སྤྲོ་པོ་ཞེ་དྲགས་འདུག",
+          "wylie": "dngos gnas spro po zhe drags 'dug",
+          "lhasa": "ngönä' tropo shetra' tu'",
+          "zh": "真的非常美味！"
+        },
+        {
+          "speaker": "ཨ་མ་ (媽媽)",
+          "tib": "ཞལ་ལག་ཡག་པོ་བྱུང་མ་སོང་། དགོངས་པ་མ་ཚོམས། ཁྱེད་རང་ག་རེར་མཉེས་པོ་ཡོད།",
+          "wylie": "zhal lag yag po byung ma song / dgongs pa ma tshoms/ khyed rang ga rer mnyes po yod/",
+          "lhasa": "shä:la' yakpo chung-masong, kongpa ma tshom, khyerang kharer nyepo yö'",
+          "zh": "菜做得不好，真不好意思。您喜歡吃什麼？"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "ཤ་བག་ལེབ། ཤ་མོག་མོག ཤ་འབྲས། ད་དུང་ཕྱུར་ར་(ཕྱུར་བ་)མོག་མོག་ཡའི་(ཡང་)དགའ་པོ་ཡོད།",
+          "wylie": "sha bag leb/ sha mog mog/ sha 'bras/ da dung phyur ra (phyur ba) mog mog ya'i (yang) dga' po yod/",
+          "lhasa": "sha phaklep, sha momo', shämträ', thatung chürra momo' yä: kapo yö'",
+          "zh": "我喜歡肉餡餅、肉包子、肉抓飯，另外也很喜歡奶渣包子。"
+        },
+        {
+          "speaker": "ཨ་མ་ (媽媽)",
+          "tib": "འོ་ན་སང་ཉིན་ཕྱུར་ར་མོག་མོག་བཟོ་གི་ཡིན་ཏ།",
+          "wylie": "'o na sang nyin phyur ra mog mog bzo gi yin ta/",
+          "lhasa": "ona sangnyin chürra momo' so-kiyin-ta",
+          "zh": "那好，明天我就做奶渣包子吧！"
+        },
+        {
+          "speaker": "བུ་མོ་ (女兒)",
+          "tib": "སྲུ་མོ་ལགས་སང་ཉིན་ཕེབས་ཀྱི་རེད་པས།",
+          "wylie": "sru mo lags sang nyin phebs kyi red pas/",
+          "lhasa": "somo-la' sangnyin phep-kire'-pä'",
+          "zh": "阿姨明天會來嗎？"
+        },
+        {
+          "speaker": "ཨ་མ་ (媽媽)",
+          "tib": "ཁའི་ས་(ཁ་སང་)ཕེབས་བྱུང་། སང་ཉིན་ཕེབས་ཀྱི་མ་རེད།",
+          "wylie": "kha'i sa (kha sang) phebs byung / sang nyin phebs kyi ma red/",
+          "lhasa": "khäsa phep-cung, sangnyin phep-kimare'",
+          "zh": "她昨天來過了，明天不會來。"
+        },
+        {
+          "speaker": "བུ་མོ་ (女兒)",
+          "tib": "ཨ་ཁུ་ལགས་མཇལ་བྱུང་ངས།",
+          "wylie": "a khu lags mjal byung ngas/",
+          "lhasa": "aku-la' cä:-cung-ngä'",
+          "zh": "您見到叔叔了嗎？"
+        },
+        {
+          "speaker": "ཨ་མ་ (媽媽)",
+          "tib": "མཇལ་བྱུང་།",
+          "wylie": "mjal byung /",
+          "lhasa": "cä:-cung",
+          "zh": "見到了。"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "ང་དགོངས་པ་ཞུ་(ཟེར་)གི་ཡིན། ཐུགས་རྗེ་ཆེ། དེ་རིང་སྐྱིད་པོ་ཞེ་དྲགས་བྱུང་། མགྱོགས་པོ་མཇལ་ཡོང་།",
+          "wylie": "nga dgongs pa zhu (zer) gi yin/ thugs rje che/ de ring skyid po zhe drags byung / mgyogs po mjal yong /",
+          "lhasa": "nga kongpa shu-kiyin thukce che, thering kyipo shetra' chung, kyokpo cä:-yong",
+          "zh": "我先告辭了，謝謝您，今天過得非常愉快！很快再見。"
+        }
+      ]
+    },
+    {
+      "lesson": 9,
+      "titleTib": "ཁྱེད་རང་གི་མཚན་ལ་ག་རེ་ཞུ་གི་ཡོད།",
+      "titleEn": "What's your name?",
+      "titleZh": "請問您貴姓大名？",
+      "sceneZh": "迎接來自各國的訪客並互問姓名與國籍，學習動詞的三種格位結構（作格、情感格、領屬格）、從格「ནས་ -nä'」、伴隨格「དང་ -tang」與現在式助詞。",
+      "lines": [
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "རྡོ་རྗེ་ལགས། ཕྱག་ཕེབས་གནང་བྱུང་།",
+          "wylie": "rdo rje lags/ phyag phebs gnang byung /",
+          "lhasa": "torce-la', chape' nang-cung",
+          "zh": "多吉，歡迎光臨！"
+        },
+        {
+          "speaker": "རྡོ་རྗེ་ (多吉)",
+          "tib": "ལགས་ཡོད། སྐུ་དཀྱིལ་གསལ་དྭངས།",
+          "wylie": "lags yod/ sku dkyil gsal dwangs/",
+          "lhasa": "la' yö', kukyi: sa:tang",
+          "zh": "謝謝，您近來安好嗎？"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "ཁོང་ཚོ་ག་ནས་ཕེབས་པ་རེད།",
+          "wylie": "khong tsho ga nas phebs pa red/",
+          "lhasa": "khongtso khanä' phep-parä'",
+          "zh": "他們是從哪裡來的？"
+        },
+        {
+          "speaker": "རྡོ་རྗེ་ (多吉)",
+          "tib": "ཁོང་ཚོ་རྒྱལ་ཁབ་འདྲ་མི་འདྲ་ནས་ཕེབས་པ་རེད།",
+          "wylie": "khong tsho rgyal khab 'dra mi 'dra nas phebs pa red/",
+          "lhasa": "khongtso kyä:kap tramintra-nä' phep-pare'",
+          "zh": "他們來自各個不同的國家。"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "རྡོ་རྗེ་ལགས། ཁོང་ག་ནས་རེད། དབྱིན་ཇི་ནས་རེད་པས།",
+          "wylie": "rdo rje lags/ khong ga nas red/ dbyin ji nas red pas/",
+          "lhasa": "torce-la', khong khanä' rä', yinci-nä' re'-pä'",
+          "zh": "多吉，他是哪裡人？是從英國來的嗎？"
+        },
+        {
+          "speaker": "རྡོ་རྗེ་ (多吉)",
+          "tib": "མ་རེད། ཁོང་ཨ་མེ་རི་ཀ་ནས་རེད།",
+          "wylie": "ma red/ khong a me ri ka nas red/",
+          "lhasa": "mare', khong amerika-nä' re'",
+          "zh": "不是，他是從美國來的。"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "ཁྱེད་རང་གི་མཚན་ལ་ག་རེ་ཞུ་གི་ཡོད།",
+          "wylie": "khyed rang gi mtshan la ga re zhu gi yod/",
+          "lhasa": "khyerang-ki tshän-la khare shu-kiyö'",
+          "zh": "請問您叫什麼名字？"
+        },
+        {
+          "speaker": "འཇོའོན་ (約翰)",
+          "tib": "ངའི་མིང་ལ་འཇོའོན་ཟེར་གྱི་ཡོད།",
+          "wylie": "nga'i ming la 'jo'on zer gyi yod/",
+          "lhasa": "ngä: ming-la co:n ser-kiyö'",
+          "zh": "我叫約翰。"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "བཀྲ་ཤིས་བདེ་ལེགས། ངའི་མིང་ལ་བློ་བཟང་ཟེར་གྱི་ཡོད། ཁོང་ཚོ་ག་ནས་ཡིན་ན།",
+          "wylie": "bkra shis bde legs/ nga'i ming la blo bzang zer gyi yod/ khong tsho ga nas yin na/",
+          "lhasa": "trashi tele', ngä: ming-la losang ser-kiyö', khongtso khanä' yin-na",
+          "zh": "你好！我叫洛桑。那他們都是從哪裡來的呢？"
+        },
+        {
+          "speaker": "རྡོ་རྗེ་ (多吉)",
+          "tib": "ཁོང་ཚོ་ཕ་རན་སི་ནས་རེད། མཚན་ལ་མ་རི་དང་ཀ་རོ་ལིན་ཞུ་གི་ཡོད་རེད། ཁོང་གཉིས་ཉི་ཧོང་ནས་རེད། མཚན་ལ་ཡུ་ཀོ་དང་མ་ཀོ་ཏོ་ཞུ་གི་ཡོད་རེད། ཁོང་འཇར་མན་ནས་རེད། མཚན་ལ་ཧན་སི། ཁོང་རྒྱ་མི་རེད། ཧོང་ཀོང་ནས་རེད། མཚན་ལ་ཝང་ཞུ་གི་ཡོད་རེད། ཁོང་གཉིས་ཨུ་རུ་སུ་ནས་རེད། མ་ཤ་དང་ཏཱ་ཉ་ཞུ་གི་ཡོད་རེད། ཁོང་ཚོ་བལ་ཡུལ་དང་རྒྱ་གར་ནས་རེད། མཚན་ལ་ར་མེ་ཤེ་དང་སུ་ནི་ཏཱ་ཞུ་གི་ཡོད་རེད། ཁོང་ཚོ་འབྲུག་ཡུལ་དང་སོག་ཡུལ་ནས་རེད། ཁོང་ཚོར་བོད་པའི་མིང་ཡོད་རེད། མཚན་ལ་ལྷག་པ་སྐྱབས་དང་དབང་རྡོ་རྗེ་ཞུ་གི་ཡོད་རེད།",
+          "wylie": "khong tsho pha ran si nas red/ mtshan la ma ri dang ka ro lin zhu gi yod red/ khong gnyis nyi hong nas red/ mtshan la yu ko dang ma ko to zhu gi yod red/ khong 'jar man nas red/ mtshan la han si/ khong rgya mi red/ hong kong nas red/ mtshan la wang zhu gi yod red/ khong gnyis u ru su nas red/ ma sha dang tA nya zhu gi yod red/ khong tsho bal yul dang rgya gar nas red/ mtshan la ra me she dang su ni tA zhu gi yod red/ khong tsho 'brug yul dang sog yul nas red/ khong tshor bod pa'i ming yod red/ mtshan la lhag pa skyabs dang dbang rdo rje zhu gi yod red/",
+          "lhasa": "khongtso pharänsi-nä' re', tshän-la mari-tang kärolin shu-kiyo:re', khünyi' nyihong-nä' re', tshän-la yuko-tang makoto shu-kiyo:re', khong carmän-nä' re', tshän-la hänsi, khong kyami re', hongkong-nä' re', tshän-la wang shu-kiyo:re', khünyi' urusu-nä' re', masha-tang tanya shu-kiyo:re', khongtso phä:yü:-tang kyagar-nä' re', tshän-la ramesh-tang sunita shu-kiyo:re', khongtso truyü:-tang sogyü:-nä' re', khongtsor phöpä: ming yo:re', tshän-la lhakpa kyap-tang wang torce shu-kiyo:re'",
+          "zh": "他們來自法國，名叫瑪麗和卡洛琳；這兩位來自日本，名叫裕子和誠；這位來自德國，名叫漢斯；他是華人，來自香港，姓王；這兩位來自俄羅斯，名叫瑪莎和塔妮亞；他們來自尼泊爾和印度，名叫拉梅什和蘇妮塔；他們來自不丹和蒙古，都有藏文名字，叫做拉巴加和旺多吉。"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "བོད་ལ་ཉི་མ་ག་ཚད་(ག་ཚོད་)བཞུགས་ཀྱི་རེད།",
+          "wylie": "bod la nyi ma ga tshad (ga tshod) bzhugs kyi red/",
+          "lhasa": "phö'-la nyima khatsö' shu'-kirä'",
+          "zh": "他們會在西藏待幾天？"
+        },
+        {
+          "speaker": "རྡོ་རྗེ་ (多吉)",
+          "tib": "བདུན་ཕྲག་གཅིག་ཙ་(ཙམ་)བཞུགས་ཀྱི་རེད།",
+          "wylie": "bdun phrag gcig tsa (tsam) bzhugs kyi red/",
+          "lhasa": "tüntra' ci'-tsam shu'-kire'",
+          "zh": "大約待一個星期。"
+        }
+      ]
+    },
+    {
+      "lesson": 10,
+      "titleTib": "དེང་སང་ག་རེ་བྱེད་ཀྱི་ཡོད།",
+      "titleEn": "What are you doing these days?",
+      "titleZh": "最近在做什麼？",
+      "sceneZh": "登門拜訪朋友敘舊並招待茶酒，介紹動詞「體（aspect）」、動詞屈折變化、現在與過去完成體助詞，以及選擇疑問助詞「ག ka」。",
+      "lines": [
+        {
+          "speaker": "རྡོ་རྗེ་ (多吉)",
+          "tib": "བློ་བཟང་ལགས་བཞུགས་འདུག་གས།",
+          "wylie": "blo bzang lags bzhugs 'dug gas/",
+          "lhasa": "losang-la' shu'-tu'-kä'",
+          "zh": "請問洛桑在家嗎？"
+        },
+        {
+          "speaker": "སྒྲོལ་དཀར་ (卓嘎)",
+          "tib": "ལགས་བཞུགས་བཞག ཡར་ཆིབས་སྒྱུར་གནང་གོ བློ་བཟང་ལགས། འདའི་(འདིར་)ཅིག་ཕེབས་སོང་།",
+          "wylie": "lags bzhugs bzhag / yar chibs sgyur gnang go/ blo bzang lags/ 'da'i ('dir) cig phebs song /",
+          "lhasa": "la' shu'-sha', yar chipkyur nangko, losang-la', tä: ci' phep-song",
+          "zh": "在的，請進！洛桑，有人來了！"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "ཨོ། རྡོ་རྗེ་རེད་པ། བདེ་པོ་ཡིན་པས།",
+          "wylie": "o/ rdo rje red pa/ bde po yin pas/",
+          "lhasa": "o torce re'-wa, tepo yinpä'",
+          "zh": "喔，是多吉呀！你好嗎？"
+        },
+        {
+          "speaker": "རྡོ་རྗེ་ (多吉)",
+          "tib": "བདེ་པོ་ཡིན། ཁྱེད་རང་།",
+          "wylie": "bde po yin/ khyed rang /",
+          "lhasa": "tepo yin, khyerang?",
+          "zh": "我很好，你呢？"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "བདེ་ཐག་ཆོད། དེང་སང་ག་རེ་བྱེད་ཀྱི་ཡོད།",
+          "wylie": "bde thag chod/ deng sang ga re byed kyi yod/",
+          "lhasa": "te thakcö', thengsang khare che'-kiyö'",
+          "zh": "好得很！你最近都在做些什麼？"
+        },
+        {
+          "speaker": "རྡོ་རྗེ་ (多吉)",
+          "tib": "སླབ་གྲྭར་(སློབ་གྲྭར་)འགྲོ་གི་ཡོད།",
+          "wylie": "slab grwar (slob grwar) 'gro gi yod/",
+          "lhasa": "laptrar tro-kiyö'",
+          "zh": "我去學校上課。"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "གུང་སང་ག་དུས་རེད།",
+          "wylie": "gung sang ga dus red/",
+          "lhasa": "khungsang khatü' rä'",
+          "zh": "什麼時候放假？"
+        },
+        {
+          "speaker": "རྡོ་རྗེ་ (多吉)",
+          "tib": "ཟླ་བ་རྗེས་མ་རེད།",
+          "wylie": "zla ba rjes ma red/",
+          "lhasa": "tawa cemar re'",
+          "zh": "下個月。"
+        },
+        {
+          "speaker": "སྒྲོལ་དཀར་ (卓嘎)",
+          "tib": "གསོལ་ཇ་བཀྱག་ག ཁོ་ཕི་བཀྱག་ག",
+          "wylie": "gsol ja bkyag ga/ kho phi bkyag ga/",
+          "lhasa": "sö:ca kyä'-ka khopi kyä'-ka",
+          "zh": "要喝點茶，還是喝咖啡？"
+        },
+        {
+          "speaker": "རྡོ་རྗེ་ (多吉)",
+          "tib": "གསོལ་ཇ་གང་ཞུ་གི་ཡིན།",
+          "wylie": "gsol ja gang zhu gi yin/",
+          "lhasa": "sö:ca khang shu-kiyin",
+          "zh": "我喝一杯茶就好了。"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "ཆང་འཐུང་གི་མན་(མིན་)པས།",
+          "wylie": "chang 'thung gi man (min) pas/",
+          "lhasa": "chang thung-kimän-pä'",
+          "zh": "不喝點青稞酒嗎？"
+        },
+        {
+          "speaker": "རྡོ་རྗེ་ (多吉)",
+          "tib": "ལགས་མན། ཆང་འཐུང་གི་མན་(མིན་)།",
+          "wylie": "lags man/ chang 'thung gi man (min)/",
+          "lhasa": "la' män, chang thung-kimän",
+          "zh": "不用了，我不喝青稞酒。"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "ཨ་མ་ལགས་མཆོད་ཆང་མཆོད་ཀྱི་རེད་པས།",
+          "wylie": "a ma lags mchod chang mchod kyi red pas/",
+          "lhasa": "amala' chöcang chö'-kire'-pä'",
+          "zh": "你母親喝青稞酒嗎？"
+        },
+        {
+          "speaker": "རྡོ་རྗེ་ (多吉)",
+          "tib": "ཁྱོན་ནས་མཆོད་ཀྱི་མ་རེད།",
+          "wylie": "khyon nas mchod kyi ma red/",
+          "lhasa": "khyönnä' chö'-kimare'",
+          "zh": "她從來不喝酒。"
+        }
+      ]
+    },
+    {
+      "lesson": 11,
+      "titleTib": "གནས་མཇལ།",
+      "titleEn": "Pilgrimage",
+      "titleZh": "朝聖",
+      "sceneZh": "洛桑與多傑談論上個月去拉薩及周邊朝聖的見聞，學習可能性助動詞（ཡོད་པ་འདྲ་ 等）、名詞化後綴 -ཡག་/-རྒྱུ་ 與原因連詞 -ཙང་。",
+      "lines": [
+        {
+          "speaker": "洛桑",
+          "tib": "རྡོ་རྗེ་ལགས། ཟླ་བ་སྔོན་མ་ (སྔ་མ་) ཁྱེད་རང་ག་པར་ཕེབས་པ།",
+          "wylie": "rdo rje lags/ zla ba sngon ma (snga ma) khyed rang ga par phebs pa/",
+          "lhasa": "dorje la' dawa ngama khyerang khapar phep-pa",
+          "zh": "多傑先生，您上個月去哪裡了？"
+        },
+        {
+          "speaker": "多傑",
+          "tib": "ང་གནས་མཇལ་ལ་ཕྱིན་པ་ཡིན།",
+          "wylie": "nga gnas mjal la phyin pa yin/",
+          "lhasa": "nga näncä-la chin-payin",
+          "zh": "我去朝聖了。"
+        },
+        {
+          "speaker": "洛桑",
+          "tib": "གཙང་གནས་ལ་ཕེབས་པ། ལྷོ་གནས་ལ་ཕེབས་པ།",
+          "wylie": "gtsang gnas la phebs pa/ lho gnas la phebs pa/",
+          "lhasa": "tsangnä-la phep-pa lhonä-la phep-pa",
+          "zh": "您去後藏朝聖了，還是去山南朝聖了？"
+        },
+        {
+          "speaker": "多傑",
+          "tib": "དུས་ཚོད་མང་པོ་མེད་ཙང་གཙང་གནས་དང་ལྷོ་གནས་ལ་འགྲོ་ཐུབ་མ་བྱུང་།",
+          "wylie": "dus tshod mang po med tsang gtsang gnas dang lho gnas la 'gro thub ma byung/",
+          "lhasa": "thütsö' mangpo me'-tsang tsangnä-tang lhonä tro thup-macung",
+          "zh": "因為時間不多，後藏和山南都沒能去成。"
+        },
+        {
+          "speaker": "洛桑",
+          "tib": "འོ་ན་ག་པར་ཕེབས་པ།",
+          "wylie": "'o na ga par phebs pa/",
+          "lhasa": "ona khapar phep-pa",
+          "zh": "那麼您去哪裡了？"
+        },
+        {
+          "speaker": "多傑",
+          "tib": "ལྷ་ས་དང་ལྷ་སའི་ཉེ་སྐོར་ལ་ཕྱིན་པ་ཡིན།",
+          "wylie": "lha sa dang lha sa'i nye skor la phyin pa yin/",
+          "lhasa": "lhasa-tang lhasä nyekor-la chin-payin",
+          "zh": "我去了拉薩和拉薩周邊。"
+        },
+        {
+          "speaker": "洛桑",
+          "tib": "དབུས་ཁུལ་ལ་མཇལ་རྒྱུ་མང་པོ་ཡོད་པ་འདྲ།",
+          "wylie": "dbus khul la mjal rgyu mang po yod pa 'dra/",
+          "lhasa": "ü khü-la cä-kyu mangpo yöpatra",
+          "zh": "衛地（前藏）一帶大概有很多值得朝拜的地方吧。"
+        },
+        {
+          "speaker": "多傑",
+          "tib": "མང་པོ་ཞེ་དྲགས་འདུག གཙོ་བོ་ལྷ་སའི་ཇོ་ཁང་དང་སེ་ར། འབྲས་སྤུངས། དགའ་ལྡན་དང་རྩེ་ཕོ་བྲང་། ནོར་བུ་གླིང་ཁ། ད་ག་ནང་བཞིན་ལྷ་སའི་ཉེ་འདབས་ལ་དགོན་པ་ཆུང་ཆུང་མང་པོ་མཇལ་ཡག་(རྒྱུ)འདུག",
+          "wylie": "mang po zhe drags 'dug gtso bo lha sa'i jo khang dang se ra/ 'bras spungs/ dga' ldan dang rtse pho brang/ nor bu gling kha/ da ga nang bzhin lha sa'i nye 'dabs la dgon pa chung chung mang po mjal yag (rgyu) 'dug",
+          "lhasa": "mangpo shetra' tu', tsowo lhasä chökang, sera, träpung, kantän-tang tse photrang norpu lingka thaka nangshin, lhasä nyentap-la kompa chungcung mangpo cä-ya' (kyu) tu'",
+          "zh": "多極了！主要是拉薩的大昭寺和色拉寺、哲蚌寺、甘丹寺與布達拉宮、羅布林卡；同樣地，拉薩近郊還有許多小寺院可以朝拜。"
+        },
+        {
+          "speaker": "洛桑",
+          "tib": "དགའ་ལྡན་ལ་ག་འདྲས་ཟེ་ཕེབས་པ།",
+          "wylie": "dga' ldan la ga 'dras ze phebs pa/",
+          "lhasa": "kantän-la khanträs phep-pa",
+          "zh": "您是怎麼去甘丹寺的？"
+        },
+        {
+          "speaker": "多傑",
+          "tib": "གྲོགས་པོའི་མོ་ཊའི་ནང་ལ་ཕྱིན་པ་ཡིན།",
+          "wylie": "grogs po'i mo Ta'i nang la phyin pa yin/",
+          "lhasa": "drokpö moträ nang-la chin-payin",
+          "zh": "我是搭朋友的汽車去的。"
+        }
+      ]
+    },
+    {
+      "lesson": 12,
+      "titleTib": "རྐང་རྩེད་སྤོ་ལོ།",
+      "titleEn": "The football match",
+      "titleZh": "足球賽",
+      "sceneZh": "圖丹與桑丹聊起去波林卡體育場看足球賽並相約喝茶（含 12.1a 對話與 12.1b 短文〈我的朋友多傑〉），學習運動動詞補語 -གར་ 與時間表達。",
+      "lines": [
+        {
+          "speaker": "圖丹",
+          "tib": "ག་པར་འགྲོ་ག",
+          "wylie": "ga par 'gro ga",
+          "lhasa": "khapar tro-ka",
+          "zh": "你要去哪裡？"
+        },
+        {
+          "speaker": "桑丹",
+          "tib": "སྤོ་ལོ་བལྟ་གར་འགྲོ་གི་ཡིན།",
+          "wylie": "spo lo blta gar 'gro gi yin/",
+          "lhasa": "polo ta-kar tro-kiyin",
+          "zh": "我要去看足球賽。"
+        },
+        {
+          "speaker": "圖丹",
+          "tib": "ག་པར་ཡོད་རེད།",
+          "wylie": "ga par yod red/",
+          "lhasa": "khapar yo:rä'",
+          "zh": "在哪裡比賽？"
+        },
+        {
+          "speaker": "桑丹",
+          "tib": "སྤོ་གླིང་ཁར།",
+          "wylie": "spo gling khar/",
+          "lhasa": "polingkar",
+          "zh": "在波林卡體育場。"
+        },
+        {
+          "speaker": "圖丹",
+          "tib": "ཁ་གཏད་སུ་དང་སུ་རེད།",
+          "wylie": "kha gtad su dang su red/",
+          "lhasa": "khaptä' su-tang su rä'",
+          "zh": "對戰雙方是誰和誰？"
+        },
+        {
+          "speaker": "桑丹",
+          "tib": "ང་ཚོའི་སླབ་གྲྭ་ (སློབ་གྲྭ་) དང་གྲོང་ཁྱེར་ལྷ་སའི་རུ་ཁག་རེད།",
+          "wylie": "nga tsho'i slab grwa (slob grwa) dang grong khyer lha sa'i ru khag red/",
+          "lhasa": "ngatsö laptra-tang throngkyer lhasä ruka' re'",
+          "zh": "是我們學校和拉薩市代表隊。"
+        },
+        {
+          "speaker": "圖丹",
+          "tib": "ཨོ། བྱས་ན་ལྟད་མོ་ཆེན་པོ་ཡོད་རེད། ཆུ་ཚོད་ག་ཚོད་ལ་འགོ་ཚུགས་ཀྱི་རེད།",
+          "wylie": "'o/ byas na ltad mo chen po yod red/ chu tshod ga tshod la 'go tshugs kyi red/",
+          "lhasa": "o chä'-na tämo chenpo yo:re' chütsö' khatsö'-la ko tshu'-kirä'",
+          "zh": "喔，那一定很精彩！幾點開始？"
+        },
+        {
+          "speaker": "桑丹",
+          "tib": "ཆུ་ཚོད་གཉིས་པར་ཚུགས་ཀྱི་རེད།",
+          "wylie": "chu tshod gnyis par tshugs kyi red/",
+          "lhasa": "chütsö' nyipar tshu'-kire'",
+          "zh": "兩點鐘開始。"
+        },
+        {
+          "speaker": "圖丹",
+          "tib": "བྱས་ན་བྲེལ་བ་མི་འདུག",
+          "wylie": "byas na brel ba mi 'dug",
+          "lhasa": "chä'-na thrella mintu'",
+          "zh": "那還不著急。"
+        },
+        {
+          "speaker": "桑丹",
+          "tib": "ཇ་ཁང་འཐུང་གར་འགྲོ",
+          "wylie": "ja khang 'thung gar 'gro",
+          "lhasa": "cha khang tung-kar tro",
+          "zh": "我們去茶館喝茶吧。"
+        },
+        {
+          "speaker": "圖丹",
+          "tib": "འོང་རེད།",
+          "wylie": "'ong red/",
+          "lhasa": "ong re'",
+          "zh": "好啊。"
+        },
+        {
+          "speaker": "桑丹",
+          "tib": "ཁྱེད་རང་གི་རྐང་ག་རིལ་ (རྐང་འཁོར་) ག་པར་བཞག་ཡོད།",
+          "wylie": "khyed rang gi rkang ga ril (rkang 'khor) ga par bzhag yod/",
+          "lhasa": "khyerang-ki tangkari: khapar sha'-yö'",
+          "zh": "你的腳踏車停在哪裡？"
+        },
+        {
+          "speaker": "圖丹",
+          "tib": "སྨན་རྩིས་ཁང་གི་མདུན་ལ་བཞག་ཡོད།",
+          "wylie": "sman rtsis khang gi mdun la bzhag yod/",
+          "lhasa": "mäntsikang-ki tün-la sha'-yö'",
+          "zh": "我停在藏醫院（門孜康）前面。"
+        },
+        {
+          "speaker": "桑丹",
+          "tib": "ཐ་མག་ཉོ་གི་ཡིན། དངུལ་གཅིག་གཡར་ད་(དང་)།",
+          "wylie": "tha mag nyo gi yin/ dngul gcig g.yar da (dang)/",
+          "lhasa": "thama' nyo-kiyin ngü: ci' yar-ta",
+          "zh": "我要去買菸，借我一點錢吧。"
+        },
+        {
+          "speaker": "圖丹",
+          "tib": "ཡིན་ད་ཡིན། འདའི་(འདིར་)ཡོད།",
+          "wylie": "yin da yin/ 'da'i ('dir) yod/",
+          "lhasa": "yin-ta yin, tä:-yö'",
+          "zh": "當然可以，在這裡。"
+        },
+        {
+          "speaker": "桑丹",
+          "tib": "ད་ཆུ་ཚོད་གཉིས་པ་ཟིན་པར་སྐར་མ་བཅུ་རེད། ང་གཉིས་མགྱོགས་པོ་འགྲོ",
+          "wylie": "da chu tshod gnyis pa zin par skar ma bcu red/ nga gnyis mgyogs po 'gro",
+          "lhasa": "tha chütsö' nyipa simpar karma cu re' nganyi' kyokpo tro",
+          "zh": "現在一點五十分了，我們快走吧！"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "ངའི་གྲོགས་པོ་རྡོ་རྗེ།",
+          "wylie": "nga'i grogs po rdo rje/",
+          "lhasa": "ngä trokpo torce",
+          "zh": "〈我的朋友多傑〉"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "བུ་རྡོ་རྗེ་ལོ་བརྒྱད་རེད།",
+          "wylie": "bu rdo rje lo brgyad red/",
+          "lhasa": "phu torce lo kyä' re'",
+          "zh": "男童多傑今年八歲。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "ཁོང་གི་ནང་གྲོང་གསེབ་ལ་ཡོད་རེད།",
+          "wylie": "khong gi nang grong gseb la yod red/",
+          "lhasa": "khong-ki nang throngsep-la yo:re'",
+          "zh": "他的家在鄉下。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "ད་ལྟ་ཁོང་ལྷ་སར་ཁོང་གི་ཨ་ཁུ་ལགས་ཀྱི་ཁང་པར་བསྡད་ཡོད་རེད།",
+          "wylie": "da lta khong lha sar khong gi a khu lags kyi khang par bsdad yod red/",
+          "lhasa": "thanta khong lhasar khong-ki akhu-la'-ki khangpar tä' yo:re'",
+          "zh": "現在他住在拉薩叔叔家裡。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "ཁོང་ལྷ་སར་སླེབས་ནས་ལོ་གཅིག་ཕྱིན་པ་རེད།",
+          "wylie": "khong lha sar slebs nas lo gcig phyin pa red/",
+          "lhasa": "khong lhasar lep-nä lo ci' chin-pare'",
+          "zh": "他來到拉薩已經一年了。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "ཁོང་སློབ་གྲྭར་འགྲོ་གི་ཡོད་རེད།",
+          "wylie": "khong slob grwar 'gro gi yod red/",
+          "lhasa": "khong laptrar tro-kiyo:re'",
+          "zh": "他正在上學。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "དབྱར་ཁ་དང་དགུན་ཁ་གུང་སང་ཟླ་བ་གཅིག་ཙ་ཡོད་རེད།",
+          "wylie": "dbyar kha dang dgun kha gung sang zla ba gcig tsa yod red/",
+          "lhasa": "yarka-tang künka kungsang tawa ci'-tsa yo:re'",
+          "zh": "夏天和冬天各放假大約一個月。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "གུང་སང་ལ་ཁོང་གྲོང་གསེབ་ལ་པཱ་ལགས་དང་ཨ་མ་ལགས་མཇལ་གར་འགྲོ་གི་ཡོད་རེད།",
+          "wylie": "gung sang la khong grong gseb la pA lags dang a ma lags mjal gar 'gro gi yod red/",
+          "lhasa": "kungsang-la khong throngsep-la pala'-tang ama-la' cä-kar tro-kiyo:re'",
+          "zh": "放假時，他會回鄉下看望爸爸媽媽。"
+        }
+      ]
+    },
+    {
+      "lesson": 13,
+      "titleTib": "གནམ་གྲུ་འབབ་ཐང་ལ་སླེབས་པ།",
+      "titleEn": "Arriving at the Airport",
+      "titleZh": "抵達機場",
+      "sceneZh": "洛桑與米歇爾搭機抵達貢嘎（山南）機場並辦理入境與海關檢查，學習條件句、敬語祈使後綴 རོགས་གནང་ 及「將要／剛……」句型（འགྲོ་ + 助動詞）。",
+      "lines": [
+        {
+          "speaker": "洛桑",
+          "tib": "གཟིགས་ད་(དང་)། དེ་འདྲའི་མཛེས་པོ།",
+          "wylie": "gzigs da (dang)/ de 'dra'i mdzes po/",
+          "lhasa": "si'-ta tinträ' tsepo",
+          "zh": "您看！多麼美麗啊！"
+        },
+        {
+          "speaker": "米歇爾",
+          "tib": "ད་ག་རང་། ཧི་མ་ལ་ཡའི་རི་རྒྱུད་ཡིན་པ་འདྲ།",
+          "wylie": "da ga rang/ hi ma la ya'i ri rgyud yin pa 'dra/",
+          "lhasa": "thaka rang himalayä rikyü' yinpatra",
+          "zh": "可不是嗎！那大概就是喜馬拉雅山脈吧。"
+        },
+        {
+          "speaker": "洛桑",
+          "tib": "ལགས་རེད། ལྷོ་ཁའི་གནམ་ཐང་ལ་སླེབས་འགྲོའོ་(གྲབས་)ཡོད་རེད།",
+          "wylie": "lags red/ lho kha'i gnam thang la slebs 'gro'o (grabs) yod red/",
+          "lhasa": "la' re' lhokä namtang-la lep tro:-yo:re'",
+          "zh": "是的，我們就快到山南機場了。"
+        },
+        {
+          "speaker": "米歇爾",
+          "tib": "ཨོ། སླེབས་སོང་།",
+          "wylie": "'o/ slebs song/",
+          "lhasa": "o lep-song",
+          "zh": "喔，到了！"
+        },
+        {
+          "speaker": "機長",
+          "tib": "ག་ལེ་ཕེབས་གོ",
+          "wylie": "ga le phebs go",
+          "lhasa": "khale phep-ko",
+          "zh": "請慢走。"
+        },
+        {
+          "speaker": "米歇爾與洛桑",
+          "tib": "ཐུགས་རྗེ་ཆེ། ག་ལེ་ཞུགས།",
+          "wylie": "thugs rje che/ ga le zhugs/",
+          "lhasa": "thukce che khale shu'",
+          "zh": "謝謝，請留步。"
+        },
+        {
+          "speaker": "邊防警察",
+          "tib": "སྐུ་ཞོག་(སྐུ་ཞབས་)ཕྱག་ཕེབས་གནང་བྱུང་། ག་ནས་ཕེབས་པ། ཁྱེད་རང་གི་ཕྱག་ཁྱེར་ག་པར་ཡོད།",
+          "wylie": "sku zhog (sku zhabs) phyag phebs gnang byung/ ga nas phebs pa/ khyed rang gi phyag khyer ga par yod/",
+          "lhasa": "kusho', cha'pe' nang-cung khanä' phep-pa. khyerang-ki chakkyer khapar yö'",
+          "zh": "先生，歡迎光臨。您從哪裡來？您的護照在哪裡？"
+        },
+        {
+          "speaker": "米歇爾",
+          "tib": "ཕ་རན་སི་ནས་ཡོང་པ་ཡིན། ལག་ཁྱེར་འདའི་(འདིར་)ཡོད།",
+          "wylie": "pha ran si nas yong pa yin/ lag khyer 'da'i ('dir) yod/",
+          "lhasa": "pharansi-nä' yong-payin lakkyer tä: yö'",
+          "zh": "我從法國來的。護照在這裡。"
+        },
+        {
+          "speaker": "邊防警察",
+          "tib": "ཐུགས་རྗེ་ཆེ། ག་ལེ་ཕེབས།",
+          "wylie": "thugs rje che/ ga le phebs/",
+          "lhasa": "thukce che khale phep",
+          "zh": "謝謝，慢走。"
+        },
+        {
+          "speaker": "米歇爾",
+          "tib": "ལགས་སོ། ག་ལེ་ཞུགས།",
+          "wylie": "lags so/ ga le zhugs/",
+          "lhasa": "la'-so khale shu'",
+          "zh": "好的，再見。"
+        },
+        {
+          "speaker": "海關人員",
+          "tib": "སྐུ་ཞོག་ཕྱག་ཕེབས་གནང་། ཕྱག་ཁྱེར་དང་བསྟན་རོགས་གནང་། སྐུ་ཆས་ལ་ལྟ་ཙ་(ཙམ་)བྱས་ན་འགྲིག་གི་རེད་པས།",
+          "wylie": "sku zhog phyag phebs gnang/ phyag khyer dang bstan rogs gnang/ sku chas la lta tsa (tsam) byas na 'grig gi red pas/",
+          "lhasa": "kusho' chape' nang chäkkyer ngar tän-ro'nang kücä'-la ta-ts chä'-na tri'-kire'-pä'",
+          "zh": "歡迎您，先生。請出示一下您的護照。我可以稍微檢查一下您的行李嗎？"
+        },
+        {
+          "speaker": "米歇爾",
+          "tib": "ཡིན་ད་ཡིན། ངའི་ཅ་ལག་ཚང་མ་འདའི་(འདིར་)ཡོད། གཟིགས་རོགས་གནང་།",
+          "wylie": "yin da yin/ nga'i ca lag tshang ma 'da'i ('dir) yod/ gzigs rogs gnang/",
+          "lhasa": "yin-ta yin ngä: cala' tshangma tä: yö'. si'-ro'nang",
+          "zh": "當然可以，我的行李全在這裡，請看。"
+        },
+        {
+          "speaker": "海關人員",
+          "tib": "ཐུགས་ཆེ། ད་ཁ་བསྐྱོན་རོགས་གནང་།",
+          "wylie": "thugs che/ da kha bskyon rogs gnang/",
+          "lhasa": "thukce che. tha, kha kyön-ro'nang.",
+          "zh": "謝謝，現在請合上吧。"
+        }
+      ]
+    },
+    {
+      "lesson": 14,
+      "titleTib": "སྦ་ནག་ཞོལ།",
+      "titleEn": "The Banagzhöl Area",
+      "titleZh": "巴納雪區",
+      "sceneZh": "洛桑和米歇爾搭三輪車前往巴納雪姑媽家，並向姑媽介紹米歇爾，學習實義動詞化後綴 བྱེད་/རྒྱག་/གཏང་、連詞 ནས་ 及「剛……」句型（པ་ད་ག་）。",
+      "lines": [
+        {
+          "speaker": "洛桑",
+          "tib": "རིག་ཤོག སྦ་ནག་ཞོལ་བར་དུ་ག་ཚོད་བྱེད་ག",
+          "wylie": "rig shog sba nag zhol bar du ga tshod byed ga",
+          "lhasa": "riksho, panakshö: phartu khatsö' che'-ka",
+          "zh": "三輪車！到巴納雪要多少錢？"
+        },
+        {
+          "speaker": "三輪車夫",
+          "tib": "སྒོར་མོ་བདུན།",
+          "wylie": "sgor mo bdun/",
+          "lhasa": "kormo tün",
+          "zh": "七塊錢（七個果爾莫）。"
+        },
+        {
+          "speaker": "洛桑",
+          "tib": "འོ་ཡོང་ང་།",
+          "wylie": "'o yong nga/",
+          "lhasa": "o yong-nga",
+          "zh": "好，可以。"
+        },
+        {
+          "speaker": "米歇爾",
+          "tib": "སླེབས་འགྲོའོ་(གྲབས་)ཡོད་རེད་པས།",
+          "wylie": "slebs 'gro'o (grabs) yod red pas/",
+          "lhasa": "lep tro: yo:re'-pä'",
+          "zh": "快到了嗎？"
+        },
+        {
+          "speaker": "洛桑",
+          "tib": "སླེབས་འགྲོའོ་འདུག ཐག་ཉེ་པོ་རེད།",
+          "wylie": "slebs 'gro'o 'dug thag nye po red/",
+          "lhasa": "lep tro tu' tha' nyepo re'",
+          "zh": "快到了，非常近。"
+        },
+        {
+          "speaker": "米歇爾",
+          "tib": "ད་ག་པར་རེད།",
+          "wylie": "da ga par red/",
+          "lhasa": "tha khapar rä'",
+          "zh": "現在到哪裡了？"
+        },
+        {
+          "speaker": "洛桑",
+          "tib": "འདའི་(འདིར་)རེད། ངའི་ཨ་ནེའི་ཁང་པ་འདི་རེད།",
+          "wylie": "'da'i ('dir) red/ nga'i a ne'i khang pa 'di red/",
+          "lhasa": "tä: re' ngä: ani: khangpa ti re'",
+          "zh": "就是這裡，這是我姑媽的家。"
+        },
+        {
+          "speaker": "米歇爾",
+          "tib": "ལགས་སོ། འདའི་སྒོར་མོ་བདུན་ཡོད།",
+          "wylie": "lags so/ 'da'i sgor mo bdun yod/",
+          "lhasa": "la'-so tä: kormo tün yö'",
+          "zh": "好的，給您七塊錢。"
+        },
+        {
+          "speaker": "三輪車夫",
+          "tib": "ཐུགས་ཆེ་གནང་། བཞུགས་གདན་འཇགས་གོ",
+          "wylie": "thugs che gnang/ bzhugs gdan 'jags go",
+          "lhasa": "thukce nang shutänca-ko",
+          "zh": "謝謝您，請留步！"
+        },
+        {
+          "speaker": "姑媽",
+          "tib": "ཕྱག་ཕེབས་གནང་བྱུང་།",
+          "wylie": "phyag phebs gnang byung/",
+          "lhasa": "chape' nang-cung",
+          "zh": "歡迎光臨！"
+        },
+        {
+          "speaker": "洛桑",
+          "tib": "ལགས་ཡོད། ཨ་ནེ་ལགས་སྐུ་གཟུགས་བདེ་པོ་ཡིན་པས།",
+          "wylie": "lags yod/ a ne lags sku gzugs bde po yin pas/",
+          "lhasa": "la' yö' ani-la' kusu' tepo yin-pä'",
+          "zh": "您好！姑媽，您身體健康嗎？"
+        },
+        {
+          "speaker": "姑媽",
+          "tib": "བདེ་པོ་ཡིན།",
+          "wylie": "bde po yin/",
+          "lhasa": "tepo yin",
+          "zh": "我很好。"
+        },
+        {
+          "speaker": "洛桑",
+          "tib": "ངའི་གྲོགས་པོ་མི་ཤེལ་རེད། ཁོང་ཕ་རན་སི་ནས་རེད། བོད་སྐད་དང་བོད་ཀྱི་ཤེས་རིག་སློབ་སྦྱོང་གནང་གི་ཡོད་རེད། ང་གཉིས་ཉི་མ་ཁ་ཤས་བསྡད་ས་ཡོད་པས།",
+          "wylie": "nga'i grogs po mi shel red/ khong pha ran si nas red/ bod skad dang bod kyi shes rig slob sbyong gnang gi yod red/ nga gnyis nyi ma kha shas bsdad sa yod pas/",
+          "lhasa": "ngä: trokpo mishe: khong pharansi-nä' re' phökä'-tang phö'-ki sheri' lopcong nang-kiyo:re'. nganyi' nyima khashä' tä'-sa yö'-pä'",
+          "zh": "這是我的朋友米歇爾，他從法國來的，正在學習藏語和藏族文化。請問您這裡有房間讓我們住幾天嗎？"
+        },
+        {
+          "speaker": "姑媽",
+          "tib": "བཞུགས་ས་ཡོད། ཨ་ལའི། ཡར་ཕེབས། ཁོང་ལྷ་སར་ཕེབས་ནས་ག་ཚོད་ཐད་(ཕྱིན་)སོང་།",
+          "wylie": "bzhugs sa yod/ a la'i/ yar phebs/ khong lha sar phebs nas ga tshod thad (phyin) song/",
+          "lhasa": "shu'-sa yö' alä yar phep. khong lhasar phep-nä' khatsö' thä'-song",
+          "zh": "有住的地方，快請進！他來拉薩多久了？"
+        },
+        {
+          "speaker": "洛桑",
+          "tib": "སླེབས་པ་ད་ག་རེད། ང་གཉིས་གཟའ་ཉི་མ་བར་དུ་བསྡད་ན་འགྲིག་གི་རེད་པས།",
+          "wylie": "slebs pa da ga red/ nga gnyis gza' nyi ma bar du bsdad na 'grig gi red pas/",
+          "lhasa": "lep-pataka re' nganyi' sa nyima phartu tä'-na tri'-kire'-pä'",
+          "zh": "他剛到而已。我們住到星期天可以嗎？"
+        },
+        {
+          "speaker": "姑媽",
+          "tib": "འགྲིག་གི་རེད།",
+          "wylie": "'grig gi red/",
+          "lhasa": "tri'-kire'",
+          "zh": "可以的。"
+        }
+      ]
+    },
+    {
+      "lesson": 15,
+      "titleTib": "བློ་བཟང་གི་ཁང་པ།",
+      "titleEn": "Lobzang's house",
+      "titleZh": "洛桑的家",
+      "sceneZh": "達瓦與尼瑪談論洛桑位於拉薩河對岸次村的家與村莊設施，學習間接引語（ཟེར་ / ཟ་）與經驗助動詞 མྱོང་（曾經……）。",
+      "lines": [
+        {
+          "speaker": "達瓦",
+          "tib": "བློ་བཟང་གི་ཁང་པ་ག་པར་ཡོད་རེད།",
+          "wylie": "blo bzang gi khang pa ga par yod red/",
+          "lhasa": "lopsang-ki khangpa khapar yo:rä'",
+          "zh": "洛桑的家在哪裡？"
+        },
+        {
+          "speaker": "尼瑪",
+          "tib": "ལྷ་སའི་སྐྱིད་ཆུ་ཕར་ཕྱོགས་ཀྱི་གྲོང་གསེབ་ལ་ཡོད་རེད།",
+          "wylie": "lha sa'i skyid chu phar phyogs kyi grong gseb la yod red/",
+          "lhasa": "lhasä: kyicu phaco'-ki throngsep-la yo:re'",
+          "zh": "在拉薩河對岸的村子裡。"
+        },
+        {
+          "speaker": "達瓦",
+          "tib": "གྲིབ་ལ་ཡོད་རེད་པས།",
+          "wylie": "grib la yod red pas/",
+          "lhasa": "thrip-la yo:re'-pä'",
+          "zh": "是在次村嗎？"
+        },
+        {
+          "speaker": "尼瑪",
+          "tib": "ལགས་རེད།",
+          "wylie": "lags red/",
+          "lhasa": "la' re'",
+          "zh": "是的。"
+        },
+        {
+          "speaker": "達瓦",
+          "tib": "གྲིབ་ལ་མི་ཚང་ག་ཚོད་ཡོད་རེད།",
+          "wylie": "grib la mi tshang ga tshod yod red/",
+          "lhasa": "thrip-la mitsang khatsö' yo:rä'",
+          "zh": "次村有多少戶人家？"
+        },
+        {
+          "speaker": "尼瑪",
+          "tib": "མི་ཚང་ཐེམ་པ་ཉི་ཤུ་ལྷག་ཙ་ (ལྷག་ཙམ་) ཡོད་རེད་ཟ་ (ཟེར་གྱི་འདུག)",
+          "wylie": "mi tshang them pa nyi shu lhag tsa (lhag tsam) yod red za (zer gyi 'dug)",
+          "lhasa": "mitsang thempa nyishu lhakts yo:re'-sa",
+          "zh": "據說有二十多戶人家。"
+        },
+        {
+          "speaker": "達瓦",
+          "tib": "ཕ་གིར་ཚོང་ཁང་ཡོད་རེད་པས།",
+          "wylie": "pha gir tshong khang yod red pas/",
+          "lhasa": "phakä: tshongkang yo:re'-pä'",
+          "zh": "那裡有商店嗎？"
+        },
+        {
+          "speaker": "尼瑪",
+          "tib": "ཆུང་ཆུང་གཅིག་ཡོད་རེད།",
+          "wylie": "chung chung gcig yod red/",
+          "lhasa": "chungcung ci' yo:re'",
+          "zh": "有一家小商店。"
+        },
+        {
+          "speaker": "達瓦",
+          "tib": "སླབ་གྲྭ་ (སློབ་གྲྭ་) ཡོད་རེད་པས།",
+          "wylie": "slab grwa (slob grwa) yod red pas/",
+          "lhasa": "laptra yo:re'-pä'",
+          "zh": "有學校嗎？"
+        },
+        {
+          "speaker": "尼瑪",
+          "tib": "ལགས་ཡོད་རེད། དམངས་བཙུགས་སླབ་གྲྭ་ (སློབ་གྲྭ་) གཅིག་ཡོད་རེད།",
+          "wylie": "lags yod red/ dmangs btsugs slab grwa (slob grwa) gcig yod red/",
+          "lhasa": "la' yo:re' mangtsu' laptra ci' yo:re'",
+          "zh": "有的，有一所民辦學校。"
+        },
+        {
+          "speaker": "達瓦",
+          "tib": "དགོན་པ་ཡོད་རེད་པས།",
+          "wylie": "dgon pa yod red pas/",
+          "lhasa": "kompa yo:re'-pä'",
+          "zh": "有寺院嗎？"
+        },
+        {
+          "speaker": "尼瑪",
+          "tib": "ཡོད་རེད། ཚེ་མཆོག་གླིང་དགོན་པ་ཟེར་གྱི་རེད།",
+          "wylie": "yod red/ tshe mchog gling dgon pa zer gyi red/",
+          "lhasa": "yo:re' tsheco'ling kompa ser-kire'",
+          "zh": "有，叫做策覺林寺。"
+        },
+        {
+          "speaker": "達瓦",
+          "tib": "ཁྱེད་རང་ཕེབས་མྱོང་ངས།",
+          "wylie": "khyed rang phebs myong ngas/",
+          "lhasa": "khyerang phep-nyong-ngä'",
+          "zh": "你去過那裡嗎？"
+        },
+        {
+          "speaker": "尼瑪",
+          "tib": "འགྲོ་མྱོང་།",
+          "wylie": "'gro myong/",
+          "lhasa": "tro-nyong",
+          "zh": "我去過。"
+        }
+      ]
+    },
+    {
+      "lesson": 16,
+      "titleTib": "བློ་བཟང་གི་ཁང་པ། སྔ་མའི་འཕྲོས།",
+      "titleEn": "Lobzang's house (continued)",
+      "titleZh": "洛桑的家（續）",
+      "sceneZh": "洛桑帶米歇爾拜訪自己家，向父母介紹米歇爾並聊起巴黎與拉薩的距離，學習情態動詞 དགོས་（必須／需要）與疑問詞「為什麼」。",
+      "lines": [
+        {
+          "speaker": "卓嘎",
+          "tib": "བཀྲ་ཤིས་ལགས། གཟིགས་ད་(དང་)། བུ་དང་ཕྱི་རྒྱལ་ཅིག་ཡོང་གིས (ཡོང་གི་འདུག)",
+          "wylie": "bkra shis lags/ gzigs da (dang)/ bu dang phyi rgyal cig yong gis (yong gi 'dug)",
+          "lhasa": "trashi'-la' si'-ta phu-tang chikyä: ci' yong-ki'",
+          "zh": "札西，你看！我們兒子跟一位外國人來了！"
+        },
+        {
+          "speaker": "札西",
+          "tib": "ཨ་ལའི།",
+          "wylie": "a la'i/",
+          "lhasa": "alä'",
+          "zh": "啊，是嗎！"
+        },
+        {
+          "speaker": "洛桑",
+          "tib": "བཀྲ་ཤིས་བདེ་ལེགས། པཱ་ལགས། ཁོང་ངའི་གྲོགས་པོ་མི་ཤེལ་རེད།",
+          "wylie": "bkra shis bde legs/ pA lags/ khong nga'i grogs po mi shel red/",
+          "lhasa": "trashi tele' pala' khong ngä: trokpo mishe: re'",
+          "zh": "札西德勒，爸爸！這位是我的朋友米歇爾。"
+        },
+        {
+          "speaker": "札西",
+          "tib": "ཕྱག་ཕེབས་གནང་བྱུང་། བཞུགས་ད། བོད་སྐད་མཁྱེན་གྱི་ཡོད་པས།",
+          "wylie": "phyag phebs gnang byung/ bzhugs da/ bod skad mkhyen gyi yod pas/",
+          "lhasa": "chape' nang-cung shu'-ta phökä' khyen-kiyö'-pä'",
+          "zh": "歡迎光臨，請坐！您懂藏語嗎？"
+        },
+        {
+          "speaker": "米歇爾",
+          "tib": "ལགས། ཤེད་(ཤེས་)གི་ཡོད།",
+          "wylie": "lags/ shed (shes) gi yod/",
+          "lhasa": "la' shen-kiyö'",
+          "zh": "是的，我會說。"
+        },
+        {
+          "speaker": "札西",
+          "tib": "ངའི་མིང་ལ་བཀྲ་ཤིས་ཟེར་གྱི་ཡོད། འདི་ངའི་ཟླ་བོ་ཡིན། མིང་ལ་སྒྲོལ་དཀར་ཟ་(ཟེར)འདི་ངའི་བུ་ཆུང་བ་ཡིན། ཁྱེད་རང་ག་ནས་ཡིན་པ།",
+          "wylie": "nga'i ming la bkra shis zer gyi yod/ 'di nga'i zla bo yin/ ming la sgrol dkar za (zer) 'di nga'i bu chung ba yin/ khyed rang ga nas yin pa/",
+          "lhasa": "ngä: ming-la trashi' ser-kiyö'. ti ngä: tawo yin. ming-la trö:kar sa. ti ngä: phu chungwa yin khyerang khanä' yin-pa",
+          "zh": "我叫札西，這是我太太，她叫卓嘎，這位是我的小兒子。請問您是哪裡人？"
+        },
+        {
+          "speaker": "米歇爾",
+          "tib": "དཔལ་རི་སི་ནས་ཡིན།",
+          "wylie": "dpal ri si nas yin/",
+          "lhasa": "päris-nä' yin",
+          "zh": "我是巴黎人。"
+        },
+        {
+          "speaker": "札西",
+          "tib": "དཔལ་རི་སི་རྒྱལ་ས་རེད་བ།",
+          "wylie": "dpal ri si rgyal sa red ba/",
+          "lhasa": "päris kyä:sa re'-wa",
+          "zh": "巴黎是首都吧？"
+        },
+        {
+          "speaker": "米歇爾",
+          "tib": "ལགས་རེད་ཕ་རན་སིའི་རྒྱལ་ས་རེད། འདི་ནས་ལྷ་ས་ཐག་རིང་པོ་རེད་པས།",
+          "wylie": "lags red pha ran si'i rgyal sa red/ 'di nas lha sa thag ring po red pas/",
+          "lhasa": "la' re' pharansi: kyä:sa re' tinä' lhasa tha' ringpo re'-pä'",
+          "zh": "是的，是法國的首都。從這裡到拉薩遠嗎？"
+        },
+        {
+          "speaker": "札西",
+          "tib": "མ་རེད། རྐང་ཐང་ལ་ཆུ་ཚོད་ཅིག་ཙ་(ཙམ་)རེད། ཨ་ནི། ལྷ་ས་ནས་དཔལ་རི་སི་བར་དུ་གནམ་གྲུའི་ནང་ལ་ཆུ་ཚོད་ག་ཚོད་འགྲོ་དགོས་རེད།",
+          "wylie": "ma red/ rkang thang la chu tshod cig tsa (tsam) red/ a ni/ lha sa nas dpal ri si bar du gnam gru'i nang la chu tshod ga tshod 'gro dgos red/",
+          "lhasa": "ma-re' kangtang-la chütsö' ci'-ts re' ani lhasa-nä' päris phartu khatsö' tro korä'",
+          "zh": "不遠，走路大約一個小時。那麼，從拉薩搭飛機到巴黎要飛幾個小時呢？"
+        },
+        {
+          "speaker": "米歇爾",
+          "tib": "ཆུ་ཚོད་བཅུ་གཉིས་འགྲོ་དགོས་རེད།",
+          "wylie": "chu tshod bcu gnyis 'gro dgos red/",
+          "lhasa": "chütsö' cunyi' tro kore'",
+          "zh": "要飛十二個小時。"
+        },
+        {
+          "speaker": "札西",
+          "tib": "ཨ་ཙི། ཐག་རིང་པོ་ཞེ་པོ་ཅིག་རེད། འདི་ང་ཚོའི་ཁང་པ་རེད། ཕ་རན་སིར་ཁང་པ་འདི་འདྲས་ཡོད་ཀྱི་མ་རེད།",
+          "wylie": "a tsi/ thag ring po zhe po cig red/ 'di nga tsho'i khang pa red/ pha ran sir khang pa 'di 'dras yod kyi ma red/",
+          "lhasa": "atsi tha' ringpo shepoci' re'. ti ngatsö: khangpa re', pharansir khangpa tinträ' yö'-kimare'",
+          "zh": "哇，真是遠極了！這就是我們家了，在法國大概沒有這樣的房子吧！"
+        }
+      ]
+    },
+    {
+      "lesson": 17,
+      "titleTib": "ཐབ་ཚང་ནང་ལ།",
+      "titleEn": "In the kitchen",
+      "titleZh": "在廚房裡",
+      "sceneZh": "札西帶米歇爾走進自家廚房並介紹太太與女兒，學習形容詞後綴與現在進行式（V + པའི་སྒང་ཡིན་/རེད་）。",
+      "lines": [
+        {
+          "speaker": "札西",
+          "tib": "ཡར་ཆིབས་སྒྱུར་གནང་གོ",
+          "wylie": "yar chibs sgyur gnang go",
+          "lhasa": "yar chipkyur nangko",
+          "zh": "請進！"
+        },
+        {
+          "speaker": "米歇爾",
+          "tib": "ལགས་སོ། གཟིམ་ཁང་སྤྲོ་པོ་ཞེ་དྲགས་འདུག",
+          "wylie": "lags so/ gzim khang spro po zhe drags 'dug",
+          "lhasa": "la'-so simkang tropo shetra' tu'-a",
+          "zh": "好的！這間屋子真舒適啊！"
+        },
+        {
+          "speaker": "札西",
+          "tib": "ཨོ་ཙ་ཡོད།",
+          "wylie": "'o tsa yod/",
+          "lhasa": "ots yö'",
+          "zh": "還不錯。"
+        },
+        {
+          "speaker": "米歇爾",
+          "tib": "འདི་ག་རེ་རེད།",
+          "wylie": "'di ga re red/",
+          "lhasa": "ti khare rä'",
+          "zh": "這是什麼房間？"
+        },
+        {
+          "speaker": "札西",
+          "tib": "འདི་ཐབ་ཚང་རེད། ཁོང་ངའི་སྐྱེད་དམན་རེད།",
+          "wylie": "'di thab tshang red/ khong nga'i skyed dman red/",
+          "lhasa": "ti thaptsang re' khong ngä: kyemän re'",
+          "zh": "這是廚房，這位是我太太。"
+        },
+        {
+          "speaker": "太太",
+          "tib": "བཀྲ་ཤིས་བདེ་ལེགས།",
+          "wylie": "bkra shis bde legs/",
+          "lhasa": "trashi tele'",
+          "zh": "您好（札西德勒）！"
+        },
+        {
+          "speaker": "米歇爾",
+          "tib": "བཀྲ་ཤིས་བདེ་ལེགས། ཐབ་ཚང་ཡག་པོ་ཅིག་འདུག ཁོང་ག་རེ་གནང་གི་ཡོད་རེད།",
+          "wylie": "bkra shis bde legs/ thab tshang yag po cig 'dug khong ga re gnang gi yod red/",
+          "lhasa": "trashi tele' thaptsang yakpo ci' tu' khong khare nang-kiyo:rä'",
+          "zh": "您好！這間廚房真不錯。她在做什麼呢？"
+        },
+        {
+          "speaker": "札西",
+          "tib": "ཁོང་གསོལ་ཇ་བཟོ་གི་ཡོད་རེད།",
+          "wylie": "khong gsol ja bzo gi yod red/",
+          "lhasa": "khong sö:ca so-kiyo:re'",
+          "zh": "她在做酥油茶。"
+        },
+        {
+          "speaker": "米歇爾",
+          "tib": "འདི་ག་རེ་རེད།",
+          "wylie": "'di ga re red/",
+          "lhasa": "ti khare rä'",
+          "zh": "這是什麼？"
+        },
+        {
+          "speaker": "札西",
+          "tib": "འདི་མོག་ཀྲུ་རེད།",
+          "wylie": "'di mog kru red/",
+          "lhasa": "ti moktru re'",
+          "zh": "這是蒸饃饃的蒸籠。"
+        },
+        {
+          "speaker": "米歇爾",
+          "tib": "བུ་མོ་ཆུང་ཆུང་དེ་སུ་རེད།",
+          "wylie": "bu mo chung chung de su red/",
+          "lhasa": "phumo chungcung the su rä'",
+          "zh": "那個小女孩是誰？"
+        },
+        {
+          "speaker": "札西",
+          "tib": "དེ་ང་གཉིས་ཀྱི་བུ་མོ་ཡིན།",
+          "wylie": "de nga gnyis kyi bu mo yin/",
+          "lhasa": "the nganyi'-ki phumo yin",
+          "zh": "那是我們倆的女兒。"
+        },
+        {
+          "speaker": "米歇爾",
+          "tib": "ཨོ། ཐབ་ཀྱི་འཁྲིས་ལ་ཁྱི་ཆུང་ཆུང་ཅིག་འདུག",
+          "wylie": "'o/ thab kyi 'khris la khyi chung chung cig 'dug",
+          "lhasa": "o thap-ki thri'-la khyi chungcung ci' tu'",
+          "zh": "喔，爐灶旁邊還有一隻小狗呢！"
+        }
+      ]
+    },
+    {
+      "lesson": 18,
+      "titleTib": "ཁང་མིག་ག་ཚོད་ཡོད་རེད།",
+      "titleEn": "How many rooms are there?",
+      "titleZh": "有幾間房間？",
+      "sceneZh": "米歇爾參觀札西家裡的各個房間並商量住宿幾天，學習場所名詞化後綴 ས་、推測助動詞 མིན་འགྲོ་/ཡིན་འགྲོ་ 及副詞結構 བྱས་。",
+      "lines": [
+        {
+          "speaker": "米歇爾",
+          "tib": "འདའི་(འདིར་)ག་རེ་རེད། ཉལ་ཁང་མན་འགྲོ་(མིན་འགྲོ)",
+          "wylie": "'da'i ('dir) ga re red/ nyal khang man 'gro (min 'gro)",
+          "lhasa": "tä: khare rä', nyä:kang män-tro",
+          "zh": "這裡是什麼房間？大概是臥室吧？"
+        },
+        {
+          "speaker": "札西",
+          "tib": "འདི་ང་གཉིས་ཀྱི་ཉལ་ཁང་ཡིན། ད་དེ་ནས་འདི་ཕྲུ་གུ་ཚོའི་(ཕྲུག་གུ་ཚོའི་)ཉལ་ས་རེད། འདི་ཁྲུས་ཁང་རེད། འདི་མཆོད་ཁང་རེད། ད་དེ་ནས་འདའི་ཁང་པ་སྟོང་པ་ཅིག་ཡོད། ཁྱེད་རང་དོ་དགོངས་འདའི་གཟིམ་ན་འགྲིག་གི་རེད། བྲེལ་བ་མེད་ན་ཉི་མ་ཁ་ཤས་བཞུགས།",
+          "wylie": "'di nga gnyis kyi nyal khang yin/ da de nas 'di phru gu tsho'i (phrug gu tsho'i) nyal sa red/ 'di khrus khang red/ 'di mchod khang red/ da de nas 'da'i khang pa stong pa cig yod/ khyed rang do dgongs 'da'i gzim na 'grig gi red/ brel ba med na nyi ma kha shas bzhugs/",
+          "lhasa": "ti nganyi'-ki nyä:kang yin tha thenä' ti pukutsö: nyä:-sa re' ti thrukang re'. ti chökang re'. tha thenä' tä: khangpa tongpa ci' yö'. khyerang thokong tä: sim-na tri'-kire', thrella me'-na nyima khashä' shu'",
+          "zh": "這是我們倆的臥室。然後這是孩子們睡覺的房間，這是浴室，這是佛堂。再過來這裡有一間空房，您今晚可以睡在這裡；如果不趕時間，就多住幾天吧。"
+        },
+        {
+          "speaker": "米歇爾",
+          "tib": "ལགས་ཐུགས་ཆེ་གནང་། བྲེལ་བ་ཞེ་དྲགས་མེད། ཉི་མ་གཉིས་གསུམ་བསྡད་(སྡོད་)ཀྱི་ཡིན། འདི་ཚོམས་ཆེན་རེད་པས།",
+          "wylie": "lags thugs che gnang/ brel ba zhe drags med/ nyi ma gnyis gsum bsdad (sdod) kyi yin/ 'di tshoms chen red pas/",
+          "lhasa": "la' thukce nang thrella shetra' me'; nyima nyi' sum tä'-kiyin. ti tshomcen re'-pä'",
+          "zh": "謝謝您！我不太趕時間，會住個兩三天。這裡是客廳嗎？"
+        },
+        {
+          "speaker": "札西",
+          "tib": "ལགས་རེད།",
+          "wylie": "lags red/",
+          "lhasa": "la' re'",
+          "zh": "是的。"
+        },
+        {
+          "speaker": "米歇爾",
+          "tib": "སྡོམ་པས་ཁང་མིག་ག་ཚོད་ཡོད་རེད།",
+          "wylie": "sdom pas khang mig ga tshod yod red/",
+          "lhasa": "tompä' khangmi' khatsö' yo:rä'",
+          "zh": "總共有幾間房間？"
+        },
+        {
+          "speaker": "札西",
+          "tib": "ཁང་མིག་དྲུག་ཡོད། ད་ཕར་ཕེབས། གསོལ་ཇ་མཆོད། ལྷོད་ལྷོད་བྱས་བཞུགས་དོ།",
+          "wylie": "khang mig drug yod/ da phar phebs/ gsol ja mchod/ lhod lhod byas bzhugs do/",
+          "lhasa": "khangmi' thru' yö', tha phar phep sö:ca chö'; lhölö-chä' shu'-to.",
+          "zh": "一共有六間房。快到那邊請進，喝杯茶，放輕鬆坐吧！"
+        }
+      ]
+    },
+    {
+      "lesson": 19,
+      "titleTib": "སྦྲག་ཁང་།",
+      "titleEn": "The post office",
+      "titleZh": "郵局",
+      "sceneZh": "米歇爾請洛桑陪他去郵局寄信，順道逛大昭寺與市場買哈達，學習祈使句標記與情態動詞 ཆོག་（可以／允許）。",
+      "lines": [
+        {
+          "speaker": "米歇爾",
+          "tib": "བློ་བཟང་ལགས། འདའི་(འདིར་)སྦྲག་ཁང་ཡོད་རེད་པས། ང་ཡི་གེ་ཁ་ཤས་བཏང་(གཏོང་)དགོས་ཡོད།",
+          "wylie": "blo bzang lags/ 'da'i ('dir) sbrag khang yod red pas/ nga yi ge kha shas btang (gtong) dgos yod/",
+          "lhasa": "lopsang la' tä: trakang yo:re'-pä' nga yike khashä' tang ko-yö'",
+          "zh": "洛桑，這裡有郵局嗎？我有幾封信要寄。"
+        },
+        {
+          "speaker": "洛桑",
+          "tib": "འདའི་སྦྲག་ཁང་ཡོད་རེད། ང་གཉིས་ད་ལྟ་ལྷན་རྒྱས་ཕེབས་དོ། སྦྲག་འཛིན་སྦྱར་གནང་ཡོད་པས།",
+          "wylie": "'da'i sbrag khang yod red/ nga gnyis da lta lhan rgyas phebs do/ sbrag 'dzin sbyar gnang yod pas/",
+          "lhasa": "tä: trakang yo:re' nganyi' thanta lhankyä' phep-to trantsin car nang-yö'-pä'",
+          "zh": "這裡有郵局。我們現在一起去吧！郵票您貼好了嗎？"
+        },
+        {
+          "speaker": "米歇爾",
+          "tib": "སྦྲག་འཛིན་སྦྱར་ཡོད། ཡིག་སྐོགས་ནང་ལ་པར་བླུག་ན་འགྲིག་གི་རེད་པས།",
+          "wylie": "sbrag 'dzin sbyar yod/ yig skogs nang la par blug na 'grig gi red pas/",
+          "lhasa": "trantsin car-yö'. yiko' nang-la par lü'-na tri'-kire'-pä'",
+          "zh": "郵票貼好了。信封裡面可以放照片嗎？"
+        },
+        {
+          "speaker": "洛桑",
+          "tib": "འགྲིག་གི་རེད།",
+          "wylie": "'grig gi red/",
+          "lhasa": "tri'-kire'",
+          "zh": "可以的。"
+        },
+        {
+          "speaker": "米歇爾",
+          "tib": "དེའི་ཞོར་ལ་ཇོ་ཁང་དང་ཁྲོམ་ལ་ཕེབས་ན།",
+          "wylie": "de'i zhor la jo khang dang khrom la phebs na/",
+          "lhasa": "the: shor-la chökang-tang throm-la phep-na",
+          "zh": "順便去大昭寺和市場怎麼樣？"
+        },
+        {
+          "speaker": "洛桑",
+          "tib": "འོ་ཡོང་ང་།",
+          "wylie": "'o yong nga/",
+          "lhasa": "o yong-nga",
+          "zh": "好啊！"
+        },
+        {
+          "speaker": "米歇爾",
+          "tib": "ཇོ་ཁང་ལ་ཐད་(ཐེག་)ན་ཁ་བཏགས་དང་མཆོད་མེ་བསྣམས་དགོས་རེད།",
+          "wylie": "jo khang la thad (theg) na kha btags dang mchod me bsnams dgos red/",
+          "lhasa": "chökang-la thä'-na khata'-tang chöme' nam ko-re'",
+          "zh": "去大昭寺的話，得帶上哈達和供燈的油。"
+        },
+        {
+          "speaker": "洛桑",
+          "tib": "ཁ་བཏགས་ཁྲོམ་ནས་ཉོས་ཆོག་གི་རེད།",
+          "wylie": "kha btags khrom nas nyos chog gi red/",
+          "lhasa": "khata' throm-nä' nyö' chö'-kire'",
+          "zh": "哈達在市場上就可以買到。"
+        },
+        {
+          "speaker": "米歇爾",
+          "tib": "འོ་ན་ཕེབས་དོ།",
+          "wylie": "'o na phebs do/",
+          "lhasa": "ona phep-to",
+          "zh": "那我們走吧。"
+        },
+        {
+          "speaker": "洛桑",
+          "tib": "ཁ་བཏགས་རེ་རེར་ག་ཚོད་རེད།",
+          "wylie": "kha btags re rer ga tshod red/",
+          "lhasa": "khata' rerer khatsö' rä'",
+          "zh": "哈達一條多少錢？"
+        },
+        {
+          "speaker": "哈達商販",
+          "tib": "ཁ་བཏགས་ག་རེ་གཟིགས་པ།",
+          "wylie": "kha btags ga re gzigs pa/",
+          "lhasa": "khata' khare si'-ka",
+          "zh": "您要買哪一種哈達？"
+        },
+        {
+          "speaker": "洛桑",
+          "tib": "ཨ་ཤེ་ཉོ་གི་ཡིན།",
+          "wylie": "a she nyo gi yin/",
+          "lhasa": "ashi nyo-kiyin",
+          "zh": "我要買阿喜（上等絲質）哈達。"
+        },
+        {
+          "speaker": "哈達商販",
+          "tib": "ཨ་ཤེ་རེ་རེར་སྒོར་མོ་བཞི་རེད།",
+          "wylie": "a she re rer sgor mo bzhi red/",
+          "lhasa": "ashi rerer kormo shi re'",
+          "zh": "阿喜哈達每條四塊錢。"
+        }
+      ]
+    },
+    {
+      "lesson": 20,
+      "titleTib": "ལམ་ཁག་འདྲི་བ།",
+      "titleEn": "Asking the way",
+      "titleZh": "問路",
+      "sceneZh": "丹增在拉薩街頭向婦人、路人和僧人問路前往大昭寺，學習方位詞與施事名詞化後綴 མཁན་（-ngän）。",
+      "lines": [
+        {
+          "speaker": "丹增",
+          "tib": "ཨ་ལྕག་ལགས། གཙུག་ལག་ཁང་ལ་འགྲོ་ས་ག་ནས་རེད།",
+          "wylie": "a lcag lags/ gtsug lag khang la 'gro sa ga nas red/",
+          "lhasa": "aca'-la' tsuklakang-la tro-sa khanä' rä'",
+          "zh": "大姊，請問去大昭寺從哪邊走？"
+        },
+        {
+          "speaker": "婦人",
+          "tib": "འདི་ནས་མར་ཤར་རྒྱག་ཕེབས། མ་གིར་ལམ་ཁག་བཞི་མདོ་ཁ་ལ་སླེབས་སོང་ན་བྱང་ངོས་ལ་ཕེབས་དགོས་རེད། དེ་ནས་མི་ལ་དྲིས་གནང་ན་མིས་ལམ་ཁག་བསྟན་གྱི་རེད།",
+          "wylie": "'di nas mar shar rgyag phebs/ ma gir lam khag bzhi mdo kha la slebs song na byang ngos la phebs dgos red/ de nas mi la dris gnang na mis lam khag bstan gyi red/",
+          "lhasa": "ti-nä mar sharkya phep. makir lamka shimtoka-la lep-song-na changngö'-la phep ko-re' thenä' mi-la tri nang-na mi' lamka tän-kire'",
+          "zh": "從這裡一直往下走，到了下面那個十字路口後要往北走，然後問一下路人，大家就會指給您看。"
+        },
+        {
+          "speaker": "丹增",
+          "tib": "ལེ་སེ། (ལགས་སོ་) ཐུགས་རྗེ་ཆེ།",
+          "wylie": "le se/ (lags so) thugs rje che/",
+          "lhasa": "lase thukce che.",
+          "zh": "好的，謝謝！"
+        },
+        {
+          "speaker": "丹增",
+          "tib": "རྒན་ལགས། གཙུག་ལག་ཁང་ལ་འགྲོ་ས་འདི་ནས་རེད་པས།",
+          "wylie": "rgan lags/ gtsug lag khang la 'gro sa 'di nas red pas/",
+          "lhasa": "känla' tsuklakang-la tro-sa ti-nä' re'-pä'",
+          "zh": "先生，去大昭寺是從這條路走嗎？"
+        },
+        {
+          "speaker": "路人",
+          "tib": "རེད་རེད། འདི་ནས་ཡར་ཤར་རྒྱག་ཕེབས་ད། བར་སྐོར་ནང་ལ་སླེབས་གི་རེད། བར་སྐོར་ནང་ལ་སླེབས་ན་གཙུག་ལག་ཁང་ག་པར་རེད་ཟེ་དྲིས་གནང་དང་། མིས་བསྟན་གྱི་རེད།",
+          "wylie": "red red/ 'di nas yar shar rgyag phebs da/ bar skor nang la slebs gi red/ bar skor nang la slebs na gtsug lag khang ga par red ze dris gnang dang/ mis bstan gyi red/",
+          "lhasa": "re' re' ti-nä' yar sharkya phep-ta. pharkor nang-la lep-kire'. pharkor nang-la lep-na tsuklakang khapar re'-s trinang-ta. mi' tän-kire'",
+          "zh": "是的，是的。從這裡一直往上走，就會到八廓街裡面；進了八廓街以後，只要問大昭寺在哪裡，大家就會指給您。"
+        },
+        {
+          "speaker": "丹增",
+          "tib": "ཐུགས་རྗེ་ཆེ།",
+          "wylie": "thugs rje che/",
+          "lhasa": "thukce che.",
+          "zh": "謝謝！"
+        },
+        {
+          "speaker": "丹增",
+          "tib": "སྐུ་ཞོག་(སྐུ་ཞབས་)གཙུག་ལག་ཁང་ག་པར་རེད།",
+          "wylie": "sku zhog (sku zhabs) gtsug lag khang ga par red/",
+          "lhasa": "kusho', tsuklakang khapar rä'",
+          "zh": "師父，請問大昭寺在哪裡？"
+        },
+        {
+          "speaker": "僧人",
+          "tib": "ཕར་ཙམ་ད་གར་རེད། (ཕར་ཙམ་དེ་གར་རེད་) ང་ཡའི་འགྲོ་མཁན་ཡིན། མཉམ་པོ་ཕེབས་དོ།",
+          "wylie": "phar tsam da gar red/ (phar tsam de gar red) nga ya'i 'gro mkhan yin/ mnyam po phebs do/",
+          "lhasa": "phats thakar re'. nga yä: tro-ngän yin nyampo phep-to",
+          "zh": "就在前面那兒。我也要去那裡，我們一起走吧！"
+        }
+      ]
+    },
+    {
+      "lesson": 21,
+      "titleTib": "བོད་ཇ་ཡང་ན་ཇ་མངར་མོ།",
+      "titleEn": "Tibetan tea or sweet tea?",
+      "titleZh": "酥油茶還是甜茶？",
+      "sceneZh": "洛桑與米歇爾去大昭寺朝拜與逛街前，先在茶館喝茶，並比較大昭寺與布達拉宮的高度與捷徑。語法重點為最高級、等同比較句與 མ་གཏོགས（「除非／除了」）。",
+      "lines": [
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "མི་ཤེལ་ལགས། ང་གཉིས་སྔན་ལ་(སྔོན་ལ་)ཇོ་ཁང་ལ་མཆོད་མཇལ་ལ་ཅིག་ཕེབས། དེ་ནས་ཁྲོམ་ལ་ཅིག་ཕེབས་གས།",
+          "wylie": "mi shel lags / nga gnyis sngan la (sngon la) jo khang la mchod mjal la cig phebs / de nas khrom la cig phebs gas /",
+          "lhasa": "mishe la' / nganyi ngäla (ngöla) chökhang la chöncä la ci' phep / thenä thom la ci' phep-kä",
+          "zh": "米歇爾先生，我們倆先去大昭寺朝拜一下，然後去市場逛逛好嗎？"
+        },
+        {
+          "speaker": "མི་ཤེལ་ (米歇爾)",
+          "tib": "སྔན་ལ་གསོལ་ཇ་གཅིག་མཆོད་གས།",
+          "wylie": "sngan la gsol ja gcig mchod gas /",
+          "lhasa": "ngäla söca ci' chö-kä",
+          "zh": "您要先喝點茶嗎？"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "འོ་ཡོང་ང། མ་གིར་ཟ་ཁང་ཡོད་རེད། དེར་གསོལ་ཇ་བོད་ཇ་དང་ཇ་མངར་མོ་གཉིས་ཀ་ཡོད་རེད།",
+          "wylie": "'o yong nga / ma gir za khang yod red / der gsol ja bod ja dang ja mngar mo gnyis ka yod red /",
+          "lhasa": "o yong-nga / maki sakhang yo-re' / ther söca phöca thang cha ngarmo nyika yo-re'",
+          "zh": "好啊！下面那裡有家餐館，那邊酥油茶和甜茶兩種都有。"
+        },
+        {
+          "speaker": "མི་ཤེལ་ (米歇爾)",
+          "tib": "ཇ་ཞིམ་པོ་འདུག",
+          "wylie": "ja zhim po 'dug",
+          "lhasa": "cha shimpo tu'",
+          "zh": "這茶真好喝！"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "ད་ཕེབས་དོ། ཇོ་ཁང་གི་གཟིམ་སྒོ་ཕྱེ་ཡོད་རེད། མགྱོགས་པོ་ཕྱིན་ན་མ་གཏོགས་མི་མང་པོ་ཞེ་དྲགས་ཡོང་གི་རེད།",
+          "wylie": "da phebs do / jo khang gi gzim sgo phye yod red / mgyogs po phyin na ma gtogs mi mang po zhe drags yong gi red /",
+          "lhasa": "tha phep-to / chökhang ki simko che yo-re' / kyokpo chin na mato' mi mangpo shetra' yong-ki-re'",
+          "zh": "我們走吧！大昭寺的大門已經開了，如果不快點去的話，人會變得非常多。"
+        },
+        {
+          "speaker": "མི་ཤེལ་ (米歇爾)",
+          "tib": "ལགས་སོ། ལམ་ཁག་ག་ནས་ཕེབས་ག",
+          "wylie": "lags so / lam khag ga nas phebs ga",
+          "lhasa": "la'so / lamkha' khanä phep-ka",
+          "zh": "好的。我們從哪條路過去呢？"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "ལམ་ཁག་ཐག་ཉེ་ཤོས་འདི་ནས་རེད། ང་ཚོ་འདི་ནས་ཕེབས་དོ།",
+          "wylie": "lam khag thag nye shos 'di nas red / nga tsho 'di nas phebs do /",
+          "lhasa": "lamkha' thaknyeshö tinä re' / ngatsho tinä phep-to",
+          "zh": "最近的路是從這裡走，我們就從這邊過去吧。"
+        },
+        {
+          "speaker": "མི་ཤེལ་ (米歇爾)",
+          "tib": "ཨ་ལའི། ཇོ་ཁང་རྩེ་ཕོ་བྲང་ནང་བཞིན་མཐོ་པོ་རང་མི་འདུག",
+          "wylie": "a la'i / jo khang rtse pho brang nang bzhin mtho po rang mi 'dug",
+          "lhasa": "alä / chökhang tse photrang nangshin thopo rang mintu'",
+          "zh": "咦！大昭寺真的沒有布達拉宮那麼高呢。"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "ཇོ་ཁང་གཟིམ་སྒོ་ཕྱེ་པ་ད་ག་རེད། ད་རང་ཚོ་སྔན་ལ་ཇོ་བོ་མཇལ། དེ་ནས་ཐོག་ཀར་ཕེབས་ན་ལྷ་སའི་གྲོང་ཁྱེར་གྱི་གཡས་གཡོན་ཁག་གཅིག་གཟིགས་ཀྱི་རེད།",
+          "wylie": "jo khang gzim sgo phye pa da ga red / da rang tsho sngan la jo bo mjal / de nas thog kar phebs na lha sa'i grong khyer gyi g.yas g.yon khag gcig gzigs kyi red /",
+          "lhasa": "chökhang simko chepa thaka re' / tha rangtsho ngäla chowo cä / thenä thökkar phep na lhasä throngkhyer ki yäyön khaci' sik-ki-re'",
+          "zh": "大昭寺的大門剛開沒多久。現在我們先去拜見覺沃佛，之後如果爬上屋頂，就能看到拉薩城周邊一帶的景緻。"
+        },
+        {
+          "speaker": "མི་ཤེལ་ (米歇爾)",
+          "tib": "མཆོད་ཁང་ནང་ལ་ག་རེ་ཕུལ་དགོས་རེད།",
+          "wylie": "mchod khang nang la ga re phul dgos red /",
+          "lhasa": "chökhang nang la khare phü ko-re'",
+          "zh": "佛堂裡面要供奉什麼？"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "མཆོད་མེ་དང་ཁ་བཏགས་ཕུལ་དགོས་རེད།",
+          "wylie": "mchod me dang kha btags phul dgos red /",
+          "lhasa": "chöme thang khata' phü ko-re'",
+          "zh": "要供酥油燈和獻哈達。"
+        }
+      ]
+    },
+    {
+      "lesson": 22,
+      "titleTib": "བར་སྐོར།",
+      "titleEn": "The Bharkor",
+      "titleZh": "八廓街",
+      "sceneZh": "洛桑與米歇爾逛八廓街轉經、買帽子並在餐館點餐，另附讀本〈草原上的英雄〉寓言。語法重點為比較級句型與列舉連詞 བྱས。",
+      "lines": [
+        {
+          "speaker": "མི་ཤེལ་ (米歇爾)",
+          "tib": "ཉིན་ལྟར་མཆོད་མཇལ་ཞུ་མཁན་མི་མང་པོ་འདི་འདྲས་ཡོད་རེད་པས།",
+          "wylie": "nyin ltar mchod mjal zhu mkhan mi mang po 'di 'dras yod red pas /",
+          "lhasa": "nyintar chöncä shukhän mi mangpo tinträ yo-re'-pä",
+          "zh": "每天朝拜的人都這麼多嗎？"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "ཡོད་ད་ཡོད། ཚེས་བཟང་དུས་བཟང་ལ་འདི་ལས་མང་གི་རེད། མཆོད་མཇལ་ཞུ་མཁན་ནང་ལ་མངའ་རིས་དང་གཙང་དང་ལྷོ་ཁ་དང་མོན་པ་དང་དྭགས་པོ་དང་ཀོང་པོ་ཨ་ནི་ཁམས་དང་ཨ་མདོ་དང་ནག་ཆུ་ཅི་དག་ག་ས་ག་ནས་གནས་སྐོར་བ་མང་པོ་སླེབས་བཞག",
+          "wylie": "yod da yod / tshes bzang dus bzang la 'di las mang gi red / mchod mjal zhu mkhan nang la mnga' ris dang gtsang dang lho kha dang mon pa dang dwags po dang kong po a ni khams dang a mdo dang nag chu ci dag ga sa ga nas gnas skor ba mang po slebs bzhag",
+          "lhasa": "yö-tha-yö / tshe-sang thü-sang la tilä mang-ki-re' / chöncä shukhän nang la ngari thang tsang thang lhokha thang mönpa thang thakpo thang kongpo ani kham thang amto thang nakchu cita' khasa khanä näkorwa mangpo lep-sha'",
+          "zh": "那當然！吉日良辰的時候比這還要多呢。朝拜者裡頭有來自阿里、後藏、山南、門隅、達布、工布，還有康區、安多、那曲等各地的許多朝聖客。"
+        },
+        {
+          "speaker": "མི་ཤེལ་ (米歇爾)",
+          "tib": "ད་ལྟ་བར་སྐོར་གཅིག་བཀྱོན་ན།",
+          "wylie": "da lta bar skor gcig bkyon na /",
+          "lhasa": "thanta bharkor ci' kyön na",
+          "zh": "現在去繞一圈八廓街怎麼樣？"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "ཏག་ཏག་རེད། ད་ཆུ་ཚོད་བཅུ་གཉིས་ཟིན་བཞག་ཞལ་ལག་ཅིག་མཆོད་དོ།",
+          "wylie": "tag tag red / da chu tshod bcu gnyis zin bzhag zhal lag cig mchod do /",
+          "lhasa": "takta' re' / tha chütshö cünyi sin-sha' shäla' ci' chö-to",
+          "zh": "說得正是。現在已經過了十二點，我們去吃頓午飯吧。"
+        },
+        {
+          "speaker": "མི་ཤེལ་ (米歇爾)",
+          "tib": "ཉི་མ་ཚ་པོ་ཞེ་དྲགས་འདུག ཞྭ་མོ་ཅིག་ཉོ་གི་ཡིན། ཞྭ་མོ་དཀར་པོ་འདའི་(འདིར་)གོང་ག་ཚོད་རེད།",
+          "wylie": "nyi ma tsha po zhe drags 'dug / zhwa mo cig nyo gi yin / zhwa mo dkar po 'da'i ('dir) gong ga tshod red /",
+          "lhasa": "nyima tshapo shetra' tu' / shamo ci' nyo-ki-yin / shamo karpo tä (tir) khong khatshö re'",
+          "zh": "太陽好毒啊！我要買頂帽子。請問這頂白帽子多少錢？"
+        },
+        {
+          "speaker": "ཞྭ་མོ་ཚོང་མཁན་ (賣帽商販)",
+          "tib": "འདི་ལ་སྒོར་མོ་ཉི་ཤུ་རེད།",
+          "wylie": "'di la sgor mo nyi shu red /",
+          "lhasa": "ti la kormo nyishu re'",
+          "zh": "這頂二十塊（藏圓／元）。"
+        },
+        {
+          "speaker": "མི་ཤེལ་ (米歇爾)",
+          "tib": "འོ་ཐུགས་རྗེ་ཆེ།",
+          "wylie": "'o thugs rje che /",
+          "lhasa": "o thukce che",
+          "zh": "喔，謝謝！"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "ཨ་ལྕག་ལགས། དེ་རིང་ང་གསོལ་ཚིགས་སྟབས་བདེ་ཅིག་ཞུ་གི་ཡིན།",
+          "wylie": "a lcag lags / de ring nga gsol tshigs stabs bde cig zhu gi yin /",
+          "lhasa": "aca' la' / thering nga sötsi' tapte ci' shu-ki-yin",
+          "zh": "大姐，今天我們就簡單吃一點。"
+        },
+        {
+          "speaker": "ཟ་ཁང་གི་ཞབས་ཞུ་བ་ (女服務生)",
+          "tib": "ང་ཚོའི་འདའི་བཞེས་མོག་བྱས། ཤ་འབྲས་བྱས། བཞེས་ཐུག་བྱས། ཨ་ནི་བཞེས་ཚལ་ག་རེ་དགོས་ནའི་(ན་འང་)བཀའ་མངགས་གནང་ན་བཟོ་གི་ཡོད།",
+          "wylie": "nga tsho'i 'da'i bzhes mog byas / sha 'bras byas / bzhes thug byas / a ni bzhes tshal ga re dgos na'i (na 'ang) bka' mngags gnang na bzo gi yod /",
+          "lhasa": "ngatshö tä shemo' chä / shanträ chä / shethu' chä / ani shetshä khare ko-nä kamnga' nang na so-ki-yö'",
+          "zh": "我們這裡有藏式餃子、肉飯、湯麵，另外無論您想要什麼炒菜，只要點菜我們都能做。"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "འོ་ན་བཞེས་མོག་བྱས། སོན་ལ་ཕུག དེ་ནས་གསོལ་ཇ་མངར་མོ་གནང་རོགས་གནང་།",
+          "wylie": "'o na bzhes mog byas / son la phug / de nas gsol ja mngar mo gnang rogs gnang /",
+          "lhasa": "ona shemo' chä / sönlapu' / thenä söca ngarmo nang-ro'-nang",
+          "zh": "那就要一份藏式餃子、酸蘿蔔，然後請給我們來點甜茶。"
+        },
+        {
+          "speaker": "ཟ་ཁང་གི་ཞབས་ཞུ་བ་ (女服務生)",
+          "tib": "ལོ་ལགས་སོ།",
+          "wylie": "lo lags so /",
+          "lhasa": "lo la'so",
+          "zh": "好的，馬上來。"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "དེ་རིང་ཁ་ལག་མང་ཉུང་ཏག་ཏག་བྱུང་།",
+          "wylie": "de ring kha lag mang nyung tag tag byung /",
+          "lhasa": "thering khala' mangnyung takta' chung",
+          "zh": "今天這頓飯的份量剛剛好。"
+        },
+        {
+          "speaker": "མི་ཤེལ་ (米歇爾)",
+          "tib": "ད་ལྟ་ཆུ་ཚོད་གཉིས་དང་ཕྱེད་ཀ་རེད། སྐྱིད་ཆུའི་འགྲམ་ལ་འཆམ་འཆམ་གཅིག་ལ་འགྲོ།",
+          "wylie": "da lta chu tshod gnyis dang phyed ka red / skyid chu'i 'gram la 'cham 'cham gcig la 'gro /",
+          "lhasa": "thanta chütshö nyi thang cheka re' / kyichü tram la chamcham ci' la tro",
+          "zh": "現在兩點半了，我們去吉曲河邊散散步吧？"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "ད་དངུལ་རྩིས་རྒྱག་དགོས། ཨ་ལྕག་ལགས། གསོལ་ཚིགས་ལ་ག་ཚོད་རེད།",
+          "wylie": "da dngul rtsis rgyag dgos / a lcag lags / gsol tshigs la ga tshod red /",
+          "lhasa": "tha ngütsi' kya' ko' / aca' la' / sötsi' la khatshö re'",
+          "zh": "該結帳了。大姐，飯錢一共多少？"
+        },
+        {
+          "speaker": "ཟ་ཁང་གི་ཞབས་ཞུ་བ་ (女服務生)",
+          "tib": "སྒོར་མོ་སུམ་ཅུ་རེད།",
+          "wylie": "sgor mo sum cu red /",
+          "lhasa": "kormo sumcu re'",
+          "zh": "三十塊。"
+        },
+        {
+          "speaker": "མི་ཤེལ་ (米歇爾)",
+          "tib": "གོང་ཁེ་པོ་ཞེ་དྲགས་རེད།",
+          "wylie": "gong khe po zhe drags red /",
+          "lhasa": "khong khepo shetra' re'",
+          "zh": "真是太便宜了！"
+        },
+        {
+          "speaker": "旁白 (22.1b 讀本《草原上的英雄》)",
+          "tib": "རྩྭ་ཐང་སྒང་ལ་འབུ་བསེ་ལེ་པད་གོག་ཅིག་ཡོད་རེད།",
+          "wylie": "rtswa thang sgang la 'bu bse le pad gog cig yod red /",
+          "lhasa": "tsatang kang la bu selepäko' ci' yo-re'",
+          "zh": "（從前）草原上有一隻小甲蟲。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "ཁོས། རྩྭ་ཐང་འདིའི་སྒང་ལ་ང་ལས་སྟོབས་ཆེ་བ་སུ་ཡོད་རེད་ཟེ་ཡང་ཡང་བཤད་ཀྱི་རེད།",
+          "wylie": "khos / rtswa thang 'di'i sgang la nga las stobs che ba su yod red ze yang yang bshad kyi red /",
+          "lhasa": "khö / tsatang ti kang la ngalä top chewa su yo-re' se yangyang shä-ki-re'",
+          "zh": "牠常誇口說：「在這片草原上，還有誰比我力氣更大嗎？」"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "ཉིན་ཅིག་འབུ་གྲོག་མ་ཅིག་གིས། སྟོབས་ཆེན་ལགས། ཁྱེད་རང་ལས་སྟོབས་ཆེ་བ་སེམས་ཅན་གཡག་ཟེར་མཁན་ཅིག་འདུག་ཟེ་ལབ་པ་རེད།",
+          "wylie": "nyin cig 'bu grog ma cig gis / stobs chen lags / khyed rang las stobs che ba sems can g.yag zer mkhan cig 'dug ze lab pa red /",
+          "lhasa": "nyinci' bu throma ci'-ki' / topchen la' / khyerang lä top chewa semcän ya' serkhän ci' tu' se lapa-re'",
+          "zh": "有一天，一隻螞蟻對牠說：「大力士先生，有一種叫犛牛的動物力氣比您還大呢。」"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "བསེ་ལེ་པད་གོག་གིས། གཡག་ཟེར་མཁན་འདི་ག་པར་འདུག ང་རང་ཁོ་དང་གཅིག་འཛིང་གི་ཡིན་ཟེ་བཤད་པ་རེད།",
+          "wylie": "bse le pad gog gis / g.yag zer mkhan 'di ga par 'dug / nga rang kho dang gcig 'dzing gi yin ze bshad pa red /",
+          "lhasa": "selepäko'-ki' / ya' serkhän ti khapar tu' / ngarang kho thang ci' dzing-ki-yin se shäpa-re'",
+          "zh": "甲蟲說：「那個叫犛牛的在哪裡？我要去跟牠打一架！」"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "དེ་ནས་ཁོས་གྲོག་མ་དང་མཉམ་དུ་གཡག་ཡོད་ས་དེར་སླེབས་ནས་གྲོག་མ་དེས། གཡག་ཕ་གིར་འདུག ནག་པོ་ཆེན་པོ་དེ་གཡག་རེད་ཟེ་ལབ་པ་རེད།",
+          "wylie": "de nas khos grog ma dang mnyam du g.yag yod sa der slebs nas grog ma des / g.yag pha gir 'dug / nag po chen po de g.yag red ze lab pa red /",
+          "lhasa": "thenä khö throma thang nyamtu ya' yösa ther lep-nä throma the' / ya' phakir tu' / nakpo chenpo the ya' re' se lapa-re'",
+          "zh": "於是牠跟著螞蟻來到犛牛待的地方，螞蟻說：「犛牛就在那邊，那個黑黑大大隻的就是犛牛。」"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "བསེ་ལེ་པད་གོག་གིས་མགོ་ཡར་བཀྱག་ནས་ཕ་གིར་རི་མ་རེད་པས་ཟེ་ལབ་པ་རེད།",
+          "wylie": "bse le pad gog gis mgo yar bkyag nas pha gir ri ma red pas ze lab pa red /",
+          "lhasa": "selepäko'-ki' ko yar kya'-nä phakir ri ma-re'-pä se lapa-re'",
+          "zh": "甲蟲抬起頭說：「那不是一座山嗎？」"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "དེ་ནས་གཡག་དེ་ཚུར་ཡོང་ནས་བསེ་ལེ་པད་གོག་ལ་རྡོག་རྫིས་ཏིག་ཙ་(ཏོག་ཙམ་)ཐེབས་པ་རེད།",
+          "wylie": "de nas g.yag de tshur yong nas bse le pad gog la rdog rdzis tig tsa (tog tsam) thebs pa red /",
+          "lhasa": "thenä ya' the tshur yong-nä selepäko' la toktsi' tiktsa (toktsam) theppa-re'",
+          "zh": "過了一會兒，犛牛走過來，稍微踩了甲蟲一腳。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "བསེ་ལེ་པད་གོག་ཞེད་ཚད་ནས་ཁོ་རང་གི་བསྡད་སར་ལོག་ཕྱིན་པ་རེད།",
+          "wylie": "bse le pad gog zhed tshad nas kho rang gi bsdad sar log phyin pa red /",
+          "lhasa": "selepäko' shetshä-nä khorang ki däsar lo' chinpa-re'",
+          "zh": "甲蟲嚇壞了，趕緊逃回自己的住處。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "གཡག་གིས་བརྫིས་ཙང་གཟུགས་པོའི་ཕྱི་ལྤགས་ཏིག་ཙ་(ཏོག་ཙམ་)རལ་ཡོད་རེད། དྲི་མ་ཡའི་(ཡང་)ཁ་གི་ཡོད་རེད།",
+          "wylie": "g.yag gis brdzis tsang gzugs po'i phyi lpags tig tsa (tog tsam) ral yod red / dri ma ya'i (yang) kha gi yod red /",
+          "lhasa": "ya'-ki' dzi-tsang sukpö chipa' tiktsa (toktsam) rä yo-re' / thrima yä (yang) kha-ki-yo-re'",
+          "zh": "因為被犛牛踩到，牠身上的外殼裂開了一點，還散發出臭味。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "འབུ་ཆུང་ཆུང་དེ་ཚོས། ཨ་ཕོ་སྟོབས་ཆེན་ལགས། ཁྱེད་རང་ག་རེ་གནང་སོང་ཟེ་དྲིས་པ་རེད།",
+          "wylie": "'bu chung chung de tshos / a pho stobs chen lags / khyed rang ga re gnang song ze dris pa red /",
+          "lhasa": "bu chungchung thetshö / apho topchen la' / khyerang khare nang-song se thripa-re'",
+          "zh": "其他小蟲子問牠：「嘿，大力士老兄，您怎麼了？」"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "ཁོས། ང་དེ་རིང་གཡག་དང་འཛིང་ནས་པགས་ཚག་དེ་ཡའི་ཏིག་ཙ་(ཏོག་ཙམ་)རལ་སོང་། ཚུལ་ཁྲིམས་ཀྱི་དྲི་མ་ཡའི་ཏིག་ཙ་(ཏོག་ཙམ་)དོན་སོང་ཟེ་ལབ་པ་རེད།",
+          "wylie": "khos / nga de ring g.yag dang 'dzing nas pags tshag de ya'i tig tsa (tog tsam) ral song / tshul khrims kyi dri ma ya'i tig tsa (tog tsam) don song ze lab pa red /",
+          "lhasa": "khö / nga thering ya' thang dzing-nä paktsa' the yä tiktsa (toktsam) rä-song / tshülthim ki thrima yä tiktsa (toktsam) thön-song se lapa-re'",
+          "zh": "牠回答說：「我今天去跟犛牛打架，皮襖破了一點，而且還散發出戒德的芬芳呢！」"
+        }
+      ]
+    },
+    {
+      "lesson": 23,
+      "titleTib": "ཉོ་ཆ་རྒྱག་པ།",
+      "titleEn": "Shopping",
+      "titleZh": "買東西",
+      "sceneZh": "洛桑在市場向女攤販買蘋果與桃子，練習斤兩計價與討價還價。語法重點為約數後綴 ཙམ（-tsam）與利他將來時 དགོས / ཆོག / ཡོང་。",
+      "lines": [
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "ཨ་ལྕག་ལགས། ཀུ་ཤུ་རྒྱ་མ་ག་ཚོད་རེད།",
+          "wylie": "a lcag lags / ku shu rgya ma ga tshod red /",
+          "lhasa": "aca' la' / kushu kyama khatshö re'",
+          "zh": "大姐，蘋果一斤多少錢？"
+        },
+        {
+          "speaker": "ཚོང་མཁན་ (女攤販)",
+          "tib": "ཀུ་ཤུ་རྒྱ་མར་སྒོར་མོ་བཞི་རེད། ག་ཚོད་གཟིགས་ག",
+          "wylie": "ku shu rgya mar sgor mo bzhi red / ga tshod gzigs ga",
+          "lhasa": "kushu kyamar kormo shi re' / khatshö sik-ka",
+          "zh": "蘋果一斤四塊，您要買幾斤？"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "རྒྱ་མ་གང་ཉོ་གི་ཡིན།",
+          "wylie": "rgya ma gang nyo gi yin /",
+          "lhasa": "kyama khang nyo-ki-yin",
+          "zh": "我買一斤。"
+        },
+        {
+          "speaker": "ཚོང་མཁན་ (女攤販)",
+          "tib": "རྒྱ་མ་དོ་གཟིགས་ན་རྒྱ་མ་རེ་རེར་སྒོར་མོ་གསུམ་གསུམ་ལ་ཕུལ་ཆོག",
+          "wylie": "rgya ma do gzigs na rgya ma re rer sgor mo gsum gsum la phul chog",
+          "lhasa": "kyama tho sik na kyama rerer kormo sum sum la phü cho'",
+          "zh": "如果您買兩斤，我可以每斤算您三塊。"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "འོ་ཡོང་ང། རྒྱ་མ་དོ་ཉོ་གི་ཡིན།",
+          "wylie": "'o yong nga / rgya ma do nyo gi yin /",
+          "lhasa": "o yong-nga / kyama tho nyo-ki-yin",
+          "zh": "好吧，那我買兩斤。"
+        },
+        {
+          "speaker": "ཚོང་མཁན་ (女攤販)",
+          "tib": "ལགས་སོ། རྒྱ་མ་དོ་ཀེར་ཀེར་ཡོད།",
+          "wylie": "lags so / rgya ma do ker ker yod /",
+          "lhasa": "la'so / kyama tho kerker yö'",
+          "zh": "好的，這秤高高的，足足兩斤。"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "འདའི་(འདིར་)སྒོར་མོ་དྲུག་ཏག་ཏག་ཡོད།",
+          "wylie": "'da'i ('dir) sgor mo drug tag tag yod /",
+          "lhasa": "tä (tir) kormo thru' takta' yö'",
+          "zh": "這裡剛好是六塊錢。"
+        },
+        {
+          "speaker": "ཚོང་མཁན་ (女攤販)",
+          "tib": "གཞན་དག་གཟིགས་ཀྱི་མིན་པས། བཞེས་ཁམ་གཟིགས། ཡག་པོ་ཞེ་དྲག་ཡོད།",
+          "wylie": "gzhan dag gzigs kyi min pas / bzhes kham gzigs / yag po zhe drag yod /",
+          "lhasa": "shänta' sik-ki-min-pä / shekham sik / yakpo shetra' yö'",
+          "zh": "您不買點別的嗎？看看桃子吧，非常新鮮漂亮！"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "ག་ཚོད་རེད།",
+          "wylie": "ga tshod red /",
+          "lhasa": "khatshö re'",
+          "zh": "多少錢？"
+        },
+        {
+          "speaker": "ཚོང་མཁན་ (女攤販)",
+          "tib": "མང་ཙ་(མང་ཙམ་)གཟིགས་ན་གོང་ཁེ་ཙ་ལ་ཕུལ་ཆོག",
+          "wylie": "mang tsa (mang tsam) gzigs na gong khe tsa la phul chog",
+          "lhasa": "mangtsa (mangtsam) sik na khong khetsa la phü cho'",
+          "zh": "買多一點的話，可以算您便宜些。"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "ག་ཚོད།",
+          "wylie": "ga tshod /",
+          "lhasa": "khatshö",
+          "zh": "到底多少錢？"
+        },
+        {
+          "speaker": "ཚོང་མཁན་ (女攤販)",
+          "tib": "རྒྱ་མར་སྒོར་མོ་བཞི་བཞི་གནང་།",
+          "wylie": "rgya mar sgor mo bzhi bzhi gnang /",
+          "lhasa": "kyamar kormo shi shi nang",
+          "zh": "一斤四塊吧。"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "རྒྱ་མར་སྒོར་མོ་གསུམ་གསུམ་ལ་བཀྱོན་ན་རྒྱ་མ་དོ་ཉོ་གི་ཡིན།",
+          "wylie": "rgya mar sgor mo gsum gsum la bkyon na rgya ma do nyo gi yin /",
+          "lhasa": "kyamar kormo sum sum la kyön na kyama tho nyo-ki-yin",
+          "zh": "如果算三塊一斤，我就買兩斤。"
+        },
+        {
+          "speaker": "ཚོང་མཁན་ (女攤販)",
+          "tib": "ལགས་སོ། ད་ཕུལ་ཆོག",
+          "wylie": "lags so / da phul chog",
+          "lhasa": "la'so / tha phü cho'",
+          "zh": "好吧，那就這個價給您！"
+        }
+      ]
+    },
+    {
+      "lesson": 24,
+      "titleTib": "གླིང་ག་གཏོང་བ།",
+      "titleEn": "The picnic",
+      "titleZh": "郊遊野餐",
+      "sceneZh": "介紹拉薩人春天到吉曲河畔「過林卡」的習俗，卓嘎與洛桑相約明天野餐，並附讀本〈小僧人與水罐〉機智故事。語法重點為同時時間連詞與表習慣的將來時。",
+      "lines": [
+        {
+          "speaker": "旁白 (24.1a 課文)",
+          "tib": "དཔྱིད་ཀ་ཤར་དུས་ལྷ་ས་བ་མང་པོ་སྐྱིད་ཆུའི་གྲམ་ལ་འགྲོ་གི་རེད།",
+          "wylie": "dpyid ka shar dus lha sa ba mang po skyid chu'i gram la 'gro gi red /",
+          "lhasa": "cika shar thü lhasawa mangpo kyichü tram la tro-ki-re'",
+          "zh": "春天來臨的時候，許多拉薩人會去吉曲河畔。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "ཁ་ཤས་ཀྱིས་དྲང་འཁྲུ་(དྲེག་འཁྲུ་)རྒྱག་གི་རེད། ཁ་ཤས་ཀྱིས་གླིང་ག་བཏང་གི་རེད།",
+          "wylie": "kha shas kyis drang 'khru (dreg 'khru) rgyag gi red / kha shas kyis gling ga btang gi red /",
+          "lhasa": "khashä-ki' thrangthu (threkthu) kya'-ki-re' / khashä-ki' lingka tang-ki-re'",
+          "zh": "有些人洗衣服，有些人則去郊遊野餐。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "བོད་པའི་ལུགས་སྲོལ་ལ་གླིང་ག་བཏང་(གཏོང་)དུས་རྩེད་མོ་རྩེ་གི་རེད། གཞས་རྣམ་ཐར་བཏང་གི་རེད། ཤོ་རྒྱག་གི་རེད།",
+          "wylie": "bod pa'i lugs srol la gling ga btang (gtong) dus rtsed mo rtse gi red / gzhas rnam thar btang gi red / sho rgyag gi red /",
+          "lhasa": "phöpä luksö la lingka tang (tong) thü tsemo tse-ki-re' / shä namthar tang-ki-re' / sho kya'-ki-re'",
+          "zh": "按照藏族的傳統，過林卡時大家會玩遊戲、唱藏戲歌曲、擲骰子。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "སྦགས་དང་ཤ་སྐམ་པོ། ཨ་ནི་ཤ་བག་ལེབ། ཨ་ནི་མོག་མོག་ཨ་ནི་བག་རྩ་མར་ཁུ་ཅི་དག་ཟ་གི་རེད།",
+          "wylie": "sbags dang sha skam po / a ni sha bag leb / a ni mog mog a ni bag rtsa mar khu ci dag za gi red /",
+          "lhasa": "pa' thang sha kampo / ani sha bhaklep / ani momo' ani paktsa markhu cita' sa-ki-re'",
+          "zh": "還會吃拌糌粑、風乾肉、肉餅、藏式餃子以及酥油麵疙瘩等等。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "འདི་འདྲས་བྱས་སྐྱིད་པོ་ཞེ་དྲགས་བཏང་གི་རེད།",
+          "wylie": "'di 'dras byas skyid po zhe drags btang gi red /",
+          "lhasa": "tinträchä kyipo shetra' tang-ki-re'",
+          "zh": "大家就這樣開開心心地度過愉快時光。"
+        },
+        {
+          "speaker": "སྒྲོལ་དཀར་ (卓嘎)",
+          "tib": "བློ་བཟང་། ཨ་ཁ། ང་གཉིས་ཉིན་གུང་ཁ་ལག་འདའི་(འདིར་)བཟས་ནའི་འགྲིག་གི་ཡོད་པ་འདྲ།",
+          "wylie": "blo bzang / a kha / nga gnyis nyin gung kha lag 'da'i ('dir) bzas na'i 'grig gi yod pa 'dra /",
+          "lhasa": "losang / akha / nganyi nyinkung khala' tä (tir) sä-nä trik-ki-yöpa-ntra",
+          "zh": "洛桑，哎呀真可惜，我們倆本來可以在這裡吃午飯的。"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "སང་ཉིན་གནམ་གཤིས་ཡག་པོ་ཡོང་གི་རེད། ཁ་ལག་འདའི་ཟ་དོ།",
+          "wylie": "sang nyin gnam gshis yag po yong gi red / kha lag 'da'i za do /",
+          "lhasa": "sangnyin namshi' yakpo yong-ki-re' / khala' tä sa-to",
+          "zh": "明天氣會很好的，我們明天來這裡吃飯吧！"
+        },
+        {
+          "speaker": "སྒྲོལ་དཀར་ (卓嘎)",
+          "tib": "འོ་ན། ག་རེ་མཆོད་ག",
+          "wylie": "'o na / ga re mchod ga",
+          "lhasa": "ona / khare chö-ka",
+          "zh": "那您想吃什麼呢？"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "སྦགས་དང་། ལུག་ཤ་བཙོས་པ་བྱས། དེ་ནས་ཞོ་བྱུང་ན་འགྲིག་གི་མིན་འགྲོ།",
+          "wylie": "sbags dang / lug sha btsos pa byas / de nas zho byung na 'grig gi min 'gro /",
+          "lhasa": "pa' thang / luksha tsöpa chä / thenä sho chung na trik-ki-mintrö",
+          "zh": "拌糌粑和煮羊肉，再來點優格就差不多了吧。"
+        },
+        {
+          "speaker": "སྒྲོལ་དཀར་ (卓嘎)",
+          "tib": "ད་ག་རང་། ལུག་ཤ་ཟམ་པའི་འཁྲིས་ལ་ཉོ་ས་ཡོད་འགྲོ།",
+          "wylie": "da ga rang / lug sha zam pa'i 'khris la nyo sa yod 'gro /",
+          "lhasa": "thakarang / luksha sampä thi la nyosa yö'-ntrö",
+          "zh": "說得對，橋邊應該有地方可以買到羊肉。"
+        },
+        {
+          "speaker": "旁白 (24.1b 讀本《小僧人與水罐》)",
+          "tib": "སྔན་མ་ཨིན་ཆུང་ཅིག་ཡོད་རེད།",
+          "wylie": "sngan ma in chung cig yod red /",
+          "lhasa": "ngäma inchung ci' yo-re'",
+          "zh": "從前有一個小沙彌。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "ཉི་མ་ཅིག་ཁོང་ཆུ་ལེན་གར་འགྲོ་དུས་གཟབ་གཟབ་མ་བྱས་ཙང་ལམ་ཁག་ལ་འདྲེད་དར་ཤོར་ནས་ཆུ་བན་ཆག་པ་རེད།",
+          "wylie": "nyi ma cig khong chu len gar 'gro dus gzab gzab ma byas tsang lam khag la 'dred dar shor nas chu ban chag pa red /",
+          "lhasa": "nyimaci' khong chu len-kar tro thü sapsap ma-chä-tsang lamkha' la thretar shor-nä chupän chakpa-re'",
+          "zh": "有一天他去打水時沒小心，在路上滑倒把水罐摔破了。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "ཁོང་གི་སེམས་ལ་ཤག་ལ་ལོག་ཕྱིན་པ་ཡིན་ན་ཆུ་བན་མེད་ཙང་རྒན་ལགས་ཀྱིས་བཀའ་བཀྱོན་གནང་གི་རེད། ག་རེ་བྱེད་དགོས་ཡིན་ན་བསམས་ནས་སེམས་ཁྲལ་ཆེན་པོ་བྱུང་པ་རེད།",
+          "wylie": "khong gi sems la shag la log phyin pa yin na chu ban med tsang rgan lags kyis bka' bkyon gnang gi red / ga re byed dgos yin na bsams nas sems khral chen po byung pa red /",
+          "lhasa": "khong ki sem la sha' la lo' chinpa-yin-na chupän me'-tsang gänla'-ki' kakyön nang-ki-re' / khare che ko-yin-na sam-nä semthä chenpo chungpa-re'",
+          "zh": "他心想：「要是回僧舍，沒有水罐的話師父一定會責罵我，該怎麼辦呢？」心裡非常著急。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "དེ་ནས་ཁོང་གིས་ཐབས་ཤེས་ཅིག་དྲན་བྱས་ཤག་ལ་ལོག་ནས་རྒན་ལགས་ལ། རྒན་ལགས་བུམ་པ་དངོས་པོ་རེད། རྟག་པ་རེད་ཟེ་བཀའ་འདྲི་ཞུས་ནས་རྒན་ལགས་ཀྱིས་བུམ་པ་དངོས་པོ་རེད་ཟེ་གསུངས་པ་རེད།",
+          "wylie": "de nas khong gis thabs shes cig dran byas shag la log nas rgan lags la / rgan lags bum pa dngos po red / rtag pa red ze bka' 'dri zhus nas rgan lags kyis bum pa dngos po red ze gsungs pa red /",
+          "lhasa": "thenä khong-ki' thapshe' ci' thrän chä sha' la lo'-nä gänla' la / gänla' phumpa ngöpo re' / takpa re' se kantri shu-nä gänla'-ki' phumpa ngöpo re' se sungpa-re'",
+          "zh": "後來他想到一個辦法，回到僧舍問師父說：「師父，瓶子是有為實法，還是常住不變的呢？」師父答道：「瓶子是有為實法。」"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "ཡང་ཨིན་ཆུང་གིས། རྒན་ལགས་བུམ་པ་འཇིག་རྒྱུ་ཡོད་རེད་པས་ཟེ་བཀའ་འདྲི་ཞུས་པས།",
+          "wylie": "yang in chung gis / rgan lags bum pa 'jig rgyu yod red pas ze bka' 'dri zhus pas /",
+          "lhasa": "yang inchung-ki' / gänla' phumpa cik-kyu yo-re'-pä se kantri shu-pä",
+          "zh": "小沙彌接著問：「師父，那瓶子會毀壞嗎？」"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "རྒན་ལགས་ཀྱིས། ལྐུགས་པ་རང་རེད། བུམ་པ་དངོས་པོ་ཡིན་པས་འཇིག་རྒྱུ་ལོས་ཡོད་ཟེ་གསུངས་པ་རེད།",
+          "wylie": "rgan lags kyis / lkugs pa rang red / bum pa dngos po yin pas 'jig rgyu los yod ze gsungs pa red /",
+          "lhasa": "gänla'-ki' / kukpa rang re' / phumpa ngöpo yinpä cik-kyu lö yö' se sungpa-re'",
+          "zh": "師父說：「真是傻瓜！瓶子既然是有為實法，當然會毀壞！」"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "ཨིན་ཆུང་གིས། རྒན་ལགས་ད་རང་ང་ཚོའི་ཆུ་བན་དེ་ཆག་སོང་ཟེ་ཞུས་པ་རེད།",
+          "wylie": "in chung gis / rgan lags da rang nga tsho'i chu ban de chag song ze zhus pa red /",
+          "lhasa": "inchung-ki' / gänla' tharang ngatshö chupän the chak-song se shupa-re'",
+          "zh": "小沙彌於是稟告說：「師父，今天早上我們那個水罐破掉了。」"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "རྒན་ལགས་ཀྱིས་ལན་ག་གའི་(གང་ཡང་)མ་གསུངས་པ་རེད།",
+          "wylie": "rgan lags kyis lan ga ga'i (gang yang) ma gsungs pa red /",
+          "lhasa": "gänla'-ki' län khakä (khangyang) ma-sungpa-re'",
+          "zh": "師父一句話也答不上來了。"
+        }
+      ]
+    },
+    {
+      "lesson": 25,
+      "titleTib": "གླིང་ག་གཏོང་བ། (སྔ་མའི་འཕྲོས།)",
+      "titleEn": "The picnic (continued)",
+      "titleZh": "郊遊野餐（續）",
+      "sceneZh": "洛桑與卓嘎隔天買好肉和優格過橋到吉曲河對岸野餐，看見五彩經幡與煨桑煙霧，並找方石頭當桌子。語法重點為名物化詞綴 པ (-pa) 與話題標記 ནི (-ni)。",
+      "lines": [
+        {
+          "speaker": "旁白 (25.1 課文)",
+          "tib": "དེའི་སང་ཉིན་ཁོང་ཚོས་ཤ་དང་། ཞོ་ཉོས་པ་རེད། དེ་ནས་ཟམ་པའི་སྒང་ནས་ཕར་སྐྱིད་ཆུའི་ཕར་ཕྱོགས་ལ་ཕྱིན་པ་རེད།",
+          "wylie": "de'i sang nyin khong tshos sha dang / zho nyos pa red / de nas zam pa'i sgang nas phar skyid chu'i phar phyogs la phyin pa red /",
+          "lhasa": "the sangnyin khongtshö sha thang / sho nyöpa-re' / thenä sampä kang nä phar kyichü pharcho' la chinpa-re'",
+          "zh": "第二天他們買了肉和優格，然後過橋前往吉曲河的對岸。"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "ཁའི་ས(ཁ་ས)དུས་ཆེན་ཡིན་ཙང་དར་ལྕོགས་གསར་པ་ཚོན་མདོག་འདྲ་མི་འདྲ་མང་པོ་འཐེན་བཞག བྱས་ཙང་འཇའ་ཟུག་པ་ནང་བཞིན་འདུག བསང་མང་པོ་བཏང་བཞག ཤུལ་ག་ས་ག་ལ་བསྡད་བཞག",
+          "wylie": "kha'i sa (kha sa) dus chen yin tsang dar lcogs gsar pa tshon mdog 'dra mi 'dra mang po 'then bzhag / byas tsang 'ja' zug pa nang bzhin 'dug / bsang mang po btang bzhag / shul ga sa ga la bsdad bzhag",
+          "lhasa": "khäsa (khasa) thüchen yintsang tharco' sarpa tshönto' ntrami-ntra mangpo thän-sha' / chätsang ca su'pa nangshin tu' / sang mangpo tang-sha' / shü khasa kha la dä-sha'",
+          "zh": "因為昨天是節慶，到處拉起好多五顏六色的新經幡，看起來簡直像出現彩虹一樣！還燒了不少煨桑，殘灰到處都是。"
+        },
+        {
+          "speaker": "སྒྲོལ་དཀར་ (卓嘎)",
+          "tib": "དེ་རིང་འདའི་(འདིར་)ཡོང་པ་ཡག་པོ་བྱུང་བཞག",
+          "wylie": "de ring 'da'i ('dir) yong pa yag po byung bzhag",
+          "lhasa": "thering tä (tir) yongpa yakpo chung-sha'",
+          "zh": "我們今天來這裡真是來對了！"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "གདན་གཅིག་འདའི་རྒྱབ། གདན་ཅིག་ཕར་ཕྱོགས་ནས་བརྒྱབ་ན་བསྡད་ས་(སྡོད་ས་)ཁུ་ཡངས་པོ་ཡོང་ང།",
+          "wylie": "gdan gcig 'da'i rgyab / gdan cig phar phyogs nas brgyab na bsdad sa (sdod sa) khu yangs po yong nga /",
+          "lhasa": "tän ci' tä kyap / tän ci' pharcho' nä kyap na däsa (dösa) khuyangpo yong-nga",
+          "zh": "這兒鋪一張墊子，對面再鋪一張的話，坐的地方就會很寬敞。"
+        },
+        {
+          "speaker": "སྒྲོལ་དཀར་ (卓嘎)",
+          "tib": "ཨ་ཁ། ཅོག་ཙེ་མི་འདུག",
+          "wylie": "a kha / cog tse mi 'dug",
+          "lhasa": "akha / coktse mintu'",
+          "zh": "哎呀，我們沒有帶桌子！"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "གའི་(གང་ཡང་)བྱེད་ཀྱི་མ་རེད། ཕ་གིར་རྡོ་གྲུ་བཞི་ཡག་པོ་གཅིག་འདུག ཅོག་ཙེ་བྱས་ན།",
+          "wylie": "ga'i (gang yang) byed kyi ma red / pha gir rdo gru bzhi yag po gcig 'dug / cog tse byas na /",
+          "lhasa": "khä (khangyang) che-ki-ma-re' / phakir to thrupshi yakpo ci' tu' / coktse chä na",
+          "zh": "沒關係的，那邊有一塊很平整的四方大石頭，拿它當桌子怎麼樣？"
+        },
+        {
+          "speaker": "སྒྲོལ་དཀར་ (卓嘎)",
+          "tib": "འོ་རྟག་རྟག་རེད། ངས་ལེན་(བླང་)དགོས།",
+          "wylie": "'o rtag rtag red / ngas len (blang) dgos /",
+          "lhasa": "o takta' re' / ngä len (lang) ko'",
+          "zh": "好主意！我去把它搬過來。"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "ཇ་དམ་ཡོད་ཙང་མེ་ནི་བཏང་(གཏོང་)དགོས་མེད། ད་ལྷོད་ལྷོད་བྱས་ཞུགས་ཤིག",
+          "wylie": "ja dam yod tsang me ni btang (gtong) dgos med / da lhod lhod byas zhugs shig",
+          "lhasa": "chatam yö'tsang me ni tang (tong) ko-me' / tha lhölhö chä shu'-shi'",
+          "zh": "因為帶了保溫瓶，火也不用生了。現在大家舒舒服服地坐下休息吧！"
+        }
+      ]
+    },
+    {
+      "lesson": 26,
+      "titleTib": "ལྷོ་གནས་ཀྱི་སྐོར།",
+      "titleEn": "Pilgrimage in Lhoka",
+      "titleZh": "山南朝聖",
+      "sceneZh": "藏人洛桑與兩位美國朋友吉姆、艾瑞克談論赴藏朝聖，並介紹山南的重要古蹟與寺廟（桑耶寺、雍布拉康、瓊結藏王墓、敏珠林寺等）。語法重點為關係子句與情態動詞 འདོད（「想」）。",
+      "lines": [
+        {
+          "speaker": "旁白 (場景引言)",
+          "tib": "བོད་པ་གཅིག་དང་ཨ་མེ་རི་ཀའི་མི་གཉིས་བོད་ཀྱི་གནས་མཇལ་སྐོར་ལ་བཀའ་མོལ་གནང་བ།",
+          "wylie": "bod pa gcig dang a me ri ka'i mi gnyis bod kyi gnas mjal skor la bka' mol gnang ba /",
+          "lhasa": "phöpa ci' thang amerikä mi nyi phö ki näncä kor la kamö nangwa",
+          "zh": "一位藏人與兩位美國人正在談論前往西藏朝聖的事。"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "ཁྱེད་རང་ཚོ་བོད་ལ་ཕེབས་འདོད་ཡོད་པས།",
+          "wylie": "khyed rang tsho bod la phebs 'dod yod pas /",
+          "lhasa": "khyerangtsho phö la phep-tö' yö'-pä",
+          "zh": "你們想去西藏嗎？"
+        },
+        {
+          "speaker": "ཇིམ་ (吉姆)",
+          "tib": "ང་བོད་ལ་འགྲོ་འདོད་ཆེན་པོ་ཡོད།",
+          "wylie": "nga bod la 'gro 'dod chen po yod /",
+          "lhasa": "nga phö la tro-tö' chenpo yö'",
+          "zh": "我非常想去西藏！"
+        },
+        {
+          "speaker": "ཨེ་རིག་ (艾瑞克)",
+          "tib": "ང་ཡའི་འགྲོ་སྙིང་འདོད་གིས་(གི་འདུག) ཡིན་ནའི་(ཡིན་ནའང་)ཆོག་མཆན་རག་ཁག་པོ་རེད།",
+          "wylie": "nga ya'i 'gro snying 'dod gis (gi 'dug) yin na'i (yin na 'ang) chog mchan rag khag po red /",
+          "lhasa": "nga yä tro nyingtö'-ki' (ki-tu') yinnä chökcän rak khakpo re'",
+          "zh": "我也很想去，可是入藏許可很難拿到。"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "གལ་སྲིད་བོད་ལ་ཐེངས་གཅིག་ཕེབས་ཐུབ་ན་ལྷོ་ཁ་གནས་མཇལ་ལ་ཕེབས་དགོས་རེད།",
+          "wylie": "gal srid bod la thengs gcig phebs thub na lho kha gnas mjal la phebs dgos red /",
+          "lhasa": "khäsi' phö la theng ci' phep thup na lhokha näncä la phep ko-re'",
+          "zh": "假如有一天你們能去西藏，一定要去山南朝聖！"
+        },
+        {
+          "speaker": "ཇིམ་ (吉姆)",
+          "tib": "ལྷོ་ཁར་གནས་མཇལ་རྒྱུ་མང་པོ་ཡོད་རེད་པས།",
+          "wylie": "lho khar gnas mjal rgyu mang po yod red pas /",
+          "lhasa": "lhokhar nä cä-kyu mangpo yo-re'-pä",
+          "zh": "山南有很多值得朝拜的聖地嗎？"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "མང་པོ་ཞེ་དྲགས་ཡོད་རེད། བོད་ཀྱི་མཁར་གྱི་ཐོག་མ་ཡུམ་བུ་བླ་སྒང་ཡོད་རེད། བོད་ཀྱི་དགོན་པ་རྙིང་ཤོས་བསམ་ཡས་ཡའི་(ཀྱང་)ལྷོ་ཁར་ཡོད་རེད།",
+          "wylie": "mang po zhe drags yod red / bod kyi mkhar gyi thog ma yum bu bla sgang yod red / bod kyi dgon pa rnying shos bsam yas ya'i (kyang) lho khar yod red /",
+          "lhasa": "mangpo shetra' yo-re' / phö ki khar ki thokma yumpulakang yo-re' / phö ki könpa nyingshö samyä yä (kyang) lhokhar yo-re'",
+          "zh": "非常多呢！西藏第一座宮堡雍布拉康就在那裡，西藏最古老的寺院桑耶寺也在山南。"
+        },
+        {
+          "speaker": "ཨེ་རིག་ (艾瑞克)",
+          "tib": "དེ་ཚོ་བརྒྱབ་ནས་ལོ་ག་ཚོད་ཕྱིན་ཡོད་རེད།",
+          "wylie": "de tsho brgyab nas lo ga tshod phyin yod red /",
+          "lhasa": "thetsho kyap-nä lo khatshö chin yo-re'",
+          "zh": "那些建築距今建了多少年了？"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "བསམ་ཡས་ལ་ཆ་བཞག་ན་ལོ་ཆིག་སྟོང་ཉིས་བརྒྱ་ལྷག་ཙ་(ལྷག་ཙམ་)ཕྱིན་པ་དང་ཡུམ་བུ་བླ་སྒང་ལ་ཆ་བཞག་ན་ལོ་ཉིས་སྟོང་ལྷག་ཙ་ཕྱིན་པ་རེད།",
+          "wylie": "bsam yas la cha bzhag na lo chig stong nyis brgya lhag tsa (lhag tsam) phyin pa dang yum bu bla sgang la cha bzhag na lo nyis stong lhag tsa phyin pa red /",
+          "lhasa": "samyä la cha sha'-na lo chiktong nyikya lhaktsa (lhaktsam) chinpa thang yumpulakang la cha sha'-na lo nyitong lhaktsa chinpa-re'",
+          "zh": "以桑耶寺來說已經有一千兩百多年了，而雍布拉康則有兩千多年了。"
+        },
+        {
+          "speaker": "ཇིམ་ (吉姆)",
+          "tib": "དེ་མིན་པ་ཡོད་རེད་པས།",
+          "wylie": "de min pa yod red pas /",
+          "lhasa": "the minpa yo-re'-pä",
+          "zh": "除此之外還有嗎？"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "ད་དུང་འཕྱོངས་རྒྱས་ལ་བོད་ཀྱི་རྒྱལ་པོའི་བང་སོ་དང་རི་བོ་བདེ་ཆེན་ཟེར་མཁན་(ཟེར་བའི་)དགོན་པ་ཆེན་པོ་ཅིག་དང་། གྲ་ཕྱི་ལ་སྨིན་གྲོལ་གླིང་ཟེར་མཁན་(ཟེར་བའི་)དགོན་པ་ཆེན་པོ་ཅིག་ཡོད་རེད། དེ་མིན་ག་ས་ག་ལ་དགོན་པ་མང་པོ་ཞེ་དྲགས་ཡོད་རེད། ཡིན་ནའི་ ཚང་མ་ངས་ཤེས་ཀྱི་མེད།",
+          "wylie": "da dung 'phyongs rgyas la bod kyi rgyal po'i bang so dang ri bo bde chen zer mkhan (zer ba'i) dgon pa chen po cig dang / gra phyi la smin grol gling zer mkhan (zer ba'i) dgon pa chen po cig yod red / de min ga sa ga la dgon pa mang po zhe drags yod red / yin na'i tshang ma ngas shes kyi med /",
+          "lhasa": "thathung chongkyä la phö ki kyäpö phangso thang riwo techen serkhän (serwä) könpa chenpo ci' thang / thrachi la mintröling serkhän (serwä) könpa chenpo ci' yo-re' / the min khasa kha la könpa mangpo shetra' yo-re' / yinnä tshangma ngä she-ki-me'",
+          "zh": "另外在瓊結有藏王墓和一座叫日烏德慶的大寺，在扎期還有一座叫敏珠林的大寺。除此之外各地還有很多寺院，不過我並不全都知道。"
+        }
+      ]
+    },
+    {
+      "lesson": 27,
+      "titleTib": "མཆོད་མཇལ་གྱི་སྐོར།",
+      "titleEn": "Visiting the temple",
+      "titleZh": "朝拜佛殿",
+      "sceneZh": "洛桑詢問卓瑪早上外出何處，卓瑪講述前往大昭寺供酥油燈、敬獻金酒與哈達祈願的經歷。語法重點為過去與現在情態助動詞（རྒྱུ་བྱུང་ / ཡག་བྱུང་ / རྒྱུ་ཡོད་མ་རེད 等）。",
+      "lines": [
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "ང་ལོག་ཡོང་དུས་ཁྱེད་རང་མི་འདུག ག་པར་ཐེགས་པ།",
+          "wylie": "nga log yong dus khyed rang mi 'dug / ga par thegs pa /",
+          "lhasa": "nga lo' yong thü khyerang mintu' / khapar thek-pa",
+          "zh": "我回來的時候你不在，去哪兒了？"
+        },
+        {
+          "speaker": "སྒྲོལ་མ་ (卓瑪)",
+          "tib": "ང་ཞོགས་གས་(ཞོགས་པ་)མཆོད་མཇལ་ལ་ཕྱིན་པ་ཡིན།",
+          "wylie": "nga zhogs gas (zhogs pa) mchod mjal la phyin pa yin /",
+          "lhasa": "nga shok-kä (shokpa) chöncä la chinpa-yin",
+          "zh": "我早上出去拜佛朝聖了。"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "མཆོད་ཐིག་བཀྱོན་པས།",
+          "wylie": "mchod thig bkyon pas /",
+          "lhasa": "chöthik kyön-pä",
+          "zh": "有往酥油燈添酥油嗎？"
+        },
+        {
+          "speaker": "སྒྲོལ་མ་ (卓瑪)",
+          "tib": "ལྷ་ཁང་ཚང་མའི་ནང་ལ་མཆོད་ཐིག་བརྒྱབ་པ་ཡིན། ཇོ་བོའི་སྐུ་མདུན་ལ་གསེར་ཀུང་གཅིག་བརྗེས་པ་ཡིན།",
+          "wylie": "lha khang tshang ma'i nang la mchod thig brgyab pa yin / jo bo'i sku mdun la gser kung gcig brjes pa yin /",
+          "lhasa": "lhakhang tshangmä nang la chöthik kyappa-yin / chowö kündün la serkung ci' cepa-yin",
+          "zh": "所有的佛殿裡我都添了酥油燈，也在覺沃佛像前換了一盞金燈。"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "གསེར་སྐྱེམས་ཕུལ་(འབུལ་)རྒྱུ་བྱུང་མེད་འགྲོ།",
+          "wylie": "gser skyems phul ('bul) rgyu byung med 'gro /",
+          "lhasa": "serkyem phü (bü) kyu chung me'-ntrö",
+          "zh": "你大概也有機會敬獻青稞酒供養吧？"
+        },
+        {
+          "speaker": "སྒྲོལ་མ་ (卓瑪)",
+          "tib": "དཔལ་ལྡན་ལྷ་མོའི་སྐུ་མདུན་ལ་ལྗགས་སྐྱེམས་ཕུལ་པ་ཡིན།",
+          "wylie": "dpal ldan lha mo'i sku mdun la ljags skyems phul pa yin /",
+          "lhasa": "pändän lhamö kündün la cakyem phüpa-yin",
+          "zh": "我在吉祥天母聖像前敬獻了金酒供養。"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "སྙན་ཤལ་བསྣམས་པས།",
+          "wylie": "snyan shal bsnams pas /",
+          "lhasa": "nyänshä nam-pä",
+          "zh": "你有帶哈達去嗎？"
+        },
+        {
+          "speaker": "སྒྲོལ་མ་ (卓瑪)",
+          "tib": "སྙན་ཤལ་ཁྱེར་རྒྱུ་བརྗེད་བཞག ཡིན་ནའི་(ཡིན་ནའང་)གཙུག་ལག་ཁང་གི་འགྲམ་ནས་ཉོས་བྱས། ཇོ་བོ་ལ་སྙན་ཤལ་ཕུལ་ནས་སྨོན་ལམ་ཡག་པོ་གཅིག་བརྒྱབ་པ་ཡིན།",
+          "wylie": "snyan shal khyer rgyu brjed bzhag / yin na'i (yin na 'ang) gtsug lag khang gi 'gram nas nyos byas / jo bo la snyan shal phul nas smon lam yag po gcig brgyab pa yin /",
+          "lhasa": "nyänshä khye'-kyu ce'-sha' / yinnä tsuklakhang ki tram nä nyö chä / chowo la nyänshä phü-nä mönlam yakpo ci' kyappa-yin",
+          "zh": "我忘了帶哈達。不過在大昭寺旁邊買了一條，給覺沃佛敬獻哈達之後，好好地祈禱了一番。"
+        }
+      ]
+    },
+    {
+      "lesson": 28,
+      "titleTib": "མོ་ཊ་སྐྱོན་ཤོར་བ།",
+      "titleEn": "The car has broken down",
+      "titleZh": "車子拋錨了",
+      "sceneZh": "多傑與洛桑開車途中車輛故障拋錨，商量去附近牧民家借宿，並附讀本〈尼卻桑波的故事〉機智故事。語法重點為將來情態助動詞、推測助動詞 པ་འདུག / པ་ཡོད 及使役結構 རུ་འཇུག。",
+      "lines": [
+        {
+          "speaker": "རྡོ་རྗེ་ (多傑)",
+          "tib": "ག་རེ་བྱས་སོང་།",
+          "wylie": "ga re byas song /",
+          "lhasa": "khare chä-song",
+          "zh": "怎麼回事？（出什麼事了？）"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "མོ་ཊ་སྐྱོན་ཤོར་སོང་།",
+          "wylie": "mo Ta skyon shor song /",
+          "lhasa": "mota kyön shor-song",
+          "zh": "車子拋錨了。"
+        },
+        {
+          "speaker": "རྡོ་རྗེ་ (多傑)",
+          "tib": "ད་ག་རེ་བྱེད་དགོས་རེད།",
+          "wylie": "da ga re byed dgos red /",
+          "lhasa": "tha khare che ko-re'",
+          "zh": "現在該怎麼辦？"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "སྔན་ལ་གཅིག་ལྟ་གི་ཡིན།",
+          "wylie": "sngan la gcig lta gi yin /",
+          "lhasa": "ngäla ci' ta-ki-yin",
+          "zh": "我先檢查一下看看。"
+        },
+        {
+          "speaker": "རྡོ་རྗེ་ (多傑)",
+          "tib": "སྐྱོན་ག་པར་ཤོར་འདུག",
+          "wylie": "skyon ga par shor 'dug",
+          "lhasa": "kyön khapar shor-tu'",
+          "zh": "問題出在哪裡？"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "ཧ་གོ་གི་མི་འདུག",
+          "wylie": "ha go gi mi 'dug",
+          "lhasa": "ha kho-ki-mintu'",
+          "zh": "不知道（看不出來）。"
+        },
+        {
+          "speaker": "རྡོ་རྗེ་ (多傑)",
+          "tib": "སྣུམ་རྫོགས་པ་མན་འགྲོ(མིན་འགྲོ)",
+          "wylie": "snum rdzogs pa man 'gro (min 'gro)",
+          "lhasa": "num dzokpa mintrö",
+          "zh": "該不會是沒油了吧？"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "མ་རེད། སྣུམ་ཞེ་དྲགས་འདུག",
+          "wylie": "ma red / snum zhe drags 'dug",
+          "lhasa": "ma-re' / num shetra' tu'",
+          "zh": "不是，油還多得很。"
+        },
+        {
+          "speaker": "རྡོ་རྗེ་ (多傑)",
+          "tib": "ད་བཟོ་ཐུབ་ཀྱི་རེད་པས།",
+          "wylie": "da bzo thub kyi red pas /",
+          "lhasa": "tha so thup-ki-re'-pä",
+          "zh": "那我們能修得好嗎？"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "སྐྱོན་མ་བརྙེད་ན་བཟོ་ཐུབ་ཀྱི་མ་རེད།",
+          "wylie": "skyon ma brnyed na bzo thub kyi ma red /",
+          "lhasa": "kyön ma-nyä na so thup-ki-ma-re'",
+          "zh": "要是找不到毛病的話，就沒辦法修了。"
+        },
+        {
+          "speaker": "རྡོ་རྗེ་ (多傑)",
+          "tib": "ད་གང་དྲག",
+          "wylie": "da gang drag",
+          "lhasa": "tha khang thra'",
+          "zh": "這下可糟了！"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "གའི་(གང་ཡང་)བྱེད་ཀྱི་མ་རེད། བཟོ་མ་ཐུབ་ན་དོ་དགོངས་འབྲོག་པའི་འཁྲིས་ལ་གནས་ཚང་གཡར་རྒྱུ་རེད།",
+          "wylie": "ga'i (gang yang) byed kyi ma red / bzo ma thub na do dgongs 'brog pa'i 'khris la gnas tshang g.yar rgyu red /",
+          "lhasa": "khä (khangyang) che-ki-ma-re' / so ma-thup na thokong trokpä thi la nätshang yar-kyu re'",
+          "zh": "沒關係的，如果修不好，今晚就去牧民那邊借宿好了。"
+        },
+        {
+          "speaker": "旁白 (28.1b 讀本《尼卻桑波的故事》)",
+          "tib": "སྣེ་གདོང་རྒྱལ་པོ་ཟེར་མཁན་གྱི་(ཟེར་བའི་)རྒྱལ་པོ་ངན་པ་ཅིག་ཡོད་རེད། དེ་ལ་ཉི་ཆོས་བཟང་པོ་ཟེར་མཁན་གྱི་(ཟེར་བའི་)བློན་པོ་རིག་པ་ཅན་ཅིག་ཡོད་རེད།",
+          "wylie": "sne gdong rgyal po zer mkhan gyi (zer ba'i) rgyal po ngan pa cig yod red / de la nyi chos bzang po zer mkhan gyi (zer ba'i) blon po rig pa can cig yod red /",
+          "lhasa": "netong kyäpo serkhän ki (serwä) kyäpo ngänpa ci' yo-re' / the la nyichö sangpo serkhän ki (serwä) lönpo rikpacän ci' yo-re'",
+          "zh": "從前有一位名叫乃東王的壞國王，他手下有一位名叫尼卻桑波的聰明大臣。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "ལོ་གསར་རན་པའི་སྐབས་ལ་ཉི་ཆོས་བཟང་པོས་བློན་པོ་གཞན་དག་རྣམས་ལ་ངས་ལོ་གསར་ཚེས་གཅིག་ཉི་མ་རྒྱལ་པོ་ཁྱི་སྐད་བརྒྱབ་ཏུ་(དུ་)འཇུག་གི་ཡིན་ཟེ་བཤད་པ་རེད།",
+          "wylie": "lo gsar ran pa'i skabs la nyi chos bzang pos blon po gzhan dag rnams la ngas lo gsar tshes gcig nyi ma rgyal po khyi skad brgyab tu (du) 'jug gi yin ze bshad pa red /",
+          "lhasa": "losar ränpä kap la nyichö sangpö lönpo shänta' nam la ngä losar tsheci' nyima kyäpo khyi-kä' kyap-tu cuk-ki-yin se shäpa-re'",
+          "zh": "快過藏曆新年的時候，尼卻桑波對其他大臣說：「到了大年初一那天，我能讓國王學狗叫！」"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "བློན་པོ་དེ་ཚོས། རྒྱལ་པོས་ཚེས་གཅིག་ལ་ཁྱི་སྐད་རྒྱག་སྲིད་ཀྱི་མ་རེད་ཟེ་ལབ་པ་རེད།",
+          "wylie": "blon po de tshos / rgyal pos tshes gcig la khyi skad rgyag srid kyi ma red ze lab pa red /",
+          "lhasa": "lönpo thetshö / kyäpö tsheci' la khyi-kä' kya' si'-ki-ma-re' se lapa-re'",
+          "zh": "大臣們都說：「國王怎麼可能在初一那天學狗叫呢！」"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "ལོ་གསར་ཚེས་གཅིག་གི་ཞོགས་གས་(ཞོགས་པ་)ཉི་ཆོས་བཟང་པོས་རྒྱལ་པོ་རིན་པོ་ཆེ། ང་ཚོའི་ཕོ་བྲང་གི་སྒོ་འགྲམ་ལ་འདོགས་ཁྱི་ཆེན་པོ་ཅིག་འཚོང་མཁན་འདུག ཁྱིའི་སྐད་ཡག་ག་ལ་དཔེ་རང་རེད། ཙིག་ ཙིག་ ཙིག་ ཟེར་གྱི་འདུག དེ་སྤུས་གཟིགས་གནང་ནས་ཕོ་བྲང་རྒྱལ་སྒོའི་འགྲམ་ལ་བཏགས་པ་ཡིན་ན་རྫིག་ཆེན་པོ་ཡོང་འདུག་ཟེ་ཞུས་པ་རེད།",
+          "wylie": "lo gsar tshes gcig gi zhogs gas (zhogs pa) nyi chos bzang pos rgyal po rin po che / nga tsho'i pho brang gi sgo 'gram la 'dogs khyi chen po cig 'tshong mkhan 'dug / khyi'i skad yag ga la dpe rang red / tsig tsig tsig zer gyi 'dug / de spus gzigs gnang nas pho brang rgyal sgo'i 'gram la btags pa yin na rdzig chen po yong 'dug ze zhus pa red /",
+          "lhasa": "losar tsheci' ki shok-kä (shokpa) nyichö sangpö kyäpo rinpoche / ngatshö photrang ki kotram la tok-khyi chenpo ci' tshongkhän tu' / khyi kä' yak-ka la pe rang re' / tsik tsik tsik ser-ki-tu' / the püsi' nang-nä photrang kyäkö tram la takpa-yin-na dzik chenpo yong-tu' se shupa-re'",
+          "zh": "到了新年初一早上，尼卻桑波進宮稟報說：「國王陛下，我們宮門外有人在賣一隻大看門狗，牠的叫聲真是好聽極了，『唧、唧、唧』地叫著。要是買下來拴在宮殿大門旁，一定非常威風！」"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "རྒྱལ་པོས་ལྐུགས་པ་རང་རེད། ཁྱི་སྐད་དེ་འདྲས་ལ་རྫིག་པོ་ཟེར་གྱི་མ་རེད་ཟེ་ལབ་པ་དང་།",
+          "wylie": "rgyal pos lkugs pa rang red / khyi skad de 'dras la rdzig po zer gyi ma red ze lab pa dang /",
+          "lhasa": "kyäpö kukpa rang re' / khyi-kä' thenträ la dzikpo ser-ki-ma-re' se lapa thang",
+          "zh": "國王聽了說：「真是愚蠢！那種狗叫聲哪能算威風呢！」"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "ཉི་ཆོས་བཟང་པོས་རྒྱལ་པོ་ཁྱི་སྐད་ཡག་ཤོས་ག་འདྲས་ཅིག་དགོས་རེད་ཟེ་བཤད་པ་རེད།",
+          "wylie": "nyi chos bzang pos rgyal po khyi skad yag shos ga 'dras cig dgos red ze bshad pa red /",
+          "lhasa": "nyichö sangpö kyäpo khyi-kä' yakshö khanträ ci' ko-re' se shäpa-re'",
+          "zh": "尼卻桑波便問：「大王，那最棒的狗叫聲應該是什麼樣的呢？」"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "དེ་ནས་རྒྱལ་པོ་ཁྲིའི་སྒང་ལ་སྤུས་མོ་བཙུགས་ལག་པ་གཉིས་ཅོག་ཙེའི་སྟེང་ལ་བཞག་ནས། འབུང་འབུང་འབུང་ཁྱིའི་སྐད་རྫིག་པོ་ཟེར་ན་འདི་འདྲས་ཅིག་དགོས་རེད་ཟེ་ལབ་པ་རེད།",
+          "wylie": "de nas rgyal po khri'i sgang la spus mo btsugs lag pa gnyis cog tse'i steng la bzhag nas / 'bung 'bung 'bung khyi'i skad rdzig po zer na 'di 'dras cig dgos red ze lab pa red /",
+          "lhasa": "thenä kyäpo thi kang la pümo tsu' lakpa nyi coktsä teng la sha'-nä / bung bung bung khyi kä' dzikpo ser-na tinträ ci' ko-re' se lapa-re'",
+          "zh": "於是國王跪在寶座上，雙手撐在桌面上示範說：「汪！汪！汪！所謂威風的狗叫聲，就得像這樣才對！」"
+        }
+      ]
+    },
+    {
+      "lesson": 29,
+      "titleTib": "མོ་ཊ་སྐྱོན་ཤོར་བ། (སྔ་མའི་འཕྲོས།)",
+      "titleEn": "The car has broken down (continued)",
+      "titleZh": "車子拋錨了（續）",
+      "sceneZh": "多傑與洛桑向牧羊女打聽附近有無牧民帳篷可以借宿，並鎖好車門前往。語法重點為現在分詞連詞（V+ནས / V+གིན+V+གིན）與疑惑推測助動詞 ཨེ་ཡོད / ཨེ་ཡིན / ཨེ་ཡོང་。",
+      "lines": [
+        {
+          "speaker": "རྡོ་རྗེ་ (多傑)",
+          "tib": "ཐག་ཉེ་སར་འབྲོག་པ་ཨ་(ཨེ་)ཡོད།",
+          "wylie": "thag nye sar 'brog pa a (e) yod /",
+          "lhasa": "thaknyesar trokpa ä-yö'",
+          "zh": "這附近會有牧民嗎？"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "ཡོད་ད་ཡོད། ཕ་གིར་ལུག་རྫི་ཅིག་འདུག་དེར་སྐད་ཆ་དྲིས་དང་།",
+          "wylie": "yod da yod / pha gir lug rdzi cig 'dug der skad cha dris dang /",
+          "lhasa": "yö-tha-yö / phakir lukdzi ci' tu' ther kächa thri'-thang",
+          "zh": "當然有啊！那邊有個牧羊女，你去問問她吧。"
+        },
+        {
+          "speaker": "རྡོ་རྗེ་ (多傑)",
+          "tib": "ཡལ། ཨ་ལྕག་ཁམས་བཟང་།",
+          "wylie": "yal / a lcag khams bzang /",
+          "lhasa": "yä / aca' khamsang",
+          "zh": "小姐，您好呀！（牧區問候語）"
+        },
+        {
+          "speaker": "ལུག་རྫི་ (牧羊女)",
+          "tib": "ཡལ། རྒན་ཁམས་བཟང་། ཅི་རེད་ཐལ། (ག་རེ་བྱས་སོང་།)",
+          "wylie": "yal / rgan khams bzang / ci red thal / (ga re byas song /)",
+          "lhasa": "yä / gän khamsang / ci re'-thä (khare chä-song)",
+          "zh": "您好，先生！發生什麼事了？（方言問法）"
+        },
+        {
+          "speaker": "རྡོ་རྗེ་ (多傑)",
+          "tib": "མོ་ཊ་སྐྱོན་ཤོར་སོང་། དོ་དགོངས་ཐག་ཉེ་ས་གཅིག་ལ་གནས་ཚང་གཡར་ས་ཡོད་རེད་པས།",
+          "wylie": "mo Ta skyon shor song / do dgongs thag nye sa gcig la gnas tshang g.yar sa yod red pas /",
+          "lhasa": "mota kyön shor-song / thokong thaknyesa ci' la nätshang yarsa yo-re'-pä",
+          "zh": "我們的車子拋錨了，請問附近有沒有地方可以讓我們今晚借宿一晚？"
+        },
+        {
+          "speaker": "ལུག་རྫི་ (牧羊女)",
+          "tib": "ཡོད་རེད། ཕ་གིའི་རི་འབུར་དེའི་རྒྱབ་ལ་འབྲོག་པ་དུད་ཚང་ཁ་ཤས་ཡོད་རེད། དེར་ཕྱིན་ནས་གནས་ཚང་གཡར་རོགས་ཟེར་ན་གཡར་གྱི་རེད།",
+          "wylie": "yod red / pha gi'i ri 'bur de'i rgyab la 'brog pa dud tshang kha shas yod red / der phyin nas gnas tshang g.yar rogs zer na g.yar gyi red /",
+          "lhasa": "yo-re' / phaki rinpur the kyap la trokpa thütshang khashä yo-re' / ther chin-nä nätshang yar-ro' ser-na yar-ki-re'",
+          "zh": "有的。那邊那座小山丘後面有幾戶牧民帳篷，你們去那裡請求借宿的話，他們會留你們住的。"
+        },
+        {
+          "speaker": "རྡོ་རྗེ་ (多傑)",
+          "tib": "གོམ་པ་བརྒྱབ་ནས་ཕྱིན་ན་ག་ཚོད་འགོར་གྱི་རེད།",
+          "wylie": "gom pa brgyab nas phyin na ga tshod 'gor gyi red /",
+          "lhasa": "khompa kyap-nä chin na khatshö kor-ki-re'",
+          "zh": "走路過去大概要多久？"
+        },
+        {
+          "speaker": "ལུག་རྫི་ (牧羊女)",
+          "tib": "ཐག་ཉེ་པོ་རེད། མགྱོགས་པོ་ཕྱིན་ན་སྐར་མ་ཉི་ཤུ་ལས་འགོར་གྱི་མ་རེད།",
+          "wylie": "thag nye po red / mgyogs po phyin na skar ma nyi shu las 'gor gyi ma red /",
+          "lhasa": "thaknyepo re' / kyokpo chin na karma nyishu lä kor-ki-ma-re'",
+          "zh": "很近的，走快一點的話用不了二十分鐘。"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "ད་དོ་དགོངས་འབྲོག་པའི་རྩ་ལ་འགྲོ་རྒྱུ་རེད།",
+          "wylie": "da do dgongs 'brog pa'i rtsa la 'gro rgyu red /",
+          "lhasa": "tha thokong trokpä tsa la tro-kyu re'",
+          "zh": "看來今晚我們就得去牧民家了。"
+        },
+        {
+          "speaker": "རྡོ་རྗེ་ (多傑)",
+          "tib": "མོ་ཊ་སྒོ་ཡག་པོ་བརྒྱབ་ན་མ་གཏོགས།",
+          "wylie": "mo Ta sgo yag po brgyab na ma gtogs",
+          "lhasa": "mota ko yakpo kyap na mato'",
+          "zh": "可得把車門好好鎖上才行，不然……"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "གའི་(གང་ཡང་)བྱེད་ཀྱི་མ་རེད། འདིའི་ཁུལ་ལ་འབྲོག་པ་མ་གཏོགས་ཡོད་མ་རེད།",
+          "wylie": "ga'i (gang yang) byed kyi ma red / 'di'i khul la 'brog pa ma gtogs yod ma red /",
+          "lhasa": "khä (khangyang) che-ki-ma-re' / ti khü la trokpa mato' yo-ma-re'",
+          "zh": "沒事的啦，這一帶除了牧民沒有別人。"
+        },
+        {
+          "speaker": "རྡོ་རྗེ་ (多傑)",
+          "tib": "ཡིན་ནའི་(ཡིན་ནའང་)མོ་ཊ་འགྲོ་མཁན་ཡོང་གི་རེད།",
+          "wylie": "yin na'i (yin na 'ang) mo Ta 'gro mkhan yong gi red /",
+          "lhasa": "yinnä mota trokhän yong-ki-re'",
+          "zh": "可是路上還是會有開車經過的人呀。"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "འོང་རེད།",
+          "wylie": "'ong red /",
+          "lhasa": "ong re'",
+          "zh": "啊，說得也是！"
+        },
+        {
+          "speaker": "རྡོ་རྗེ་ (多傑)",
+          "tib": "ད་འགྲོ།",
+          "wylie": "da 'gro /",
+          "lhasa": "tha tro",
+          "zh": "那我們走吧！"
+        }
+      ]
+    },
+    {
+      "lesson": 30,
+      "titleTib": "སྦྲ་གུར་གྱི་ཉེ་འདབས་ལ་སླེབས་པ།",
+      "titleEn": "Approaching the tents",
+      "titleZh": "來到牧民帳篷",
+      "sceneZh": "多傑與洛桑來到那曲牧民的黑帳篷前先喊住牧羊犬，受牧民女主人與其子熱情接待喝牛奶、聊牛羊乳品並打聽買黃蘑菇。語法重點為方式副詞（ག་འདྲས / འདི་འདྲས / ད་ག་ཟེ）與「別無選擇」句型（མ་+V+རང་+V / མ་+V+ཀ་མེད）。",
+      "lines": [
+        {
+          "speaker": "རྡོ་རྗེ་ (多傑)",
+          "tib": "ཨོ། གཟབ་གཟབ་གནང་ཨ། སྔན་ལ་འདི་ནས་སྐད་བཏང་ན་མ་གཏོགས་ཤར་རྒྱག་ཕྱིན་ན་ཁྱིས་སོ་རྒྱག་གི་རེད་ད།",
+          "wylie": "o / gzab gzab gnang a / sngan la 'di nas skad btang na ma gtogs shar rgyag phyin na khyis so rgyag gi red da /",
+          "lhasa": "o / sapsap nang a / ngäla tinä kä' tang na mato' sharkya' chin na khyi so kya'-ki-re'-ta",
+          "zh": "喂，小心一點啊！先在這裡喊一聲才行，不然直接走過去會被狗咬的！"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "ཨ་ཕོ། ཁྱི་བཀག་རོགས་གནང་།",
+          "wylie": "a pho / khyi bkag rogs gnang /",
+          "lhasa": "apho / khyi ka'-ro'-nang",
+          "zh": "老兄，請拴住狗一下！"
+        },
+        {
+          "speaker": "འབྲོག་མོ་ (牧民女主人)",
+          "tib": "རྒན། ཁྱི་བཀག་འོད་(ཡོད) ཡར་ཤོག་ད།",
+          "wylie": "rgan / khyi bkag 'od (yod) yar shog da /",
+          "lhasa": "gän / khyi ka'-ö' (yö') yar sho'-ta",
+          "zh": "先生，狗已經拴住了，進來吧！"
+        },
+        {
+          "speaker": "རྡོ་རྗེ་ (多傑)",
+          "tib": "ཡའ། ཨ་མ་ཁམས་བཟང་། ཨ་ཕོ་ཁམས་བཟང་།",
+          "wylie": "ya' / a ma khams bzang / a pho khams bzang /",
+          "lhasa": "ya' / ama khamsang / apho khamsang",
+          "zh": "哎，阿媽您好，大哥您好！"
+        },
+        {
+          "speaker": "འབྲོག་མོ་ (牧民女主人)",
+          "tib": "རྒན་ལགས་གཉིས་ཁམས་བཟང་། སྦ་གུར་(སྦྲ་གུར་)ནང་ལ་ཡར་ཕེབས།",
+          "wylie": "rgan lags gnyis khams bzang / sba gur (sbra gur) nang la yar phebs /",
+          "lhasa": "gänla' nyi khamsang / pakur (trakur) nang la yar phep",
+          "zh": "兩位先生好！請進黑帳篷裡面坐。"
+        },
+        {
+          "speaker": "གཉིས་ཀ་ (多傑與洛桑)",
+          "tib": "ཐུགས་རྗེ་ཆེ།",
+          "wylie": "thugs rje che /",
+          "lhasa": "thukce che",
+          "zh": "謝謝！"
+        },
+        {
+          "speaker": "འབྲོག་མོ་ (牧民女主人)",
+          "tib": "ཡར་རྒན་འོ་མ་བཞེས།",
+          "wylie": "yar rgan 'o ma bzhes /",
+          "lhasa": "yar gän oma she'",
+          "zh": "先生，請喝點牛奶吧。"
+        },
+        {
+          "speaker": "རྡོ་རྗེ་ (多傑)",
+          "tib": "ཐུགས་རྗེ་ཆེ།",
+          "wylie": "thugs rje che /",
+          "lhasa": "thukce che",
+          "zh": "謝謝！"
+        },
+        {
+          "speaker": "འབྲོག་མོ་ (牧民女主人)",
+          "tib": "ཁྱེད་གཉིས་ག་ནས་ཕེབས་པ།",
+          "wylie": "khyed gnyis ga nas phebs pa /",
+          "lhasa": "khyenyi khanä phep-pa",
+          "zh": "你們兩位是從哪裡來的？"
+        },
+        {
+          "speaker": "རྡོ་རྗེ་ (多傑)",
+          "tib": "ང་གཉིས་ལྷ་ས་ནས་ཡོང་པ་ཡིན།",
+          "wylie": "nga gnyis lha sa nas yong pa yin /",
+          "lhasa": "nganyi lhasa nä yongpa-yin",
+          "zh": "我們倆是從拉薩來的。"
+        },
+        {
+          "speaker": "འབྲོག་མོ་ (牧民女主人)",
+          "tib": "ག་པར་ཕེབས་མཁན་ཡིན།",
+          "wylie": "ga par phebs mkhan yin /",
+          "lhasa": "khapar phep-khän yin",
+          "zh": "你們打算去哪裡呀？"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "ནག་ཆུ་ལ་འགྲོ་མཁན་ཡིན། མོ་ཊ་སྐྱོན་ཤོར་ནས་བཟོ་ཐུབ་མ་བྱུང་། དོ་དགོངས་འདའི་(འདིར་)གནས་ཚང་གཡར་རོགས་ཟེར་གར་ཡོང་པ་ཡིན།",
+          "wylie": "nag chu la 'gro mkhan yin / mo Ta skyon shor nas bzo thub ma byung / do dgongs 'da'i ('dir) gnas tshang g.yar rogs zer gar yong pa yin /",
+          "lhasa": "nakchu la trokhän yin / mota kyön shor-nä so thup ma-chung / thokong tä (tir) nätshang yar-ro' ser-kar yongpa-yin",
+          "zh": "我們原本要去那曲，但車子壞了沒修好，想來問問今晚能不能在這裡借宿一晚。"
+        },
+        {
+          "speaker": "འབྲོག་མོ་ (牧民女主人)",
+          "tib": "ཡིན་ད་ཡིན་(ཡིན་དང་ཡིན་)འགྲིག་གི་རེད།",
+          "wylie": "yin da yin (yin dang yin) 'grig gi red /",
+          "lhasa": "yin-tha-yin trik-ki-re'",
+          "zh": "那當然可以呀，沒問題的！"
+        },
+        {
+          "speaker": "རྡོ་རྗེ་ (多傑)",
+          "tib": "ཐུགས་ཆེ་གནང་། ད་ལོ་དཀར་ཆུ་ག་འདྲས་འདུག",
+          "wylie": "thugs che gnang / da lo dkar chu ga 'dras 'dug",
+          "lhasa": "thukche nang / thalo karchu khanträ tu'",
+          "zh": "多謝您！今年乳製品收成怎麼樣？"
+        },
+        {
+          "speaker": "འབྲོག་མོ་ (牧民女主人)",
+          "tib": "ཡག་པོ་གདའ(འདུག)",
+          "wylie": "yag po gda' ('dug)",
+          "lhasa": "yakpo ta' (tu')",
+          "zh": "很好呢。"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "འབྲི་གཡག་ག་ཚོད་ཡོད།",
+          "wylie": "'bri g.yag ga tshod yod /",
+          "lhasa": "triya' khatshö yö'",
+          "zh": "你們家有多少頭公犛牛和母犛牛？"
+        },
+        {
+          "speaker": "འབྲོག་མོ་ (牧民女主人)",
+          "tib": "གཡག་བརྒྱད་བཅུ་དང་། འབྲི་ལྔ་བཅུ་འོད།",
+          "wylie": "g.yag brgyad bcu dang / 'bri lnga bcu 'od /",
+          "lhasa": "ya' kyäpcu thang / tri ngapcu ö'",
+          "zh": "有八十頭公犛牛，還有五十頭母犛牛。"
+        },
+        {
+          "speaker": "རྡོ་རྗེ་ (多傑)",
+          "tib": "འབྲི་ཚང་མ་བཞོན་ཡག་ཡོད་རེད་པས།",
+          "wylie": "'bri tshang ma bzhon yag yod red pas /",
+          "lhasa": "tri tshangma shönyak yo-re'-pä",
+          "zh": "所有的母犛牛都正產奶嗎？"
+        },
+        {
+          "speaker": "འབྲོག་མོ་ (牧民女主人)",
+          "tib": "མང་ཆེ་བ་བཞོན་ཡག་འོད་ལེ་རེད།(ཡོད་རེད)",
+          "wylie": "mang che ba bzhon yag 'od le red / (yod red)",
+          "lhasa": "mangchewa shönyak ö-le-re' (yo-re')",
+          "zh": "大多數都在產奶呢。"
+        },
+        {
+          "speaker": "རྡོ་རྗེ་ (多傑)",
+          "tib": "ར་ལུག་ཡོད་པས།",
+          "wylie": "ra lug yod pas /",
+          "lhasa": "ra luk yö'-pä",
+          "zh": "有養山羊和綿羊嗎？"
+        },
+        {
+          "speaker": "འབྲོག་མོ་ (牧民女主人)",
+          "tib": "ར་དགུ་བཅུ་དང་ལུག་བརྒྱད་བཅུ་ཙ་འོད།(ཡོད)",
+          "wylie": "ra dgu bcu dang lug brgyad bcu tsa 'od / (yod)",
+          "lhasa": "ra kupcu thang luk kyäpcu tsa ö' (yö')",
+          "zh": "有九十隻山羊，大約八十隻綿羊。"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "འདི་སྦིད་པ་(སྦུད་པ་)རེད་པས། ག་འདྲས་ཟེ་རྒྱག་དགོས་རེད།",
+          "wylie": "'di sbid pa (sbud pa) red pas / ga 'dras ze rgyag dgos red /",
+          "lhasa": "ti pipa (püpa) re'-pä / khanträ se kya' ko-re'",
+          "zh": "這個是皮風箱吧？要怎麼拉呢？"
+        },
+        {
+          "speaker": "འབྲོག་མོ་ (牧民女主人)",
+          "tib": "ཨོ་ཨོ་སླེབས་སོང་། འདི་ངའི་བུ་རེད། ཁོང་རྒན་བློ་བཟང་དང་རྒན་རྡོ་རྗེ་རེད། ལྷ་ས་ནས་འོང་ལེ་རེད།(ཡོང་པ་རེད)",
+          "wylie": "o o slebs song / 'di nga'i bu red / khong rgan blo bzang dang rgan rdo rje red / lha sa nas 'ong le red / (yong pa red)",
+          "lhasa": "o o lep-song / ti ngä phu re' / khong gän losang thang gän torce re' / lhasa nä ong-le-re' (yongpa-re')",
+          "zh": "喔喔，他回來了！這是我兒子。這兩位是洛桑先生和多傑先生，從拉薩來的。"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "ཁམས་བཟང་།",
+          "wylie": "khams bzang /",
+          "lhasa": "khamsang",
+          "zh": "你好！"
+        },
+        {
+          "speaker": "བུ་ (兒子)",
+          "tib": "རྒན་ཁམས་བཟང་།",
+          "wylie": "rgan khams bzang /",
+          "lhasa": "gän khamsang",
+          "zh": "先生們好！"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "ག་པར་ཕྱིན་པ།",
+          "wylie": "ga par phyin pa /",
+          "lhasa": "khapar chin-pa",
+          "zh": "你剛才去哪裡了？"
+        },
+        {
+          "speaker": "བུ་ (兒子)",
+          "tib": "ལུང་པའི་ཕུ་ལ་སེར་ཤ་སྒྲུག་གར་ཕྱིན་པ་ཡིན།",
+          "wylie": "lung pa'i phu la ser sha sgrug gar phyin pa yin /",
+          "lhasa": "lungpä phu la sersha truk-kar chinpa-yin",
+          "zh": "我去山谷上頭採黃蘑菇了。"
+        },
+        {
+          "speaker": "བློ་བཟང་ (洛桑)",
+          "tib": "ད་རེས་ངར་སེར་ཤ་ཏིག་ཙ་(ཏོག་ཙམ་)བཙོང་ན་འགྲིག་གི་རེད་པས།",
+          "wylie": "da res ngar ser sha tig tsa (tog tsam) btsong na 'grig gi red pas /",
+          "lhasa": "thare' ngar sersha tiktsa (toktsam) tsong na trik-ki-re'-pä",
+          "zh": "這回能賣給我一點黃蘑菇嗎？"
+        },
+        {
+          "speaker": "བུ་ (兒子)",
+          "tib": "ཡིན་ད་ཡིན།",
+          "wylie": "yin da yin /",
+          "lhasa": "yin-tha-yin",
+          "zh": "當然可以呀！"
+        }
+      ]
+    },
+    {
+      "lesson": 31,
+      "titleTib": "འབྲོག་པའི་འཚོ་བའི་སྐོར།",
+      "titleEn": "The Nomad Way of Life",
+      "titleZh": "牧民的生活",
+      "sceneZh": "卓瑪迎接遠行歸來的洛桑，聽他講述汽車拋錨後借宿牧民黑帳篷的見聞；語法重點為 V+དགོས་བྱུང་「當然」、回聲疑問助詞 ཨས། 與疊音表現形容詞。",
+      "lines": [
+        {
+          "speaker": "卓瑪",
+          "tib": "ཕྱག་ཕེབས་གནང་བྱུང་། སྐུ་ལས་ཁག་བྱུང་ངས།",
+          "wylie": "phyag phebs gnang byung / sku las khag byung ngas /",
+          "lhasa": "chakphep nang cung / kule' khak cung-nge'",
+          "zh": "歡迎回來！路上辛苦了吧？"
+        },
+        {
+          "speaker": "洛桑",
+          "tib": "ཨའོ་ཙ་བྱུང་།",
+          "wylie": "a'o tsa byung /",
+          "lhasa": "o'tsa cung",
+          "zh": "還好，不算太累。"
+        },
+        {
+          "speaker": "卓瑪",
+          "tib": "ད་རེས་ཉི་མ་མང་པོ་འགོར་གནང་ཡག་རེ་བྱས་སོང་།",
+          "wylie": "da res nyi ma mang po 'gor gnang yag re byas song /",
+          "lhasa": "thare nyima mangpo kor nang-ya' re chä' song",
+          "zh": "這次耽擱了好幾天，發生什麼事了？"
+        },
+        {
+          "speaker": "洛桑",
+          "tib": "མོ་ཊ་སྐྱོན་ཤོར་སོང་། སེམས་ཁྲལ་བྱུང་ངས།",
+          "wylie": "mo Ta skyon shor song / sems khral byung ngas /",
+          "lhasa": "mota kyön shōr song / semthrǟ' cung-nge'",
+          "zh": "車子拋錨了。妳擔心了吧？"
+        },
+        {
+          "speaker": "卓瑪",
+          "tib": "ཡོང་དགོས་བྱུང་། ཨ་ནི།",
+          "wylie": "yong dgos byung / a ni /",
+          "lhasa": "yong kocung / ani",
+          "zh": "當然擔心啊！後來呢？"
+        },
+        {
+          "speaker": "洛桑",
+          "tib": "དགོང་དག་གཅིག་འབྲོག་པའི་ནང་ལ་གནས་ཚང་གཡར་ནས་བསྡད་པ་ཡིན།",
+          "wylie": "dgong dag gcig 'brog pa'i nang la gnas tshang g.yar nas bsdad pa yin /",
+          "lhasa": "kongta' cik trokpä' nang la nä'tshang yar nä' tä'payin",
+          "zh": "我們在牧民家借宿了一晚。"
+        },
+        {
+          "speaker": "卓瑪",
+          "tib": "སྦྲ་གུར་(སྦ་གུར་)ནང་ལ་ཨས།",
+          "wylie": "sbra gur (sba gur) nang la as /",
+          "lhasa": "drakur (bakur) nang la ä'",
+          "zh": "在黑帳篷裡嗎？"
+        },
+        {
+          "speaker": "洛桑",
+          "tib": "ཡིན་དགོས་བྱུང་། སྦྲ་གུར་ཆེན་པོ་ཞེ་པོ་ཅིག་(ཞིག་)འདུག སྒོ་ཡར་འཛུལ་དུས་ཀར་རྒྱུག་(ཀ་རྒྱུག་)གཅིག་ལ་གདོང་མོ་རག་ཤན་གཅིག་བཏགས་བཞག་བཞག",
+          "wylie": "yin dgos byung / sbra gur chen po zhe po cig (zhig) 'dug sgo yar 'dzul dus kar rgyug (ka rgyug) gcig la gdong mo rag shan gcig btags bzhag bzhag",
+          "lhasa": "yinkocung / drakur chenpo shipu ci' du' / ko yar tsü' thü' karkyu' cik la tongmo rakshän cik taksha' sha'",
+          "zh": "那當然！帳篷非常大。一走進門，就看到一根帳篷柱子上綁著一個鑲銅箍的酥油茶筒。"
+        },
+        {
+          "speaker": "洛桑",
+          "tib": "སྦྲ་གུར་གྱི་དཀྱིལ་དེར་ཐབ་ཆེན་པོ་གཅིག་འདུག དེའི་ནང་ལ་མེ་དམར་ལྷབ་ལྷབ་འབར་གིས་(འབར་གི་འདུག་) ང་ཚོ་སྦྲ་གུར་ནང་ལ་སླེབས་པ་དག་ ཚ་སོབ་སོབ་བྱས་བྱུང་།",
+          "wylie": "sbra gur gyi dkyil der thab chen po gcig 'dug de'i nang la me dmar lhab lhab 'bar gis ('bar gi 'dug) nga tsho sbra gur nang la slebs pa dag tsha sob sob byas byung /",
+          "lhasa": "drakur kyi kyī: ther thap chenpo cik du' / thē' nang la me mar lhaplhap pargi' / ngatsho drakur nang la lep-pa-ta' tsha sopsop chä' cung",
+          "zh": "帳篷中央有個大灶台，裡面爐火熊熊燃燒。我們一進帳篷，立刻覺得暖烘烘的。"
+        },
+        {
+          "speaker": "洛桑",
+          "tib": "སྦྲ་གུར་གྱི་མཐར་ལྕགས་སྒམ་དང་། འབྲུ་དོ་པོ་བརྩིགས་བཞག་བཞག",
+          "wylie": "sbra gur gyi mthar lcags sgam dang / 'bru do po brtsigs bzhag bzhag",
+          "lhasa": "drakur kyi thār cākkam tang / dru thopo tsiksha' sha'",
+          "zh": "帳篷周圍整齊地疊放著鐵皮箱和成袋的糧食。"
+        },
+        {
+          "speaker": "洛桑",
+          "tib": "སྦྲ་གུར་གྱི་སྦུག་དེར་མཆོད་ཤོམ་ཅིག་འདུག དེའི་གཤམ་དེར་འབོལ་གདན་ཆ་གཉིས་བརྒྱབ་བཞག་བཞག དེའི་སྒང་ལ་ཁ་གདན་བྱ་འབྲུག་ཆ་ཅིག་(ཞིག་)བརྒྱབ་བཞག་བཞག རྡོ་རྗེ་ང་གཉིས་དེའི་སྒང་ལ་བཞག་བྱུང་།",
+          "wylie": "sbra gur gyi sbug der mchod shom cig 'dug de'i gsham der 'bol gdan cha gnyis brgyab bzhag bzhag de'i sgang la kha gdan bya 'brug cha cig (zhig) brgyab bzhag bzhag rdo rje nga gnyis de'i sgang la bzhag byung /",
+          "lhasa": "drakur kyi pu' ther chö'shom ci' du' / thē' sham ther bö:tän cha nyi' kyapsha' sha' / thē' kang la khatän chatru' cha ci' kyapsha' sha' / torje nganyi' thē' kang la sha' cung",
+          "zh": "帳篷最裡面設有一座佛龕，下面鋪著兩對厚墊子，上頭還鋪了一對飛鳥雲龍紋的卡墊，主人就安排多傑和我睡在那上面。"
+        },
+        {
+          "speaker": "洛桑",
+          "tib": "འབྲོག་མོ་སྟེར་བཟོ་དོད་པོ་ཅིག་འདུག མགོ་ནས་རྟིང་པར་མ་སླེབས་ཙ་བར་དུ་དངུལ་དང་གཡུ། བྱུ་རུ་ཅི་དག་མང་པོ་བཏགས་བཞག་",
+          "wylie": "'brog mo ster bzo dod po cig 'dug mgo nas rting par ma slebs tsa bar du dngul dang g.yu / byu ru ci dag mang po btags bzhag",
+          "lhasa": "trokmo terse thöpo ci' du' / ko nä' tīngpar ma lep tsa phartu ngü: tang yu / churu ci-ta' mangpo taksha'",
+          "zh": "那位牧區姑娘打扮得十分氣派，從頭到腳佩掛著許多銀飾、綠松石和珊瑚之類的首飾。"
+        },
+        {
+          "speaker": "洛桑",
+          "tib": "གོམ་པ་རྒྱག་དུས་ཤི་ལིག་ཤི་ལིག་ཟེར་གྱིས་(ཟེར་གྱི་འདུག་) པགས་ཚགས་ཀྱི་གོང་གཤམ་དང་ཕུ་དུང་ཅི་དག་ལ་གོས་སྣམ་དམར་པོ་དང་ལྗང་ཁུའི་མཐའ་རྒྱན་བཏང་ནས་དངོས་འབྲེལ་འཇའ་བ་ནང་བཞིན་སྙིང་རྗེ་པོ་ཅིག་(ཞིག་)འདུག",
+          "wylie": "gom pa rgyag dus shi lig shi lig zer gyis (zer gyi 'dug) pags tshags kyi gong gsham dang phu dung ci dag la gos snam dmar po dang ljang khu'i mtha' rgyan btang nas dngos 'brel 'ja' ba nang bzhin snying rje po cig (zhig) 'dug",
+          "lhasa": "kompa kyaktu' shīlik shīlik sergi' / paktsha' kyi khongsham tang photung ci-ta' la khönam marpo tang jangkhu' thä:kyän tang nä' ngö:tre: jawa nangshin nyingjepu ci' du'",
+          "zh": "她走起路來叮噹作響，羊皮藏袍的領口、下襬和袖口都鑲著紅綠兩色的氆氌錦邊，真的像彩虹一樣好看。"
+        },
+        {
+          "speaker": "卓瑪",
+          "tib": "ཡང་འབྲོག་མོར་སེམས་པ་ཤོར་པ་འདྲ།",
+          "wylie": "yang 'brog mor sems pa shor pa 'dra /",
+          "lhasa": "yang trokmor sempa shorpa dra",
+          "zh": "看來你又迷上牧區姑娘了吧！"
+        },
+        {
+          "speaker": "洛桑",
+          "tib": "ཡང་མིག་སེར་ལང་པ་འདྲ།",
+          "wylie": "yang mig ser lang pa 'dra /",
+          "lhasa": "yang mīkser langpa dra",
+          "zh": "看來妳又吃醋了吧！"
+        },
+        {
+          "speaker": "合唱",
+          "tib": "ཧ་ཧ་ཧ།",
+          "wylie": "ha ha ha /",
+          "lhasa": "ha ha ha",
+          "zh": "哈哈哈！"
+        }
+      ]
+    },
+    {
+      "lesson": 32,
+      "titleTib": "གྲོང་ཁྱེར་གྱི་འཚོ་བ་སྐྱེལ་སྟངས།",
+      "titleEn": "City life",
+      "titleZh": "城市生活",
+      "sceneZh": "拉薩現代家庭中母子與父女的日常對話，涉及放學回家、冰箱果汁、洗衣機、衛星電視轉播網球賽與出門找車鑰匙；語法重點為名物化詞尾 སྟངས「……的方式」、間接問句與 ལོང་「有時間做……」。",
+      "lines": [
+        {
+          "speaker": "兒子",
+          "tib": "ཨ་མ་ལགས།",
+          "wylie": "a ma lags /",
+          "lhasa": "āmala'",
+          "zh": "媽！"
+        },
+        {
+          "speaker": "母親",
+          "tib": "ཨ། སླབ་གྲྭ་(སློབ་གྲྭ་)གྲོལ་སོང་ངས།",
+          "wylie": "a / slab grwa (slob grwa) grol song ngas /",
+          "lhasa": "a / laptra thrö: song-nge'",
+          "zh": "哎，放學了嗎？"
+        },
+        {
+          "speaker": "兒子",
+          "tib": "གྲོལ་སོང་། ཚ་ལུ་མའི་ཁུ་བ་ཡོད་པས།",
+          "wylie": "grol song / tsha lu ma'i khu ba yod pas /",
+          "lhasa": "thrö: song / tshalumä' khuwa yö'pä'",
+          "zh": "放學了。家裡有柳橙汁嗎？"
+        },
+        {
+          "speaker": "母親",
+          "tib": "ཡོད་རེད། འཁྱག་སྒམ་ནང་ལ་ལྟོས་དང་། སྟོད་ཐུང་བཙོག་པ་དེ་དེར་མ་བཞག ཁྲུས་སྒམ་ནང་ལ་བླུག་ཤིག",
+          "wylie": "yod red / 'khyag sgam nang la ltos dang / stod thung btsog pa de der ma bzhag khrus sgam nang la blug shig",
+          "lhasa": "yö:re' / khyākkam nang la tö' tang / tö'thung tsokpa the ther ma sha' / thrūkam nang la luk shi'",
+          "zh": "有啊，去冰箱裡找找看。別把髒上衣扔在那兒，放進洗衣機裡去。"
+        },
+        {
+          "speaker": "兒子",
+          "tib": "ཨོ། པཱ་ལགས། ཆུ་ཚོད་དྲུག་པར་བརྙན་འཕྲིན་ནང་ལ་འཛམ་གླིང་དྲ་བའི་སྤོ་ལོའི་འགྲན་བསྡུར་བསྟན་གྱི་རེད།",
+          "wylie": "o / pA lags / chu tshod drug par brnyan 'phrin nang la 'dzam gling dra ba'i spo lo'i 'gran bsdur bstan gyi red /",
+          "lhasa": "o / pāla' / chūtsö' thrukpar nyǟntrin nang la dzamling thrawä' pōlö' träntur tän-gi re'",
+          "zh": "啊，爸爸！六點鐘電視裡會轉播世界網球錦標賽呢。"
+        },
+        {
+          "speaker": "父親",
+          "tib": "ཐད་ཀར་ཡོང་གི་རེད་པས།",
+          "wylie": "thad kar yong gi red pas /",
+          "lhasa": "thäkar yong-gi re'pä'",
+          "zh": "是現場直播嗎？"
+        },
+        {
+          "speaker": "兒子",
+          "tib": "རེད། སྲུང་སྐར་འཕྲིན་སྐྱེལ་ནས་ཐད་ཀར་བསྟན་གྱི་རེད།",
+          "wylie": "red / srung skar 'phrin skyel nas thad kar bstan gyi red /",
+          "lhasa": "re' / sūngkar thrinkyē: nä' thäkar tän-gi re'",
+          "zh": "是的，透過衛星轉播現場直播。"
+        },
+        {
+          "speaker": "父親",
+          "tib": "མཐའ་མའི་འགྲན་བསྡུར་རེད་པས།",
+          "wylie": "mtha' ma'i 'gran bsdur red pas /",
+          "lhasa": "thāmä' träntur re'pä'",
+          "zh": "是決賽嗎？"
+        },
+        {
+          "speaker": "兒子",
+          "tib": "རེད། ཡང་དང་པོ་སུ་ཡིན་མིན་དེ་རིང་ཧ་གོ་གི་རེད།",
+          "wylie": "red / yang dang po su yin min de ring ha go gi red /",
+          "lhasa": "re' / yang thangpo sū yin min thering hako-gi re'",
+          "zh": "是啊，今天就會知道誰是冠軍了。"
+        },
+        {
+          "speaker": "父親",
+          "tib": "ཡིན་ནའི་(ཡིན་ནའང་)ལྟ་ལོང་མེད། ད་ལྟ་ཚོགས་འདུར་འགྲོ་དགོས་རེད། སྒྲོལ་མ་ལགས་ངའི་མོ་ཊའི་ལྡེ་མིག་གཟིགས་བྱུང་ངས།",
+          "wylie": "yin na'i (yin na'ng) lta long med / da lta tshogs 'dur 'gro dgos red / sgrol ma lags nga'i mo Ta'i lde mig gzigs byung ngas /",
+          "lhasa": "yinnä' tā long me' / thanta tshōntur dro ko-re' / trö:mala' ngä' motä' temi' si' cung-nge'",
+          "zh": "可是我沒時間看了，現在得去開會。卓瑪，妳看到我的車鑰匙了嗎？"
+        },
+        {
+          "speaker": "母親（卓瑪）",
+          "tib": "སྒྲ་ཕབ་འཁོར་ལོའི་སྒང་ལ་འདུག",
+          "wylie": "sgra phab 'khor lo'i sgang la 'dug",
+          "lhasa": "trapap khōrlö' kang la du'",
+          "zh": "在錄音機上面呢。"
+        }
+      ]
+    },
+    {
+      "lesson": 33,
+      "titleTib": "འོང་སྐོར།",
+      "titleEn": "The harvest festival",
+      "titleZh": "望果節（轉莊稼節）",
+      "sceneZh": "班覺詢問洛桑日前去曲水參加望果節的熱鬧情形，談到騎射三項與背誦佛經繞田祈福的習俗；語法重點為省略動詞助詞、句首與句末感嘆語氣詞，以及自我修正與記憶助動詞。",
+      "lines": [
+        {
+          "speaker": "班覺",
+          "tib": "ཨོ། བློ་བཟང་ལགས། ཁའི་ས་ཁའི་ཉིན་(ཁ་སང་ཁ་ཉིན་)ཁྱེད་རང་བཞུགས་མི་འདུག ག་པར་ཕེབས་པ།",
+          "wylie": "o / blo bzang lags / kha'i sa kha'i nyin (kha sang kha nyin) khyed rang bzhugs mi 'dug ga par phebs pa /",
+          "lhasa": "o / lobsangla' / khäsang khanyi' khyerang shu' mintu' / khapar phep-pa",
+          "zh": "嗨，洛桑！這幾天都沒見到你，去哪兒了？"
+        },
+        {
+          "speaker": "洛桑",
+          "tib": "ཆུ་ཤུར་འོང་སྐོར་ལ་ཕྱིན་པ་ཡིན།",
+          "wylie": "chu shur 'ong skor la phyin pa yin /",
+          "lhasa": "chushur ongkor la chinpayin",
+          "zh": "我去曲水參加望果節了。"
+        },
+        {
+          "speaker": "班覺",
+          "tib": "ཨ་ལའི། ཆུ་ཤུར་འོང་སྐོར་འཁྲུག་པོ་ཞེ་དྲགས་ཡོད་པ་འདྲ།",
+          "wylie": "a la'i / chu shur 'ong skor 'khrug po zhe drags yod pa 'dra /",
+          "lhasa": "alä' / chushur ongkor thrūkpo shitra' yö'pa dra",
+          "zh": "哎呀！曲水的望果節一定非常熱鬧吧！"
+        },
+        {
+          "speaker": "洛桑",
+          "tib": "དཔེ་རང་རེད།",
+          "wylie": "dpe rang red /",
+          "lhasa": "pe rang re'",
+          "zh": "真是熱鬧極了！"
+        },
+        {
+          "speaker": "班覺",
+          "tib": "རྟ་རྒྱུག་གི་རེད་པས།",
+          "wylie": "rta rgyug gi red pas /",
+          "lhasa": "tā kyu'gi re'pä'",
+          "zh": "有賽馬嗎？"
+        },
+        {
+          "speaker": "洛桑",
+          "tib": "རྟ་རྒྱུག་གི་རེད། ད་དུང་། ས་ཤུར་གྱི་གཡོན་ཕྱོགས་ལ་འབེན་གསུམ་འབང་འགྲིག(འབྲང་འགྲིག)ནས་བཙུགས་ཡོད་རེད། རྟ་རྒྱུག་ནས་འབེན་གཅིག་ལ་གདུང་བཙུགས་གཅིག་ལ་མདའ་བརྒྱབ་གཅིག་ལ་མེ་མདའ་བརྒྱབ་དགོས་རེད།",
+          "wylie": "rta rgyug gi red / da dung / sa shur gyi g.yon phyogs la 'ben gsum 'bang 'grig ('brang 'grig) nas btsugs yod red / rta rgyug nas 'ben gcig la gdung btsugs gcig la mda' brgyab gcig la me mda' brgyab dgos red /",
+          "lhasa": "tā kyu'gi re' / thatung / sashur kyi yöncho' la pen sum trangtri' nä' tsu' yö:re' / tā kyu' nä' pen cik la tung tsu' cik la da kyap cik la menda kyap ko-re'",
+          "zh": "有賽馬啊！而且在賽馬道左邊排成一列豎起三個靶子，騎手得在奔馳的馬背上先朝第一個靶刺長矛，再向第二個射箭，最後向第三個開火槍。"
+        },
+        {
+          "speaker": "班覺",
+          "tib": "གསུམ་ཀར་བྱེད་ཐུབ་མཁན་འདུག་གས།",
+          "wylie": "gsum kar byed thub mkhan 'dug gas /",
+          "lhasa": "sumkar che' thupnyän du'gä'",
+          "zh": "三樣都能做到的人多嗎？"
+        },
+        {
+          "speaker": "洛桑",
+          "tib": "མང་པོ་འདུག",
+          "wylie": "mang po 'dug",
+          "lhasa": "mangpo du'",
+          "zh": "有很多呢。"
+        },
+        {
+          "speaker": "班覺",
+          "tib": "འོང་སྐོར་ལ་ཆོས་པོ་ཏི་སྒལ་པར་ཁྱེར་བྱས་འོང་གར་སྐོར་ར་(སྐོར་བ་)རྒྱག་གི་རེད་ཟེར་གྱིས་(ཟེར་གྱི་འདུག) རེད་པས།",
+          "wylie": "'ong skor la chos po ti sgal par khyer byas 'ong gar skor ra (skor ba) rgyag gi red zer gyis (zer gyi 'dug) red pas /",
+          "lhasa": "ongkor la chö' poti kälpar khyer chä' ongkar kōrra kyu'gi re' sergi' / re'pä'",
+          "zh": "聽說望果節時人們會背著經書繞著農田巡行，是真的嗎？"
+        },
+        {
+          "speaker": "洛桑",
+          "tib": "རེད། སྐུ་གསུང་ཐུགས་རྟེན་མང་པོ་གདན་འདྲེན་ཞུས་ནས་འོང་གར་སྐོར་ར་རྒྱག་གི་རེད།",
+          "wylie": "red / sku gsung thugs rten mang po gdan 'dren zhus nas 'ong gar skor ra rgyag gi red /",
+          "lhasa": "re' / ku sung thukten mangpo tän-dren shu' nä' ongkar kōrra kyu'gi re'",
+          "zh": "是的，大家會迎請許多佛像、佛經與佛塔繞著田地巡遊。"
+        }
+      ]
+    },
+    {
+      "lesson": 34,
+      "titleTib": "ཨེམ་ཆི་བསྟེན་པ།",
+      "titleEn": "A visit to the doctor",
+      "titleZh": "看藏醫",
+      "sceneZh": "病人因頭痛、關節痠痛與反胃前去就醫，藏醫把脈診斷為風寒並囑咐早晚服藥與發汗方法；語法重點為時間連接詞「……之前」(མ་+V+གོང་ལ་)與「……之後」(རྗེས་ལ་ / གཞུག་ལ་ / བྱས)。",
+      "lines": [
+        {
+          "speaker": "醫生",
+          "tib": "ཁྱེད་རང་ག་རེ་བྱུང་གི་འདུག",
+          "wylie": "khyed rang ga re byung gi 'dug",
+          "lhasa": "khyerang khare cung-gi du'",
+          "zh": "您哪裡不舒服？"
+        },
+        {
+          "speaker": "病人",
+          "tib": "ང་མགོ་དང་། རྐང་ལག་གི་ཚིགས་གཞི་ག་ས་ག་ལ་ན་གིས།(ན་གི་འདུག)",
+          "wylie": "nga mgo dang / rkang lag gi tshigs gzhi ga sa ga la na gis / (na gi 'dug)",
+          "lhasa": "nga ko tang / kāngla' ki tshīkshi khasakha la nagi'",
+          "zh": "我頭疼，手腳的關節也到處都痛。"
+        },
+        {
+          "speaker": "醫生",
+          "tib": "ཞལ་ལག་གི་བྲོ་བ་སྔར་རྒྱུན་ནང་བཞིན་འདུག་གས།",
+          "wylie": "zhal lag gi bro ba sngar rgyun nang bzhin 'dug gas /",
+          "lhasa": "shälla' ki throwa ngarkyun nangshin du'gä'",
+          "zh": "吃東西的味道還跟平常一樣嗎？"
+        },
+        {
+          "speaker": "病人",
+          "tib": "མི་འདུག ལྟོ་ཆས་ལ་བྲོ་བ་མེད་པ་དང་། ཏེག་ཙ་(ཏོག་ཙམ་)བཟས་པ་ད་ག་ར་སྐྱུག་མེར་ལང་གིས།",
+          "wylie": "mi 'dug lto chas la bro ba med pa dang / teg tsa (tog tsam) bzas pa da ga ra skyug mer lang gis /",
+          "lhasa": "mintu' / tōcä' la throwa me'pa tang / tektsa sä'pa thakara kyūkmer lang-gi'",
+          "zh": "不一樣，吃東西一點味道也沒有，稍微吃一點就立刻想吐。"
+        },
+        {
+          "speaker": "醫生",
+          "tib": "ཞལ་གདངས་གནང་ད་(དང་)། ལྗགས་མར་རྐྱངས་གནང་ད། ཨོ། མགུལ་སྙུང་གི་མི་འདུག་གས།",
+          "wylie": "zhal gdangs gnang da (dang) / ljags mar rkyangs gnang da / o / mgul snyung gi mi 'dug gas /",
+          "lhasa": "shä:tang nang tha / ja' mar kyang nang tha / o / kü: nyūng-gi mintu'gä'",
+          "zh": "請張開嘴，把舌頭伸出來。嗯，喉嚨會痛嗎？"
+        },
+        {
+          "speaker": "病人",
+          "tib": "ལྟོ་ཆས་མིག་དུས་(མིད་དུས་)མིད་པ་ཏེག་ཙ་ན་གིས།",
+          "wylie": "lto chas mig dus (mid dus) mid pa teg tsa na gis /",
+          "lhasa": "tōcä' mī'thü' mī'pa tektsa nagi'",
+          "zh": "吞東西的時候，喉嚨有點痛。"
+        },
+        {
+          "speaker": "醫生",
+          "tib": "ཕྱག་བསྟན་རོགས་གནང་ད། ངས་ཕྱག་རྩ་གཅིག་ལྟ་གི་ཡིན། ཁྱེད་རང་མགུལ་ཆམ་བཞེས་པ་རེད། ཉི་མ་གསུམ་གྱི་གསོལ་སྨན་ཡོད། འདི་ཚོ་བཞེས་ན་གཏན་གཏན་དྭངས་གི་རེད།",
+          "wylie": "phyag bstan rogs gnang da / ngas phyag rtsa gcig lta gi yin / khyed rang mgul cham bzhes pa red / nyi ma gsum gyi gsol sman yod / 'di tsho bzhes na gtan gtan dwangs gi red /",
+          "lhasa": "cha' tän ro'nang tha / ngä' chāktsa cik tāgiyin / khyerang kū:cham she'pa re' / nyima sum kyi sö:män yö' / thitsho she' na täntän thrö:gi re'",
+          "zh": "請把手伸出來，我來給您把個脈。您是著涼感冒了。這裡有三天的藥，吃了這些肯定會好起來的。"
+        },
+        {
+          "speaker": "病人",
+          "tib": "ཨེམ་ཆི་ལགས། སྨན་འདི་ཚོ་ག་འདྲས་ཟེ་ཟ་དགོས་རེད།",
+          "wylie": "em chi lags / sman 'di tsho ga 'dras ze za dgos red /",
+          "lhasa": "emchila' / män thitsho khanträ' se sa ko-re'",
+          "zh": "大夫，這些藥應該怎麼吃？"
+        },
+        {
+          "speaker": "醫生",
+          "tib": "རིལ་བུ་དམར་པོ་འདི་ཞོགས་གས་(ཞོགས་པ་)ཞལ་ལག་རྗེས་ལ་རིལ་བུ་གསུམ་ཆུ་ཁོལ་དྲོད་འཇམ་གྱིས་བཞེས་རྒྱུ་དང་། དགོངས་དྲོ་མ་གཟིམ་གོང་ལ་ཐང་འདི་སྟིར་ནས་མཆོད་བྱས་གཟིམ་ཆས་དྲོ་པོ་བཞེས་ནས་གཟིམ་བྱས་རྔུལ་ནག་དོན་པ་གནང་དགོས་རེད།",
+          "wylie": "ril bu dmar po 'di zhogs gas (zhogs pa) zhal lag rjes la ril bu gsum chu khol drod 'jam gyis bzhes rgyu dang / dgongs dro ma gzim gong la thang 'di stir nas mchod byas gzim chas dro po bzhes nas gzim byas rngul nag don pa gnang dgos red /",
+          "lhasa": "ri:pu marpo thi shok-kä' shälla' jē' la ri:pu sum chukhö: thröncam kyi she'gyu tang / kongtro ma sim khong la thāng thi tīr nä' chö' chä' simchä' thropo she' nä' sim chä' ngü:na' thönpa nang ko-re'",
+          "zh": "這種紅藥丸早上飯後用溫開水送服三顆；晚上睡前把這服湯藥煎好喝下，再蓋上暖和的被子睡覺發發汗就行了。"
+        },
+        {
+          "speaker": "病人",
+          "tib": "ཐུགས་ཆེ་གནང་། བཞུགས་གདན་འཇགས་གོ",
+          "wylie": "thugs che gnang / bzhugs gdan 'jags go",
+          "lhasa": "thukche nang / shu'tän ja'ko",
+          "zh": "謝謝您，再見！"
+        },
+        {
+          "speaker": "醫生",
+          "tib": "ག་ལེར་ཕེབས།",
+          "wylie": "ga ler phebs /",
+          "lhasa": "khale phep",
+          "zh": "慢走！"
+        }
+      ]
+    },
+    {
+      "lesson": 35,
+      "titleTib": "ན་ཚའི་སྐོར།",
+      "titleEn": "Illness",
+      "titleZh": "談論疾病（兼讀阿古登巴故事）",
+      "sceneZh": "包含兩部分：多傑因泡溫泉引發風濕而與洛桑搭車前往澤當就醫的對話，以及機智故事〈阿古登巴治禿頭〉；語法重點為使動詞與結果動詞（causative & resultative）的配對區辨。",
+      "lines": [
+        {
+          "speaker": "多傑",
+          "tib": "ཆུ་ཚན་ལ་ཕྱིན་ནས་ངའི་གྲུམ་བུའི་ན་ཚ་དེ་བསླང་སོང་སྟེ་ད་དྲག་ངོ་བསྟན་གིས།",
+          "wylie": "chu tshan la phyin nas nga'i grum bu'i na tsha de bslang song ste da drag ngo bstan gis /",
+          "lhasa": "chūtsän la chin nä' ngä' thrumpü' natsa the lang song-te tha thra'ngo tängi'",
+          "zh": "去了溫泉之後我的風濕又犯了，不過現在已經在好轉了。"
+        },
+        {
+          "speaker": "多傑",
+          "tib": "ཡིན་ནའི། ཨེམ་ཆི་ཅིག་བསྟེན་དགོས་བྱེད་པ་(བྱེད་པ་འདུག) དྭགས་པོའི་བརྒྱུད་འདོ་པར་(འདི་པར་)ཨེམ་ཆི་གཅིག་རག་ཨ་ཡོང་། འདོ་པར་མེད་ནའི་(ནའང་)རྩེ་ཐང་ལ་གཏན་གཏན་ཡོད་ཀྱི་རེད།",
+          "wylie": "yin na'i / em chi cig bsten dgos byed pa (byed pa 'dug) dwags po'i brgyud 'do par ('di par) em chi gcig rag a yong / 'do par med na'i (na'ng) rtse thang la gtan gtan yod kyi red /",
+          "lhasa": "yinnä' / emchi ci' ten ko-che'pa / thakpö' kyu' topar emchi cik ra' ayong / topar me'nä' tsetang la täntän yö'ki re'",
+          "zh": "儘管如此，還是得找位醫生看看。塔工這一帶不知找不找得到醫生？這裡沒有的話，澤當肯定有的。"
+        },
+        {
+          "speaker": "洛桑",
+          "tib": "ཡོད་ད་ཡོད། དེར་མི་དམངས་སྨན་ཁང་དང་སྒེར་གྱི་སྨན་ཁང་གཉིས་ཀ་ཡོད་རེད། ང་གཉིས་མོ་ཊ་གཅིག་སྒུག་ན་ཡག་ག་མི་ཡོང་ངས།",
+          "wylie": "yod da yod / der mi dmangs sman khang dang sger gyi sman khang gnyis ka yod red / nga gnyis mo Ta gcig sgug na yag ga mi yong ngas /",
+          "lhasa": "yö' tha yö' / ther mimang mänkhang tang ker kyi mänkhang nyi'ka yö:re' / nganyi' mota cik ku' na yakka miyong-ngä'",
+          "zh": "當然有啦！那裡人民醫院和私人診所都有。我們等輛順風車比較好吧？"
+        },
+        {
+          "speaker": "多傑",
+          "tib": "ད་ག་རང་རེད། ཟམ་པ་དེ་ཕར་དོན། ཤིང་སྡོང་ཕ་གིའི་འོག་ལ་བཞུགས་དོ། མོ་ཊ་ཅིག་མ་སླེབས་བར་དུ་ཇ་གཅིག་བསྐོལ་ག",
+          "wylie": "da ga rang red / zam pa de phar don / shing sdong pha gi'i 'og la bzhugs do / mo Ta cig ma slebs bar du ja gcig bskol ga",
+          "lhasa": "thakarang re' / sampa the phar thön / shīngtong phaki' o' la shu' tho / mota ci' ma lep phartu cha cik kö:ka",
+          "zh": "正是這樣。過了那座橋，到那棵樹下坐一會兒吧。趁車子還沒來，咱們燒壺茶。"
+        },
+        {
+          "speaker": "洛桑",
+          "tib": "ཨའུ། ཇ་སྐོལ་ལོང་ད་ཨ་ཡོང་།",
+          "wylie": "a'u / ja skol long da a yong /",
+          "lhasa": "au / cha kö: long tha ayong",
+          "zh": "哎呀，恐怕來不及燒茶了吧！"
+        },
+        {
+          "speaker": "多傑",
+          "tib": "ཨོའོ། ཕ་ནས་ཚུར་མོ་ཊ་ཅིག་ཡོང་གིས(ཡོང་གི་འདུག)",
+          "wylie": "o'o / pha nas tshur mo Ta cig yong gis (yong gi 'dug)",
+          "lhasa": "oo / pha nä' tshur mota ci' yong-gi'",
+          "zh": "看！那邊有輛車開過來了。"
+        },
+        {
+          "speaker": "洛桑",
+          "tib": "ཨ་ལྕག་ལགས། ང་གཉིས་རྩེ་ཐང་བར་དུ་འཁྲིད་གནང་ཐུབ་པ་འདུག་གས། ངའི་རོགས་པ་འདི་ཏེག་ཙ་(ཏོག་ཙམ་)བདེ་པོ་རང་མི་འདུག",
+          "wylie": "a lcag lags / nga gnyis rtse thang bar du 'khrid gnang thub pa 'dug gas / nga'i rogs pa 'di teg tsa (tog tsam) bde po rang mi 'dug",
+          "lhasa": "ācala' / nganyi' tsetang phartu thri' nang thup-pa du'gä' / ngä' rokpa thi tektsa tepo rang mintu'",
+          "zh": "大姊，能不能順路載我們到澤當？我這位朋友不太舒服。"
+        },
+        {
+          "speaker": "司機",
+          "tib": "འོང་འགྲིག་གི་རེད། བདེ་པོ་མེད་ན་མོ་ཊའི་ནང་ལ་ཡར་ཤོག དོ་དགོང་རྩེ་ཐང་ལ་འབྱོར་གྱི་རེད།",
+          "wylie": "'ong 'grig gi red / bde po med na mo Ta'i nang la yar shog do dgong rtse thang la 'byor gyi red /",
+          "lhasa": "ong trik-ki re' / tepo me' na motä' nang la yar sho' / thokong tsetang la jōr-gi re'",
+          "zh": "行，沒問題。不舒服就快上車吧，今晚就能到澤當。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "ཨ་ཁུ་སྟོན་པའི་སྒྲུང་།",
+          "wylie": "a khu ston pa'i sgrung /",
+          "lhasa": "āku tönpä' trung",
+          "zh": "〈阿古登巴的故事〉"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "ཨ་ཁུ་སྟོན་པའི་ལུང་པའི་ནང་ལ་མི་ཚང་ཕྱུག་པོ་ཅིག་ཡོད་པ་དང་། དེའི་ཕ་ཕའི་མགོ་ལ་སྐྲ་ཡོད་མ་རེད།",
+          "wylie": "a khu ston pa'i lung pa'i nang la mi tshang phyug po cig yod pa dang / de'i pha pha'i mgo la skra yod ma red /",
+          "lhasa": "āku tönpä' lungpä' nang la mitshang chukpu ci' yö'pa tang / thē' papä' ko la trā yö' mare'",
+          "zh": "阿古登巴所在的村谷裡有戶有錢人家，家裡的老爺爺是個禿頭。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "ཨ་ཁུ་སྟོན་པས་ཁོ་ལ་མགོ་སྐོར་ཅིག་བཏང་དགོས་བསམ་ནས་ཉིན་ལྟར་མི་ཚང་དེའི་སྒོ་འགྲམ་ནས་ལུང་པའི་མདའ་ལ་འགྲོ་ཁག་བྱེད་ཀྱི་ཡོད་རེད།",
+          "wylie": "a khu ston pas kho la mgo skor cig btang dgos bsam nas nyin ltar mi tshang de'i sgo 'gram nas lung pa'i mda' la 'gro khag byed kyi yod red /",
+          "lhasa": "āku tönpä' kho la kokor ci' tāng ko sam nä' nyintar mitshang thē' ko-dram nä' lungpä' da la dro kha' che'ki yö:re'",
+          "zh": "阿古登巴心想捉弄他一下，於是每天故意從那戶人家門口經過，裝作要往谷口下邊去辦事。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "ཉི་མ་ཅིག་ཕྱུག་པོ་དེས་ཨ་ཁུར་ཨ་ཡེ་ཨ་ཁུ། ཁྱེད་རང་ཉིན་ལྟར་རེ་བཞིན་ལུང་པའི་མདའ་ལ་ག་རེ་གནང་གར་ཕེབས་ཀྱི་ཡོད་ཟེ་དྲིས་པ་རེད།",
+          "wylie": "nyi ma cig phyug po des a khur a ye a khu / khyed rang nyin ltar re bzhin lung pa'i mda' la ga re gnang gar phebs kyi yod ze dris pa red /",
+          "lhasa": "nyima ci' chukpu the' ākur āye āku / khyerang nyintar reshin lungpä' da la khare nang-kar phepki yö' se thri'pa re'",
+          "zh": "有天富翁問阿古：「喂，阿古，你天天往谷口下邊走，是去辦什麼事呀？」"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "ཨ་ཁུས་ལུང་པའི་མདའ་ལ་ཀླད་དམར་ར་(སྤྱི་ཐེར་)མང་པོ་ཅིག་འདུག ངས་ཉི་མ་ཁ་ཤས་སྐྲ་བཙུག་ནའི། ད་དུང་བཙུགས་ཚར་མ་སོང་ཟེ་ལབ་པ་རེད།",
+          "wylie": "a khus lung pa'i mda' la klad dmar ra (spyi ther) mang po cig 'dug ngas nyi ma kha shas skra btsug na'i / da dung btsugs tshar ma song ze lab pa red /",
+          "lhasa": "āku' lungpä' da la lāmarra mangpo ci' du' / ngä' nyima khashä' trā tsu' nä' / thatung tsu' tshar ma song se lap-pa re'",
+          "zh": "阿古答道：「谷口下邊有好多禿頭的人，我這幾天都在幫他們種頭髮，還沒種完呢。」"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "མི་དེའི་སེམས་ལ་མགོ་ལ་སྐྲ་འཛུགས་རྒྱུ་ཡོད་པ་དེ་རིང་མ་གཏོགས་གོ་མ་མྱོང་། ཨ་ཁུ་སྟོན་པ་རིག་པ་ཅན་རང་རེད། མགོ་ལ་སྐྲ་འཛུག་ཐུབ་པ་དཔེ་རང་རེད།",
+          "wylie": "mi de'i sems la mgo la skra 'dzugs rgyu yod pa de ring ma gtogs go ma myong / a khu ston pa rig pa can rang red / mgo la skra 'dzug thub pa dpe rang red /",
+          "lhasa": "mi thē' sem la ko la trā dzu'gyu yö'pa thering ma-to' kho ma nyong / āku tönpa rikpacän rang re' / ko la trā dzu' thup-pa pe rang re'",
+          "zh": "那人心中暗想：「頭上還能種頭髮，這我倒頭一回聽說。阿古登巴真是聰明絕頂，連頭髮都能種，太厲害了！」"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "ད་ཡག་པོ་བྱུང་བསམ་ནས་ཨ་ཁུ་སྐུ་མཁྱེན་ང་ལ་ཡའི་སྐྲ་འཛུགས་རོགས་གནང་ཟེ་བཤད་ནས་ཨ་ཁུས་ལགས་སོ་ཞུ་དང་ཞུ། ངས་གནང་ཉིན་ཀར་ཞོགས་གས་བཅར་ཆོག་ཟེ་ལབ་པ་རེད།",
+          "wylie": "da yag po byung bsam nas a khu sku mkhyen nga la ya'i skra 'dzugs rogs gnang ze bshad nas a khus lags so zhu dang zhu / ngas gnang nyin kar zhogs gas bcar chog ze lab pa red /",
+          "lhasa": "tha yakpo cung sam nä' āku kumkhyen nga la yä' trā dzu' ro'nang se shä' nä' āku' la'so shu tha shu / ngä' nāngnyin-kar shok-kä' car cho' se lap-pa re'",
+          "zh": "他心想太好了，便請求道：「阿古，拜託你也幫我種種頭髮吧！」阿古說：「好的，沒問題！我後天一早就過來。」"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "ཉི་མ་གཉིས་རྗེས་ལ་ཨ་ཁུས་ཁོང་ཚོའི་ནང་ལ་ཕྱིན་ནས་མི་ཚང་དེས་ཨ་ཁུར་གསོལ་སྟོན་ཟབ་རྒྱས་ཞུས།",
+          "wylie": "nyi ma gnyis rjes la a khus khong tsho'i nang la phyin nas mi tshang des a khur gsol ston zab rgyas zhus /",
+          "lhasa": "nyima nyi' jē' la āku' khongtshö' nang la chin nä' mitshang the' ākur sö:tön sapkyä' shu'",
+          "zh": "兩天後阿古登巴來到他們家，那戶人家設下豐盛的款待。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "ཨ་ཁུས་ཁ་ལག་བཟས་ཚར་པའི་རྗེས་ལ། ཡབ་ཆེན་དབུ་བསིལ་གནང་རོགས་གནང་། དེ་ཤུལ་ལ་ངས་སྙུང་བུ་འདི་སྣོ་པོ་ཅིག་བསྡར་གྱི་ཡིན་ཟེ་བཤད་ནས་སྙུང་བུ་འབོམ་པོ་ཅིག་བཏོན་ནས་བསྡར་པ་རེད།",
+          "wylie": "a khus kha lag bzas tshar pa'i rjes la / yab chen dbu bsil gnang rogs gnang / de shul la ngas snyung bu 'di sno po cig bsdar gyi yin ze bshad nas snyung bu 'bom po cig bton nas bsdar pa red /",
+          "lhasa": "āku' khala' sä' tsharpä' jē' la / yapchen ūsi: nang ro'nang / the shu: la ngä' nyūngpu thi nōpo ci' dar-gi yin se shä' nä' nyūngpu bompo ci' tön nä' darpa re'",
+          "zh": "阿古吃完飯後說：「老爺子，請先把頭洗一洗，趁這空檔我把這把錐子磨鋒利些。」說完掏出一根粗大的鐵錐磨了起來。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "ཕ་ཕས་ཨ་ཁུ། སྙུང་བུ་བསྡར་ནས་ག་རེ་གནང་གི་ཟེ་དྲིས་པ་དང་། ཨ་ཁུས་སྙུང་བུ་རེ་རེ་བཙུག་པའི་ཤུལ་ལ་སྐྲ་རྐང་རེ་རེ་བཙུག་དགོས་རེད་ཟེ་བཤད་པ་རེད།",
+          "wylie": "pha phas a khu / snyung bu bsdar nas ga re gnang gi ze dris pa dang / a khus snyung bu re re btsug pa'i shul la skra rkang re re btsug dgos red ze bshad pa red /",
+          "lhasa": "papä' āku / nyūngpu dar nä' khare nang-gi se thri'pa tang / āku' nyūngpu rere tsu'pä' shu: la trā kāng rere tsu' ko-re' se shä'pa re'",
+          "zh": "老爺爺問：「阿古，你磨錐子要做什麼？」阿古答道：「用錐子每扎一個洞，就在洞裡種一根頭髮呀。」"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "ཕ་ཕ་དེ་ཞེད་ཐག་ཆོད་བྱས་ཨ་ཁུ་ལགས། དེ་འདྲས་ཟེ་བཙུགས་ན་མི་ཤི་གི་མ་རེད་པས་ཟེ་ལབ་པ་རེད།",
+          "wylie": "pha pha de zhed thag chod byas a khu lags / de 'dras ze btsugs na mi shi gi ma red pas ze lab pa red /",
+          "lhasa": "papa the she' tha'chö' chä' ākula' / thindrä' se tsu' na mi shī-gi mare'pä' se lap-pa re'",
+          "zh": "老爺爺嚇得半死，連忙問：「阿古啊，這樣扎進腦袋裡，人不會死嗎？」"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "ཨ་ཁུས། ཁ་ཤས་ཤི་པ་ཡའི་(ཡང་)ཡོང་གིས(ཡོང་གི་འདུག) ཁ་ཤས་དྲག་པ་ཡའི་ཡོང་གིས། ཁ་ཤས་སྐྲ་འཛུགས་མི་དགོས་པ་གནང་རོགས་གནང་ཟེ་མར་ཀྲོག་ཕུལ་ནས་དགོངས་པ་ཞུ་མཁན་ཡའི་ཡོང་གིས་ཟེ་བཤད་པ་རེད།",
+          "wylie": "a khus / kha shas shi pa ya'i (yang) yong gis (yong gi 'dug) kha shas drag pa ya'i yong gis / kha shas skra 'dzugs mi dgos pa gnang rogs gnang ze mar krog phul nas dgongs pa zhu mkhan ya'i yong gis ze bshad pa red /",
+          "lhasa": "āku' / khashä' shīpa yä' yong-gi' / khashä' thra'pa yä' yong-gi' / khashä' trā dzu' miko-pa nang ro'nang se mar trō' phü: nä' kongpa shunyän yä' yong-gi' se shä'pa re'",
+          "zh": "阿古說：「有些人會死，有些人會好；還有些人會送我一塊酥油賠禮，求我別給他種了。」"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "མི་ཚང་དེའི་ཕ་ཕས། ད་ང་ཡའི་མར་ཀྲོག་ཕུལ་ནས་དགོངས་པ་ཞུ་རྒྱུ་རང་ཡིན་ཟེ་བཤད་ནས་ཨ་ཁུ་ལ་མར་ཀྲོག་ཅིག་སྤྲད་པ་དང་། ཨ་ཁུས་དེ་ཁྱེར་ནས་ནང་ལ་ལོག་ཕྱིན་པ་རེད།",
+          "wylie": "mi tshang de'i pha phas / da nga ya'i mar krog phul nas dgongs pa zhu rgyu rang yin ze bshad nas a khu la mar krog cig sprad pa dang / a khus de khyer nas nang la log phyin pa red /",
+          "lhasa": "mitshang thē' papä' / tha nga yä' mar trō' phü: nä' kongpa shugyu rang yin se shä' nä' āku la mar trō' ci' trä'pa tang / āku' the khyer nä' nang la lo' chinpa re'",
+          "zh": "那家的老爺爺趕緊說：「那我也奉上一塊酥油向你告辭不種了！」於是送給阿古一塊酥油，阿古就拿著酥油回家去了。"
+        }
+      ]
+    },
+    {
+      "lesson": 36,
+      "titleTib": "ལོ་གསར།",
+      "titleEn": "The Tibetan New Year",
+      "titleZh": "藏曆新年（洛薩）",
+      "sceneZh": "介紹臘月二十九「古突」驅邪與年初一至初三的傳統年俗，並附父女互道新春吉祥的晨間對話；語法重點為表「……的習俗」的 སྲོལ、表示動作完成的 ཚར 以及目的連詞 ཆེད་དུ「為了」。",
+      "lines": [
+        {
+          "speaker": "旁白",
+          "tib": "སྔན་མ་བོད་ལ་ལོ་གསར་གི་གོང་ལ་དུས་ཆེན་ཅིག་ཡོད་རེད། དེའི་མིང་ལ་དགུ་གཏོར་ཟེར་གྱི་ཡོད་རེད།",
+          "wylie": "sngan ma bod la lo gsar gi gong la dus chen cig yod red / de'i ming la dgu gtor zer gyi yod red /",
+          "lhasa": "ngänma phö' la losar ki khong la thü'chen ci' yö:re' / thē' ming la kutor sergi yö:re'",
+          "zh": "從前在西藏，新年之前有個節日，叫做「古突」。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "དུས་ཆེན་དེ་བོད་ཟླ་བཅུ་གཉིས་པའི་ཚེས་ཉི་ཤུ་དགུ་ལ་འཁེལ་གྱི་ཡོད་རེད། དེའི་ཉི་མ་ཉིན་གང་འཆམ་དང་གཏོར་རྒྱག་རྒྱག་གི་ཡོད་རེད།",
+          "wylie": "dus chen de bod zla bcu gnyis pa'i tshes nyi shu dgu la 'khel gyi yod red / de'i nyi ma nyin gang 'cham dang gtor rgyag rgyag gi yod red /",
+          "lhasa": "thü'chen the phö'da cunyipä' tshe' nyishu-ku la khē:gi yö:re' / thē' nyima nyin-kang chām tang tōrgya' kyu'gi yö:re'",
+          "zh": "這個節日在藏曆十二月二十九日舉行，當天整天跳金剛舞（羌姆）並舉行送鬼驅邪儀式。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "གཏོར་རྒྱག་ནི་ལོ་རྙིང་པའི་གེགས་དབང་བར་ཆད་སེལ་ཡག་གི་(སེལ་བའི་)ཆེད་དུ་རེད།",
+          "wylie": "gtor rgyag ni lo rnying pa'i gegs dbang bar chad sel yag gi (sel ba'i) ched du red /",
+          "lhasa": "tōrgya' ni lo nyingpä' khe'wang pharchä' sē:ya' ki chētu re'",
+          "zh": "送鬼（拋擲朵瑪）是為了消除舊年的一切災厄與障礙。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "ད་ག་ནང་བཞིན་ཁྱིམ་ཚང་ནང་ལ་ཡའི་(ཡང་)དགུ་ཐུག་འཐུང་གི་རེད། དགུ་ཐུག་ནང་ལ་སྲན་མ་དང་རྡོ་དང་ཁམ་བུ་དང་སི་པན་དང་བལ་ལ་སོགས་པ་བླུག་གི་རེད།",
+          "wylie": "da ga nang bzhin khyim tshang nang la ya'i (yang) dgu thug 'thung gi red / dgu thug nang la sran ma dang rdo dang kham bu dang si pan dang bal la sogs pa blug gi red /",
+          "lhasa": "thakar nangshin khyimtshang nang la yä' kuthu' thung-gi re' / kuthu' nang la sränma tang do tang khampu tang sipän tang phä: lasokpa luk-ki re'",
+          "zh": "同時家家戶戶也會喝「古突」（九寶麵疙瘩湯），湯裡麵團包著豌豆、石子、桃乾、辣椒、羊毛等東西。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "གལ་སྲིད་མི་ཅིག་གི་ཐུག་པའི་ནང་ལ་སི་པན་དོན་པ་ཡིན་ན་དེ་ཁ་ཚ་པོ་ཡོད་པའི་རྟགས་རེད་ཟེར་ཡག་དང་། གལ་སྲིད་ཁམ་བུ་དོན་པ་ཡིན་ན་མི་དེ་ལོ་གསར་པའི་ནང་ལ་ཁམས་བཟང་པོ་ཡོང་ཡག་གི་(ཡོང་བའི་)རྟགས་རེད་ཟེར་སྲོལ་ཡོད་རེད།",
+          "wylie": "gal srid mi cig gi thug pa'i nang la si pan don pa yin na de kha tsha po yod pa'i rtags red zer yag dang / gal srid kham bu don pa yin na mi de lo gsar pa'i nang la khams bzang po yong yag gi (yong ba'i) rtags red zer srol yod red /",
+          "lhasa": "khäsri' mi ci' ki thukpä' nang la sipän thönpa yin na the khatshapo yö'pä' tā' re' serya' tang / khäsri' khampu thönpa yin na mi the lo sarpä' nang la khamsangpo yong-ya' ki tā' re' sersö: yö:re'",
+          "zh": "據說如果誰在湯裡吃到辣椒，象徵這個人嘴巴尖刻；如果吃到桃乾，則象徵這個人在新的一年裡將健康平安。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "སྔན་མ་ལོ་གསར་གྱི་ཉི་མ་དང་པོ་དེར་ཞོགས་གས་(ཞོགས་པ་)སྔ་པོ་ནས་མི་ཚང་སོ་སོའི་སྒོ་འགྲམ་ལ་འབྲས་དཀར་གྱིས་འབག་དང་བེར་རྒྱུག་ཅི་དག་ལ་བཤད་པ་རྒྱག་གི་རེད། དེ་ལ་རྟེན་འབྲེལ་བཟང་པོ་རྩི་གི་རེད། འབྲས་དཀར་ཟེར་ཡག་(ཟེར་བ་)དེ་ནི་བོད་ཀྱི་སྒྱུ་རྩལ་འཁྲབ་སྟོན་གྱི་རྣམ་གྲངས་གཅིག་རེད།",
+          "wylie": "sngan ma lo gsar gyi nyi ma dang po der zhogs gas (zhogs pa) snga po nas mi tshang so so'i sgo 'gram la 'bras dkar gyis 'bag dang ber rgyug ci dag la bshad pa rgyag gi red / de la rten 'brel bzang po rtsi gi red / 'bras dkar zer yag (zer ba) de ni bod kyi sgyu rtsal 'khrab ston gyi rnam grangs gcig red /",
+          "lhasa": "ngänma losar kyi nyima thangpo ther shok-kä' ngapo nä' mitshang soso' ko-dram la dräkar kyi ba' tang pherkyu' ci-ta' la shä'pa kyu'gi re' / the la tēmtre: sangpo tsī-gi re' / dräkar serya' the ni phö' kyi kyütsä: thrap-tön kyi namthrang cik re'",
+          "zh": "從前大年初一大清早，被稱為「折嘎」的藝人會到各家門口，對著面具與手杖說吉祥賀詞，人們把這看作好兆頭；「折嘎」也是藏族傳統表演藝術的一種。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "ཞོགས་གས་སྔ་པོ་ནས་ཆང་བསྐོལ་བཏུངས། དེ་ནས་ཕྱེ་མར་དང་ཁ་ཟས་བཀྱག་གི་རེད།",
+          "wylie": "zhogs gas snga po nas chang bskol btungs / de nas phye mar dang kha zas bkyag gi red /",
+          "lhasa": "shok-kä' ngapo nä' chāng kö: tung / the-nä' chēmar tang khasä' kyāk-ki re'",
+          "zh": "初一清晨人們喝溫熱的青稞酒，接著獻上切瑪（酥油炒麵斗）與卡塞油炸麵點。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "ལོ་གསར་ཉི་མ་གཉིས་པ། ཡང་ན་ཉི་མ་གསུམ་པ་ལ་ཐོག་ཀར་དར་ལྕོག་བཙུག་གི་རེད། དེ་ནས་བསངས་བཏང་(གཏོང་)གི་རེད།",
+          "wylie": "lo gsar nyi ma gnyis pa / yang na nyi ma gsum pa la thog kar dar lcog btsug gi red / de nas bsangs btang (gtong) gi red /",
+          "lhasa": "losar nyima nyi'pa / yangna nyima sumpa la thok-kar tharco' tsu'ki re' / the-nä' sāng tāng-gi re'",
+          "zh": "到了初二或初三，家家會在屋頂插起經幡，並煨桑煙供祈福。"
+        },
+        {
+          "speaker": "女兒",
+          "tib": "བཀྲ་ཤིས་བདེ་ལེགས་སྐུ་ཁམས་བཟང་།",
+          "wylie": "bkra shis bde legs sku khams bzang /",
+          "lhasa": "trashi' tele' kukham sang",
+          "zh": "札西德勒，祝您健康平安！"
+        },
+        {
+          "speaker": "父親",
+          "tib": "ཨ་མས་ཁྱོད་རང་ལ་ཉལ་སའི་ནང་ལ་བསྐོལ་ལྡན་བཀྱགས་བྱུང་ངས།",
+          "wylie": "a mas khyod rang la nyal sa'i nang la bskol ldan bkyags byung ngas /",
+          "lhasa": "āmä' khyörang la nyäsä' nang la köntän kyā' cung-nge'",
+          "zh": "媽媽把熱甜青稞酒端到你床邊了嗎？"
+        },
+        {
+          "speaker": "女兒",
+          "tib": "བཀོལ་ལྡན་ཞིམ་པོ་དང་ཚ་པོ་ཅིག་གནང་བྱུང་། ད་དུང་ད་ལོ་བཀོལ་ལྡན་ནང་ལ་བུ་རམ་དང་ཕྱུར་ར་ཞེ་དྲགས་བསྐྱོན་བཞག",
+          "wylie": "bkol ldan zhim po dang tsha po cig gnang byung / da dung da lo bkol ldan nang la bu ram dang phyur ra zhe drags bskyon bzhag",
+          "lhasa": "köntän shimpo tang tshapo ci' nang cung / thatung thalo köntän nang la phuram tang chura shitra' kyön sha'",
+          "zh": "端來了一碗又香又熱的甜青稞酒，而且媽媽今年在裡面放了好多紅糖和奶渣呢。"
+        },
+        {
+          "speaker": "父親",
+          "tib": "གཟབ་སྤྲོས་མ་བཏང་གོང་ལ་ཁྲུས་བརྒྱབ་པས།",
+          "wylie": "gzab spros ma btang gong la khrus brgyab pas /",
+          "lhasa": "saptrö' ma tāng khong la thrü' kyap-pä'",
+          "zh": "換上盛裝之前先洗過澡了嗎？"
+        },
+        {
+          "speaker": "女兒",
+          "tib": "ཁྲུས་བརྒྱབ་ཚར།",
+          "wylie": "khrus brgyab tshar /",
+          "lhasa": "thrü' kyap tshar",
+          "zh": "已經洗好了。"
+        },
+        {
+          "speaker": "父親",
+          "tib": "ད་ཁྱོད་རང་ཕྱིན་ཆོག་ཆོག་ཡིན་པས།",
+          "wylie": "da khyod rang phyin chog chog yin pas /",
+          "lhasa": "tha khyörang chin cho'cho' yinpä'",
+          "zh": "現在你準備好要過去了嗎？"
+        },
+        {
+          "speaker": "女兒",
+          "tib": "ལགས་ཡིན།",
+          "wylie": "lags yin /",
+          "lhasa": "la'yin",
+          "zh": "是的。"
+        },
+        {
+          "speaker": "父親",
+          "tib": "ད་བྱས་ན་ཚོམས་ཆེན་ལ་བཞུགས་གྲལ་བཏང་(གཏོང་)གར་འགྲོ།",
+          "wylie": "da byas na tshoms chen la bzhugs gral btang (gtong) gar 'gro /",
+          "lhasa": "tha chä'na tshomchen la shu'thrǟ' tāng-kar dro",
+          "zh": "那咱們就去大廳入座過年吧。"
+        }
+      ]
+    },
+    {
+      "lesson": 37,
+      "titleTib": "སྨོན་ལམ་ཆེན་མོ་དང་བཅོ་ལྔ་མཆོད་པ།",
+      "titleEn": "The Great Prayer and the Full Moon Offering",
+      "titleZh": "拉薩傳昭大法會與十五酥油花供",
+      "sceneZh": "介紹宗喀巴大師創立的拉薩傳昭大法會與格西拉讓巴考試制度，以及正月十五八廓街酥油花燈會盛況；語法重點為 V+པ་མ་ཟད「不僅……而且……」。",
+      "lines": [
+        {
+          "speaker": "旁白",
+          "tib": "ལྷ་སའི་སྨོན་ལམ་དུས་ཆེན་ནི་ཤར་ཙོང་ཁ་པ་བློ་བཟང་གྲགས་པས་སྤྱི་ལོ་ཆིག་སྟོང་བཞི་བརྒྱ་བཅུ་མེད་དགུའི་ལོ་ལ་གསར་འཛུགས་གནང་པ་རེད།",
+          "wylie": "lha sa'i smon lam dus chen ni shar tsong kha pa blo bzang grags pas spyi lo chig stong bzhi brgya bcu med dgu'i lo la gsar 'dzugs gnang pa red /",
+          "lhasa": "lhasä' mönlam thü'chen ni shar tsongkhapa lobsang thrakpä' cilo chiktong shigya cume' ku'i lo la sardzu' nangpa re'",
+          "zh": "拉薩的傳昭大法會是宗喀巴·洛桑札巴大師於西元一四〇九年創立的。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "ལོ་རེའི་བོད་ཟླ་དང་པོའི་ཚེས་བཞི་ནས་ཚེས་བཅོ་བརྒྱད་བར་དུ་འཚུག་གི་ཡོད་རེད།",
+          "wylie": "lo re'i bod zla dang po'i tshes bzhi nas tshes bco brgyad bar du 'tshug gi yod red /",
+          "lhasa": "lorē' phö'da thangpö' tshe' shi nä' tshe' cokyä' phartu tshu'ki yö:re'",
+          "zh": "每年從藏曆正月初四一直舉行到十八日。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "ཆིག་སྟོང་དགུ་བརྒྱ་ལྔ་བཅུ་ང་དགུ་བར་དུ་དགེ་འདུན་པ་ཉིས་ཁྲི་ལྷག་ཙམ་འཛོམས་ཀྱི་ཡོད་རེད།",
+          "wylie": "chig stong dgu brgya lnga bcu nga dgu bar du dge 'dun pa nyis khri lhag tsam 'dzoms kyi yod red /",
+          "lhasa": "chiktong kugya ngapcu ngaku phartu kendünpa nyi'thri lha'tsam dzomki yö:re'",
+          "zh": "在一九五九年以前，每年都會聚集兩萬多名僧人。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "དེའི་རིང་ལ་བོད་གཞུང་ནས་དགེ་འདུན་པ་ཚོར་བཞེས་ཐུག་དང་། གསོལ་ཇ་ནར་གཏོང་ཕུལ་(འབུལ་)གྱི་ཡོད་པ་མ་ཟད། འབྱོར་ལྡན་དད་ཅན་ཁག་ནས་ཡའི་(ཀྱང་)གསོལ་ཇ་དང་། བཞེས་ཐུག་སྐུ་འགྱེད་ཅི་དག་ཕུལ་(འབུལ་)མཁན་མང་པོ་ཡོད་རེད།",
+          "wylie": "de'i ring la bod gzhung nas dge 'dun pa tshor bzhes thug dang / gsol ja nar gtong phul ('bul) gyi yod pa ma zad / 'byor ldan dad can khag nas ya'i (kyang) gsol ja dang / bzhes thug sku 'gyed ci dag phul ('bul) mkhan mang po yod red /",
+          "lhasa": "thē' ring la phö'shung nä' kendünpa tshor she'thu' tang / sö:ca nar-tong phü:gi yö'pa mäsa' / jō:tän thä'cän kha' nä' yä' sö:ca tang / she'thu' kukye' ci-ta' phü:nyän mangpo yö:re'",
+          "zh": "法會期間，西藏政府不僅固定向僧眾供養粥食和茶水，許多富裕的信眾也前來布施茶飯與銀錢。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "སྨོན་ལམ་ཚུགས་ཤུལ་རིང་གར་(ཡུན་རིང་)ལྷ་སའི་ཁྲིམས་འཛིན་གྱི་དབང་ཆ་ཆ་ཚང་འབྲས་སྤུངས་ཚོགས་ཆེན་ཞལ་ངོ་ལ་ཡོད་རེད།",
+          "wylie": "smon lam tshugs shul ring gar (yun ring) lha sa'i khrims 'dzin gyi dbang cha cha tshang 'bras spungs tshogs chen zhal ngo la yod red /",
+          "lhasa": "mönlam tshu' shu:ringkar lhasä' thrīmtsin kyi wangca tshatshang dräpung tshokchen shä:ngo la yö:re'",
+          "zh": "在傳昭大法會舉行期間，拉薩全城的司法管理權都歸哲蚌寺大殿鐵棒喇嘛執掌。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "སྨོན་ལམ་སྐབས་སེ་འབྲས་དགའ་གསུམ་གྱི་དགེ་འདུན་གཞུང་བཀའ་པོད་ལྔ་ལ་སློབ་གཉེར་གནང་མཁན་ཚོས་ལྷ་རམས་པ་ཟེར་ཡག་(ཟེར་བའི་)དགེ་བཤེས་ཀྱི་དམ་བཅའ་བཞག་གི་རེད།",
+          "wylie": "smon lam skabs se 'bras dga' gsum gyi dge 'dun gzhung bka' pod lnga la slob gnyer gnang mkhan tshos lha rams pa zer yag (zer ba'i) dge bshes kyi dam bca' bzhag gi red /",
+          "lhasa": "mönlam kap se drä' ga sum kyi kendün shung kapö' nga la lopnyer nangnyän tshö' lharampa serya' kēshe' kyi thamca sha'ki re'",
+          "zh": "大法會期間，在色拉、哲蚌、甘丹三大寺研習五部大論的僧人會參加稱為「拉讓巴」的格西立宗辯經。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "དེ་ནི་དཔེ་ཆ་བལྟས་པའི་རྒྱུགས་སྤྲོད་བྱེད་སྟངས་ཅིག་རེད། དམ་བཅའ་བཞག་པའི་རྗེས་ལ་ཁོང་ཚོར་དགེ་བཤེས་ལྷ་རམས་པའི་མཚན་ཐོབ་ཀྱི་རེད།",
+          "wylie": "de ni dpe cha bltas pa'i rgyugs sprod byed stangs cig red / dam bca' bzhag pa'i rjes la khong tshor dge bshes lha rams pa'i mtshan thob kyi red /",
+          "lhasa": "the ni peca tä'pä' kyu'trö' che'tang ci' re' / thamca sha'pä' jē' la khongtshor kēshe' lharampä' tshän thopki re'",
+          "zh": "這就是檢驗經論學習成果的考試方式。立宗辯論通過後，他們便會獲得「格西拉讓巴」的稱號。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "དེ་ནི་རྒྱལ་དབང་སྐུ་ཕྲེང་ལྔ་པས་གཏན་འབེབས་གནང་པ་གཅིག་རེད།",
+          "wylie": "de ni rgyal dbang sku phreng lnga pas gtan 'bebs gnang pa gcig red /",
+          "lhasa": "the ni kyä:wang kutreng ngapä' tänpep nangpa cik re'",
+          "zh": "這項制度是由五世達賴喇嘛確立的。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "སྔན་མ་བོད་ཟླ་དང་པོའི་ཚེས་བཅོ་ལྔའི་དགོངས་མོ་ལྷ་སའི་བར་སྐོར་ནང་ལ་བཅོ་ལྔ་མཆོད་པ་སྒྲིག་གཤོམ་བྱེད་ཀྱི་རེད།",
+          "wylie": "sngan ma bod zla dang po'i tshes bco lnga'i dgongs mo lha sa'i bar skor nang la bco lnga mchod pa sgrig gshom byed kyi red /",
+          "lhasa": "ngänma phö'da thangpö' tshe' cöngä' kongmo lhasä' pharkor nang la cönga chöpa trikshom che'ki re'",
+          "zh": "從前在藏曆正月十五日傍晚，拉薩八廓街會陳設「十五供燈」（酥油花燈會）。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "མཆོད་པ་དེ་ཚོ་ནི་ཚོན་ཁྲ་ཡོད་པའི་མར་གྱིས་བཞངས་(བཞེངས་)པ་ཤ་སྟག་རེད།",
+          "wylie": "mchod pa de tsho ni tshon khra yod pa'i mar gyis bzhangs (bzhengs) pa sha stag red /",
+          "lhasa": "chöpa thetsho ni tshönthra yö'pä' mar kyi shangpa shata' re'",
+          "zh": "這些供品全是用各色彩色酥油塑成的。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "ད་དུང་སངས་རྒྱས་དང་བྱང་ཆུབ་སེམས་དཔའི་སྐུ་འདྲ་སྣ་མིན་སྣ་ཚོགས་དང་། བཀྲ་ཤིས་རྟགས་བརྒྱད། རྒྱལ་སྲིད་སྣ་བདུན། མཐུན་པ་སྤུན་བཞི་ཅི་དག་ཉམས་འགྱུར་སྣ་ཚོགས་ཡོད་པའི་གཟུགས་བརྙན་འདྲ་མིན་འདྲ་ཡོད་རེད།",
+          "wylie": "da dung sangs rgyas dang byang chub sems dpa'i sku 'dra sna min sna tshogs dang / bkra shis rtags brgyad / rgyal srid sna bdun / mthun pa spun bzhi ci dag nyams 'gyur sna tshogs yod pa'i gzugs brnyan 'dra min 'dra yod red /",
+          "lhasa": "thatung sangyä' tang changcup sempä' kuntra namin natsho' tang / trashi' ta'kyä' / kyä:si' natün / thünpa pünshi ci-ta' nyamkyur natsho' yö'pä' suknyän dramintra yö:re'",
+          "zh": "其中有各式各樣的佛與菩薩像，還有八吉祥、輪王七寶、和氣四瑞等神態各異的造型。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "ཁ་ཤས་གསང་ཐག་བཏང་ནས་འགུལ་སྐྱོད་བྱེད་ཐུབ་གྱི་རེད།",
+          "wylie": "kha shas gsang thag btang nas 'gul skyod byed thub gyi red /",
+          "lhasa": "khashä' sangtha' tāng nä' kü:kyö' che' thupki re'",
+          "zh": "有些雕塑還能用暗線牽動而做出動作。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "བྱས་ཙང་དངོས་འབྲེལ་མི་ཚང་མ་ཧ་ལས་ཡག་དང་ཡ་མཚན་སྐྱེ་ཡག་གི་(སྐྱེ་བའི་)སྒྱུ་རྩལ་ཁྱད་པར་དུ་འཕགས་པ་ཡོད་རེད།",
+          "wylie": "byas tsang dngos 'brel mi tshang ma ha las yag dang ya mtshan skye yag gi (skye ba'i) sgyu rtsal khyad par du 'phags pa yod red /",
+          "lhasa": "chä'tsang ngö:tre: mitshangma halä'ya' tang yamtshän kyeya' ki kyütsä: khyepartu phakpa yö:re'",
+          "zh": "因此實在是令所有人大開眼界、讚嘆不已的卓越藝術。"
+        }
+      ]
+    },
+    {
+      "lesson": 38,
+      "titleTib": "ཚོགས་མཆོད་ཆེན་མོ།",
+      "titleEn": "The Great Offering",
+      "titleZh": "拉薩大供法會（措卻欽莫）",
+      "sceneZh": "介紹第司桑結嘉措為紀念五世達賴喇嘛而創立的藏曆二月「措卻欽莫」法會與盛大儀仗，並附曲培與德吉討論驅邪儀式中替罪王（ལུ་གོང་）造型的對話；語法重點為轉折詞 སྟེ「但是」與反詰疑問句。",
+      "lines": [
+        {
+          "speaker": "旁白",
+          "tib": "༡༩༥༩ བར་དུ་ལྷ་སར་བོད་ཟླ་གཉིས་པའི་ནང་ལ་ཚོགས་མཆོད་ཆེན་མོ་འཚུག་གི་རེད།",
+          "wylie": "1959 bar du lha sar bod zla gnyis pa'i nang la tshogs mchod chen mo 'tshug gi red /",
+          "lhasa": "chiktong kugya ngapcu ngaku phartu lhasar phö'da nyi'pä' nang la tshōkcö' chēnmo tshu'ki re'",
+          "zh": "直到一九五九年為止，拉薩每年藏曆二月都會舉行「措卻欽莫」（大供法會）。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "དེའི་དམིགས་ཡུལ་ག་རེ་རེད་ཟེར་ན་(གང་ལགས་ཟེར་ན་) གོང་ས་ལྔ་པ་ཆེན་པོའི་དགོངས་རྫོགས་ཀྱི་ཆེད་དུ་རེད།",
+          "wylie": "de'i dmigs yul ga re red zer na (gang lags zer na) gong sa lnga pa chen po'i dgongs rdzogs kyi ched du red /",
+          "lhasa": "thē' mī'yü: khare re' serna / khongsa ngapa chēnpö' kongtso' kyi chētu re'",
+          "zh": "要問這法會的目的何在，是為了紀念偉大的五世達賴喇嘛圓寂。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "དེ་འཛུགས་མཁན་ནི་སྡེ་སྲིད་སངས་རྒྱས་རྒྱ་མཚོ་རེད།",
+          "wylie": "de 'dzugs mkhan ni sde srid sangs rgyas rgya mtsho red /",
+          "lhasa": "the dzu'nyän ni tesi' sangkyä' kyatsho re'",
+          "zh": "創辦人是攝政王第司·桑結嘉措。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "འོ་ན་ག་དུས་བཙུགས་པ་རེད་ཟེར་ན་སྡེ་སྲིད་སངས་རྒྱས་རྒྱ་མཚོས་རྩེ་ཕོ་བྲང་སྐྱར་བཞེངས་གནང་གྲུབ་པའི་རྗེས་ལ་བཙུགས་པ་རེད།",
+          "wylie": "'o na ga dus btsugs pa red zer na sde srid sangs rgyas rgya mtshos rtse pho brang skyar bzhengs gnang grub pa'i rjes la btsugs pa red /",
+          "lhasa": "ona khatü' tsu'pa re' serna tesi' sangkyä' kyatshö' tse photrang kyarsheng nang thrup-pä' jē' la tsu'pa re'",
+          "zh": "那麼是什麼時候設立的呢？是在第司·桑結嘉措完成布達拉宮擴建工程之後設立的。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "དེའི་མཛད་སྒོ་ནི་སྤྱིར་བཏང་སྨོན་ལམ་ཆེན་མོ་འདྲ་པོ་རེད་དེ། དམིགས་བསལ་གལ་ཆེ་ཤོས་སེར་ཕང་(སེར་ཕྲེང་)ཆེན་མོ་རེད།",
+          "wylie": "de'i mdzad sgo ni spyir btang smon lam chen mo 'dra po red de / dmigs bsal gal che shos ser phang (ser phreng) chen mo red /",
+          "lhasa": "thē' tsäko ni cirtang mönlam chēnmo drapo re'-te / mīksa: khä:chēshö' sērpang chēnmo re'",
+          "zh": "這法會的儀式大體與傳昭大法會相似，但其中最特別、最重要的是盛大的「色邦」宗教儀仗隊。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "སེར་ཕང་ལ་རིན་ཆེན་རྒྱན་ཆ་གོན་མཁན་དང་རྒྱལ་སྲིད་སྣ་བདུན་བཀྲ་ཤིས་རྟགས་བརྒྱད་ཅི་དག་མཆོད་རྫས་སྣ་མིན་སྣ་ཚོགས་དགེ་འདུན་པ་མང་པོས་བསྣམས་ནས་འབང་སྒྲིག་(འབྲང་སྒྲིག་)གི་རེད།",
+          "wylie": "ser phang la rin chen rgyan cha gon mkhan dang rgyal srid sna bdun bkra shis rtags brgyad ci dag mchod rdzas sna min sna tshogs dge 'dun pa mang pos bsnams nas 'bang sgrig ('brang sgrig) gi red /",
+          "lhasa": "sērpang la rīncen kyänca khönnyän tang kyä:si' natün trashi' ta'kyä' ci-ta' chötsä' namin natsho' kendünpa mangpö' nam nä' trangtrik-ki re'",
+          "zh": "在色邦儀仗隊中，有人穿著珍寶華服，還有許多僧人捧著輪王七寶、八吉祥等各式各樣的供器列隊前行。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "དེ་ནས་འདོད་འཇོའི་བ་མོ་དང་དགེ་སློང་ཉི་མ་རིང་པོ་ཅི་དག་ཕེབས་ཀྱི་རེད།",
+          "wylie": "de nas 'dod 'jo'i ba mo dang dge slong nyi ma ring po ci dag phebs kyi red /",
+          "lhasa": "the-nä' töco: phämo tang kelong nyima ringpo ci-ta' phepki re'",
+          "zh": "接著便會出現「如意寶牛」和「尼瑪仁波比丘」等角色。"
+        },
+        {
+          "speaker": "曲培",
+          "tib": "ཁྱེད་རང་གིས་ལྷ་སའི་ཚོགས་མཆོད་གཟིགས་མྱོང་ངས།",
+          "wylie": "khyed rang gis lha sa'i tshogs mchod gzigs myong ngas /",
+          "lhasa": "khyerang ki' lhasä' tshōkcö' si' nyong-ngä'",
+          "zh": "您看過拉薩的大供法會嗎？"
+        },
+        {
+          "speaker": "德吉",
+          "tib": "ཁྱོན་ནས་མཇལ་མ་མྱོང་། སེར་ཕང་(སེར་ཕྲེང་)མ་ཡིན་པ་ག་རེ་ག་རེ་མཇལ་ཡག་ཡོད་རེད།",
+          "wylie": "khyon nas mjal ma myong / ser phang (ser phreng) ma yin pa ga re ga re mjal yag yod red /",
+          "lhasa": "khyönnä' cä: ma nyong / sērpang mayinpa khare khare cä:ya' yö:re'",
+          "zh": "從來沒見過。除了儀仗隊之外，還有什麼可看的呢？"
+        },
+        {
+          "speaker": "曲培",
+          "tib": "གཏོར་རྒྱག་ཡོད་རེད། དེ་ལ་དམིགས་བསལ་གླུད་འགོང་རྒྱལ་པོ་དོན་གྱི་རེད།",
+          "wylie": "gtor rgyag yod red / de la dmigs bsal glud 'gong rgyal po don gyi red /",
+          "lhasa": "tōrgya' yö:re' / the la mīksa: lūkong kyä:po thön-gi re'",
+          "zh": "有送鬼驅邪儀式，那時特別會出現「替罪王」（魯貢嘉波）。"
+        },
+        {
+          "speaker": "德吉",
+          "tib": "དེ་ག་འདྲ་ཅིག་ཡོད་རེད།",
+          "wylie": "de ga 'dra cig yod red /",
+          "lhasa": "the khantra ci' yö:re'",
+          "zh": "他是什麼樣子的？"
+        },
+        {
+          "speaker": "曲培",
+          "tib": "ཁྱད་མཚར་པོ་ཅིག་ཡོད་རེད། ཁོའི་འགྲམ་པ་གཡས་པ་དེ་དཀར་པོ་དང་གཡོན་མ་དེ་ནག་པོ་བཟོས་ཡོད་རེད།",
+          "wylie": "khyad mtshar po cig yod red / kho'i 'gram pa g.yas pa de dkar po dang g.yon ma de nag po bzos yod red /",
+          "lhasa": "khyäntsərpo ci' yö:re' / khö' trampa yä'pa the karpo tang yönma the nakpo sö' yö:re'",
+          "zh": "他長得十分奇特，右邊臉頰塗成白色，左邊臉頰塗成黑色。"
+        },
+        {
+          "speaker": "德吉",
+          "tib": "ཨ་ཙི་དེའི་དོན་དག་ག་རེ་ཡིན་པ་ནོ།",
+          "wylie": "a tsi de'i don dag ga re yin pa no /",
+          "lhasa": "atsi thē' thönta' khare yinpa no",
+          "zh": "哎呀，這究竟是什麼意思呀！"
+        }
+      ]
+    },
+    {
+      "lesson": 39,
+      "titleTib": "གདན་ས་གསུམ།",
+      "titleEn": "The three monastic seats",
+      "titleZh": "拉薩三大寺",
+      "sceneZh": "介紹格魯派三大祖寺——色拉寺、甘丹寺與哲蚌寺的地理位置、創寺祖師、年代、交通路程與僧眾人數；語法重點為名物化詞尾 ཚུལ「……的說法／方式」與 ཁག་བྱེད་「去……、花費……」。",
+      "lines": [
+        {
+          "speaker": "旁白",
+          "tib": "གདན་ས་ཆེན་པོ་གསུམ་གྱི་ནང་ནས་གཅིག་གི་མིང་ལ་སེ་ར་ཟེར་གྱི་རེད།",
+          "wylie": "gdan sa chen po gsum gyi nang nas gcig gi ming la se ra zer gyi red /",
+          "lhasa": "tänsə chēnpo sum kyi nang nä' cik ki ming la sera sergi re'",
+          "zh": "拉薩三大寺中，其中一座叫做色拉寺。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "དེ་ནི་ལྷ་སའི་བྱང་ངོས་ཀྱི་རིའི་གཤམ་ལ་ཡོད་པ་དང་ལྷ་སའི་བར་སྐོར་ནས་སེ་ར་དགོན་པ་བར་དུ་མོ་ཊའི་ནང་ལ་ཕྱིན་ན་སྐར་མ་བཅོ་ལྔ་ཙ་ལ་(ཙམ་ལ་)སླེབས་ཀྱི་རེད།",
+          "wylie": "de ni lha sa'i byang ngos kyi ri'i gsham la yod pa dang lha sa'i bar skor nas se ra dgon pa bar du mo Ta'i nang la phyin na skar ma bco lnga tsa la (tsam la) slebs kyi red /",
+          "lhasa": "the ni lhasä' chang-ngö' kyi ri' sham la yö'pa tang lhasä' pharkor nä' sera könpa phartu motä' nang la chin na karma conga tsa la lepki re'",
+          "zh": "它位於拉薩北面山腳下，從拉薩八廓街開車到色拉寺大約十五分鐘就能到達。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "དགོན་པ་དེ་བཞངས་(བཞེངས་)མཁན་གྱི་མཚན་ལ་བྱམས་ཆེན་ཆོས་རྗེ་ཤཱཀྱ་ཡེ་ཤེས་ཞུ་གི་རེད།",
+          "wylie": "dgon pa de bzhangs (bzhengs) mkhan gyi mtshan la byams chen chos rje shAkya ye shes zhu gi red /",
+          "lhasa": "könpa the shangnyän kyi tshän la chamcen chöce shākya yeshe' shugi re'",
+          "zh": "創建這座寺院的大師尊名為蔣欽曲傑·釋迦也失。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "སེ་ར་དགོན་པ་ལ་དགེ་འདུན་ཞལ་གྲངས་ལྔ་སྟོང་ལྔ་བརྒྱ་ཡོད་རེད་ཟེ་ཟེར་གྱི་ཡོད་རེད་དེ། ཆིག་སྟོང་དགུ་བརྒྱ་ལྔ་བཅུའི་ནང་ལ་བདུན་སྟོང་ཙ་ཡོད་རེད།",
+          "wylie": "se ra dgon pa la dge 'dun zhal grangs lnga stong lnga brgya yod red ze zer gyi yod red de / chig stong dgu brgya lnga bcu'i nang la bdun stong tsa yod red /",
+          "lhasa": "sera könpa la kendün shä:thrang ngatong ngagya yö:re' se sergi yö:re'-te / chiktong kugya ngapcü' nang la tüntong tsa yö:re'",
+          "zh": "一般常說色拉寺的僧眾人數有五千五百人，但到了一九五〇年代已有多達七千名僧人。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "དགའ་ལྡན་དགོན་པ་ནི་ལྷ་སའི་ཤར་ཕྱོགས་སྟག་རྩེ་རྫོང་གི་ཁོངས་གཏོགས་ལ་དབང་པོ་རི་ཟེར་མཁན་(ཟེར་བའི་)རིའི་སྡེབས་ལ་ཡོད་རེད།",
+          "wylie": "dga' ldan dgon pa ni lha sa'i shar phyogs stag rtse rdzong gi khongs gtogs la dbang po ri zer mkhan (zer ba'i) ri'i sdebs la yod red /",
+          "lhasa": "kantän könpa ni lhasä' sharcho' tāktse tsong ki khōngto' la wangpo ri sernyän ri' tep la yö:re'",
+          "zh": "甘丹寺位於拉薩東面達孜縣境內一座名叫旺波日的山坡上。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "དགོན་པ་དེ་ནི་དགེ་ལུགས་པའི་དགོན་པ་ཆེ་ཤོས་ཀྱི་གྲས་གཅིག་རེད།",
+          "wylie": "dgon pa de ni dge lugs pa'i dgon pa che shos kyi gras gcig red /",
+          "lhasa": "könpa the ni kelukpä' könpa chēshö' kyi thrä' cik re'",
+          "zh": "這座寺院是格魯派規模最大的寺院之一。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "དེ་ནི་རྗེ་ཙོང་ཁ་པ་བློ་བཟང་གྲགས་པས་སྤྱི་ལོ་ཆིག་སྟོང་བཞི་བརྒྱ་བཅུ་མེད་དགུ་ལ་ཕྱག་བཏབ་གནང་པ་རེད།",
+          "wylie": "de ni rje tsong kha pa blo bzang grags pas spyi lo chig stong bzhi brgya bcu med dgu la phyag btab gnang pa red /",
+          "lhasa": "the ni je tsongkhapa lobsang thrakpä' cilo chiktong shigya cume' ku la chāktap nangpa re'",
+          "zh": "它是由宗喀巴·洛桑札巴大師於西元一四〇九年創建的。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "ལྷ་ས་ནས་སྤྱི་ལེ་གསུམ་བཅུ་ཙམ་ལས་མེད་ནའི་(མེད་ཀྱང་)ལམ་ཁག་ཡག་པོ་རང་མེད་ཙང་མོ་ཊའི་ནང་ལ་ཆུ་ཚོད་གཅིག་དང་ཕྱེད་ཀ་ཙ་འགོར་གྱི་རེད།",
+          "wylie": "lha sa nas spyi le gsum bcu tsam las med na'i (med kyang) lam khag yag po rang med tsang mo Ta'i nang la chu tshod gcig dang phyed ka tsa 'gor gyi red /",
+          "lhasa": "lhasa nä' cīle sumcu tsam lä' me'nä' lamkha' yakpo rang me'tsang motä' nang la chūtsö' cik tang che'ka tsa kor-gi re'",
+          "zh": "雖然距離拉薩只有三十多公里，但因為路況不太好，開車也要花大約一個半小時。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "སྔན་མའི་བཤད་སྲོལ་(ཤོད་སྲོལ་)ལ་དགའ་ལྡན་ལ་དགེ་འདུན་ཞལ་གྲངས་སུམ་སྟོང་སུམ་བརྒྱ་ཡོད་རེད་ཟེ་བཤད་(ཤོད་)ཀྱི་ཡོད་རེད་དེ། ཆིག་སྟོང་དགུ་བརྒྱ་ལྔ་བཅུའི་ནང་ལ་དགེ་འདུན་ཞལ་གྲངས་ལྔ་སྟོང་ལྷག་ཙ་(ལྷག་ཙམ་)ཡོད་རེད།",
+          "wylie": "sngan ma'i bshad srol (shod srol) la dga' ldan la dge 'dun zhal grangs sum stong sum brgya yod red ze bshad (shod) kyi yod red de / chig stong dgu brgya lnga bcu'i nang la dge 'dun zhal grangs lnga stong lhag tsa (lhag tsam) yod red /",
+          "lhasa": "ngänmä' shä'sö: la kantän la kendün shä:thrang sumtong sumgya yö:re' se shä'ki yö:re'-te / chiktong kugya ngapcü' nang la kendün shä:thrang ngatong lha'tsa yö:re'",
+          "zh": "照過去的說法，甘丹寺有三千三百名僧人，不過在一九五〇年代僧眾已有五千多名。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "འབྲས་སྤུངས་དགོན་པ་ཡའི་(ཡང་)དགེ་ལུགས་པའི་དགོན་པ་ཆེན་པོ་གཙོ་བོའི་གྲས་གཅིག་ཡིན་པས་མ་ཚད། བོད་ཀྱི་དགོན་པ་ཆེ་ཤོས་ཡའི་(ཀྱང་)རེད།",
+          "wylie": "'bras spungs dgon pa ya'i (yang) dge lugs pa'i dgon pa chen po gtso bo'i gras gcig yin pas ma tshad / bod kyi dgon pa che shos ya'i (kyang) red /",
+          "lhasa": "dräpung könpa yä' kelukpä' könpa chēnpo tsowö' thrä' cik yinpä' mätsa' / phö' kyi könpa chēshö' yä' re'",
+          "zh": "哲蚌寺不僅也是格魯派的主要大寺之一，更是全西藏規模最大的寺院。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "དེ་ནི་འཇམ་དབྱངས་ཆོས་རྗེ་བཀྲ་ཤིས་དཔལ་ལྡན་ཞུ་མཁན་གཅིག་གིས་ཆིག་སྟོང་བཞི་བརྒྱ་བཅུ་དྲུག་ལོར་བཞངས་(བཞེངས་)པ་དང་། ལྷ་སའི་ནུབ་ཕྱོགས་ལ་དགེ་འཕེལ་དབུ་རྩེ་ཟེར་མཁན་གྱི་(ཟེར་བའི་)རིའི་སྡེབས་ལ་ཡོད་རེད།",
+          "wylie": "de ni 'jam dbyangs chos rje bkra shis dpal ldan zhu mkhan gcig gis chig stong bzhi brgya bcu drug lor bzhangs (bzhengs) pa dang / lha sa'i nub phyogs la dge 'phel dbu rtse zer mkhan gyi (zer ba'i) ri'i sdebs la yod red /",
+          "lhasa": "the ni jamyang chöce trashi' päntän shunyän cik ki' chiktong shigya cuthruk lor shangpa tang / lhasä' nupcho' la kephe: ūtse sernyän ki ri' tep la yö:re'",
+          "zh": "它是由妙音法王札西班丹於一四一六年興建，坐落在拉薩西面名叫格培烏孜的山坡上。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "ལྷ་སའི་བར་སྐོར་ནས་འབྲས་སྤུངས་བར་དུ་མོ་ཊའི་ནང་ལ་སྐར་མ་ཉི་ཤུ་ཙ་ལས་འགོར་གྱི་མ་རེད།",
+          "wylie": "lha sa'i bar skor nas 'bras spungs bar du mo Ta'i nang la skar ma nyi shu tsa las 'gor gyi ma red /",
+          "lhasa": "lhasä' pharkor nä' dräpung phartu motä' nang la karma nyishu tsa lä' kor-gi mare'",
+          "zh": "從拉薩八廓街開車到哲蚌寺不超過二十分鐘。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "དགོན་པ་དེར་དགེ་འདུན་ཞལ་གྲངས་བདུན་སྟོང་བདུན་བརྒྱ་ཡོད་ཚུལ་བཤད་ཀྱི་ཡོད་རེད་དེ། ཆིག་སྟོང་དགུ་བརྒྱ་ལྔ་བཅུའི་ནང་ལ་དགེ་འདུན་ཁྲི་གཅིག་ཙ་ཡོད་རེད།",
+          "wylie": "dgon pa der dge 'dun zhal grangs bdun stong bdun brgya yod tshul bshad kyi yod red de / chig stong dgu brgya lnga bcu'i nang la dge 'dun khri gcig tsa yod red /",
+          "lhasa": "könpa ther kendün shä:thrang tüntong tüngya yö' tshü: shä'ki yö:re'-te / chiktong kugya ngapcü' nang la kendün thri cik tsa yö:re'",
+          "zh": "人們常說該寺僧眾有七千七百人，但到了一九五〇年代實際上有大約一萬名僧人。"
+        }
+      ]
+    },
+    {
+      "lesson": 40,
+      "titleTib": "དབྱར་ཁའི་སྐབས་ཀྱི་དུས་ཆེན་ཁ་ཤས།",
+      "titleEn": "Some summer festivals",
+      "titleZh": "藏地夏季的幾個傳統節慶",
+      "sceneZh": "介紹藏曆四月十五「薩嘎達瓦節」、五月十五「世界煙供日」與六月四日「轉法輪日」的宗教祈福與郊遊活動；語法重點為表持續狀態的體貌助動詞 བསྡད「一直／維持著……」。",
+      "lines": [
+        {
+          "speaker": "旁白",
+          "tib": "ས་ག་ཟླ་བ།",
+          "wylie": "sa ga zla ba /",
+          "lhasa": "sāka tawa",
+          "zh": "〈薩嘎達瓦月〉"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "བོད་ཟླ་བཞི་པའི་ཚེས་བཅོ་ལྔའི་ཉི་མ་ནི། (ཉིན་མོ་ནི་)སྟོན་པ་སངས་རྒྱས་བཅོམ་ལྡན་འདས་མངོན་པར་རྫོགས་པར་སངས་རྒྱས་པའི་དུས་ཆེན་རེད།",
+          "wylie": "bod zla bzhi pa'i tshes bco lnga'i nyi ma ni / (nyin mo ni) ston pa sangs rgyas bcom ldan 'das mngon par rdzogs par sangs rgyas pa'i dus chen red /",
+          "lhasa": "phö'da shipä' tshe' cöngä' nyima ni / tönpa sangyä' comtäntä' ngönpar tsokpar sangyä'pä' thü'chen re'",
+          "zh": "藏曆四月十五日是釋迦牟尼佛成道的紀念日。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "ཉི་མ་དེར་ནི་(དེའི་ཉིན་མོ་ནི་)བོད་པ་ཚོས་རང་རང་གི་ལུང་པའི་ནང་ལ་ཡོད་པའི་དགོན་པ་ཁག་ལ་མཆོད་མཇལ་ལ་འགྲོ་གི་ཡོད་རེད། གཙུག་ལག་ཁང་དང་། མཆོད་རྟེན་ཅི་དག་ལ་སྐོར་ར་བརྒྱབ་གར་འགྲོ་གི་རེད།",
+          "wylie": "nyi ma der ni (de'i nyin mo ni) bod pa tshos rang rang gi lung pa'i nang la yod pa'i dgon pa khag la mchod mjal la 'gro gi yod red / gtsug lag khang dang / mchod rten ci dag la skor ra brgyab gar 'gro gi red /",
+          "lhasa": "nyima ther ni phö'pa tshö' rangrang ki lungpä' nang la yö'pä' könpa kha' la chö'cä: la dro-gi yö:re' / tsukla'khang tang / chörten ci-ta' la kōrra kyap-kar dro-gi re'",
+          "zh": "這一天藏民會前往各自家鄉的寺院朝拜，並繞行大殿和佛塔。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "བོད་མི་མང་པོས་ས་ག་ཟླ་བའི་ཚེས་བཅོ་ལྔ་བར་དུ་དཀར་སྐྱོང་བྱེད་ཀྱི་རེད།",
+          "wylie": "bod mi mang pos sa ga zla ba'i tshes bco lnga bar du dkar skyong byed kyi red /",
+          "lhasa": "phö'mi mangpö' sāka tawä' tshe' cönga phartu kārkyong che'ki re'",
+          "zh": "許多藏人從四月初一開始吃素戒葷，直到十五日為止。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "ཚེས་བཅོ་ལྔ་ལ་ལྷ་ས་བ་ཚོས་ཞོགས་གས་(ཞོགས་པ་)གཙུག་ལག་ཁང་ལ་མཆོད་མཇལ་ལ་ཕྱིན། དེ་ནས་གླིང་སྐོར་ལ་ཕྱིན། དེ་ནས་དགོང་དྲོ་རྫོང་རྒྱབ་ཀླུ་ཁང་ནང་ལ་སྒྲ་སྙན་དང་པི་ཝང་ལ་སོགས་པ་བཏང་ནས་གཞས་ཞབས་འབྲོ་བརྒྱབ།",
+          "wylie": "tshes bco lnga la lha sa ba tshos zhogs gas (zhogs pa) gtsug lag khang la mchod mjal la phyin / de nas gling skor la phyin / de nas dgong dro rdzong rgyab klu khang nang la sgra snyan dang pi wang la sogs pa btang nas gzhas zhabs 'bro brgyab /",
+          "lhasa": "tshe' cönga la lhasawa tshö' shok-kä' tsukla'khang la chö'cä: la chin / the-nä' lingkor la chin / the-nä' kongtro tsongkyap lukhang nang la trapnyän tang pīwang lasokpa tāng nä' shä' shapdro kyap",
+          "zh": "十五日那天，拉薩人早上先到大昭寺朝拜，接著轉林廓外轉經道，到了傍晚就在宗角祿康公園裡彈起扎念琴與畢旺琴、唱歌跳鍋莊。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "ད་ག་ནང་བཞིན་ཀླུ་ཁང་གི་ཆུའི་ནང་ལ་ཀོ་བ་བཏང་ནས་སྐྱིད་པོ་བྱས་བསྡད་(སྡོད་)ཀྱི་རེད།",
+          "wylie": "da ga nang bzhin klu khang gi chu'i nang la ko ba btang nas skyid po byas bsdad (sdod) kyi red /",
+          "lhasa": "thakar nangshin lukhang ki chü' nang la kōwa tāng nä' kyipu chä' tä'ki re'",
+          "zh": "同時大家也在祿康湖裡划著牛皮船，開開心心地遊玩。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "འཛམ་གླིང་སྤྱི་བསངས།",
+          "wylie": "'dzam gling spyi bsangs /",
+          "lhasa": "dzamling cisang",
+          "zh": "〈世界煙供日〉"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "བོད་ཟླ་ལྔ་པའི་ཚེས་བཅོ་ལྔའི་ཉིན་གར་ལྷ་ས་བ་ཚོས་འཛམ་གླིང་སྤྱི་བསངས་ཟེར་མཁན་(ཟེར་བའི་)ལྷ་གསོལ་ཡག་གི་དུས་ཆེན་བཏང་(གཏོང་)གི་རེད།",
+          "wylie": "bod zla lnga pa'i tshes bco lnga'i nyin gar lha sa ba tshos 'dzam gling spyi bsangs zer mkhan (zer ba'i) lha gsol yag gi dus chen btang (gtong) gi red /",
+          "lhasa": "phö'da ngapä' tshe' cöngä' nyinkar lhasawa tshö' dzamling cisang sernyän lha sö:ya' ki thü'chen tāng-gi re'",
+          "zh": "藏曆五月十五日當天，拉薩人會過名為「世界煙供日」的祭神節慶。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "ཉི་མ་དེར་གཟབ་སྤྲོས་བཏང་ནས་བསངས་བཏང་པ་དང་། གླིང་གའི་ནང་ལ་གུར་བརྒྱབ། ཆང་བཏུངས། ཁ་ལག་རྒྱས་པོ་ཞེ་དྲགས་བཟས་བྱས་གཞས་རྣམ་ཐར་བཏང་བྱས་བསྡད་ཀྱི་རེད།",
+          "wylie": "nyi ma der gzab spros btang nas bsangs btang pa dang / gling ga'i nang la gur brgyab / chang btungs / kha lag rgyas po zhe drags bzas byas gzhas rnam thar btang byas bsdad kyi red /",
+          "lhasa": "nyima ther saptrö' tāng nä' sāng tāngpa tang / lingkä' nang la kur kyap / chāng tung / khala' kyä'po shitra' sä' chä' shä' namthar tāng chä' tä'ki re'",
+          "zh": "那天人們換上盛裝去煨桑煙供，並在林卡（園林）裡搭起帳篷，喝青稞酒、享用豐盛美食，唱著藏戲唱腔歡度時光。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "དྲུག་པ་ཚེས་བཞི།",
+          "wylie": "drug pa tshes bzhi /",
+          "lhasa": "thrukpa tshe' shi",
+          "zh": "〈六月初四轉法輪日〉"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "བོད་ཟླ་དྲུག་པའི་ཚེས་བཞི་ལ་སྟོན་པ་སངས་རྒྱས་བཅོམ་ལྡན་འདས་ཀྱིས་བདེན་པ་བཞིའི་ཆོས་ཀྱི་འཁོར་ལོ་བསྐོར་པའི་ཉི་མ་(ཉིན་མོ་)དེ་ཡིན་ཙང་།",
+          "wylie": "bod zla drug pa'i tshes bzhi la ston pa sangs rgyas bcom ldan 'das kyis bden pa bzhi'i chos kyi 'khor lo bskor pa'i nyi ma (nyin mo) de yin tsang /",
+          "lhasa": "phö'da thrukpä' tshe' shi la tönpa sangyä' comtäntä' ki' tenpa shi' chö' kyi khōrlo korpä' nyima the yintsang",
+          "zh": "因為藏曆六月初四是釋迦牟尼佛初轉四諦法輪的日子，"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "བོད་ཀྱི་ལུང་པ་ག་ས་ག་ལ་མི་ཚང་མས་གཟབ་སྤྲོས་སྤྲས་ནས་(སྦྲས་ནས་)དགོན་པ་དང་། ལྷ་ཁང་། གནས་རི། ཅི་དག་ལ་མཆོད་འབུལ་དང་བསྐོར་ར་(བསྐོར་བ་)རྒྱག་གར་འགྲོ་གི་རེད།",
+          "wylie": "bod kyi lung pa ga sa ga la mi tshang mas gzab spros spras nas (sbras nas) dgon pa dang / lha khang / gnas ri / ci dag la mchod 'bul dang bskor ra (bskor ba) rgyag gar 'gro gi red /",
+          "lhasa": "phö' kyi lungpa khasakha la mi tshangmä' saptrö' trä' nä' könpa tang / lhakhang / nä'ri / ci-ta' la chö'mpu: tang kōrra kyu'kar dro-gi re'",
+          "zh": "西藏各地家家戶戶都會盛裝前往寺院、佛殿和神山供養祈福、轉山朝拜。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "ལྷ་ས་བ་ཚོར་ཆ་བཞག་ན། ལྷ་སའི་གཙུག་ལག་ཁང་དང་སེ་འབྲས་དགའ་གསུམ་ཅི་དག་ལ་མཆོད་མཇལ་དང་བསྐོར་ར་རྒྱག་གར་འགྲོ་གི་རེད།",
+          "wylie": "lha sa ba tshor cha bzhag na / lha sa'i gtsug lag khang dang se 'bras dga' gsum ci dag la mchod mjal dang bskor ra rgyag gar 'gro gi red /",
+          "lhasa": "lhasawa tshor cha sha' na / lhasä' tsukla'khang tang se drä' ga sum ci-ta' la chö'cä: tang kōrra kyu'kar dro-gi re'",
+          "zh": "就拿拉薩人來說，大家都會去大昭寺以及色拉、哲蚌、甘丹三大寺朝拜轉經。"
+        }
+      ]
+    },
+    {
+      "lesson": 41,
+      "titleTib": "ཞོ་སྟོན་དང་དཔལ་ལྷའི་རི་ཁྲོད།",
+      "titleEn": "The Yogurt Festival and the Ceremony of Pändän Lhamo",
+      "titleZh": "雪頓節與白拉日追節",
+      "sceneZh": "介紹拉薩兩大傳統盛會——始於哲蚌寺藏戲並於羅布林卡演出的「雪頓節」，以及藏曆十月十五日吉祥天母出巡、城中與雪區居民互請赴宴的「白拉日追節」；語法重點為趨向助動詞 ཡོང་／འགྲོ 與 གང་+形容詞 疊字結構。",
+      "lines": [
+        {
+          "speaker": "旁白",
+          "tib": "ཞོ་སྟོན།",
+          "wylie": "zho ston /",
+          "lhasa": "shotön",
+          "zh": "〈雪頓節〉"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "ཞོ་སྟོན་ཟེར་ཡག་དེ་ནི་(ཟེར་བ་དེ་ནི་)ཟླ་བ་དྲུག་པའི་ཚེས་པ་ ༣༠ ཉིན་གར་འབྲས་སྤུངས་ལ་སྐྱོར་མོ་ལུང་བ་དང་། ཅུང་པ་བ། རྒྱང་དཀར་བ་ཅི་དག་གི་ལྷ་མོ་བ་ཚོས་ལྷ་མོ་གཟིགས་འབུལ་ཞུ་གི་ཡོད་རེད།",
+          "wylie": "zho ston zer yag de ni (zer ba de ni) zla ba drug pa'i tshes pa 30 nyin gar 'bras spungs la skyor mo lung ba dang / cung pa ba / rgyang dkar ba ci dag gi lha mo ba tshos lha mo gzigs 'bul zhu gi yod red /",
+          "lhasa": "shotön serya' the ni dawa thrukpä' tshe'pa sumcu nyinkar dräpung la kyōrmolungwa tang / cūngpawa / kyāngkarwa ci-ta' ki lhāmowa tshö' lhāmo sīkpü: shugi yö:re'",
+          "zh": "所謂「雪頓節」，在藏曆六月三十日當天，是由覺木隆、迥巴、江嘎爾等藏戲團的演員在哲蚌寺獻演藏戲拉開序幕。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "བོད་ཟླ་བདུན་པའི་ཚེས་གཅིག་གི་ཉིན་ནས་ཚེས་པ་བཞི་བར་དུ་ནོར་བུ་གླིང་ཁར་ལྷ་མོ་ཚོགས་པ་རེ་རེ་ནས་ཉི་མ་རེ་རེ་རེ་མོས་བྱས་ནས་ཉིན་འཁྱོངས་ལྷ་མོའི་འཁྲབ་གཞུང་རེ་རེ་འཁྲབ་ཀྱི་རེད།",
+          "wylie": "bod zla bdun pa'i tshes gcig gi nyin nas tshes pa bzhi bar du nor bu gling khar lha mo tshogs pa re re nas nyi ma re re re mos byas nas nyin 'khyongs lha mo'i 'khrab gzhung re re 'khrab kyi red /",
+          "lhasa": "phö'da tünpä' tshe' cik ki nyin nä' tshe'pa shi phartu norpu lingkhar lhāmo tshōkpa rere nä' nyima rere remö' chä' nä' nyīnkyong' lhāmö' thrāpshung rere thrāpki re'",
+          "zh": "從藏曆七月初一到初四，各藏戲團輪流在羅布林卡每天一整天演出一部經典藏戲劇目。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "སྔན་མ་དགོངས་དྲོ་ལྷ་མོ་འཁྲབ་ཚར་པའི་སྐབས་ལ་དམག་སྒར་ཁག་གི་དམག་མིའི་རུ་སྒྲིགས་ཀྱིས་གུས་བཏུད་ཞུ་གི་རེད།",
+          "wylie": "sngan ma dgongs dro lha mo 'khrab tshar pa'i skabs la dmag sgar khag gi dmag mi'i ru sgrigs kyis gus btud zhu gi red /",
+          "lhasa": "ngänma kongtro lhāmo thrāp tsharpä' kap la mākkar kha' ki mākmī' rutri' kyi khütü' shugi re'",
+          "zh": "過去每天傍晚藏戲演完時，各軍營的士兵還會舉行閱兵列隊致敬。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "ལྷ་མོ་ཚོགས་པ་དེ་ཚོས་ཚེས་ལྔ་ནས་བཟུངས་ཉི་མ་ཁ་ཤས་ལྷ་སའི་སྐུ་དྲག་ཆེ་ཁག་གི་གཟིམ་ཤག་ལ་ལྷ་མོ་འཁྲབ་ཀྱི་རེད།",
+          "wylie": "lha mo tshogs pa de tshos tshes lnga nas bzungs nyi ma kha shas lha sa'i sku drag che khag gi gzim shag la lha mo 'khrab kyi red /",
+          "lhasa": "lhāmo tshōkpa thetshö' tshe' nga nä' sung nyima khashä' lhasä' kūtra' chēkha' ki simsha' la lhāmo thrāpki re'",
+          "zh": "從初五起一連幾天，這些戲班會受邀到拉薩各大貴族府邸去演戲。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "ཞོ་སྟོན་ཟེར་ཡག་(ཟེར་བ་)ནི་དང་པོ་འབྲས་སྤུངས་ལ་ཞོའི་སྟོན་མོ་བཏང་སྲོལ་(གཏོང་སྲོལ་)བྱུང་བ་ནས་འགོ་བཙུགས་པ་རེད།",
+          "wylie": "zho ston zer yag (zer ba) ni dang po 'bras spungs la zho'i ston mo btang srol (gtong srol) byung ba nas 'go btsugs pa red /",
+          "lhasa": "shotön serya' ni thangpo dräpung la shö' tönmo tāng sö: cungwa nä' kotsukpa re'",
+          "zh": "「雪頓」這個名稱，最初起源於哲蚌寺設酸奶宴席的傳統。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "ཞོ་སྟོན་རིང་གར་ལྷ་ས་བ་མང་ཆེ་བ་གཟབ་འཆོར་གང་ཡག་ཡག་གོན། ཁ་ལག་དང་ཇ་ཆང་ཁྱེར་ནས་ནོར་བུ་གླིང་ཁར་ལྷ་མོ་ལྟ་གར་འགྲོ་གི་རེད།",
+          "wylie": "zho ston ring gar lha sa ba mang che ba gzab 'chor gang yag yag gon / kha lag dang ja chang khyer nas nor bu gling khar lha mo lta gar 'gro gi red /",
+          "lhasa": "shotön ringkar lhasawa mangchewa sapcor khang yakya' khön / khala' tang cha chāng khyer nä' norpu lingkhar lhāmo tākar dro-gi re'",
+          "zh": "雪頓節期間，拉薩大多數市民都會穿上最華麗的服飾，帶上吃食、酥油茶和青稞酒，前往羅布林卡看藏戲。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "དགོངས་དག་ཉི་མ་བཞུད་དུས་གཞས་རྣམ་ཐར་བཏང་གིན་བཏང་གིན་སོ་སོའི་ནང་ལ་ལོག་འགྲོ་གི་རེད།",
+          "wylie": "dgongs dag nyi ma bzhud dus gzhas rnam thar btang gin btang gin so so'i nang la log 'gro gi red /",
+          "lhasa": "kongta' nyima shu'thü' shä' namthar tāng-kin tāng-kin soso' nang la lo' dro-gi re'",
+          "zh": "到了傍晚日落時分，人們一邊哼唱著藏戲唱段，一邊各自回家去。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "དཔལ་ལྷའི་རི་ཁྲོད།",
+          "wylie": "dpal lha'i ri khrod /",
+          "lhasa": "pälä' rītrö'",
+          "zh": "〈白拉日追節〉"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "དཔལ་ལྷའི་རི་ཁྲོད་ཟེར་ཡག་ནི་(ཟེར་བ་ནི་)སྔན་མ་ལྷ་སར་བོད་ཟླ་བཅུ་པའི་ཚེས་བཅོ་ལྔའི་ཉིན་གར་དཔལ་ལྡན་ལྷ་མོ་བར་སྐོར་ནང་ལ་གདན་འདྲེན་ཞུས་ནས་བར་སྐོར་ལྷོ་ཕྱོགས་རབ་གསལ་ལམ་ནས་ཞལ་ལྷོར་གཟིགས་ནས་གྲིབ་རྫོང་བཙན་དང་ཞལ་འཛོམས་གནང་གི་རེད།",
+          "wylie": "dpal lha'i ri khrod zer yag ni (zer ba ni) sngan ma lha sar bod zla bcu pa'i tshes bco lnga'i nyin gar dpal ldan lha mo bar skor nang la gdan 'dren zhus nas bar skor lho phyogs rab gsal lam nas zhal lhor gzigs nas grib rdzong btsan dang zhal 'dzoms gnang gi red /",
+          "lhasa": "pälä' rītrö' serya' ni ngänma lhasar phö'da cupä' tshe' cöngä' nyinkar päntän lhāmo pharkor nang la tän-dren shu' nä' pharkor lhoco' rapsä: lam nä' shä: lhor si' nä' thrip-tsong tsän tang shä:dzom nang-gi re'",
+          "zh": "所謂「白拉日追節」，從前在拉薩藏曆十月十五日當天，人們會將吉祥天母像迎請到八廓街內，行至八廓南側的饒賽巷口面朝南方，與赤宗地方護法神（贊神）遙遙相會。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "ཉི་མ་དེ་(དེའི་ཉིན་མོ་)ལྷ་ས་བ་ཚོས་གསོལ་ཚིགས་རྒྱས་པོ་བཟོས་ནས་ལྷ་ས་ཞོལ་ས་ཁུལ་ནས་དཔལ་ལྡན་ལྷ་མོ་མཇལ་གར་(མཇལ་བར་)ཕེབས་མཁན་ཚོར་སྣེ་ལེན་ཞུ་གི་རེད།",
+          "wylie": "nyi ma de (de'i nyin mo) lha sa ba tshos gsol tshigs rgyas po bzos nas lha sa zhol sa khul nas dpal ldan lha mo mjal gar (mjal bar) phebs mkhan tshor sne len zhu gi red /",
+          "lhasa": "nyima the lhasawa tshö' sö:tshik kyä'po sö' nä' lhasa shö: sakhü: nä' päntän lhāmo cä:kar phepnyän tshor nēlen shugi re'",
+          "zh": "那一天，拉薩城裡的居民會準備豐盛的宴席，熱情款待從布達拉宮山腳「雪區」前來朝拜吉祥天母的親友。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "ཡང་དགའ་ལྡན་ལྔ་མཆོད་ཀྱི་དགོངས་དྲོ་ཞོལ་པ་ཚོས་ལྷ་སའི་དཀྱིལ་ལ་བཞུགས་མཁན་ཚོར་སྣེ་ལེན་རྒྱས་པོ་ཞུ་གི་རེད།",
+          "wylie": "yang dga' ldan lnga mchod kyi dgongs dro zhol pa tshos lha sa'i dkyil la bzhugs mkhan tshor sne len rgyas po zhu gi red /",
+          "lhasa": "yang kantän ngāmcö' kyi kongtro shö:pa tshö' lhasä' kyī: la shu'nyän tshor nēlen kyä'po shugi re'",
+          "zh": "相對地，到了甘丹五供節（燃燈節）的晚上，雪區的居民也會設盛宴款待住在拉薩城中心的人們。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "དེ་འདྲས་ཡིན་ཙང་། ལྷ་ས་བ་དཔལ་ལྷའི་རི་ཁྲོད་དང་ཞོལ་པ་དགའ་ལྡན་ལྔ་མཆོད་ཟེར་ཡག་གི་བཤད་སྲོལ་(ཤོད་སྲོལ་)ཡོད་རེད།",
+          "wylie": "de 'dras yin tsang / lha sa ba dpal lha'i ri khrod dang zhol pa dga' ldan lnga mchod zer yag gi bshad srol (shod srol) yod red /",
+          "lhasa": "thindrä' yintsang / lhasawa pälä' rītrö' tang shö:pa kantän ngāmcö' serya' ki shä'sö: yö:re'",
+          "zh": "正因如此，民間便流傳著「城裡人過白拉日追，雪區人過甘丹五供」的俗諺。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "ཟླ་བ་བཅུ་པའི་ཚེས་ཤར་ནས་ཚེས་བཅོ་ལྔ་བར་ལ་ཕྲུ་གུ་ཚོར་དགའ་པོ་ཉེ་པོ་དང་སྤུན་རྒྱག་ཚོས་རྔན་པ་ཉོ་ཡག་(ཉོ་བྱེད་)དངུལ་སྟེར་ཡག་གི་(སྟེར་བའི་)ལུགས་སྲོལ་ཡོད་རེད།",
+          "wylie": "zla ba bcu pa'i tshes shar nas tshes bco lnga bar la phru gu tshor dga' po nye po dang spun rgyag tshos rngan pa nyo yag (nyo byed) dngul ster yag gi (ster ba'i) lugs srol yod red /",
+          "lhasa": "dawa cupä' tshe' shar nä' tshe' cönga phar la thruku tshor gapo nyepo tang pünkya' tshö' ngänpa nyoya' ngü: tērya' ki luksö: yö:re'",
+          "zh": "從十月初一到十五日期間，親友長輩們依習俗都會給孩子們零花錢去買糖果點心。"
+        },
+        {
+          "speaker": "旁白",
+          "tib": "བྱས་ཙང་ཕྲུ་གུ་ཚོས་དུས་ཚོད་དེ་སྔ་ཙ་(སྔ་ཙམ་)ཤར་ན་བསམ་ནས་རེ་བ་བྱས་ནས་སྒུག་བསྡད་ཀྱི་ཡོད་རེད།",
+          "wylie": "byas tsang phru gu tshos dus tshod de snga tsa (snga tsam) shar na bsam nas re ba byas nas sgug bsdad kyi yod red /",
+          "lhasa": "chä'tsang thruku tshö' thü'tsö' the ngatsa shar na sam nä' rewa chä' nä' ku' tä'ki yö:re'",
+          "zh": "所以孩子們總是滿心期盼，巴望著這一天早點來到。"
+        }
+      ]
+    }
+  ]
+}

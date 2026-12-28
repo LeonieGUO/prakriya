@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   Eye,
   EyeOff,
+  Headphones,
   MessageCircle,
   RotateCcw,
   Search,
@@ -19,6 +20,7 @@ import {
   type SpokenRegister,
 } from '../data/spoken_tibetan_studio';
 import { TIBETAN_FONTS, type TibetanFontKey } from '../data/tibetan_script_studio';
+import { MstFullAudioStudio, UnitLhasaAudioPanel } from './LhasaAudioCompanion';
 
 const MASTERY_KEY = 'prakriya_spoken_vocab_mastery_v1';
 
@@ -561,7 +563,7 @@ export function SpokenTibetanStudioView({
   onBackToSyllabus?: () => void;
   onOpenSpokenLesson?: (unitId: string) => void;
 }) {
-  const [tab, setTab] = useState<'vocab' | 'dialogues' | 'traps'>('vocab');
+  const [tab, setTab] = useState<'vocab' | 'dialogues' | 'mst_audio' | 'traps'>('vocab');
   const [fontKey, setFontKey] = useState<TibetanFontKey>('uchen');
   const [trapCat, setTrapCat] = useState<string>('all');
   const [dialogueUnit, setDialogueUnit] = useState<string>('bo-lh-u02');
@@ -602,8 +604,9 @@ export function SpokenTibetanStudioView({
         <div className="flex flex-wrap items-center gap-1.5">
           {[
             { id: 'vocab' as const, label: `① 純口語詞彙與翻轉詞卡 (${SPOKEN_VOCAB_ITEMS.length} 詞)`, icon: BookOpen },
-            { id: 'dialogues' as const, label: `② 15 課情景對話表 (Samuels U1–U15)`, icon: MessageCircle },
-            { id: 'traps' as const, label: `③ ⚠️ 口語 vs. 古典書面避坑對照 (${SPOKEN_VS_LITERARY_TRAPS.length} 組)`, icon: AlertTriangle },
+            { id: 'dialogues' as const, label: `② Samuels 15 課對話與原音`, icon: MessageCircle },
+            { id: 'mst_audio' as const, label: `③ MST 全 41 課課文與官方聽力 (90 軌)`, icon: Headphones },
+            { id: 'traps' as const, label: `④ ⚠️ 口語 vs. 古典書面避坑對照 (${SPOKEN_VS_LITERARY_TRAPS.length} 組)`, icon: AlertTriangle },
           ].map((t) => {
             const Icon = t.icon;
             const active = tab === t.id;
@@ -674,6 +677,7 @@ export function SpokenTibetanStudioView({
           </div>
 
           <SpokenDialogueCard unitId={dialogueUnit} fontCssClass={fontSpec.cssClass} />
+          <UnitLhasaAudioPanel unitId={dialogueUnit} fontCssClass={fontSpec.cssClass} />
 
           {onOpenSpokenLesson && (
             <div className="text-right">
@@ -689,6 +693,8 @@ export function SpokenTibetanStudioView({
           )}
         </div>
       )}
+
+      {tab === 'mst_audio' && <MstFullAudioStudio fontCssClass={fontSpec.cssClass} />}
 
       {tab === 'traps' && (
         <div className="space-y-4">
