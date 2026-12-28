@@ -677,56 +677,70 @@ export function LessonWorkbenchView({
               />
             )}
 
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="text-[13.5px]" style={{ color: 'var(--text-secondary)' }}>
-                本課連動核心詞庫 <strong style={{ color: 'var(--accent)' }}>{unitVocab.length}</strong> 條詞彙（含真人發音 MP3 與中英釋義）
-              </div>
-              {unitVocab.length > 0 && (
-                <button
-                  type="button"
-                  onClick={() => onOpenMasterLexicon(unit.id)}
-                  className="soft-cta px-3.5 py-1.5 text-[12.5px] font-medium cursor-pointer"
-                >
-                  用 SRS 閃卡複習本課詞彙 →
-                </button>
-              )}
-            </div>
-
             {unitVocab.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-                {unitVocab.map((v) => (
-                  <div
-                    key={v.id}
-                    className="paper-card rounded-xl p-3.5 flex items-start justify-between gap-3"
-                  >
-                    <div className="min-w-0 space-y-1">
-                      <div className="flex flex-wrap items-baseline gap-2">
-                        {(scriptMode === 'both' || scriptMode === 'devanagari') && (
-                          <span className="devanagari-text text-[18px]">{v.devanagari}</span>
-                        )}
-                        {(scriptMode === 'both' || scriptMode === 'iast') && (
-                          <span className="iast-text text-[14px]" style={{ color: 'var(--accent)' }}>
-                            {v.iast}
-                          </span>
-                        )}
-                      </div>
-                      <div className="text-[13px]" style={{ color: 'var(--text-primary)' }}>
-                        {v.glossZh || v.glossEn}
-                      </div>
-                      {v.glossZh && v.glossEn && (
-                        <div className="text-[12px]" style={{ color: 'var(--text-secondary)' }}>
-                          {v.glossEn}
-                        </div>
-                      )}
-                      {v.tibetanBridge && (
-                        <div className="text-[11.5px]" style={{ color: 'var(--text-muted)' }}>
-                          藏譯：<span className="tib-uchen text-[14px]">{v.tibetanBridge.tibetan}</span> ({v.tibetanBridge.wylie})
-                        </div>
-                      )}
-                    </div>
-                    {v.audio[0] && <InlineAudioButton src={v.audio[0].src} />}
+              <div className="paper-card rounded-[20px] overflow-hidden">
+                <div
+                  className="px-5 py-3 flex flex-wrap items-center justify-between gap-2 border-b"
+                  style={{ backgroundColor: 'var(--bg-subtle)', borderColor: 'var(--border-hairline)' }}
+                >
+                  <div className="text-[13.5px] font-semibold" style={{ color: 'var(--text-primary)' }}>
+                    本課真人發音對照詞表（{unitVocab.length} 詞 · 附 MP3 與梵藏橋接）
                   </div>
-                ))}
+                  <button
+                    type="button"
+                    onClick={() => onOpenMasterLexicon(unit.id)}
+                    className="soft-cta px-3 py-1 text-[12px] font-medium cursor-pointer"
+                  >
+                    用全局 SRS 複習 →
+                  </button>
+                </div>
+                <div className="overflow-x-auto">
+                  <table className="w-full border-collapse text-left">
+                    <tbody className="divide-y" style={{ borderColor: 'var(--border-hairline)' }}>
+                      {unitVocab.map((v) => (
+                        <tr
+                          key={v.id}
+                          className="align-top transition-colors hover:bg-white/[0.02]"
+                          style={{ borderColor: 'var(--border-hairline)' }}
+                        >
+                          <td className="py-3 pl-5 pr-3 min-w-[165px] sm:w-[32%]">
+                            <div className="space-y-0.5">
+                              {(scriptMode === 'both' || scriptMode === 'devanagari') && (
+                                <div className="devanagari-text text-[18px]" style={{ color: 'var(--text-primary)' }}>
+                                  {v.devanagari}
+                                </div>
+                              )}
+                              {(scriptMode === 'both' || scriptMode === 'iast') && (
+                                <div className="iast-text text-[13px]" style={{ color: 'var(--accent)' }}>
+                                  {v.iast}
+                                </div>
+                              )}
+                            </div>
+                          </td>
+                          <td className="py-3 px-3">
+                            <div className="text-[13.5px] font-medium" style={{ color: 'var(--text-primary)' }}>
+                              {v.glossZh || v.glossEn}
+                              {v.glossZh && v.glossEn && (
+                                <span className="ml-2 text-[12px] font-normal" style={{ color: 'var(--text-muted)' }}>
+                                  {v.glossEn}
+                                </span>
+                              )}
+                            </div>
+                            {v.tibetanBridge && (
+                              <div className="text-[12px] pt-0.5" style={{ color: 'var(--text-muted)' }}>
+                                藏譯：<span className="tib-uchen text-[15px]">{v.tibetanBridge.tibetan}</span>{' '}
+                                <span className="iast-text">({v.tibetanBridge.wylie})</span>
+                              </div>
+                            )}
+                          </td>
+                          <td className="py-3 pl-2 pr-5 text-right w-14">
+                            {v.audio[0] && <InlineAudioButton src={v.audio[0].src} />}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               </div>
             ) : (
               <div className="paper-card rounded-xl p-6 text-center space-y-3">

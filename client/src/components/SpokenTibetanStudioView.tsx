@@ -74,6 +74,7 @@ export function SpokenDialogueCard({
 }) {
   const [hideZh, setHideZh] = useState(false);
   const [hideTib, setHideTib] = useState(false);
+  const [showWylie, setShowWylie] = useState(false);
   const [revealedLines, setRevealedLines] = useState<Record<number, boolean>>({});
 
   useEffect(() => {
@@ -130,75 +131,87 @@ export function SpokenDialogueCard({
             {hideTib ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
             <span>{hideTib ? '顯示藏文' : '遮藏文練口譯'}</span>
           </button>
+          <button
+            type="button"
+            onClick={() => setShowWylie((v) => !v)}
+            className="ghost-btn px-2.5 py-1 text-[11.5px] cursor-pointer"
+            style={{ border: '1px solid var(--border-hairline)' }}
+          >
+            {showWylie ? '隱藏 Wylie' : '顯示 Wylie'}
+          </button>
         </div>
       </div>
 
-      <div className="space-y-2.5">
-        {dialogue.lines.map((line, idx) => {
-          const rev = Boolean(revealedLines[idx]);
-          return (
-            <div
-              key={idx}
-              onClick={() => (hideZh || hideTib) && setRevealedLines((p) => ({ ...p, [idx]: !p[idx] }))}
-              className={`rounded-xl p-3.5 space-y-1.5 ${hideZh || hideTib ? 'cursor-pointer' : ''}`}
-              style={{
-                backgroundColor: idx % 2 === 0 ? 'var(--bg-subtle)' : 'var(--bg-elevated)',
-                border: '1px solid var(--border-hairline)',
-              }}
-            >
-              <div className="flex items-center justify-between gap-2">
-                <span
-                  className="text-[11px] font-semibold px-2 py-0.5 rounded-full"
-                  style={{ backgroundColor: 'var(--success-soft)', color: 'var(--emerald)' }}
+      {(() => {
+        const speakers = Array.from(new Set(dialogue.lines.map((l) => l.speaker)));
+        return (
+          <div
+            className="rounded-2xl divide-y overflow-hidden"
+            style={{ backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-hairline)' }}
+          >
+            {dialogue.lines.map((line, idx) => {
+              const rev = Boolean(revealedLines[idx]);
+              const speakerIdx = speakers.indexOf(line.speaker);
+              const accent = speakerIdx % 2 === 0 ? 'var(--emerald)' : 'var(--accent)';
+              return (
+                <div
+                  key={idx}
+                  onClick={() => (hideZh || hideTib) && setRevealedLines((p) => ({ ...p, [idx]: !p[idx] }))}
+                  className={`px-4 py-3.5 flex items-start gap-3.5 ${hideZh || hideTib ? 'cursor-pointer' : ''}`}
+                  style={{
+                    borderColor: 'var(--border-hairline)',
+                    borderLeft: `3px solid ${accent}`,
+                    backgroundColor: speakerIdx % 2 === 1 ? 'rgba(255, 255, 255, 0.018)' : 'transparent',
+                  }}
                 >
-                  {line.speaker}
-                </span>
-                {(hideZh || hideTib) && (
-                  <span className="text-[10.5px]" style={{ color: 'var(--text-muted)' }}>
-                    {rev ? '點擊收起' : '點擊檢視隱藏內容'}
-                  </span>
-                )}
-              </div>
-
-              {!hideTib || rev ? (
-                <>
-                  <div className={`${fontCssClass} text-[21px] leading-relaxed`} style={{ color: 'var(--text-primary)' }}>
-                    {line.tib}
-                  </div>
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[12.5px]">
-                    <span className="font-mono font-semibold" style={{ color: 'var(--emerald)' }}>
-                      拉薩音：{line.lhasa}
+                  <div className="w-20 sm:w-24 shrink-0 pt-1">
+                    <span className="text-[11.5px] font-semibold block truncate" style={{ color: accent }}>
+                      {line.speaker}
                     </span>
-                    <span className="iast-text" style={{ color: 'var(--text-muted)' }}>
-                      {line.wylie}
+                    <span className="font-mono text-[10px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
+                      #{String(idx + 1).padStart(2, '0')}
                     </span>
                   </div>
-                </>
-              ) : (
-                <div className="text-[12.5px] italic py-1" style={{ color: 'var(--text-muted)' }}>
-                  試著看著中文用拉薩藏語說出這一句，說完點一下核對藏文與發音…
-                </div>
-              )}
 
-              {!hideZh || rev ? (
-                <div
-                  className="text-[13.5px] font-medium pt-1.5 border-t"
-                  style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-primary)' }}
-                >
-                  {line.zh}
+                  <div className="min-w-0 flex-1 space-y-1">
+                    {!hideTib || rev ? (
+                      <>
+                        <div className={`${fontCssClass} text-[21.5px] leading-relaxed`} style={{ color: 'var(--text-primary)' }}>
+                          {line.tib}
+                        </div>
+                        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 text-[12.5px]">
+                          <span className="font-mono font-medium" style={{ color: accent }}>
+                            {line.lhasa}
+                          </span>
+                          {showWylie && (
+                            <span className="iast-text text-[11.5px]" style={{ color: 'var(--text-muted)' }}>
+                              {line.wylie}
+                            </span>
+                          )}
+                        </div>
+                      </>
+                    ) : (
+                      <div className="text-[12.5px] italic py-0.5" style={{ color: 'var(--text-muted)' }}>
+                        試著看著中文用拉薩藏語說出這一句，點擊核對…
+                      </div>
+                    )}
+
+                    {!hideZh || rev ? (
+                      <div className="text-[13.5px] leading-relaxed pt-0.5" style={{ color: 'var(--text-secondary)' }}>
+                        {line.zh}
+                      </div>
+                    ) : (
+                      <div className="text-[11.5px] italic pt-0.5" style={{ color: 'var(--text-muted)' }}>
+                        點擊核對中文譯文…
+                      </div>
+                    )}
+                  </div>
                 </div>
-              ) : (
-                <div
-                  className="text-[12px] italic pt-1.5 border-t"
-                  style={{ borderColor: 'var(--border-hairline)', color: 'var(--text-muted)' }}
-                >
-                  （中文已遮蔽，點擊此句顯示譯文）
-                </div>
-              )}
-            </div>
-          );
-        })}
-      </div>
+              );
+            })}
+          </div>
+        );
+      })()}
     </div>
   );
 }
