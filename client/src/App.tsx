@@ -604,10 +604,13 @@ export default function App() {
               className="pressable flex items-center gap-2.5 cursor-pointer bg-transparent border-0 p-0 text-left shrink-0"
             >
               <img
-                src="./prakriya-icon.jpeg"
+                src="./prakriya-icon.png?v=2"
                 alt="Prakriyā"
-                className="w-7 h-7 rounded-[9px] object-cover shrink-0"
-                style={{ border: '1px solid var(--border-subtle)' }}
+                className="w-7 h-7 rounded-[8px] object-cover shrink-0"
+                style={{
+                  border: '1px solid var(--border-accent)',
+                  boxShadow: '0 2px 8px rgba(0, 0, 0, 0.32)',
+                }}
               />
               <div className="leading-tight flex items-baseline gap-1.5">
                 <span
