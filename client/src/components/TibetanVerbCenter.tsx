@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { ArrowLeft, BookOpen, Database, Layers, Search, Sparkles, Star } from 'lucide-react';
+import { TibetanVerbDrillView } from './TibetanVerbDrillView';
 import verbs748Data from '../data/tibetan_verbs_748.json';
 import {
   HISTORICAL_SOUND_LAWS_VERBS,
@@ -67,7 +68,7 @@ export function TibetanVerbCenter({
   fontCssClass?: string;
   onBackToSyllabus?: () => void;
 }) {
-  const [tab, setTab] = useState<'table748' | 'rules' | 'verbinator'>('table748');
+  const [tab, setTab] = useState<'drill' | 'table748' | 'rules' | 'verbinator'>('table748');
 
   // 748-verb filters
   const [q748, setQ748] = useState('');
@@ -159,6 +160,7 @@ export function TibetanVerbCenter({
 
         <div className="flex flex-wrap items-center gap-1.5">
           {[
+            { id: 'drill' as const, label: `★ 全 7 維度動詞抽卡器 (36 核心 + 擴充)`, icon: Sparkles },
             { id: 'table748' as const, label: `① 748 有變化動詞全表（中文釋義）`, icon: BookOpen },
             { id: 'rules' as const, label: `② 動詞變位七大規律 ＋ 不規則表 (${ALL_IRREGULAR.length})`, icon: Layers },
             { id: 'verbinator' as const, label: `③ Verbinator 2000 學術庫 (${ALL_VERBINATOR.length})`, icon: Database },
@@ -184,6 +186,9 @@ export function TibetanVerbCenter({
           })}
         </div>
       </div>
+
+      {/* TAB 0: 7-DIMENSION TIBETAN VERB DRILL & ANKI FSRS FLASHCARD STUDIO */}
+      {tab === 'drill' && <TibetanVerbDrillView embedded fontCssClass={fontCssClass} />}
 
       {/* TAB 1: 748 INFLECTED VERBS (CHINESE GLOSSES + HIGH-FREQ + CLASS TAGS) */}
       {tab === 'table748' && (

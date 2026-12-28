@@ -40,6 +40,7 @@ import { TangutStudioView } from './components/TangutStudioView';
 import { TangutWorkbenchView } from './components/TangutWorkbenchView';
 import { TibetanLexiconView } from './components/TibetanLexiconView';
 import { TibetanScriptStudioView } from './components/TibetanScriptStudioView';
+import { TibetanVerbDrillView } from './components/TibetanVerbDrillView';
 import { TibetanWorkbenchView, type TibetanSubMode } from './components/TibetanWorkbenchView';
 import { ZhPhonStudioView } from './components/ZhPhonStudioView';
 import { ZhPhonWorkbenchView } from './components/ZhPhonWorkbenchView';
@@ -391,6 +392,7 @@ export default function App() {
   const openZhPhonStudio = () => pushNav({ view: 'zh_phon_studio' });
   const openAnkiDeck = (pillar: AnkiPillarId, unitId?: string) =>
     pushNav({ view: 'anki_deck', ankiPillar: pillar, ankiUnitId: unitId });
+  const openTibetanVerbDrill = () => pushNav({ view: 'tibetan_verb_drill' });
   const openPillarCourse = (pillar: AnkiPillarId, unitId?: string) => {
     if (pillar === 'sanskrit') {
       if (unitId) openSanskritLesson(unitId, 'overview');
@@ -464,7 +466,7 @@ export default function App() {
               ? 'tibetan_spoken'
               : view === 'bo_ot_syllabus' || view === 'tibetan_old'
                 ? 'tibetan_old'
-                : view === 'bo_syllabus' || view === 'tibetan'
+                : view === 'bo_syllabus' || view === 'tibetan' || view === 'tibetan_verb_drill'
                   ? 'tibetan_classical'
                   : 'sanskrit';
 
@@ -552,6 +554,14 @@ export default function App() {
                 active: view === 'tibetan' && tibetanSection === 'verbinator',
                 isTool: true,
                 onClick: () => openTibetan('verbinator', 'verbinator'),
+              },
+              {
+                id: 'bo_verb_drill',
+                label: '動詞抽卡器',
+                icon: Layers,
+                active: view === 'tibetan_verb_drill',
+                isTool: true,
+                onClick: openTibetanVerbDrill,
               },
               {
                 id: 'bo_lexicon',
@@ -866,6 +876,7 @@ export default function App() {
             onOpenZhPhonLesson={openZhPhonLesson}
             onOpenZhPhonStudio={openZhPhonStudio}
             onOpenAnkiDeck={openAnkiDeck}
+            onOpenTibetanVerbDrill={openTibetanVerbDrill}
             onOpenReader={openReader}
             onOpenResources={openResources}
           />
@@ -880,6 +891,14 @@ export default function App() {
             onBackHome={goHome}
             onOpenPillarCourse={openPillarCourse}
             onOpenReader={openReader}
+          />
+        )}
+
+        {view === 'tibetan_verb_drill' && (
+          <TibetanVerbDrillView
+            onBackHome={goHome}
+            onOpenClassicalSyllabus={openTibetanSyllabus}
+            onOpenVerbCenter={() => openTibetan('verbinator', 'verbinator')}
           />
         )}
 
@@ -975,6 +994,7 @@ export default function App() {
             onBackHome={goHome}
             onOpenTibetan={openTibetan}
             onOpenAnkiDeck={openAnkiDeck}
+            onOpenTibetanVerbDrill={openTibetanVerbDrill}
           />
         )}
 

@@ -536,12 +536,14 @@ export function TibetanSyllabusView({
   onBackHome,
   onOpenTibetan,
   onOpenAnkiDeck,
+  onOpenTibetanVerbDrill,
 }: {
   completedUnits: string[];
   onToggleComplete: (unitId: string) => void;
   onBackHome: () => void;
   onOpenTibetan: (section: 'studio' | 'lessons' | 'verbinator', track?: TibetanSubMode, unitId?: string) => void;
   onOpenAnkiDeck?: (pillar: AnkiPillarId, unitId?: string) => void;
+  onOpenTibetanVerbDrill?: () => void;
 }) {
   const completedSet = useMemo(() => new Set(completedUnits), [completedUnits]);
   const allTibUnits = useMemo(() => TIBETAN_TRACKS.flatMap((t) => t.units), []);
@@ -612,6 +614,16 @@ export function TibetanSyllabusView({
                 >
                   <Layers className="w-3.5 h-3.5" style={{ color: 'var(--tibetan)' }} />
                   <span>單詞卡抽卡測驗 (Anki)</span>
+                </button>
+              )}
+              {onOpenTibetanVerbDrill && (
+                <button
+                  type="button"
+                  onClick={onOpenTibetanVerbDrill}
+                  className="soft-cta px-4 py-2 text-[12.5px] font-medium inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  <Feather className="w-3.5 h-3.5" style={{ color: 'var(--tibetan)' }} />
+                  <span>動詞全維度抽卡器 (7 維)</span>
                 </button>
               )}
             </div>
