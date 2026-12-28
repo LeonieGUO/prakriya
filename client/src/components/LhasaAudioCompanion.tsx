@@ -202,10 +202,13 @@ export function MstLessonAudioDialogueCard({
   const [selectedTrackIdx, setSelectedTrackIdx] = useState(0);
   const [playerLoaded, setPlayerLoaded] = useState(true);
   const [hideZh, setHideZh] = useState(false);
+  const [showWylie, setShowWylie] = useState(false);
+  const [revealedIdx, setRevealedIdx] = useState<Record<number, boolean>>({});
 
   useEffect(() => {
     setSelectedTrackIdx(0);
     setPlayerLoaded(true);
+    setRevealedIdx({});
   }, [lessonAudio.lesson]);
 
   const activeTrack = lessonAudio.tracks[selectedTrackIdx] || lessonAudio.tracks[0];
@@ -260,14 +263,27 @@ export function MstLessonAudioDialogueCard({
 
         <div className="flex flex-wrap items-center gap-1.5">
           {dialogue && dialogue.lines.length > 0 && (
-            <button
-              type="button"
-              onClick={() => setHideZh((v) => !v)}
-              className="soft-cta px-2.5 py-1 text-[11.5px] font-medium inline-flex items-center gap-1 cursor-pointer"
-            >
-              {hideZh ? <Eye className="w-3 h-3" /> : <EyeOff className="w-3 h-3" />}
-              <span>{hideZh ? '顯示中文' : '遮中文練聽力'}</span>
-            </button>
+            <>
+              <button
+                type="button"
+                onClick={() => {
+                  setHideZh((v) => !v);
+                  setRevealedIdx({});
+                }}
+                className="soft-cta px-2.5 py-1 text-[11.5px] font-medium inline-flex items-center gap-1 cursor-pointer"
+              >
+                {hideZh ? <Eye className="w-3 h-3" /> : <EyeOff className="w-3 h-3" />}
+                <span>{hideZh ? '顯示中文' : '遮中文練聽力'}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setShowWylie((v) => !v)}
+                className="ghost-btn px-2.5 py-1 text-[11.5px] cursor-pointer"
+                style={{ border: '1px solid var(--border-hairline)' }}
+              >
+                {showWylie ? '隱藏 Wylie' : '顯示 Wylie'}
+              </button>
+            </>
           )}
           {onOpenReader && (
             <button
@@ -371,44 +387,68 @@ export function MstLessonAudioDialogueCard({
         </div>
       )}
 
-      {/* Synced Tibetan + Lhasa Phonetic + Chinese Dialogue Lines */}
-      {dialogue && dialogue.lines.length > 0 && (
-        <div className="space-y-2">
-          {dialogue.lines.map((line, i) => (
-            <div
-              key={i}
-              className="rounded-xl px-3.5 py-2.5 space-y-1"
-              style={{
-                backgroundColor: i % 2 === 0 ? 'var(--bg-subtle)' : 'var(--bg-elevated)',
-                border: '1px solid var(--border-hairline)',
-              }}
-            >
-              <div className="flex flex-wrap items-center gap-2">
-                <span
-                  className="text-[11px] font-semibold px-2 py-0.5 rounded-full"
-                  style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }}
+      {/* Editorial Conversational Script (Synced with Shambhala Official Audio) */}
+      {dialogue && dialogue.lines.length > 0 && (() => {
+        const speakers = Array.from(new Set(dialogue.lines.map((l) => l.speaker)));
+        return (
+          <div
+            className="rounded-2xl divide-y overflow-hidden"
+            style={{ backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-hairline)' }}
+          >
+            {dialogue.lines.map((line, i) => {
+              const speakerIdx = speakers.indexOf(line.speaker);
+              const accent = speakerIdx % 2 === 0 ? 'var(--emerald)' : 'var(--accent)';
+              const showTranslation = !hideZh || Boolean(revealedIdx[i]);
+              return (
+                <div
+                  key={i}
+                  onClick={() => hideZh && setRevealedIdx((p) => ({ ...p, [i]: !p[i] }))}
+                  className={`px-4 py-3.5 flex items-start gap-3.5 ${hideZh ? 'cursor-pointer' : ''}`}
+                  style={{
+                    borderColor: 'var(--border-hairline)',
+                    borderLeft: `3px solid ${accent}`,
+                    backgroundColor: speakerIdx % 2 === 1 ? 'rgba(255, 255, 255, 0.018)' : 'transparent',
+                  }}
                 >
-                  {line.speaker}
-                </span>
-                <span className="font-mono text-[12px] font-medium" style={{ color: 'var(--emerald)' }}>
-                  {line.lhasa}
-                </span>
-                <span className="iast-text text-[11.5px]" style={{ color: 'var(--text-muted)' }}>
-                  ({line.wylie})
-                </span>
-              </div>
-              <div className={`${fontCssClass} text-[20px] leading-relaxed`} style={{ color: 'var(--text-primary)' }}>
-                {line.tib}
-              </div>
-              {!hideZh && (
-                <div className="text-[13px]" style={{ color: 'var(--text-secondary)' }}>
-                  {line.zh}
+                  <div className="w-20 sm:w-24 shrink-0 pt-1">
+                    <span className="text-[11.5px] font-semibold block truncate" style={{ color: accent }}>
+                      {line.speaker}
+                    </span>
+                    <span className="font-mono text-[10px] tabular-nums" style={{ color: 'var(--text-muted)' }}>
+                      #{String(i + 1).padStart(2, '0')}
+                    </span>
+                  </div>
+
+                  <div className="min-w-0 flex-1 space-y-1">
+                    <div className={`${fontCssClass} text-[21px] leading-relaxed`} style={{ color: 'var(--text-primary)' }}>
+                      {line.tib}
+                    </div>
+                    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 text-[12.5px]">
+                      <span className="font-mono font-medium" style={{ color: accent }}>
+                        {line.lhasa}
+                      </span>
+                      {showWylie && line.wylie && (
+                        <span className="iast-text text-[11.5px]" style={{ color: 'var(--text-muted)' }}>
+                          {line.wylie}
+                        </span>
+                      )}
+                    </div>
+                    {showTranslation ? (
+                      <div className="text-[13.5px] leading-relaxed pt-0.5" style={{ color: 'var(--text-secondary)' }}>
+                        {line.zh}
+                      </div>
+                    ) : (
+                      <div className="text-[11.5px] italic pt-0.5" style={{ color: 'var(--text-muted)' }}>
+                        點擊核對中文譯文…
+                      </div>
+                    )}
+                  </div>
                 </div>
-              )}
-            </div>
-          ))}
-        </div>
-      )}
+              );
+            })}
+          </div>
+        );
+      })()}
     </div>
   );
 }
