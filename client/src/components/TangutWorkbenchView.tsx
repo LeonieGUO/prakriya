@@ -15,8 +15,15 @@ import { TANGUT_UNITS_CONTENT } from '../data/tangut_lessons_content';
 import { GlossBlock } from './GlossBlock';
 import { InlineRichText } from './InlineRichText';
 import { SourceMappingPanel } from './SourceMappingPanel';
+import { useUnitTextbookCorpus } from '../utils/textbookCorpusLoader';
+import {
+  TextbookExamplesSection,
+  TextbookExercisesSection,
+  TextbookReadingsSection,
+  TextbookVocabularySection,
+} from './TextbookMatchedSections';
 
-type TangutStepKey = 'grammar' | 'tables' | 'readings' | 'drills';
+type TangutStepKey = 'grammar' | 'tables' | 'vocab' | 'readings' | 'drills';
 
 export function TangutWorkbenchView({
   initialUnitId = 'txg-u01',
@@ -53,23 +60,33 @@ export function TangutWorkbenchView({
   const prevUnit = activeUnitIndex > 0 ? trackUnits[activeUnitIndex - 1] : null;
   const nextUnit = activeUnitIndex < trackUnits.length - 1 ? trackUnits[activeUnitIndex + 1] : null;
   const unitContent = activeUnit ? TANGUT_UNITS_CONTENT[activeUnit.id] : undefined;
+  const { bundle: textbookBundle } = useUnitTextbookCorpus(activeUnit?.id);
+  const matchedExamples = textbookBundle.examples;
+  const matchedReadings = textbookBundle.readings;
+  const matchedExercises = textbookBundle.exercises;
+  const matchedVocab = textbookBundle.vocab || [];
   const isCompleted = activeUnit ? completedSet.has(activeUnit.id) : false;
 
   const steps = useMemo(() => {
     const arr: Array<{ key: TangutStepKey; label: string; count?: number }> = [
-      { key: 'grammar', label: '語法與知識點', count: unitContent?.grammarBlocks.length },
+      { key: 'grammar', label: '語法與例句', count: (unitContent?.grammarBlocks.length || 0) + matchedExamples.length },
     ];
     if (unitContent?.tables && unitContent.tables.length > 0) {
       arr.push({ key: 'tables', label: '速查對照表', count: unitContent.tables.length });
     }
-    if (unitContent?.readings && unitContent.readings.length > 0) {
-      arr.push({ key: 'readings', label: '原典萊比錫精讀', count: unitContent.readings.length });
+    if (matchedVocab.length > 0) {
+      arr.push({ key: 'vocab', label: '本章單詞表', count: matchedVocab.length });
     }
-    if (unitContent?.drills && unitContent.drills.length > 0) {
-      arr.push({ key: 'drills', label: '隨堂測驗', count: unitContent.drills.length });
+    const totalReadings = (unitContent?.readings?.length || 0) + matchedReadings.length;
+    if (totalReadings > 0) {
+      arr.push({ key: 'readings', label: '原典萊比錫精讀', count: totalReadings });
+    }
+    const totalDrills = (unitContent?.drills?.length || 0) + matchedExercises.length;
+    if (totalDrills > 0) {
+      arr.push({ key: 'drills', label: '課後練習', count: totalDrills });
     }
     return arr;
-  }, [unitContent]);
+  }, [unitContent, matchedExamples.length, matchedVocab.length, matchedReadings.length, matchedExercises.length]);
 
   const activeStepIndex = useMemo(() => {
     const idx = steps.findIndex((s) => s.key === activeStep);
@@ -270,6 +287,15 @@ export function TangutWorkbenchView({
             </article>
           ))}
 
+          {matchedExamples.length > 0 && (
+            <TextbookExamplesSection
+              unitId={activeUnit.id}
+              examples={matchedExamples}
+              scriptKind="tangut"
+              onOpenReader={onOpenReader}
+            />
+          )}
+
           {/* Source Mapping Panel for Published Tangut Monographs & Papers */}
           {activeUnit.sourceMappings && activeUnit.sourceMappings.length > 0 && (
             <SourceMappingPanel
@@ -345,10 +371,20 @@ export function TangutWorkbenchView({
         </div>
       )}
 
+      {/* ===================== STEP 2B: UNIT VOCABULARY ===================== */}
+      {currentStep.key === 'vocab' && matchedVocab.length > 0 && (
+        <TextbookVocabularySection
+          unitId={activeUnit.id}
+          vocab={matchedVocab}
+          scriptKind="tangut"
+          onOpenReader={onOpenReader}
+        />
+      )}
+
       {/* ===================== STEP 3: PRIMARY LEIPZIG READINGS ===================== */}
-      {currentStep.key === 'readings' && unitContent.readings && (
+      {currentStep.key === 'readings' && (Boolean(unitContent.readings?.length) || matchedReadings.length > 0) && (
         <div className="space-y-5">
-          {unitContent.readings.map((rd) => (
+          {unitContent.readings?.map((rd) => (
             <section key={rd.id} className="paper-card rounded-[22px] p-5 sm:p-6 space-y-3.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
@@ -380,13 +416,21 @@ export function TangutWorkbenchView({
               </div>
             </section>
           ))}
+          {matchedReadings.length > 0 && (
+            <TextbookReadingsSection
+              unitId={activeUnit.id}
+              readings={matchedReadings}
+              scriptKind="tangut"
+              onOpenReader={onOpenReader}
+            />
+          )}
         </div>
       )}
 
       {/* ===================== STEP 4: INTERACTIVE DRILLS ===================== */}
-      {currentStep.key === 'drills' && unitContent.drills && (
+      {currentStep.key === 'drills' && (Boolean(unitContent.drills?.length) || matchedExercises.length > 0) && (
         <div className="space-y-4">
-          {unitContent.drills.map((d, idx) => {
+          {unitContent.drills?.map((d, idx) => {
             const picked = drillAnswers[d.id];
             const isCorrect = picked === d.answer;
             return (
@@ -452,6 +496,14 @@ export function TangutWorkbenchView({
               </section>
             );
           })}
+          {matchedExercises.length > 0 && (
+            <TextbookExercisesSection
+              unitId={activeUnit.id}
+              exercises={matchedExercises}
+              scriptKind="tangut"
+              onOpenReader={onOpenReader}
+            />
+          )}
         </div>
       )}
 

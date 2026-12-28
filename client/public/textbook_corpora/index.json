@@ -1,0 +1,806 @@
+{
+  "generatedAt": "2026-12-28T16:08:21.820851+00:00",
+  "totalUnits": 85,
+  "units": {
+    "bo-cl-u01": {
+      "examples": 94,
+      "readings": 0,
+      "exercises": 84,
+      "vocab": 196,
+      "sources": [
+        "Bialek2022",
+        "Hahn"
+      ]
+    },
+    "bo-cl-u02": {
+      "examples": 20,
+      "readings": 5,
+      "exercises": 174,
+      "vocab": 782,
+      "sources": [
+        "Bialek2022",
+        "Hahn"
+      ]
+    },
+    "bo-cl-u03": {
+      "examples": 42,
+      "readings": 3,
+      "exercises": 83,
+      "vocab": 274,
+      "sources": [
+        "Bialek2022",
+        "Hahn"
+      ]
+    },
+    "bo-cl-u04": {
+      "examples": 115,
+      "readings": 2,
+      "exercises": 30,
+      "vocab": 152,
+      "sources": [
+        "Bialek2022",
+        "Hahn"
+      ]
+    },
+    "bo-cl-u05": {
+      "examples": 71,
+      "readings": 4,
+      "exercises": 22,
+      "vocab": 157,
+      "sources": [
+        "Bialek2022",
+        "Hahn"
+      ]
+    },
+    "bo-cl-u06": {
+      "examples": 75,
+      "readings": 12,
+      "exercises": 40,
+      "vocab": 551,
+      "sources": [
+        "Bialek2022",
+        "Hahn"
+      ]
+    },
+    "bo-cl-u07": {
+      "examples": 24,
+      "readings": 38,
+      "exercises": 24,
+      "vocab": 191,
+      "sources": [
+        "Bialek2022",
+        "HahnDe"
+      ]
+    },
+    "bo-cl-u08": {
+      "examples": 16,
+      "readings": 62,
+      "exercises": 24,
+      "vocab": 680,
+      "sources": [
+        "Bialek2022"
+      ]
+    },
+    "bo-lh-u01": {
+      "examples": 18,
+      "readings": 2,
+      "exercises": 13,
+      "vocab": 44,
+      "sources": [
+        "Samuels",
+        "Tournadre"
+      ]
+    },
+    "bo-lh-u02": {
+      "examples": 13,
+      "readings": 3,
+      "exercises": 10,
+      "vocab": 52,
+      "sources": [
+        "Samuels",
+        "Tournadre"
+      ]
+    },
+    "bo-lh-u03": {
+      "examples": 12,
+      "readings": 3,
+      "exercises": 14,
+      "vocab": 56,
+      "sources": [
+        "Samuels",
+        "Tournadre"
+      ]
+    },
+    "bo-lh-u04": {
+      "examples": 18,
+      "readings": 3,
+      "exercises": 39,
+      "vocab": 50,
+      "sources": [
+        "Samuels",
+        "Tournadre"
+      ]
+    },
+    "bo-lh-u05": {
+      "examples": 18,
+      "readings": 3,
+      "exercises": 34,
+      "vocab": 46,
+      "sources": [
+        "Samuels",
+        "Tournadre"
+      ]
+    },
+    "bo-lh-u06": {
+      "examples": 18,
+      "readings": 3,
+      "exercises": 31,
+      "vocab": 46,
+      "sources": [
+        "Samuels",
+        "Tournadre"
+      ]
+    },
+    "bo-lh-u07": {
+      "examples": 18,
+      "readings": 2,
+      "exercises": 35,
+      "vocab": 45,
+      "sources": [
+        "Samuels",
+        "Tournadre"
+      ]
+    },
+    "bo-lh-u08": {
+      "examples": 18,
+      "readings": 3,
+      "exercises": 41,
+      "vocab": 45,
+      "sources": [
+        "Samuels",
+        "Tournadre"
+      ]
+    },
+    "bo-lh-u09": {
+      "examples": 17,
+      "readings": 3,
+      "exercises": 35,
+      "vocab": 58,
+      "sources": [
+        "Samuels",
+        "Tournadre"
+      ]
+    },
+    "bo-lh-u10": {
+      "examples": 18,
+      "readings": 3,
+      "exercises": 41,
+      "vocab": 54,
+      "sources": [
+        "Samuels",
+        "Tournadre"
+      ]
+    },
+    "bo-lh-u11": {
+      "examples": 14,
+      "readings": 4,
+      "exercises": 32,
+      "vocab": 60,
+      "sources": [
+        "Samuels",
+        "Tournadre"
+      ]
+    },
+    "bo-lh-u12": {
+      "examples": 15,
+      "readings": 4,
+      "exercises": 22,
+      "vocab": 53,
+      "sources": [
+        "Samuels",
+        "Tournadre"
+      ]
+    },
+    "bo-lh-u13": {
+      "examples": 20,
+      "readings": 3,
+      "exercises": 32,
+      "vocab": 50,
+      "sources": [
+        "Samuels",
+        "Tournadre"
+      ]
+    },
+    "bo-lh-u14": {
+      "examples": 15,
+      "readings": 3,
+      "exercises": 15,
+      "vocab": 52,
+      "sources": [
+        "Samuels",
+        "Tournadre"
+      ]
+    },
+    "bo-lh-u15": {
+      "examples": 13,
+      "readings": 3,
+      "exercises": 12,
+      "vocab": 50,
+      "sources": [
+        "Samuels",
+        "Tournadre"
+      ]
+    },
+    "bo-ot-u01": {
+      "examples": 18,
+      "readings": 3,
+      "exercises": 10,
+      "vocab": 30,
+      "sources": [
+        "Bialek2026"
+      ]
+    },
+    "bo-ot-u02": {
+      "examples": 22,
+      "readings": 3,
+      "exercises": 10,
+      "vocab": 35,
+      "sources": [
+        "Bialek2026"
+      ]
+    },
+    "bo-ot-u03": {
+      "examples": 12,
+      "readings": 2,
+      "exercises": 10,
+      "vocab": 28,
+      "sources": [
+        "Bialek2026"
+      ]
+    },
+    "bo-ot-u04": {
+      "examples": 22,
+      "readings": 3,
+      "exercises": 14,
+      "vocab": 42,
+      "sources": [
+        "Bialek2026"
+      ]
+    },
+    "bo-ot-u05": {
+      "examples": 18,
+      "readings": 2,
+      "exercises": 10,
+      "vocab": 30,
+      "sources": [
+        "Bialek2026"
+      ]
+    },
+    "bo-ot-u06": {
+      "examples": 18,
+      "readings": 2,
+      "exercises": 10,
+      "vocab": 30,
+      "sources": [
+        "Bialek2026"
+      ]
+    },
+    "bo-ot-u07": {
+      "examples": 24,
+      "readings": 3,
+      "exercises": 12,
+      "vocab": 36,
+      "sources": [
+        "Bialek2026"
+      ]
+    },
+    "bo-ot-u08": {
+      "examples": 20,
+      "readings": 3,
+      "exercises": 12,
+      "vocab": 34,
+      "sources": [
+        "Bialek2026"
+      ]
+    },
+    "bo-ot-u09": {
+      "examples": 18,
+      "readings": 3,
+      "exercises": 12,
+      "vocab": 36,
+      "sources": [
+        "Bialek2026"
+      ]
+    },
+    "bo-ot-u10": {
+      "examples": 20,
+      "readings": 3,
+      "exercises": 12,
+      "vocab": 40,
+      "sources": [
+        "Bialek2026"
+      ]
+    },
+    "bo-ot-u11": {
+      "examples": 18,
+      "readings": 2,
+      "exercises": 12,
+      "vocab": 30,
+      "sources": [
+        "Bialek2026"
+      ]
+    },
+    "bo-ot-u12": {
+      "examples": 24,
+      "readings": 3,
+      "exercises": 14,
+      "vocab": 38,
+      "sources": [
+        "Bialek2026"
+      ]
+    },
+    "bo-ot-u13": {
+      "examples": 21,
+      "readings": 3,
+      "exercises": 12,
+      "vocab": 35,
+      "sources": [
+        "Bialek2026"
+      ]
+    },
+    "bo-ot-u14": {
+      "examples": 20,
+      "readings": 3,
+      "exercises": 12,
+      "vocab": 35,
+      "sources": [
+        "Bialek2026"
+      ]
+    },
+    "bo-ot-u15": {
+      "examples": 28,
+      "readings": 2,
+      "exercises": 12,
+      "vocab": 32,
+      "sources": [
+        "Bialek2026"
+      ]
+    },
+    "bo-ot-u16": {
+      "examples": 28,
+      "readings": 3,
+      "exercises": 12,
+      "vocab": 33,
+      "sources": [
+        "Bialek2026"
+      ]
+    },
+    "bo-ot-u17": {
+      "examples": 24,
+      "readings": 3,
+      "exercises": 12,
+      "vocab": 32,
+      "sources": [
+        "Bialek2026"
+      ]
+    },
+    "bo-ot-u18": {
+      "examples": 23,
+      "readings": 3,
+      "exercises": 12,
+      "vocab": 32,
+      "sources": [
+        "Bialek2026"
+      ]
+    },
+    "bo-ot-u19": {
+      "examples": 15,
+      "readings": 2,
+      "exercises": 10,
+      "vocab": 35,
+      "sources": [
+        "Bialek2026"
+      ]
+    },
+    "bo-ot-u20": {
+      "examples": 18,
+      "readings": 2,
+      "exercises": 12,
+      "vocab": 40,
+      "sources": [
+        "Bialek2026"
+      ]
+    },
+    "bridge-u01": {
+      "examples": 18,
+      "readings": 4,
+      "exercises": 18,
+      "vocab": 50,
+      "sources": [
+        "Bandeng_SKT2025",
+        "Bentor",
+        "Bialek2022",
+        "Hahn",
+        "LuoHong",
+        "Speijer",
+        "YeShaoyong"
+      ]
+    },
+    "bridge-u02": {
+      "examples": 18,
+      "readings": 4,
+      "exercises": 18,
+      "vocab": 50,
+      "sources": [
+        "Bandeng_SKT2025",
+        "Bentor",
+        "Bialek2022",
+        "Hahn",
+        "LuoHong",
+        "YeShaoyong"
+      ]
+    },
+    "sa-u01": {
+      "examples": 15,
+      "readings": 4,
+      "exercises": 43,
+      "vocab": 205,
+      "sources": [
+        "Bandeng_SKT2025",
+        "LuoHong",
+        "Maurer"
+      ]
+    },
+    "sa-u02": {
+      "examples": 12,
+      "readings": 2,
+      "exercises": 60,
+      "vocab": 118,
+      "sources": [
+        "Maurer"
+      ]
+    },
+    "sa-u03": {
+      "examples": 6,
+      "readings": 2,
+      "exercises": 45,
+      "vocab": 170,
+      "sources": [
+        "Maurer"
+      ]
+    },
+    "sa-u04": {
+      "examples": 4,
+      "readings": 3,
+      "exercises": 41,
+      "vocab": 135,
+      "sources": [
+        "Maurer"
+      ]
+    },
+    "sa-u05": {
+      "examples": 4,
+      "readings": 1,
+      "exercises": 20,
+      "vocab": 55,
+      "sources": [
+        "Maurer"
+      ]
+    },
+    "sa-u06": {
+      "examples": 15,
+      "readings": 6,
+      "exercises": 55,
+      "vocab": 270,
+      "sources": [
+        "Maurer"
+      ]
+    },
+    "sa-u07": {
+      "examples": 15,
+      "readings": 4,
+      "exercises": 105,
+      "vocab": 208,
+      "sources": [
+        "Maurer"
+      ]
+    },
+    "sa-u08": {
+      "examples": 7,
+      "readings": 6,
+      "exercises": 67,
+      "vocab": 179,
+      "sources": [
+        "Maurer"
+      ]
+    },
+    "sa-u09": {
+      "examples": 12,
+      "readings": 4,
+      "exercises": 59,
+      "vocab": 262,
+      "sources": [
+        "Maurer"
+      ]
+    },
+    "sa-u10": {
+      "examples": 8,
+      "readings": 1,
+      "exercises": 14,
+      "vocab": 39,
+      "sources": [
+        "Maurer"
+      ]
+    },
+    "sa-u11": {
+      "examples": 10,
+      "readings": 4,
+      "exercises": 96,
+      "vocab": 313,
+      "sources": [
+        "Maurer"
+      ]
+    },
+    "sa-u12": {
+      "examples": 15,
+      "readings": 2,
+      "exercises": 83,
+      "vocab": 207,
+      "sources": [
+        "Maurer"
+      ]
+    },
+    "sa-u13": {
+      "examples": 8,
+      "readings": 14,
+      "exercises": 57,
+      "vocab": 447,
+      "sources": [
+        "Maurer"
+      ]
+    },
+    "sa-u14": {
+      "examples": 6,
+      "readings": 23,
+      "exercises": 25,
+      "vocab": 285,
+      "sources": [
+        "Maurer"
+      ]
+    },
+    "sa-u15": {
+      "examples": 9,
+      "readings": 74,
+      "exercises": 29,
+      "vocab": 601,
+      "sources": [
+        "Maurer"
+      ]
+    },
+    "sa-u16": {
+      "examples": 18,
+      "readings": 20,
+      "exercises": 26,
+      "vocab": 120,
+      "sources": [
+        "MaurerVol2"
+      ]
+    },
+    "txg-u01": {
+      "examples": 15,
+      "readings": 3,
+      "exercises": 16,
+      "vocab": 36,
+      "sources": [
+        "TangutCorpus"
+      ]
+    },
+    "txg-u02": {
+      "examples": 15,
+      "readings": 3,
+      "exercises": 16,
+      "vocab": 38,
+      "sources": [
+        "TangutCorpus"
+      ]
+    },
+    "txg-u03": {
+      "examples": 15,
+      "readings": 3,
+      "exercises": 16,
+      "vocab": 42,
+      "sources": [
+        "TangutCorpus"
+      ]
+    },
+    "txg-u04": {
+      "examples": 16,
+      "readings": 3,
+      "exercises": 16,
+      "vocab": 42,
+      "sources": [
+        "TangutCorpus"
+      ]
+    },
+    "txg-u05": {
+      "examples": 15,
+      "readings": 3,
+      "exercises": 16,
+      "vocab": 40,
+      "sources": [
+        "TangutCorpus"
+      ]
+    },
+    "txg-u06": {
+      "examples": 16,
+      "readings": 3,
+      "exercises": 18,
+      "vocab": 45,
+      "sources": [
+        "TangutCorpus"
+      ]
+    },
+    "txg-u07": {
+      "examples": 15,
+      "readings": 3,
+      "exercises": 16,
+      "vocab": 40,
+      "sources": [
+        "TangutCorpus"
+      ]
+    },
+    "txg-u08": {
+      "examples": 15,
+      "readings": 3,
+      "exercises": 16,
+      "vocab": 40,
+      "sources": [
+        "TangutCorpus"
+      ]
+    },
+    "txg-u09": {
+      "examples": 15,
+      "readings": 3,
+      "exercises": 18,
+      "vocab": 40,
+      "sources": [
+        "TangutCorpus"
+      ]
+    },
+    "txg-u10": {
+      "examples": 15,
+      "readings": 3,
+      "exercises": 18,
+      "vocab": 40,
+      "sources": [
+        "TangutCorpus"
+      ]
+    },
+    "txg-u11": {
+      "examples": 15,
+      "readings": 3,
+      "exercises": 16,
+      "vocab": 44,
+      "sources": [
+        "TangutCorpus"
+      ]
+    },
+    "txg-u12": {
+      "examples": 15,
+      "readings": 3,
+      "exercises": 16,
+      "vocab": 44,
+      "sources": [
+        "TangutCorpus"
+      ]
+    },
+    "zh-phon-u01": {
+      "examples": 18,
+      "readings": 2,
+      "exercises": 20,
+      "vocab": 36,
+      "sources": [
+        "ZhPhonCorpus"
+      ]
+    },
+    "zh-phon-u02": {
+      "examples": 18,
+      "readings": 2,
+      "exercises": 22,
+      "vocab": 40,
+      "sources": [
+        "ZhPhonCorpus"
+      ]
+    },
+    "zh-phon-u03": {
+      "examples": 18,
+      "readings": 0,
+      "exercises": 20,
+      "vocab": 36,
+      "sources": [
+        "ZhPhonCorpus"
+      ]
+    },
+    "zh-phon-u04": {
+      "examples": 18,
+      "readings": 0,
+      "exercises": 20,
+      "vocab": 38,
+      "sources": [
+        "ZhPhonCorpus"
+      ]
+    },
+    "zh-phon-u05": {
+      "examples": 18,
+      "readings": 1,
+      "exercises": 21,
+      "vocab": 40,
+      "sources": [
+        "ZhPhonCorpus"
+      ]
+    },
+    "zh-phon-u06": {
+      "examples": 18,
+      "readings": 1,
+      "exercises": 21,
+      "vocab": 40,
+      "sources": [
+        "ZhPhonCorpus"
+      ]
+    },
+    "zh-phon-u07": {
+      "examples": 18,
+      "readings": 0,
+      "exercises": 20,
+      "vocab": 36,
+      "sources": [
+        "ZhPhonCorpus"
+      ]
+    },
+    "zh-phon-u08": {
+      "examples": 18,
+      "readings": 0,
+      "exercises": 20,
+      "vocab": 36,
+      "sources": [
+        "ZhPhonCorpus"
+      ]
+    },
+    "zh-phon-u09": {
+      "examples": 18,
+      "readings": 0,
+      "exercises": 20,
+      "vocab": 40,
+      "sources": [
+        "ZhPhonCorpus"
+      ]
+    },
+    "zh-phon-u10": {
+      "examples": 20,
+      "readings": 0,
+      "exercises": 20,
+      "vocab": 40,
+      "sources": [
+        "ZhPhonCorpus"
+      ]
+    },
+    "zh-phon-u11": {
+      "examples": 18,
+      "readings": 0,
+      "exercises": 20,
+      "vocab": 36,
+      "sources": [
+        "ZhPhonCorpus"
+      ]
+    },
+    "zh-phon-u12": {
+      "examples": 18,
+      "readings": 0,
+      "exercises": 20,
+      "vocab": 36,
+      "sources": [
+        "ZhPhonCorpus"
+      ]
+    }
+  }
+}

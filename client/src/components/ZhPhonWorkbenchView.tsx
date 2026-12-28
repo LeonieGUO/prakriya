@@ -12,8 +12,14 @@ import {
 import roadmapData from '../data/curriculum_roadmap.json';
 import { ZH_PHON_UNITS_CONTENT } from '../data/zh_phon_lessons_content';
 import { InlineRichText } from './InlineRichText';
+import { useUnitTextbookCorpus } from '../utils/textbookCorpusLoader';
+import {
+  TextbookExamplesSection,
+  TextbookExercisesSection,
+  TextbookVocabularySection,
+} from './TextbookMatchedSections';
 
-type ZhPhonStepKey = 'lecture' | 'tables' | 'examples' | 'drills';
+type ZhPhonStepKey = 'lecture' | 'tables' | 'vocab' | 'examples' | 'drills';
 
 export function ZhPhonWorkbenchView({
   initialUnitId = 'zh-phon-u01',
@@ -47,6 +53,10 @@ export function ZhPhonWorkbenchView({
   const prevUnit = activeUnitIndex > 0 ? trackUnits[activeUnitIndex - 1] : null;
   const nextUnit = activeUnitIndex < trackUnits.length - 1 ? trackUnits[activeUnitIndex + 1] : null;
   const unitContent = activeUnit ? ZH_PHON_UNITS_CONTENT[activeUnit.id] : undefined;
+  const { bundle: textbookBundle } = useUnitTextbookCorpus(activeUnit?.id);
+  const matchedExamples = textbookBundle.examples;
+  const matchedExercises = textbookBundle.exercises;
+  const matchedVocab = textbookBundle.vocab || [];
   const isCompleted = activeUnit ? completedSet.has(activeUnit.id) : false;
 
   const steps = useMemo(() => {
@@ -56,14 +66,19 @@ export function ZhPhonWorkbenchView({
     if (unitContent?.tables && unitContent.tables.length > 0) {
       arr.push({ key: 'tables', label: '音韻總表', count: unitContent.tables.length });
     }
-    if (unitContent?.examples && unitContent.examples.length > 0) {
-      arr.push({ key: 'examples', label: '反切與字例剖析', count: unitContent.examples.length });
+    if (matchedVocab.length > 0) {
+      arr.push({ key: 'vocab', label: '本課字例與術語表', count: matchedVocab.length });
     }
-    if (unitContent?.drills && unitContent.drills.length > 0) {
-      arr.push({ key: 'drills', label: '隨堂測驗', count: unitContent.drills.length });
+    const totalExamples = (unitContent?.examples?.length || 0) + matchedExamples.length;
+    if (totalExamples > 0) {
+      arr.push({ key: 'examples', label: '反切與教材例證', count: totalExamples });
+    }
+    const totalDrills = (unitContent?.drills?.length || 0) + matchedExercises.length;
+    if (totalDrills > 0) {
+      arr.push({ key: 'drills', label: '課後練習', count: totalDrills });
     }
     return arr;
-  }, [unitContent]);
+  }, [unitContent, matchedVocab.length, matchedExamples.length, matchedExercises.length]);
 
   const activeStepIndex = useMemo(() => {
     const idx = steps.findIndex((s) => s.key === activeStep);
@@ -322,10 +337,19 @@ export function ZhPhonWorkbenchView({
         </div>
       )}
 
+      {/* STEP 2B: VOCAB / CHARACTER GLOSSARY */}
+      {currentStep.key === 'vocab' && matchedVocab.length > 0 && (
+        <TextbookVocabularySection
+          unitId={activeUnit.id}
+          vocab={matchedVocab}
+          scriptKind="zh_phon"
+        />
+      )}
+
       {/* STEP 3: EXAMPLES */}
-      {currentStep.key === 'examples' && unitContent.examples && (
+      {currentStep.key === 'examples' && (Boolean(unitContent.examples?.length) || matchedExamples.length > 0) && (
         <div className="space-y-5">
-          {unitContent.examples.map((card) => (
+          {unitContent.examples?.map((card) => (
             <section key={card.id} className="paper-card rounded-[22px] p-5 sm:p-6 space-y-4">
               <h2 className="apple-heading text-[17px] font-semibold m-0" style={{ color: 'var(--text-primary)' }}>
                 {card.title}
@@ -370,13 +394,20 @@ export function ZhPhonWorkbenchView({
               </div>
             </section>
           ))}
+          {matchedExamples.length > 0 && (
+            <TextbookExamplesSection
+              unitId={activeUnit.id}
+              examples={matchedExamples}
+              scriptKind="zh_phon"
+            />
+          )}
         </div>
       )}
 
       {/* STEP 4: DRILLS */}
-      {currentStep.key === 'drills' && unitContent.drills && (
+      {currentStep.key === 'drills' && (Boolean(unitContent.drills?.length) || matchedExercises.length > 0) && (
         <div className="space-y-4">
-          {unitContent.drills.map((d, idx) => {
+          {unitContent.drills?.map((d, idx) => {
             const picked = drillAnswers[d.id];
             const isCorrect = picked === d.answer;
             return (
@@ -442,6 +473,13 @@ export function ZhPhonWorkbenchView({
               </section>
             );
           })}
+          {matchedExercises.length > 0 && (
+            <TextbookExercisesSection
+              unitId={activeUnit.id}
+              exercises={matchedExercises}
+              scriptKind="zh_phon"
+            />
+          )}
         </div>
       )}
 
