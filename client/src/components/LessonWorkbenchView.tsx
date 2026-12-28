@@ -36,11 +36,13 @@ import { InlineRichText } from './InlineRichText';
 import { InteractiveSandhiLab } from './InteractiveSandhiLab';
 import { ALL_SANSKRIT_LEXICON } from './MasterLexiconView';
 import { SourceMappingPanel } from './SourceMappingPanel';
-import { getUnitTextbookBundle } from '../data/textbook_matched_index';
+import { useUnitTextbookCorpus } from '../utils/textbookCorpusLoader';
 import {
   InlineKnowledgeExamples,
+  TextbookExamplesSection,
   TextbookExercisesSection,
   TextbookReadingsSection,
+  TextbookVocabularySection,
 } from './TextbookMatchedSections';
 
 const SANSKRIT_UNITS = roadmapData.tracks.find((t) => t.id === 'sanskrit_core')?.units || [];
@@ -126,10 +128,11 @@ export function LessonWorkbenchView({
   };
 
   const richContent = ALL_RICH_UNITS[unit.id];
-  const textbookBundle = useMemo(() => getUnitTextbookBundle(unit.id), [unit.id]);
-  const matchedExamples = textbookBundle?.examples || [];
-  const matchedReadings = textbookBundle?.readings || [];
-  const matchedExercises = textbookBundle?.exercises || [];
+  const { bundle: textbookBundle } = useUnitTextbookCorpus(unit.id);
+  const matchedExamples = textbookBundle.examples;
+  const matchedReadings = textbookBundle.readings;
+  const matchedExercises = textbookBundle.exercises;
+  const matchedVocab = textbookBundle.vocab || [];
   const unitSandhi = useMemo(() => {
     const exact = ALL_SANDHI_RULES.filter((r) => r.unitId === unit.id);
     return exact.length > 0 ? exact : ALL_SANDHI_RULES.slice(0, 6);
@@ -156,18 +159,19 @@ export function LessonWorkbenchView({
   }, [unit.id]);
 
   const tabs = useMemo(() => {
+    const totalVocab = unitVocab.length + matchedVocab.length;
     const all: Array<{ key: LessonTabKey; label: string; icon: typeof Compass; count?: number }> = [
       { key: 'overview', label: '本課目標', icon: Compass },
       { key: 'phonetics', label: '語音連音', icon: Volume2, count: unitSandhi.length },
-      { key: 'grammar', label: '語法詳解', icon: Layers, count: unitParadigms.length || undefined },
-      ...(unitVocab.length > 0
-        ? [{ key: 'vocab' as LessonTabKey, label: '本課詞彙', icon: BookOpen, count: unitVocab.length }]
+      { key: 'grammar', label: '語法詳解', icon: Layers, count: (unitParadigms.length || 0) + (matchedExamples.length > 0 ? matchedExamples.length : 0) || undefined },
+      ...(totalVocab > 0
+        ? [{ key: 'vocab' as LessonTabKey, label: '本課詞彙', icon: BookOpen, count: totalVocab }]
         : []),
       { key: 'readings', label: '原典精讀', icon: FileText, count: (richContent?.readings.length || 0) + matchedReadings.length },
-      { key: 'drills', label: '課後測驗', icon: GraduationCap, count: (richContent?.drills.length || 0) + matchedExercises.length },
+      { key: 'drills', label: '課後練習', icon: GraduationCap, count: (richContent?.drills.length || 0) + matchedExercises.length },
     ];
     return all;
-  }, [unitSandhi.length, unitParadigms.length, unitVocab.length, richContent?.readings.length, richContent?.drills.length, matchedReadings.length, matchedExercises.length]);
+  }, [unitSandhi.length, unitParadigms.length, unitVocab.length, matchedVocab.length, matchedExamples.length, richContent?.readings.length, richContent?.drills.length, matchedReadings.length, matchedExercises.length]);
 
   const activeStepIndex = useMemo(() => {
     const idx = tabs.findIndex((t) => t.key === activeTab);
@@ -647,15 +651,35 @@ export function LessonWorkbenchView({
                 </table>
               </div>
             ))}
+
+            {matchedExamples.length > 0 && (
+              <TextbookExamplesSection
+                unitId={unit.id}
+                examples={matchedExamples}
+                scriptMode={scriptMode}
+                scriptKind="sanskrit"
+                onOpenReader={onOpenReader}
+              />
+            )}
           </div>
         )}
 
-        {/* TAB 4: Unit Vocabulary synced with Master Lexicon */}
+        {/* TAB 4: Unit Vocabulary synced with Master Lexicon + Complete Textbook Unit Word Lists */}
         {currentTab.key === 'vocab' && (
-          <div className="space-y-4">
+          <div className="space-y-6">
+            {matchedVocab.length > 0 && (
+              <TextbookVocabularySection
+                unitId={unit.id}
+                vocab={matchedVocab}
+                scriptMode={scriptMode}
+                scriptKind="sanskrit"
+                onOpenReader={onOpenReader}
+              />
+            )}
+
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="text-[13.5px]" style={{ color: 'var(--text-secondary)' }}>
-                本課收錄 <strong style={{ color: 'var(--accent)' }}>{unitVocab.length}</strong> 條詞彙（含真人發音 MP3 與中英釋義）
+                本課連動核心詞庫 <strong style={{ color: 'var(--accent)' }}>{unitVocab.length}</strong> 條詞彙（含真人發音 MP3 與中英釋義）
               </div>
               {unitVocab.length > 0 && (
                 <button
@@ -670,7 +694,7 @@ export function LessonWorkbenchView({
 
             {unitVocab.length > 0 ? (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-                {unitVocab.slice(0, 60).map((v) => (
+                {unitVocab.map((v) => (
                   <div
                     key={v.id}
                     className="paper-card rounded-xl p-3.5 flex items-start justify-between gap-3"
@@ -900,6 +924,8 @@ export function LessonWorkbenchView({
               <TextbookExercisesSection
                 unitId={unit.id}
                 exercises={matchedExercises}
+                scriptMode={scriptMode}
+                scriptKind="sanskrit"
                 onOpenReader={onOpenReader}
               />
             )}

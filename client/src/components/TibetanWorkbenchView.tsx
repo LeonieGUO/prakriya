@@ -22,11 +22,13 @@ import { InlineRichText } from './InlineRichText';
 import { SourceMappingPanel } from './SourceMappingPanel';
 import { SpokenDialogueCard, SpokenVocabAndFlashcards } from './SpokenTibetanStudioView';
 import { TibetanVerbCenter } from './TibetanVerbCenter';
-import { getUnitTextbookBundle } from '../data/textbook_matched_index';
+import { useUnitTextbookCorpus } from '../utils/textbookCorpusLoader';
 import {
   InlineKnowledgeExamples,
+  TextbookExamplesSection,
   TextbookExercisesSection,
   TextbookReadingsSection,
+  TextbookVocabularySection,
 } from './TextbookMatchedSections';
 
 interface VerbinatorEntry {
@@ -156,13 +158,11 @@ export function TibetanWorkbenchView({
   }, [activeUnitIndex, trackUnits, subMode, scope]);
 
   const unitContent = activeUnit ? TIBETAN_UNITS_CONTENT[activeUnit.id] : undefined;
-  const textbookBundle = useMemo(
-    () => (activeUnit ? getUnitTextbookBundle(activeUnit.id) : undefined),
-    [activeUnit],
-  );
-  const matchedExamples = textbookBundle?.examples || [];
-  const matchedReadings = textbookBundle?.readings || [];
-  const matchedExercises = textbookBundle?.exercises || [];
+  const { bundle: textbookBundle } = useUnitTextbookCorpus(activeUnit?.id);
+  const matchedExamples = textbookBundle.examples;
+  const matchedReadings = textbookBundle.readings;
+  const matchedExercises = textbookBundle.exercises;
+  const matchedVocab = textbookBundle.vocab || [];
 
   const hasSpokenDialogue = useMemo(
     () => Boolean(activeUnit && SPOKEN_DIALOGUES.some((d) => d.unitId === activeUnit.id)),
@@ -176,23 +176,24 @@ export function TibetanWorkbenchView({
   const steps = useMemo(() => {
     const totalReadings = (unitContent?.readings?.length || 0) + matchedReadings.length;
     const totalDrills = (unitContent?.drills?.length || 0) + matchedExercises.length;
+    const totalVocab = (scope === 'spoken' ? spokenVocabCount : 0) + matchedVocab.length;
     const arr: Array<{ key: TibetanStepKey; label: string; count?: number }> = [
-      { key: 'grammar', label: '語法講解', count: unitContent?.grammarBlocks.length },
+      { key: 'grammar', label: '語法與例句', count: (unitContent?.grammarBlocks.length || 0) + matchedExamples.length },
     ];
     if (scope === 'spoken' && hasSpokenDialogue) {
       arr.push({ key: 'dialogue', label: '情景對話', count: 1 });
     }
-    if (scope === 'spoken' && spokenVocabCount > 0) {
-      arr.push({ key: 'vocab', label: '本課詞彙・詞卡', count: spokenVocabCount });
+    if (totalVocab > 0) {
+      arr.push({ key: 'vocab', label: scope === 'spoken' ? '本課詞彙・詞卡' : '本課單詞表', count: totalVocab });
     }
     if (totalReadings > 0) {
       arr.push({ key: 'readings', label: scope === 'spoken' ? '教材例讀' : '原典精讀', count: totalReadings });
     }
     if (totalDrills > 0) {
-      arr.push({ key: 'drills', label: '隨堂測驗', count: totalDrills });
+      arr.push({ key: 'drills', label: '課後練習', count: totalDrills });
     }
     return arr;
-  }, [unitContent, matchedReadings.length, matchedExercises.length, scope, hasSpokenDialogue, spokenVocabCount]);
+  }, [unitContent, matchedExamples.length, matchedReadings.length, matchedExercises.length, matchedVocab.length, scope, hasSpokenDialogue, spokenVocabCount]);
 
   const activeStepIndex = useMemo(() => {
     const idx = steps.findIndex((s) => s.key === activeStep);
@@ -636,6 +637,17 @@ export function TibetanWorkbenchView({
                     </table>
                   </div>
                 ))}
+                {matchedExamples.length > 0 && (
+                  <TextbookExamplesSection
+                    unitId={activeUnit.id}
+                    examples={matchedExamples}
+                    isTibetan
+                    scriptKind="tibetan"
+                    tibetanClass={fontSpec.cssClass}
+                    onOpenReader={onOpenReader}
+                  />
+                )}
+
                 {activeUnit.sourceMappings && activeUnit.sourceMappings.length > 0 && (
                   <SourceMappingPanel
                     unitId={activeUnit.id}
@@ -657,10 +669,22 @@ export function TibetanWorkbenchView({
               </div>
             )}
 
-            {/* SPOKEN STEP: Unit Pure-Spoken Vocabulary & Flashcards */}
-            {currentStep?.key === 'vocab' && scope === 'spoken' && (
-              <div className="space-y-4">
-                <SpokenVocabAndFlashcards unitId={activeUnit.id} fontCssClass={fontSpec.cssClass} />
+            {/* UNIT VOCABULARY: Spoken Flashcards + Complete Textbook Unit Word Lists */}
+            {currentStep?.key === 'vocab' && (
+              <div className="space-y-6">
+                {scope === 'spoken' && spokenVocabCount > 0 && (
+                  <SpokenVocabAndFlashcards unitId={activeUnit.id} fontCssClass={fontSpec.cssClass} />
+                )}
+                {matchedVocab.length > 0 && (
+                  <TextbookVocabularySection
+                    unitId={activeUnit.id}
+                    vocab={matchedVocab}
+                    isTibetan
+                    scriptKind="tibetan"
+                    tibetanClass={fontSpec.cssClass}
+                    onOpenReader={onOpenReader}
+                  />
+                )}
               </div>
             )}
 

@@ -29,7 +29,7 @@ flowchart LR
 
 ---
 
-## Six Dedicated Learning Pillars (v2.13.1)
+## Six Dedicated Learning Pillars (v2.14.0)
 
 Prakriyā organizes the four-language philological training pipeline into **six dedicated learning spaces**, complemented by a **Bilingual Local Document Reader** and an **Online Philological Resource Directory**:
 
@@ -41,6 +41,7 @@ Prakriyā organizes the four-language philological training pipeline into **six 
 6. **Chinese Historical Phonology (`切韻・廣韻`, 12 Units)** — Diachronic phonology track progressing from *fanqie* spelling, four tones, 36 traditional initials, and *Yunjing*/*Qiyinlüe* rime tables through the *Guangyun* 37-initial / 206-rime (*chongniu*) system, Middle-to-Mandarin sound-change laws, Old Chinese 30 rime groups, six-vowel Type A/B syllables, `*T-` vs. `*L-` *xiesheng* typology, uvulars, and pre-initial clusters, to Early Mandarin *Zhongyuan Yinyun* and Ming–Qing rime culture — paired with an interactive **Sound-Change Simulator, 206-Rime Table & Old Chinese Phonology Studio**.
 
 ### Learner-First Interface & Academic Ergonomics
+- **Exhaustive Textbook Exercises, Leipzig Glosses, Author Commentary & Unit Word Lists (85 Units)**: Lazy-loaded per-unit corpora (`client/public/textbook_corpora/`) bring **1,713 textbook examples**, **444 annotated readings**, **2,422 complete textbook exercises** (with 1-to-1 aligned Leipzig interlinear glosses, original author commentary cards, textbook/lesson sub-filters, and 1-click Reveal-All study mode), and **9,086 per-unit vocabulary entries** (with Hide-Meaning active-recall self-test mode) across all six learning pillars — including all 32 lessons of Maurer's *The Sanskrit Language* (plus Vol. 2 *Nala & Damayantī*), all 18 lessons + 4 readings of Bialek (2022) & Hahn's Classical Tibetan textbooks, all 20 chapters of Bialek (2026) *Old Literary Tibetan*, all 15 units of Samuels + Tournadre Spoken Lhasa Tibetan, and all 24 units of Tangut & Chinese Historical Phonology.
 - **Context-Separated Navigation** tailored to the active pillar, with in-app **Back / Forward (`←` / `→`)** history buttons and sticky floating bottom 1-click **"Next Step →"** bars.
 - **Persistent Local Progress**: Per-unit completion tracking, SM-2 spaced-repetition schedules, script display toggles (`Both` / `Devanāgarī` / `IAST`), and **3 reading themes** (**Obsidian Manuscript** default, **Sepia**, and **Ivory**) saved locally in `data/prakriya_state.json`.
 - **In-App 1-Click Update**: Built-in update check (`GET /api/update-check` & `POST /api/update`) alongside automatic pull-and-rebuild on macOS app launch.
