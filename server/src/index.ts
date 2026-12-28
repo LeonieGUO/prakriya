@@ -288,6 +288,34 @@ app.use('/api/reader', createReaderRouter());
 // Local-first Sanskrit Devanāgarī Pronunciation Synthesis API (cached macOS Lekha)
 app.use('/api/tts', createTtsRouter(DATA_DIR));
 
+// Local Spoken Lhasa Tibetan Companion Audio API (serves optional user-downloaded MP3s from data/lhasa_audio/samuels/)
+const SAMUELS_AUDIO_DIR = path.join(DATA_DIR, 'lhasa_audio', 'samuels');
+app.get('/api/lhasa-audio/status', (_req, res) => {
+  try {
+    if (!fs.existsSync(SAMUELS_AUDIO_DIR)) {
+      res.json({ ok: true, dir: 'data/lhasa_audio/samuels', files: [] });
+      return;
+    }
+    const files = fs
+      .readdirSync(SAMUELS_AUDIO_DIR)
+      .filter((f) => /\.(mp3|m4a|wav|ogg)$/i.test(f))
+      .sort();
+    res.json({ ok: true, dir: 'data/lhasa_audio/samuels', files });
+  } catch (err) {
+    res.status(500).json({ ok: false, error: String(err) });
+  }
+});
+
+app.get('/api/lhasa-audio/samuels/:filename', (req, res) => {
+  const safeName = path.basename(String(req.params.filename || ''));
+  const target = path.join(SAMUELS_AUDIO_DIR, safeName);
+  if (!safeName || !fs.existsSync(target) || !fs.statSync(target).isFile()) {
+    res.status(404).json({ ok: false, error: 'Audio file not found' });
+    return;
+  }
+  res.sendFile(target);
+});
+
 // Serve built client static files
 if (fs.existsSync(CLIENT_DIST)) {
   app.use(

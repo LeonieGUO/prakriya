@@ -21,6 +21,7 @@ import { GlossBlock } from './GlossBlock';
 import { InlineRichText } from './InlineRichText';
 import { SourceMappingPanel } from './SourceMappingPanel';
 import { SpokenDialogueCard, SpokenVocabAndFlashcards } from './SpokenTibetanStudioView';
+import { UnitLhasaAudioPanel } from './LhasaAudioCompanion';
 import { TibetanVerbCenter } from './TibetanVerbCenter';
 import { useUnitTextbookCorpus } from '../utils/textbookCorpusLoader';
 import {
@@ -181,7 +182,7 @@ export function TibetanWorkbenchView({
       { key: 'grammar', label: '語法與例句', count: (unitContent?.grammarBlocks.length || 0) + matchedExamples.length },
     ];
     if (scope === 'spoken' && hasSpokenDialogue) {
-      arr.push({ key: 'dialogue', label: '情景對話', count: 1 });
+      arr.push({ key: 'dialogue', label: '課文對話・原音', count: 1 });
     }
     if (totalVocab > 0) {
       arr.push({ key: 'vocab', label: scope === 'spoken' ? '本課詞彙・詞卡' : '本課單詞表', count: totalVocab });
@@ -662,10 +663,15 @@ export function TibetanWorkbenchView({
               </div>
             )}
 
-            {/* SPOKEN STEP: Unit Situational Dialogue */}
+            {/* SPOKEN STEP: Unit Situational Dialogue + Official MST & Samuels Companion Audio */}
             {currentStep?.key === 'dialogue' && scope === 'spoken' && (
-              <div className="space-y-4">
+              <div className="space-y-5">
                 <SpokenDialogueCard unitId={activeUnit.id} fontCssClass={fontSpec.cssClass} />
+                <UnitLhasaAudioPanel
+                  unitId={activeUnit.id}
+                  fontCssClass={fontSpec.cssClass}
+                  onOpenReader={onOpenReader}
+                />
               </div>
             )}
 
