@@ -5,7 +5,7 @@ using macOS built-in `osacompile` + `sips` + `iconutil` (identical to Vyutpatti.
 
 - Uses AppleScript `osacompile` to produce a real native Mach-O applet binary
   (never blocked silently like raw bash shell wrappers).
-- Embeds Prakriyā's custom golden endless-knot stūpa icon (`applet.icns`).
+- Embeds Prakriyā's custom Obsidian & Champagne-Gold four-fold endless-knot lotus icon (`applet.icns`).
 - Double-clicking `Prakriyā.app` silently invokes `start_prakriya.py` and opens
   http://127.0.0.1:3199 in the browser without opening a Terminal window.
 """
@@ -23,8 +23,8 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parent
 APP_NAME = "Prakriyā"
 DESKTOP_APP = Path.home() / "Desktop" / f"{APP_NAME}.app"
-SOURCE_ICON = PROJECT_ROOT / "client" / "public" / "icon-512.png"
-FALLBACK_ICON = PROJECT_ROOT / "client" / "public" / "prakriya-icon.jpeg"
+SOURCE_ICON = PROJECT_ROOT / "client" / "public" / "macos-app-icon.png"
+FALLBACK_ICON = PROJECT_ROOT / "client" / "public" / "icon-512.png"
 
 
 def build_icns(src_img: Path, out_icns: Path) -> None:

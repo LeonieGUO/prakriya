@@ -29,7 +29,7 @@ flowchart LR
 
 ---
 
-## Six Dedicated Learning Pillars (v2.13.0)
+## Six Dedicated Learning Pillars (v2.13.1)
 
 Prakriyā organizes the four-language philological training pipeline into **six dedicated learning spaces**, complemented by a **Bilingual Local Document Reader** and an **Online Philological Resource Directory**:
 
@@ -117,7 +117,7 @@ python3 start_prakriya.py
 ```
 
 - **Strict Local-First Design**: Runs exclusively on `http://127.0.0.1:3199` with offline-bundled fonts (`.woff2`), audio (`.mp3`), prosody tables, transliteration engines, and corpus datasets.
-- **Native macOS Launcher**: `install_macos_app.py` builds `~/Desktop/Prakriyā.app`, which automatically checks updates, rebuilds if needed, and opens the local workbench.
+- **Native macOS Launcher & App Icon**: Custom Obsidian & Champagne-Gold four-fold endless-knot lotus icon (`macos-app-icon.png`, favicons, and PWA manifest); `install_macos_app.py` builds `~/Desktop/Prakriyā.app`, which automatically checks updates, rebuilds if needed, and opens the local workbench.
 - **Persistent Local Progress**: User study state and imported local documents remain strictly on disk under `data/` (gitignored).
 
 ---
