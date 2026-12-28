@@ -16,6 +16,7 @@ export interface PersistedUserState {
   theme?: 'obsidian' | 'ivory' | 'sepia';
   scriptMode?: 'both' | 'devanagari' | 'iast';
   srsSanskrit?: Record<string, PersistedSrsRecord>;
+  ankiFsrs?: Record<string, unknown>;
   completedUnits?: string[];
   notes?: Record<string, string>;
 }
