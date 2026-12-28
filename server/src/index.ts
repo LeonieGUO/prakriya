@@ -53,6 +53,7 @@ export interface PrakriyaUserState {
   theme: 'obsidian' | 'ivory' | 'sepia';
   scriptMode: 'both' | 'devanagari' | 'iast';
   srsSanskrit: Record<string, { ease: number; intervalDays: number; reps: number; nextDue: number }>;
+  ankiFsrs: Record<string, unknown>;
   completedUnits: string[];
   notes: Record<string, string>;
   updatedAt: string;
@@ -62,6 +63,7 @@ const DEFAULT_STATE: PrakriyaUserState = {
   theme: 'obsidian',
   scriptMode: 'both',
   srsSanskrit: {},
+  ankiFsrs: {},
   completedUnits: [],
   notes: {},
   updatedAt: new Date().toISOString(),
@@ -75,6 +77,7 @@ function readState(): PrakriyaUserState {
       ...DEFAULT_STATE,
       ...raw,
       srsSanskrit: raw?.srsSanskrit && typeof raw.srsSanskrit === 'object' ? raw.srsSanskrit : {},
+      ankiFsrs: raw?.ankiFsrs && typeof raw.ankiFsrs === 'object' ? raw.ankiFsrs : {},
       completedUnits: Array.isArray(raw?.completedUnits) ? raw.completedUnits : [],
       notes: raw?.notes && typeof raw.notes === 'object' ? raw.notes : {},
     };
@@ -90,6 +93,7 @@ function writeState(next: Partial<PrakriyaUserState>): PrakriyaUserState {
     ...current,
     ...next,
     srsSanskrit: next.srsSanskrit ? { ...current.srsSanskrit, ...next.srsSanskrit } : current.srsSanskrit,
+    ankiFsrs: next.ankiFsrs ? { ...current.ankiFsrs, ...next.ankiFsrs } : current.ankiFsrs,
     notes: next.notes ? { ...current.notes, ...next.notes } : current.notes,
     updatedAt: new Date().toISOString(),
   };

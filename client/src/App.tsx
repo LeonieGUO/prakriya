@@ -20,6 +20,7 @@ import {
   Table2,
   Volume2,
 } from 'lucide-react';
+import { AnkiDeckStudioView } from './components/AnkiDeckStudioView';
 import { DevanagariLabView, type DevanagariSubTab } from './components/DevanagariLabView';
 import { HomePortalView, type AppView, type LessonTabKey } from './components/HomePortalView';
 import { LessonWorkbenchView } from './components/LessonWorkbenchView';
@@ -44,6 +45,7 @@ import { ZhPhonStudioView } from './components/ZhPhonStudioView';
 import { ZhPhonWorkbenchView } from './components/ZhPhonWorkbenchView';
 import { TextbookReaderView } from './components/reader/TextbookReaderView';
 import type { BuiltInToolLink } from './data/philology_resources';
+import type { AnkiPillarId } from './utils/ankiFsrsEngine';
 import { fetchLocalState, saveLocalState } from './utils/stateApi';
 
 type ThemeId = 'obsidian' | 'sepia' | 'ivory';
@@ -65,6 +67,8 @@ interface NavSnapshot {
   spokenUnitId: string;
   tangutUnitId: string;
   zhPhonUnitId: string;
+  ankiPillar: AnkiPillarId;
+  ankiUnitId?: string;
   readerDocId?: string;
   readerPage?: number;
 }
@@ -84,6 +88,8 @@ const INITIAL_NAV: NavSnapshot = {
   spokenUnitId: 'bo-lh-u01',
   tangutUnitId: 'txg-u01',
   zhPhonUnitId: 'zh-phon-u01',
+  ankiPillar: 'sanskrit',
+  ankiUnitId: undefined,
   readerDocId: undefined,
   readerPage: undefined,
 };
@@ -130,6 +136,8 @@ function isSameNav(a: NavSnapshot, b: NavSnapshot): boolean {
     a.spokenUnitId === b.spokenUnitId &&
     a.tangutUnitId === b.tangutUnitId &&
     a.zhPhonUnitId === b.zhPhonUnitId &&
+    a.ankiPillar === b.ankiPillar &&
+    a.ankiUnitId === b.ankiUnitId &&
     a.readerDocId === b.readerDocId &&
     a.readerPage === b.readerPage
   );
@@ -230,6 +238,8 @@ export default function App() {
     spokenUnitId,
     tangutUnitId,
     zhPhonUnitId,
+    ankiPillar,
+    ankiUnitId,
     readerDocId,
   } = current;
 
@@ -379,6 +389,29 @@ export default function App() {
   const openZhPhonLesson = (unitId?: string) =>
     pushNav({ view: 'zh_phon', ...(unitId ? { zhPhonUnitId: unitId } : {}) });
   const openZhPhonStudio = () => pushNav({ view: 'zh_phon_studio' });
+  const openAnkiDeck = (pillar: AnkiPillarId, unitId?: string) =>
+    pushNav({ view: 'anki_deck', ankiPillar: pillar, ankiUnitId: unitId });
+  const openPillarCourse = (pillar: AnkiPillarId, unitId?: string) => {
+    if (pillar === 'sanskrit') {
+      if (unitId) openSanskritLesson(unitId, 'overview');
+      else openSanskritSyllabus();
+    } else if (pillar === 'classical_tibetan') {
+      if (unitId) openTibetan('lessons', unitId.startsWith('bridge-') ? 'sa_bo_bridge' : 'tibetan_classical', unitId);
+      else openTibetanSyllabus();
+    } else if (pillar === 'old_tibetan') {
+      if (unitId) openOldTibetanLesson(unitId);
+      else openOldTibetanSyllabus();
+    } else if (pillar === 'spoken_tibetan') {
+      if (unitId) openSpokenLesson(unitId);
+      else openSpokenSyllabus();
+    } else if (pillar === 'tangut') {
+      if (unitId) openTangutLesson(unitId);
+      else openTangutSyllabus();
+    } else if (pillar === 'zh_phon') {
+      if (unitId) openZhPhonLesson(unitId);
+      else openZhPhonSyllabus();
+    }
+  };
   const openResources = () => pushNav({ view: 'resources' });
   const openReader = (docId?: string, page?: number) =>
     pushNav({
@@ -411,7 +444,19 @@ export default function App() {
       ? 'home'
       : view === 'reader'
         ? 'reader'
-        : view === 'zh_phon_syllabus' || view === 'zh_phon' || view === 'zh_phon_studio'
+        : view === 'anki_deck'
+          ? ankiPillar === 'zh_phon'
+            ? 'chinese_phonology'
+            : ankiPillar === 'tangut'
+              ? 'tangut'
+              : ankiPillar === 'spoken_tibetan'
+                ? 'tibetan_spoken'
+                : ankiPillar === 'old_tibetan'
+                  ? 'tibetan_old'
+                  : ankiPillar === 'classical_tibetan'
+                    ? 'tibetan_classical'
+                    : 'sanskrit'
+          : view === 'zh_phon_syllabus' || view === 'zh_phon' || view === 'zh_phon_studio'
           ? 'chinese_phonology'
           : view === 'txg_syllabus' || view === 'tangut' || view === 'tangut_studio'
             ? 'tangut'
@@ -820,8 +865,21 @@ export default function App() {
             onOpenZhPhonSyllabus={openZhPhonSyllabus}
             onOpenZhPhonLesson={openZhPhonLesson}
             onOpenZhPhonStudio={openZhPhonStudio}
+            onOpenAnkiDeck={openAnkiDeck}
             onOpenReader={openReader}
             onOpenResources={openResources}
+          />
+        )}
+
+        {view === 'anki_deck' && (
+          <AnkiDeckStudioView
+            key={`anki-${ankiPillar}-${ankiUnitId || 'all'}`}
+            pillarId={ankiPillar}
+            initialUnitId={ankiUnitId || 'all'}
+            onChangePillar={(nextPillar) => openAnkiDeck(nextPillar)}
+            onBackHome={goHome}
+            onOpenPillarCourse={openPillarCourse}
+            onOpenReader={openReader}
           />
         )}
 
@@ -849,6 +907,7 @@ export default function App() {
             onOpenDevanagari={openDevanagari}
             onOpenLexicon={openLexicon}
             onOpenTables={openTables}
+            onOpenAnkiDeck={openAnkiDeck}
           />
         )}
 
@@ -915,6 +974,7 @@ export default function App() {
             onToggleComplete={toggleUnitCompleted}
             onBackHome={goHome}
             onOpenTibetan={openTibetan}
+            onOpenAnkiDeck={openAnkiDeck}
           />
         )}
 
@@ -952,6 +1012,7 @@ export default function App() {
             onOpenOldTibetanLesson={openOldTibetanLesson}
             onOpenScriptStudio={() => openTibetan('studio')}
             onOpenReader={openReader}
+            onOpenAnkiDeck={openAnkiDeck}
           />
         )}
 
@@ -977,6 +1038,7 @@ export default function App() {
             onOpenSpokenLesson={openSpokenLesson}
             onOpenSpokenStudio={openSpokenStudio}
             onOpenScriptStudio={() => openTibetan('studio')}
+            onOpenAnkiDeck={openAnkiDeck}
           />
         )}
 
@@ -1009,6 +1071,7 @@ export default function App() {
             onBackHome={goHome}
             onOpenTangutLesson={openTangutLesson}
             onOpenTangutStudio={openTangutStudio}
+            onOpenAnkiDeck={openAnkiDeck}
           />
         )}
 
@@ -1038,6 +1101,7 @@ export default function App() {
             onBackHome={goHome}
             onOpenZhPhonLesson={openZhPhonLesson}
             onOpenZhPhonStudio={openZhPhonStudio}
+            onOpenAnkiDeck={openAnkiDeck}
           />
         )}
 

@@ -25,6 +25,7 @@ import tangutVerbData from '../data/tangut_verbs_curated.json';
 import verbinatorData from '../data/tibetan_verbinator.json';
 import vrddhiData from '../data/devanagari_cards.json';
 import { readClearedBootcampStages, resolveSanskritNextAction } from '../utils/sanskritProgress';
+import { getPillarBadgeSummary, type AnkiPillarId } from '../utils/ankiFsrsEngine';
 import type { DevanagariSubTab } from './DevanagariLabView';
 import type { ReferenceTabKey } from './RoadmapAndChartsView';
 import type { TibetanSubMode } from './TibetanWorkbenchView';
@@ -33,6 +34,7 @@ export type AppView =
   | 'home'
   | 'reader'
   | 'resources'
+  | 'anki_deck'
   | 'sa_syllabus'
   | 'devanagari'
   | 'lessons'
@@ -108,6 +110,41 @@ function GuidedSteps({
   );
 }
 
+function AnkiDeckButton({
+  pillarId,
+  accentColor,
+  onClick,
+}: {
+  pillarId: AnkiPillarId;
+  accentColor: string;
+  onClick: () => void;
+}) {
+  const summary = useMemo(() => getPillarBadgeSummary(pillarId), [pillarId]);
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="soft-cta w-full px-4 py-2.5 text-[13px] font-medium inline-flex items-center justify-between gap-2 cursor-pointer"
+    >
+      <span className="inline-flex items-center gap-2">
+        <Layers className="w-3.5 h-3.5 shrink-0" style={{ color: accentColor }} />
+        <span>單詞卡抽卡測驗（Anki FSRS）</span>
+      </span>
+      <span
+        className="text-[11px] font-mono tabular-nums px-2 py-0.5 rounded-full shrink-0"
+        style={{
+          backgroundColor: summary.dueCount > 0 ? 'var(--success-soft)' : 'var(--bg-subtle)',
+          color: summary.dueCount > 0 ? 'var(--emerald)' : 'var(--text-muted)',
+        }}
+      >
+        {summary.dueCount > 0
+          ? `待複習 ${summary.dueCount}`
+          : `${summary.totalEstimate.toLocaleString()} 詞`}
+      </span>
+    </button>
+  );
+}
+
 export function HomePortalView({
   completedUnits,
   onOpenSanskritSyllabus,
@@ -128,6 +165,7 @@ export function HomePortalView({
   onOpenZhPhonSyllabus,
   onOpenZhPhonLesson,
   onOpenZhPhonStudio,
+  onOpenAnkiDeck,
   onOpenReader,
   onOpenResources,
 }: {
@@ -150,6 +188,7 @@ export function HomePortalView({
   onOpenZhPhonSyllabus: () => void;
   onOpenZhPhonLesson: (unitId?: string) => void;
   onOpenZhPhonStudio: () => void;
+  onOpenAnkiDeck: (pillar: AnkiPillarId, unitId?: string) => void;
   onOpenReader: (docId?: string) => void;
   onOpenResources: () => void;
 }) {
@@ -346,7 +385,7 @@ export function HomePortalView({
               </div>
             </div>
 
-            <div className="space-y-3 pt-1">
+            <div className="space-y-2.5 pt-1">
               <button
                 type="button"
                 onClick={() =>
@@ -360,7 +399,13 @@ export function HomePortalView({
                 <ArrowRight className="w-4 h-4 shrink-0" />
               </button>
 
-              <div className="flex items-center justify-center gap-4 text-[12.5px]">
+              <AnkiDeckButton
+                pillarId="sanskrit"
+                accentColor="var(--accent)"
+                onClick={() => onOpenAnkiDeck('sanskrit')}
+              />
+
+              <div className="flex items-center justify-center gap-4 text-[12.5px] pt-0.5">
                 <button
                   type="button"
                   onClick={onOpenSanskritSyllabus}
@@ -435,7 +480,7 @@ export function HomePortalView({
               </div>
             </div>
 
-            <div className="space-y-3 pt-1">
+            <div className="space-y-2.5 pt-1">
               <button
                 type="button"
                 onClick={() =>
@@ -453,7 +498,13 @@ export function HomePortalView({
                 <ArrowRight className="w-4 h-4 shrink-0" />
               </button>
 
-              <div className="flex items-center justify-center gap-4 text-[12.5px]">
+              <AnkiDeckButton
+                pillarId="classical_tibetan"
+                accentColor="var(--tibetan)"
+                onClick={() => onOpenAnkiDeck('classical_tibetan')}
+              />
+
+              <div className="flex items-center justify-center gap-4 text-[12.5px] pt-0.5">
                 <button
                   type="button"
                   onClick={onOpenTibetanSyllabus}
@@ -541,7 +592,7 @@ export function HomePortalView({
               </div>
             </div>
 
-            <div className="space-y-3 pt-1">
+            <div className="space-y-2.5 pt-1">
               <button
                 type="button"
                 onClick={() => onOpenOldTibetanLesson(nextOldTibetanUnit?.id || 'bo-ot-u01')}
@@ -555,7 +606,13 @@ export function HomePortalView({
                 <ArrowRight className="w-4 h-4 shrink-0" />
               </button>
 
-              <div className="flex flex-wrap items-center justify-center gap-3 text-[12.5px]">
+              <AnkiDeckButton
+                pillarId="old_tibetan"
+                accentColor="#a78bfa"
+                onClick={() => onOpenAnkiDeck('old_tibetan')}
+              />
+
+              <div className="flex flex-wrap items-center justify-center gap-3 text-[12.5px] pt-0.5">
                 <button
                   type="button"
                   onClick={onOpenOldTibetanSyllabus}
@@ -639,7 +696,7 @@ export function HomePortalView({
               </div>
             </div>
 
-            <div className="space-y-3 pt-1">
+            <div className="space-y-2.5 pt-1">
               <button
                 type="button"
                 onClick={() => onOpenSpokenLesson(nextSpokenUnit?.id || 'bo-lh-u01')}
@@ -653,7 +710,13 @@ export function HomePortalView({
                 <ArrowRight className="w-4 h-4 shrink-0" />
               </button>
 
-              <div className="flex flex-wrap items-center justify-center gap-3 text-[12.5px]">
+              <AnkiDeckButton
+                pillarId="spoken_tibetan"
+                accentColor="var(--emerald)"
+                onClick={() => onOpenAnkiDeck('spoken_tibetan')}
+              />
+
+              <div className="flex flex-wrap items-center justify-center gap-3 text-[12.5px] pt-0.5">
                 <button
                   type="button"
                   onClick={onOpenSpokenSyllabus}
@@ -760,7 +823,7 @@ export function HomePortalView({
               </div>
             </div>
 
-            <div className="space-y-3 pt-1">
+            <div className="space-y-2.5 pt-1">
               <button
                 type="button"
                 onClick={() => onOpenTangutLesson(nextTangutUnit?.id || 'txg-u01')}
@@ -774,7 +837,13 @@ export function HomePortalView({
                 <ArrowRight className="w-4 h-4 shrink-0" />
               </button>
 
-              <div className="flex flex-wrap items-center justify-center gap-3 text-[12.5px]">
+              <AnkiDeckButton
+                pillarId="tangut"
+                accentColor="var(--tangut)"
+                onClick={() => onOpenAnkiDeck('tangut')}
+              />
+
+              <div className="flex flex-wrap items-center justify-center gap-3 text-[12.5px] pt-0.5">
                 <button
                   type="button"
                   onClick={onOpenTangutSyllabus}
@@ -868,7 +937,7 @@ export function HomePortalView({
               </div>
             </div>
 
-            <div className="space-y-3 pt-1">
+            <div className="space-y-2.5 pt-1">
               <button
                 type="button"
                 onClick={() => onOpenZhPhonLesson(nextZhPhonUnit?.id || 'zh-phon-u01')}
@@ -882,7 +951,13 @@ export function HomePortalView({
                 <ArrowRight className="w-4 h-4 shrink-0" />
               </button>
 
-              <div className="flex flex-wrap items-center justify-center gap-3 text-[12.5px]">
+              <AnkiDeckButton
+                pillarId="zh_phon"
+                accentColor="var(--phonology)"
+                onClick={() => onOpenAnkiDeck('zh_phon')}
+              />
+
+              <div className="flex flex-wrap items-center justify-center gap-3 text-[12.5px] pt-0.5">
                 <button
                   type="button"
                   onClick={onOpenZhPhonSyllabus}

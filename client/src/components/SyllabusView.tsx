@@ -26,6 +26,7 @@ import {
   resolveSanskritNextAction,
   writeClearedBootcampStages,
 } from '../utils/sanskritProgress';
+import type { AnkiPillarId } from '../utils/ankiFsrsEngine';
 import type { DevanagariSubTab } from './DevanagariLabView';
 import type { LessonTabKey } from './HomePortalView';
 import type { ReferenceTabKey } from './RoadmapAndChartsView';
@@ -122,6 +123,7 @@ export function SanskritSyllabusView({
   onOpenDevanagari,
   onOpenLexicon,
   onOpenTables,
+  onOpenAnkiDeck,
 }: {
   completedUnits: string[];
   onToggleComplete: (unitId: string) => void;
@@ -130,6 +132,7 @@ export function SanskritSyllabusView({
   onOpenDevanagari: (subTab?: DevanagariSubTab, stageIndex?: number) => void;
   onOpenLexicon: (unitId?: string) => void;
   onOpenTables: (subTab?: ReferenceTabKey) => void;
+  onOpenAnkiDeck?: (pillar: AnkiPillarId, unitId?: string) => void;
 }) {
   const [showTools, setShowTools] = useState(false);
   const [clearedBootcamp, setClearedBootcamp] = useState<string[]>(readClearedBootcampStages);
@@ -219,14 +222,26 @@ export function SanskritSyllabusView({
             </div>
           </div>
 
-          <button
-            type="button"
-            onClick={launchNextAction}
-            className="primary-cta px-6 py-3 text-[14px] font-semibold inline-flex items-center justify-center gap-2 cursor-pointer shrink-0"
-          >
-            <span>{nextAction.ctaLabel}</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
+          <div className="flex flex-col gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={launchNextAction}
+              className="primary-cta px-6 py-3 text-[14px] font-semibold inline-flex items-center justify-center gap-2 cursor-pointer shrink-0"
+            >
+              <span>{nextAction.ctaLabel}</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
+            {onOpenAnkiDeck && (
+              <button
+                type="button"
+                onClick={() => onOpenAnkiDeck('sanskrit')}
+                className="soft-cta px-4 py-2 text-[12.5px] font-medium inline-flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <Layers className="w-3.5 h-3.5" style={{ color: 'var(--accent)' }} />
+                <span>單詞卡抽卡測驗 (Anki)</span>
+              </button>
+            )}
+          </div>
         </div>
 
         {/* Hairline Progress Track */}
@@ -520,11 +535,13 @@ export function TibetanSyllabusView({
   onToggleComplete,
   onBackHome,
   onOpenTibetan,
+  onOpenAnkiDeck,
 }: {
   completedUnits: string[];
   onToggleComplete: (unitId: string) => void;
   onBackHome: () => void;
   onOpenTibetan: (section: 'studio' | 'lessons' | 'verbinator', track?: TibetanSubMode, unitId?: string) => void;
+  onOpenAnkiDeck?: (pillar: AnkiPillarId, unitId?: string) => void;
 }) {
   const completedSet = useMemo(() => new Set(completedUnits), [completedUnits]);
   const allTibUnits = useMemo(() => TIBETAN_TRACKS.flatMap((t) => t.units), []);
@@ -572,20 +589,32 @@ export function TibetanSyllabusView({
           </div>
 
           {nextUnit && (
-            <button
-              type="button"
-              onClick={() =>
-                doneCount === 0
-                  ? onOpenTibetan('studio')
-                  : onOpenTibetan('lessons', nextTrack, nextUnit.id)
-              }
-              className="primary-cta px-5 py-2.5 text-[13.5px] font-medium inline-flex items-center justify-center gap-2 cursor-pointer shrink-0"
-            >
-              <span>
-                {doneCount === 0 ? '開始第 0 步：藏文字母' : `繼續第 ${nextUnit.unitNumber} 課`}
-              </span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
+            <div className="flex flex-col gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() =>
+                  doneCount === 0
+                    ? onOpenTibetan('studio')
+                    : onOpenTibetan('lessons', nextTrack, nextUnit.id)
+                }
+                className="primary-cta px-5 py-2.5 text-[13.5px] font-medium inline-flex items-center justify-center gap-2 cursor-pointer shrink-0"
+              >
+                <span>
+                  {doneCount === 0 ? '開始第 0 步：藏文字母' : `繼續第 ${nextUnit.unitNumber} 課`}
+                </span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+              {onOpenAnkiDeck && (
+                <button
+                  type="button"
+                  onClick={() => onOpenAnkiDeck('classical_tibetan')}
+                  className="soft-cta px-4 py-2 text-[12.5px] font-medium inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  <Layers className="w-3.5 h-3.5" style={{ color: 'var(--tibetan)' }} />
+                  <span>單詞卡抽卡測驗 (Anki)</span>
+                </button>
+              )}
+            </div>
           )}
         </div>
 
@@ -790,6 +819,7 @@ export function OldTibetanSyllabusView({
   onOpenOldTibetanLesson,
   onOpenScriptStudio,
   onOpenReader,
+  onOpenAnkiDeck,
 }: {
   completedUnits: string[];
   onToggleComplete: (unitId: string) => void;
@@ -797,6 +827,7 @@ export function OldTibetanSyllabusView({
   onOpenOldTibetanLesson: (unitId: string) => void;
   onOpenScriptStudio: () => void;
   onOpenReader: (docId?: string, page?: number) => void;
+  onOpenAnkiDeck?: (pillar: AnkiPillarId, unitId?: string) => void;
 }) {
   const completedSet = useMemo(() => new Set(completedUnits), [completedUnits]);
   const units = OLD_TIBETAN_TRACK?.units || [];
@@ -873,14 +904,26 @@ export function OldTibetanSyllabusView({
           </div>
 
           {nextUnit && (
-            <button
-              type="button"
-              onClick={() => onOpenOldTibetanLesson(nextUnit.id)}
-              className="primary-cta px-5 py-2.5 text-[13.5px] font-medium inline-flex items-center justify-center gap-2 cursor-pointer shrink-0"
-            >
-              <span>{doneCount === 0 ? '從第 1 章開始' : `繼續第 ${nextUnit.unitNumber} 章`}</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
+            <div className="flex flex-col gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => onOpenOldTibetanLesson(nextUnit.id)}
+                className="primary-cta px-5 py-2.5 text-[13.5px] font-medium inline-flex items-center justify-center gap-2 cursor-pointer shrink-0"
+              >
+                <span>{doneCount === 0 ? '從第 1 章開始' : `繼續第 ${nextUnit.unitNumber} 章`}</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+              {onOpenAnkiDeck && (
+                <button
+                  type="button"
+                  onClick={() => onOpenAnkiDeck('old_tibetan')}
+                  className="soft-cta px-4 py-2 text-[12.5px] font-medium inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  <Layers className="w-3.5 h-3.5" style={{ color: '#a78bfa' }} />
+                  <span>單詞卡抽卡測驗 (Anki)</span>
+                </button>
+              )}
+            </div>
           )}
         </div>
 
@@ -1062,6 +1105,7 @@ export function SpokenTibetanSyllabusView({
   onOpenSpokenLesson,
   onOpenSpokenStudio,
   onOpenScriptStudio,
+  onOpenAnkiDeck,
 }: {
   completedUnits: string[];
   onToggleComplete: (unitId: string) => void;
@@ -1069,6 +1113,7 @@ export function SpokenTibetanSyllabusView({
   onOpenSpokenLesson: (unitId: string) => void;
   onOpenSpokenStudio: () => void;
   onOpenScriptStudio: () => void;
+  onOpenAnkiDeck?: (pillar: AnkiPillarId, unitId?: string) => void;
 }) {
   const completedSet = useMemo(() => new Set(completedUnits), [completedUnits]);
   const units = SPOKEN_TIBETAN_TRACK?.units || [];
@@ -1133,14 +1178,26 @@ export function SpokenTibetanSyllabusView({
           </div>
 
           {nextUnit && (
-            <button
-              type="button"
-              onClick={() => onOpenSpokenLesson(nextUnit.id)}
-              className="primary-cta px-5 py-2.5 text-[13.5px] font-medium inline-flex items-center justify-center gap-2 cursor-pointer shrink-0"
-            >
-              <span>{doneCount === 0 ? '從口語第 1 課開始' : `繼續第 ${nextUnit.unitNumber} 課`}</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
+            <div className="flex flex-col gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => onOpenSpokenLesson(nextUnit.id)}
+                className="primary-cta px-5 py-2.5 text-[13.5px] font-medium inline-flex items-center justify-center gap-2 cursor-pointer shrink-0"
+              >
+                <span>{doneCount === 0 ? '從口語第 1 課開始' : `繼續第 ${nextUnit.unitNumber} 課`}</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+              {onOpenAnkiDeck && (
+                <button
+                  type="button"
+                  onClick={() => onOpenAnkiDeck('spoken_tibetan')}
+                  className="soft-cta px-4 py-2 text-[12.5px] font-medium inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  <Layers className="w-3.5 h-3.5" style={{ color: 'var(--emerald)' }} />
+                  <span>單詞卡抽卡測驗 (Anki)</span>
+                </button>
+              )}
+            </div>
           )}
         </div>
 
@@ -1323,12 +1380,14 @@ export function TangutSyllabusView({
   onBackHome,
   onOpenTangutLesson,
   onOpenTangutStudio,
+  onOpenAnkiDeck,
 }: {
   completedUnits: string[];
   onToggleComplete: (unitId: string) => void;
   onBackHome: () => void;
   onOpenTangutLesson: (unitId?: string) => void;
   onOpenTangutStudio: () => void;
+  onOpenAnkiDeck?: (pillar: AnkiPillarId, unitId?: string) => void;
 }) {
   const completedSet = useMemo(() => new Set(completedUnits), [completedUnits]);
   const units = useMemo(
@@ -1397,14 +1456,26 @@ export function TangutSyllabusView({
           </div>
 
           {nextUnit && (
-            <button
-              type="button"
-              onClick={() => onOpenTangutLesson(nextUnit.id)}
-              className="primary-cta px-5 py-2.5 text-[13.5px] font-medium inline-flex items-center justify-center gap-2 cursor-pointer shrink-0"
-            >
-              <span>{doneCount === 0 ? '從第 1 章開始' : `繼續第 ${nextUnit.unitNumber} 章`}</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
+            <div className="flex flex-col gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => onOpenTangutLesson(nextUnit.id)}
+                className="primary-cta px-5 py-2.5 text-[13.5px] font-medium inline-flex items-center justify-center gap-2 cursor-pointer shrink-0"
+              >
+                <span>{doneCount === 0 ? '從第 1 章開始' : `繼續第 ${nextUnit.unitNumber} 章`}</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+              {onOpenAnkiDeck && (
+                <button
+                  type="button"
+                  onClick={() => onOpenAnkiDeck('tangut')}
+                  className="soft-cta px-4 py-2 text-[12.5px] font-medium inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  <Layers className="w-3.5 h-3.5" style={{ color: 'var(--tangut)' }} />
+                  <span>單詞卡抽卡測驗 (Anki)</span>
+                </button>
+              )}
+            </div>
           )}
         </div>
 
@@ -1563,12 +1634,14 @@ export function ZhPhonSyllabusView({
   onBackHome,
   onOpenZhPhonLesson,
   onOpenZhPhonStudio,
+  onOpenAnkiDeck,
 }: {
   completedUnits: string[];
   onToggleComplete: (unitId: string) => void;
   onBackHome: () => void;
   onOpenZhPhonLesson: (unitId?: string) => void;
   onOpenZhPhonStudio: () => void;
+  onOpenAnkiDeck?: (pillar: AnkiPillarId, unitId?: string) => void;
 }) {
   const completedSet = useMemo(() => new Set(completedUnits), [completedUnits]);
   const units = useMemo(
@@ -1649,14 +1722,26 @@ export function ZhPhonSyllabusView({
           </div>
 
           {nextUnit && (
-            <button
-              type="button"
-              onClick={() => onOpenZhPhonLesson(nextUnit.id)}
-              className="primary-cta px-5 py-2.5 text-[13.5px] font-medium inline-flex items-center justify-center gap-2 cursor-pointer shrink-0"
-            >
-              <span>{doneCount === 0 ? '從第 1 課開始' : `繼續第 ${nextUnit.unitNumber} 課`}</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
+            <div className="flex flex-col gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => onOpenZhPhonLesson(nextUnit.id)}
+                className="primary-cta px-5 py-2.5 text-[13.5px] font-medium inline-flex items-center justify-center gap-2 cursor-pointer shrink-0"
+              >
+                <span>{doneCount === 0 ? '從第 1 課開始' : `繼續第 ${nextUnit.unitNumber} 課`}</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+              {onOpenAnkiDeck && (
+                <button
+                  type="button"
+                  onClick={() => onOpenAnkiDeck('zh_phon')}
+                  className="soft-cta px-4 py-2 text-[12.5px] font-medium inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  <Layers className="w-3.5 h-3.5" style={{ color: 'var(--phonology)' }} />
+                  <span>單詞卡抽卡測驗 (Anki)</span>
+                </button>
+              )}
+            </div>
           )}
         </div>
 
