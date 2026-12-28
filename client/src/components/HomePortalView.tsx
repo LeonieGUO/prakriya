@@ -35,6 +35,7 @@ export type AppView =
   | 'reader'
   | 'resources'
   | 'anki_deck'
+  | 'tibetan_verb_drill'
   | 'sa_syllabus'
   | 'devanagari'
   | 'lessons'
@@ -166,6 +167,7 @@ export function HomePortalView({
   onOpenZhPhonLesson,
   onOpenZhPhonStudio,
   onOpenAnkiDeck,
+  onOpenTibetanVerbDrill,
   onOpenReader,
   onOpenResources,
 }: {
@@ -189,6 +191,7 @@ export function HomePortalView({
   onOpenZhPhonLesson: (unitId?: string) => void;
   onOpenZhPhonStudio: () => void;
   onOpenAnkiDeck: (pillar: AnkiPillarId, unitId?: string) => void;
+  onOpenTibetanVerbDrill: () => void;
   onOpenReader: (docId?: string) => void;
   onOpenResources: () => void;
 }) {
@@ -503,6 +506,23 @@ export function HomePortalView({
                 accentColor="var(--tibetan)"
                 onClick={() => onOpenAnkiDeck('classical_tibetan')}
               />
+
+              <button
+                type="button"
+                onClick={onOpenTibetanVerbDrill}
+                className="soft-cta w-full px-4 py-2.5 text-[13px] font-medium inline-flex items-center justify-between gap-2 cursor-pointer"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <Feather className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--tibetan)' }} />
+                  <span>藏語動詞全維度抽卡器（7 維度全考）</span>
+                </span>
+                <span
+                  className="text-[11px] font-mono tabular-nums px-2 py-0.5 rounded-full shrink-0"
+                  style={{ backgroundColor: 'var(--tibetan-soft)', color: 'var(--tibetan)' }}
+                >
+                  36 核心 + 擴充
+                </span>
+              </button>
 
               <div className="flex items-center justify-center gap-4 text-[12.5px] pt-0.5">
                 <button
