@@ -42,6 +42,7 @@ interface InteractiveSandhiLabProps {
   /** Optional handler to jump from Lesson tab to the full Grammar Reference Sandhi Lab */
   onOpenFullLab?: () => void;
   title?: string;
+  subtitle?: string;
 }
 
 type LabTab = 'matrix' | 'cards' | 'quiz' | 'ladder';
@@ -113,6 +114,7 @@ export const InteractiveSandhiLab: React.FC<InteractiveSandhiLabProps> = ({
   mode = 'full',
   onOpenFullLab,
   title,
+  subtitle,
 }) => {
   // Full-lab mode tabs
   const [labTab, setLabTab] = useState<LabTab>('matrix');
@@ -418,7 +420,7 @@ export const InteractiveSandhiLab: React.FC<InteractiveSandhiLabProps> = ({
           <div>
             <h2 className="text-[16px] font-semibold m-0">{title || '本課連音規則練習（Sandhi）'}</h2>
             <p className="text-[12.5px] m-0 mt-0.5" style={{ color: 'var(--text-muted)' }}>
-              用三色直接看懂「哪兩個音相撞 → 變成什麼新音」，可開啟自測遮罩記憶
+              {subtitle || '用三色直接看懂「哪兩個音相撞 → 變成什麼新音」，可開啟自測遮罩記憶'}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">

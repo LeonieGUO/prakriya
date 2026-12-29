@@ -29,7 +29,7 @@ flowchart LR
 
 ---
 
-## Six Dedicated Learning Pillars (v2.17.0)
+## Six Dedicated Learning Pillars (v2.17.1)
 
 Prakriyā organizes the four-language philological training pipeline into **six dedicated learning spaces**, complemented by a **Bilingual Local Document Reader** and an **Online Philological Resource Directory**:
 
@@ -59,7 +59,7 @@ Prakriyā organizes the four-language philological training pipeline into **six 
   - **Offline Multi-Script Transliterator**: Live automatic-detection conversion across Devanāgarī, IAST, ISO-15919, Harvard-Kyoto, SLP1, ITRANS, Velthuis, WX, Tibetan mantra script, Siddham, Brāhmī, Grantha, Śāradā, Newa, and modern Indic scripts, plus external Aksharamukha links.
 - **23-Step Linear Curriculum (7-Stage Script Bootcamp → 16 Core Units)**: Four progressive stages (*Sound & Script* → *Elementary Grammar* → *Intermediate Morphology & Samāsa* → *Advanced Tenses & Readings*), with 6 tabs per unit and treebank-matched readings & drills.
 - **Interactive Grammar Reference, Sandhi Lab, Chandas Meter & Comparative Labs**:
-  - **9 Interactive Nominal & Verbal Paradigm Tables** & **Color-Coded Interactive Sandhi Lab** (8 × 7 vowel sandhi matrix, live visarga/consonant combiner, self-test mask mode, bidirectional Forward Merge / Reverse *Padaccheda* quiz, and *Simple → Guṇa → Vṛddhi → Yaṇ* gradation ladder).
+  - **9 Interactive Nominal & Verbal Paradigm Tables** & **Color-Coded Interactive Sandhi Lab (71 Progressive Unit-Specific Rules Across Units 1–16)** (8 × 7 vowel sandhi matrix, live visarga/consonant combiner, self-test mask mode, bidirectional Forward Merge / Reverse *Padaccheda* quiz, and *Simple → Guṇa → Vṛddhi → Yaṇ* gradation ladder — with dedicated External & Internal Sandhi topics for every single Sanskrit unit).
   - **Sanskrit Prosody & Meter Analyzer**: Identifies **190+ *Samavṛtta* & *Ardhasamavṛtta* meters** plus *Anuṣṭubh/Śloka*, *Upajāti*, and *Āryā*, computing per-syllable *Laghu* (`⏑`) / *Guru* (`—`) weights and Piṅgala *gaṇas*.
   - **Corpus & Dependency Syntax Treebank Explorer**: Interactive CoNLL-U viewer covering classical Buddhist texts (*Abhidharmakośa*, *Aṣṭasāhasrikā*, *Avadānaśataka*), *Pañcatantra*, and Vedic prose/verse.
   - **Indo-European Historical-Comparative Lab (IE-CoR v1.1)**: Offline explorer of **167 Early Vedic core lexemes**, **136 reconstructed PIE roots**, cognates across **10 Indo-European branches**, a PIE → Proto-Indo-Iranian → Vedic sound-law simulator, cognate quiz, and **81 direct lexicon cross-links**.
