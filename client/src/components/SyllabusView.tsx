@@ -26,11 +26,20 @@ import {
   resolveSanskritNextAction,
   writeClearedBootcampStages,
 } from '../utils/sanskritProgress';
+import {
+  LEARNING_PROGRESS_EVENT,
+  getUnitVisitedSteps,
+  readLearningProgress,
+  resolvePillarResume,
+  type LearningProgressState,
+} from '../utils/learningProgress';
 import type { AnkiPillarId } from '../utils/ankiFsrsEngine';
 import type { DevanagariSubTab } from './DevanagariLabView';
 import type { LessonTabKey } from './HomePortalView';
 import type { ReferenceTabKey } from './RoadmapAndChartsView';
-import type { TibetanSubMode } from './TibetanWorkbenchView';
+import type { TangutStepKey } from './TangutWorkbenchView';
+import type { TibetanStepKey, TibetanSubMode } from './TibetanWorkbenchView';
+import type { ZhPhonStepKey } from './ZhPhonWorkbenchView';
 
 interface SyllabusStage {
   id: string;
@@ -541,23 +550,38 @@ export function TibetanSyllabusView({
   completedUnits: string[];
   onToggleComplete: (unitId: string) => void;
   onBackHome: () => void;
-  onOpenTibetan: (section: 'studio' | 'lessons' | 'verbinator', track?: TibetanSubMode, unitId?: string) => void;
+  onOpenTibetan: (
+    section: 'studio' | 'lessons' | 'verbinator',
+    track?: TibetanSubMode,
+    unitId?: string,
+    step?: TibetanStepKey,
+  ) => void;
   onOpenAnkiDeck?: (pillar: AnkiPillarId, unitId?: string) => void;
   onOpenTibetanVerbDrill?: () => void;
 }) {
+  const [lp, setLp] = useState<LearningProgressState>(readLearningProgress);
+  useEffect(() => {
+    const sync = () => setLp(readLearningProgress());
+    window.addEventListener(LEARNING_PROGRESS_EVENT, sync);
+    return () => window.removeEventListener(LEARNING_PROGRESS_EVENT, sync);
+  }, []);
   const completedSet = useMemo(() => new Set(completedUnits), [completedUnits]);
   const allTibUnits = useMemo(() => TIBETAN_TRACKS.flatMap((t) => t.units), []);
   const doneCount = useMemo(
     () => allTibUnits.filter((u) => completedSet.has(u.id)).length,
     [completedSet, allTibUnits],
   );
+  const resume = useMemo(
+    () => resolvePillarResume('classical_tibetan', completedUnits, lp),
+    [completedUnits, lp],
+  );
   const nextUnit = useMemo(
-    () => allTibUnits.find((u) => !completedSet.has(u.id)) || allTibUnits[0],
-    [completedSet, allTibUnits],
+    () => allTibUnits.find((u) => u.id === resume.unitId) || allTibUnits[0],
+    [allTibUnits, resume.unitId],
   );
   const nextTrack = useMemo(
-    () => (TIBETAN_TRACKS.find((t) => t.units.some((u) => u.id === nextUnit?.id))?.id || 'tibetan_classical') as TibetanSubMode,
-    [nextUnit],
+    () => (resume.track || 'tibetan_classical') as TibetanSubMode,
+    [resume.track],
   );
   const progressPct = Math.round((doneCount / Math.max(1, allTibUnits.length)) * 100);
 
@@ -595,15 +619,13 @@ export function TibetanSyllabusView({
               <button
                 type="button"
                 onClick={() =>
-                  doneCount === 0
+                  resume.shouldOpenStudio
                     ? onOpenTibetan('studio')
-                    : onOpenTibetan('lessons', nextTrack, nextUnit.id)
+                    : onOpenTibetan('lessons', nextTrack, resume.unitId, resume.step as TibetanStepKey | undefined)
                 }
                 className="primary-cta px-5 py-2.5 text-[13.5px] font-medium inline-flex items-center justify-center gap-2 cursor-pointer shrink-0"
               >
-                <span>
-                  {doneCount === 0 ? '開始第 0 步：藏文字母' : `繼續第 ${nextUnit.unitNumber} 課`}
-                </span>
+                <span>{resume.ctaLabel}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
               {onOpenAnkiDeck && (
@@ -693,9 +715,9 @@ export function TibetanSyllabusView({
                 e.stopPropagation();
                 onOpenTibetan('studio');
               }}
-              className={`${doneCount === 0 ? 'primary-cta' : 'soft-cta'} px-4 py-2 text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer shrink-0`}
+              className={`${resume.shouldOpenStudio ? 'primary-cta' : 'soft-cta'} px-4 py-2 text-[13px] font-medium inline-flex items-center gap-1.5 cursor-pointer shrink-0`}
             >
-              <span>進入字母教室</span>
+              <span>{resume.shouldOpenStudio ? '進入字母教室' : '複習字母教室'}</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
@@ -722,6 +744,7 @@ export function TibetanSyllabusView({
                 {tr.units.map((u) => {
                   const isDone = completedSet.has(u.id);
                   const isRecommended = nextUnit?.id === u.id;
+                  const visitedCount = getUnitVisitedSteps(lp, 'classical_tibetan', u.id).length;
                   return (
                     <div
                       key={u.id}
@@ -748,7 +771,21 @@ export function TibetanSyllabusView({
                             <span className="text-[15px] font-medium" style={{ color: 'var(--text-primary)' }}>
                               {u.titleZh}
                             </span>
-                            {isRecommended && (
+                            {!isDone && visitedCount > 0 && (
+                              <span
+                                className="text-[11px] font-medium px-2 py-0.5 rounded-full"
+                                style={{
+                                  backgroundColor: 'var(--bg-elevated)',
+                                  color: 'var(--tibetan)',
+                                  border: '1px solid var(--border-hairline)',
+                                }}
+                              >
+                                {resume.unitId === u.id && resume.hasInProgressResume
+                                  ? `上次學到 · 已讀 ${visitedCount} 步`
+                                  : `進行中 · 已讀 ${visitedCount} 步`}
+                              </span>
+                            )}
+                            {isRecommended && !(visitedCount > 0 && !isDone) && (
                               <span
                                 className="text-[11px] font-medium px-2 py-0.5 rounded-full"
                                 style={{
@@ -776,7 +813,7 @@ export function TibetanSyllabusView({
                           }}
                           className="primary-cta px-4 py-1.5 text-[12.5px] font-medium inline-flex items-center gap-1 shrink-0 cursor-pointer"
                         >
-                          <span>開始學習</span>
+                          <span>{visitedCount > 0 ? '接續學習' : '開始學習'}</span>
                           <ArrowRight className="w-3.5 h-3.5" />
                         </button>
                       ) : (
@@ -836,20 +873,30 @@ export function OldTibetanSyllabusView({
   completedUnits: string[];
   onToggleComplete: (unitId: string) => void;
   onBackHome: () => void;
-  onOpenOldTibetanLesson: (unitId: string) => void;
+  onOpenOldTibetanLesson: (unitId: string, step?: TibetanStepKey) => void;
   onOpenScriptStudio: () => void;
   onOpenReader: (docId?: string, page?: number) => void;
   onOpenAnkiDeck?: (pillar: AnkiPillarId, unitId?: string) => void;
 }) {
+  const [lp, setLp] = useState<LearningProgressState>(readLearningProgress);
+  useEffect(() => {
+    const sync = () => setLp(readLearningProgress());
+    window.addEventListener(LEARNING_PROGRESS_EVENT, sync);
+    return () => window.removeEventListener(LEARNING_PROGRESS_EVENT, sync);
+  }, []);
   const completedSet = useMemo(() => new Set(completedUnits), [completedUnits]);
   const units = OLD_TIBETAN_TRACK?.units || [];
   const doneCount = useMemo(
     () => units.filter((u) => completedSet.has(u.id)).length,
     [completedSet, units],
   );
+  const resume = useMemo(
+    () => resolvePillarResume('old_tibetan', completedUnits, lp),
+    [completedUnits, lp],
+  );
   const nextUnit = useMemo(
-    () => units.find((u) => !completedSet.has(u.id)) || units[0],
-    [completedSet, units],
+    () => units.find((u) => u.id === resume.unitId) || units[0],
+    [units, resume.unitId],
   );
   const progressPct = Math.round((doneCount / Math.max(1, units.length)) * 100);
 
@@ -919,10 +966,10 @@ export function OldTibetanSyllabusView({
             <div className="flex flex-col gap-2 shrink-0">
               <button
                 type="button"
-                onClick={() => onOpenOldTibetanLesson(nextUnit.id)}
+                onClick={() => onOpenOldTibetanLesson(resume.unitId, resume.step as TibetanStepKey | undefined)}
                 className="primary-cta px-5 py-2.5 text-[13.5px] font-medium inline-flex items-center justify-center gap-2 cursor-pointer shrink-0"
               >
-                <span>{doneCount === 0 ? '從第 1 章開始' : `繼續第 ${nextUnit.unitNumber} 章`}</span>
+                <span>{resume.ctaLabel}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
               {onOpenAnkiDeck && (
@@ -1008,6 +1055,7 @@ export function OldTibetanSyllabusView({
                 {partUnits.map((u) => {
                   const isDone = completedSet.has(u.id);
                   const isRecommended = nextUnit?.id === u.id;
+                  const visitedCount = getUnitVisitedSteps(lp, 'old_tibetan', u.id).length;
                   return (
                     <div
                       key={u.id}
@@ -1062,7 +1110,7 @@ export function OldTibetanSyllabusView({
                           }}
                           className="primary-cta px-4 py-1.5 text-[12.5px] font-medium inline-flex items-center gap-1 shrink-0 cursor-pointer"
                         >
-                          <span>開始研讀</span>
+                          <span>{visitedCount > 0 ? '接續研讀' : '開始研讀'}</span>
                           <ArrowRight className="w-3.5 h-3.5" />
                         </button>
                       ) : (
@@ -1122,20 +1170,30 @@ export function SpokenTibetanSyllabusView({
   completedUnits: string[];
   onToggleComplete: (unitId: string) => void;
   onBackHome: () => void;
-  onOpenSpokenLesson: (unitId: string) => void;
+  onOpenSpokenLesson: (unitId: string, step?: TibetanStepKey) => void;
   onOpenSpokenStudio: () => void;
   onOpenScriptStudio: () => void;
   onOpenAnkiDeck?: (pillar: AnkiPillarId, unitId?: string) => void;
 }) {
+  const [lp, setLp] = useState<LearningProgressState>(readLearningProgress);
+  useEffect(() => {
+    const sync = () => setLp(readLearningProgress());
+    window.addEventListener(LEARNING_PROGRESS_EVENT, sync);
+    return () => window.removeEventListener(LEARNING_PROGRESS_EVENT, sync);
+  }, []);
   const completedSet = useMemo(() => new Set(completedUnits), [completedUnits]);
   const units = SPOKEN_TIBETAN_TRACK?.units || [];
   const doneCount = useMemo(
     () => units.filter((u) => completedSet.has(u.id)).length,
     [completedSet, units],
   );
+  const resume = useMemo(
+    () => resolvePillarResume('spoken_tibetan', completedUnits, lp),
+    [completedUnits, lp],
+  );
   const nextUnit = useMemo(
-    () => units.find((u) => !completedSet.has(u.id)) || units[0],
-    [completedSet, units],
+    () => units.find((u) => u.id === resume.unitId) || units[0],
+    [units, resume.unitId],
   );
   const progressPct = Math.round((doneCount / Math.max(1, units.length)) * 100);
 
@@ -1193,10 +1251,10 @@ export function SpokenTibetanSyllabusView({
             <div className="flex flex-col gap-2 shrink-0">
               <button
                 type="button"
-                onClick={() => onOpenSpokenLesson(nextUnit.id)}
+                onClick={() => onOpenSpokenLesson(resume.unitId, resume.step as TibetanStepKey | undefined)}
                 className="primary-cta px-5 py-2.5 text-[13.5px] font-medium inline-flex items-center justify-center gap-2 cursor-pointer shrink-0"
               >
-                <span>{doneCount === 0 ? '從口語第 1 課開始' : `繼續第 ${nextUnit.unitNumber} 課`}</span>
+                <span>{resume.ctaLabel}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
               {onOpenAnkiDeck && (
@@ -1281,6 +1339,7 @@ export function SpokenTibetanSyllabusView({
                 {stageUnits.map((u) => {
                   const isDone = completedSet.has(u.id);
                   const isRecommended = nextUnit?.id === u.id;
+                  const visitedCount = getUnitVisitedSteps(lp, 'spoken_tibetan', u.id).length;
                   return (
                     <div
                       key={u.id}
@@ -1335,7 +1394,7 @@ export function SpokenTibetanSyllabusView({
                           }}
                           className="primary-cta px-4 py-1.5 text-[12.5px] font-medium inline-flex items-center gap-1 shrink-0 cursor-pointer"
                         >
-                          <span>開始學習</span>
+                          <span>{visitedCount > 0 ? '接續學習' : '開始學習'}</span>
                           <ArrowRight className="w-3.5 h-3.5" />
                         </button>
                       ) : (
@@ -1397,10 +1456,16 @@ export function TangutSyllabusView({
   completedUnits: string[];
   onToggleComplete: (unitId: string) => void;
   onBackHome: () => void;
-  onOpenTangutLesson: (unitId?: string) => void;
+  onOpenTangutLesson: (unitId?: string, step?: TangutStepKey) => void;
   onOpenTangutStudio: () => void;
   onOpenAnkiDeck?: (pillar: AnkiPillarId, unitId?: string) => void;
 }) {
+  const [lp, setLp] = useState<LearningProgressState>(readLearningProgress);
+  useEffect(() => {
+    const sync = () => setLp(readLearningProgress());
+    window.addEventListener(LEARNING_PROGRESS_EVENT, sync);
+    return () => window.removeEventListener(LEARNING_PROGRESS_EVENT, sync);
+  }, []);
   const completedSet = useMemo(() => new Set(completedUnits), [completedUnits]);
   const units = useMemo(
     () => roadmapData.tracks.find((t) => t.id === 'tangut_core')?.units || [],
@@ -1411,9 +1476,13 @@ export function TangutSyllabusView({
     () => units.filter((u) => completedSet.has(u.id)).length,
     [units, completedSet],
   );
+  const resume = useMemo(
+    () => resolvePillarResume('tangut', completedUnits, lp),
+    [completedUnits, lp],
+  );
   const nextUnit = useMemo(
-    () => units.find((u) => !completedSet.has(u.id)) || units[0],
-    [units, completedSet],
+    () => units.find((u) => u.id === resume.unitId) || units[0],
+    [units, resume.unitId],
   );
   const progressPct = Math.round((doneCount / Math.max(1, units.length)) * 100);
 
@@ -1471,10 +1540,10 @@ export function TangutSyllabusView({
             <div className="flex flex-col gap-2 shrink-0">
               <button
                 type="button"
-                onClick={() => onOpenTangutLesson(nextUnit.id)}
+                onClick={() => onOpenTangutLesson(resume.unitId, resume.step as TangutStepKey | undefined)}
                 className="primary-cta px-5 py-2.5 text-[13.5px] font-medium inline-flex items-center justify-center gap-2 cursor-pointer shrink-0"
               >
-                <span>{doneCount === 0 ? '從第 1 章開始' : `繼續第 ${nextUnit.unitNumber} 章`}</span>
+                <span>{resume.ctaLabel}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
               {onOpenAnkiDeck && (
@@ -1559,6 +1628,7 @@ export function TangutSyllabusView({
                 {partUnits.map((u) => {
                   const isDone = completedSet.has(u.id);
                   const isRecommended = nextUnit?.id === u.id;
+                  const visitedCount = getUnitVisitedSteps(lp, 'tangut', u.id).length;
                   return (
                     <div
                       key={u.id}
@@ -1613,7 +1683,7 @@ export function TangutSyllabusView({
                           }}
                           className="primary-cta px-4 py-1.5 text-[12.5px] font-medium inline-flex items-center gap-1 shrink-0 cursor-pointer"
                         >
-                          <span>開始學習</span>
+                          <span>{visitedCount > 0 ? '接續學習' : '開始學習'}</span>
                           <ArrowRight className="w-3.5 h-3.5" />
                         </button>
                       ) : (
@@ -1651,10 +1721,16 @@ export function ZhPhonSyllabusView({
   completedUnits: string[];
   onToggleComplete: (unitId: string) => void;
   onBackHome: () => void;
-  onOpenZhPhonLesson: (unitId?: string) => void;
+  onOpenZhPhonLesson: (unitId?: string, step?: ZhPhonStepKey) => void;
   onOpenZhPhonStudio: () => void;
   onOpenAnkiDeck?: (pillar: AnkiPillarId, unitId?: string) => void;
 }) {
+  const [lp, setLp] = useState<LearningProgressState>(readLearningProgress);
+  useEffect(() => {
+    const sync = () => setLp(readLearningProgress());
+    window.addEventListener(LEARNING_PROGRESS_EVENT, sync);
+    return () => window.removeEventListener(LEARNING_PROGRESS_EVENT, sync);
+  }, []);
   const completedSet = useMemo(() => new Set(completedUnits), [completedUnits]);
   const units = useMemo(
     () => roadmapData.tracks.find((t) => t.id === 'chinese_phonology')?.units || [],
@@ -1665,9 +1741,13 @@ export function ZhPhonSyllabusView({
     () => units.filter((u) => completedSet.has(u.id)).length,
     [units, completedSet],
   );
+  const resume = useMemo(
+    () => resolvePillarResume('zh_phon', completedUnits, lp),
+    [completedUnits, lp],
+  );
   const nextUnit = useMemo(
-    () => units.find((u) => !completedSet.has(u.id)) || units[0],
-    [units, completedSet],
+    () => units.find((u) => u.id === resume.unitId) || units[0],
+    [units, resume.unitId],
   );
   const progressPct = Math.round((doneCount / Math.max(1, units.length)) * 100);
 
@@ -1737,10 +1817,10 @@ export function ZhPhonSyllabusView({
             <div className="flex flex-col gap-2 shrink-0">
               <button
                 type="button"
-                onClick={() => onOpenZhPhonLesson(nextUnit.id)}
+                onClick={() => onOpenZhPhonLesson(resume.unitId, resume.step as ZhPhonStepKey | undefined)}
                 className="primary-cta px-5 py-2.5 text-[13.5px] font-medium inline-flex items-center justify-center gap-2 cursor-pointer shrink-0"
               >
-                <span>{doneCount === 0 ? '從第 1 課開始' : `繼續第 ${nextUnit.unitNumber} 課`}</span>
+                <span>{resume.ctaLabel}</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
               {onOpenAnkiDeck && (
@@ -1825,6 +1905,7 @@ export function ZhPhonSyllabusView({
                 {secUnits.map((u) => {
                   const isDone = completedSet.has(u.id);
                   const isRecommended = nextUnit?.id === u.id;
+                  const visitedCount = getUnitVisitedSteps(lp, 'zh_phon', u.id).length;
                   return (
                     <div
                       key={u.id}
@@ -1879,7 +1960,7 @@ export function ZhPhonSyllabusView({
                           }}
                           className="primary-cta px-4 py-1.5 text-[12.5px] font-medium inline-flex items-center gap-1 shrink-0 cursor-pointer"
                         >
-                          <span>開始學習</span>
+                          <span>{visitedCount > 0 ? '接續學習' : '開始學習'}</span>
                           <ArrowRight className="w-3.5 h-3.5" />
                         </button>
                       ) : (

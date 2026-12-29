@@ -4,6 +4,7 @@
  */
 import roadmapData from '../data/curriculum_roadmap.json';
 import { BOOTCAMP_STAGES } from '../data/devanagari_bootcamp';
+import { saveLocalState } from './stateApi';
 
 export const BOOTCAMP_STORAGE_KEY = 'prakriya_devanagari_bootcamp_v1';
 
@@ -28,6 +29,7 @@ export function writeClearedBootcampStages(ids: string[]): void {
   } catch {
     // ignore
   }
+  void saveLocalState({ sanskritBootcampCleared: ids });
 }
 
 export interface SanskritNextAction {

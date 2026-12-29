@@ -38,6 +38,12 @@ import { ALL_SANSKRIT_LEXICON } from './MasterLexiconView';
 import { SourceMappingPanel } from './SourceMappingPanel';
 import { useUnitTextbookCorpus } from '../utils/textbookCorpusLoader';
 import {
+  getUnitLastStep,
+  getUnitVisitedSteps,
+  readLearningProgress,
+  recordStudyCheckpoint,
+} from '../utils/learningProgress';
+import {
   InlineKnowledgeExamples,
   TextbookExamplesSection,
   TextbookExercisesSection,
@@ -91,14 +97,18 @@ export function LessonWorkbenchView({
 }) {
   const [selectedUnitId, setSelectedUnitId] = useState(initialUnitId);
   const [activeTab, setActiveTab] = useState<LessonTabKey>(initialTab);
-  const [visitedSteps, setVisitedSteps] = useState<Record<string, boolean>>({});
+  const [visitedSteps, setVisitedSteps] = useState<Record<string, boolean>>(() => {
+    const saved = getUnitVisitedSteps(readLearningProgress(), 'sanskrit', initialUnitId);
+    return Object.fromEntries(saved.map((k) => [k, true]));
+  });
   const [drillAnswers, setDrillAnswers] = useState<Record<string, string>>({});
   const [openSpeijer, setOpenSpeijer] = useState<Record<number, boolean>>({});
   const [selectedCell, setSelectedCell] = useState<{ label: string; dev: string; iast: string; stem?: string; ending?: string } | null>(null);
 
   useEffect(() => {
     setSelectedUnitId(initialUnitId);
-    setVisitedSteps({});
+    const saved = getUnitVisitedSteps(readLearningProgress(), 'sanskrit', initialUnitId);
+    setVisitedSteps(Object.fromEntries(saved.map((k) => [k, true])));
   }, [initialUnitId]);
 
   useEffect(() => {
@@ -117,10 +127,13 @@ export function LessonWorkbenchView({
   const nextUnit = unitIndex < SANSKRIT_UNITS.length - 1 ? SANSKRIT_UNITS[unitIndex + 1] : null;
   const isCompleted = completedSet.has(unit.id);
 
-  const goToUnit = (uid: string, tab: LessonTabKey = 'overview') => {
+  const goToUnit = (uid: string, tab?: LessonTabKey) => {
+    const progress = readLearningProgress();
+    const savedStep = getUnitLastStep(progress, 'sanskrit', uid) as LessonTabKey | undefined;
+    const resolvedTab = tab || savedStep || 'overview';
     setSelectedUnitId(uid);
-    setActiveTab(tab);
-    setVisitedSteps({});
+    setActiveTab(resolvedTab);
+    setVisitedSteps(Object.fromEntries(getUnitVisitedSteps(progress, 'sanskrit', uid).map((k) => [k, true])));
     setSelectedCell(null);
     setOpenSpeijer({});
     onSelectUnit?.(uid);
@@ -182,8 +195,20 @@ export function LessonWorkbenchView({
   const prevStep = activeStepIndex > 0 ? tabs[activeStepIndex - 1] : null;
   const nextStep = activeStepIndex < tabs.length - 1 ? tabs[activeStepIndex + 1] : null;
 
+  useEffect(() => {
+    if (!unit) return;
+    recordStudyCheckpoint({
+      pillar: 'sanskrit',
+      unitId: unit.id,
+      step: currentTab?.key || activeTab,
+      stepLabel: currentTab?.label,
+      unitNumber: unit.unitNumber,
+      unitTitle: unit.titleZh,
+    });
+  }, [unit?.id, unit?.unitNumber, unit?.titleZh, currentTab?.key, currentTab?.label, activeTab]);
+
   const switchStep = (key: LessonTabKey) => {
-    setVisitedSteps((prev) => ({ ...prev, [currentTab.key]: true }));
+    setVisitedSteps((prev) => ({ ...prev, [currentTab.key]: true, [key]: true }));
     setActiveTab(key);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };

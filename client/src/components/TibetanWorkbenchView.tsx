@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -24,6 +24,13 @@ import { SpokenDialogueCard, SpokenVocabAndFlashcards } from './SpokenTibetanStu
 import { UnitLhasaAudioPanel } from './LhasaAudioCompanion';
 import { TibetanVerbCenter } from './TibetanVerbCenter';
 import { useUnitTextbookCorpus } from '../utils/textbookCorpusLoader';
+import {
+  getUnitLastStep,
+  getUnitVisitedSteps,
+  readLearningProgress,
+  recordStudyCheckpoint,
+  type ProgressPillarId,
+} from '../utils/learningProgress';
 import {
   InlineKnowledgeExamples,
   TextbookExamplesSection,
@@ -59,7 +66,7 @@ export type TibetanSubMode =
   | 'sa_bo_bridge'
   | 'verbinator';
 
-type TibetanStepKey = 'grammar' | 'dialogue' | 'vocab' | 'readings' | 'drills';
+export type TibetanStepKey = 'grammar' | 'dialogue' | 'vocab' | 'readings' | 'drills';
 
 const TRACK_TABS: Array<{ id: TibetanSubMode; label: string; color: string; isTool?: boolean }> = [
   { id: 'tibetan_classical', label: '① 古典藏語 (8)', color: '#34d399' },
@@ -74,9 +81,11 @@ const CLASSICAL_ORDER: TibetanSubMode[] = ['tibetan_classical', 'sa_bo_bridge'];
 export function TibetanWorkbenchView({
   initialTrack = 'tibetan_classical',
   initialUnitId,
+  initialStep,
   scope = 'all',
   completedUnits = [],
   onToggleComplete,
+  onUnitChange,
   onBackToSyllabus,
   onOpenScriptStudio,
   onOpenSpokenStudio,
@@ -84,25 +93,47 @@ export function TibetanWorkbenchView({
 }: {
   initialTrack?: TibetanSubMode;
   initialUnitId?: string;
+  initialStep?: TibetanStepKey;
   scope?: 'classical' | 'literary' | 'old' | 'spoken' | 'all';
   completedUnits?: string[];
   onToggleComplete?: (unitId: string) => void;
+  onUnitChange?: (unitId: string, track: TibetanSubMode, step?: TibetanStepKey) => void;
   onBackToSyllabus?: () => void;
   onOpenScriptStudio: () => void;
   onOpenSpokenStudio?: () => void;
   onOpenReader?: (docId: string, page?: number) => void;
 }) {
+  const pillarId: ProgressPillarId =
+    scope === 'spoken' ? 'spoken_tibetan' : scope === 'old' ? 'old_tibetan' : 'classical_tibetan';
+
   const [subMode, setSubMode] = useState<TibetanSubMode>(
     scope === 'spoken' ? 'tibetan_lhasa' : scope === 'old' ? 'tibetan_old' : initialTrack,
   );
   const [selectedUnitId, setSelectedUnitId] = useState<string>(
     initialUnitId || (scope === 'spoken' ? 'bo-lh-u01' : scope === 'old' ? 'bo-ot-u01' : 'bo-cl-u01'),
   );
-  const [activeStep, setActiveStep] = useState<TibetanStepKey>('grammar');
-  const [visitedSteps, setVisitedSteps] = useState<Record<string, boolean>>({});
-  const [readingFont, setReadingFont] = useState<TibetanFontKey>(
-    scope === 'old' || initialTrack === 'tibetan_old' ? 'dunhuang' : 'uchen',
-  );
+  const [activeStep, setActiveStep] = useState<TibetanStepKey>(() => {
+    if (initialStep) return initialStep;
+    const saved = getUnitLastStep(
+      readLearningProgress(),
+      pillarId,
+      initialUnitId || (scope === 'spoken' ? 'bo-lh-u01' : scope === 'old' ? 'bo-ot-u01' : 'bo-cl-u01'),
+    );
+    if (saved === 'grammar' || saved === 'dialogue' || saved === 'vocab' || saved === 'readings' || saved === 'drills') {
+      return saved;
+    }
+    return 'grammar';
+  });
+  const [visitedSteps, setVisitedSteps] = useState<Record<string, boolean>>(() => {
+    const uid = initialUnitId || (scope === 'spoken' ? 'bo-lh-u01' : scope === 'old' ? 'bo-ot-u01' : 'bo-cl-u01');
+    const saved = getUnitVisitedSteps(readLearningProgress(), pillarId, uid);
+    return Object.fromEntries(saved.map((k) => [k, true]));
+  });
+  const [readingFont, setReadingFont] = useState<TibetanFontKey>(() => {
+    const savedFont = readLearningProgress().pillars[pillarId]?.lastFont as TibetanFontKey | undefined;
+    if (savedFont && TIBETAN_FONTS.some((f) => f.key === savedFont)) return savedFont;
+    return scope === 'old' || initialTrack === 'tibetan_old' ? 'dunhuang' : 'uchen';
+  });
   const [drillAnswers, setDrillAnswers] = useState<Record<string, string>>({});
   const completedSet = useMemo(() => new Set(completedUnits), [completedUnits]);
 
@@ -222,23 +253,50 @@ export function TibetanWorkbenchView({
         ? 'rgba(167, 139, 250, 0.14)'
         : 'var(--tibetan-soft)';
 
+  // Auto-persist exact Tibetan study position (unit, track, step, font) to localStorage + disk
+  useEffect(() => {
+    if (subMode === 'verbinator' || !activeUnit) return;
+    recordStudyCheckpoint({
+      pillar: pillarId,
+      unitId: activeUnit.id,
+      track: subMode,
+      step: currentStep?.key || activeStep,
+      stepLabel: currentStep?.label,
+      unitNumber: activeUnit.unitNumber,
+      unitTitle: activeUnit.titleZh,
+      font: readingFont,
+    });
+  }, [pillarId, subMode, activeUnit?.id, activeUnit?.unitNumber, activeUnit?.titleZh, currentStep?.key, currentStep?.label, activeStep, readingFont]);
+
   const selectUnit = (uid: string, nextTrack?: TibetanSubMode) => {
+    const resolvedTrack = nextTrack || subMode;
     if (nextTrack && nextTrack !== subMode) {
       setSubMode(nextTrack);
       if (nextTrack === 'tibetan_old') setReadingFont('dunhuang');
       else if (readingFont === 'dunhuang') setReadingFont('uchen');
     }
+    const progress = readLearningProgress();
+    const savedStep = getUnitLastStep(progress, pillarId, uid);
+    const nextStepKey: TibetanStepKey =
+      savedStep === 'grammar' || savedStep === 'dialogue' || savedStep === 'vocab' || savedStep === 'readings' || savedStep === 'drills'
+        ? savedStep
+        : 'grammar';
+    const savedVisited = getUnitVisitedSteps(progress, pillarId, uid);
     setSelectedUnitId(uid);
-    setActiveStep('grammar');
-    setVisitedSteps({});
+    setActiveStep(nextStepKey);
+    setVisitedSteps(Object.fromEntries(savedVisited.map((k) => [k, true])));
+    onUnitChange?.(uid, resolvedTrack, nextStepKey);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const switchStep = (key: TibetanStepKey) => {
     if (currentStep) {
-      setVisitedSteps((prev) => ({ ...prev, [currentStep.key]: true }));
+      setVisitedSteps((prev) => ({ ...prev, [currentStep.key]: true, [key]: true }));
     }
     setActiveStep(key);
+    if (activeUnit) {
+      onUnitChange?.(activeUnit.id, subMode, key);
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -255,15 +313,26 @@ export function TibetanWorkbenchView({
 
   const handleTrackSwitch = (next: TibetanSubMode) => {
     setSubMode(next);
-    setActiveStep('grammar');
-    setVisitedSteps({});
     if (next !== 'verbinator') {
       const tr = roadmapData.tracks.find((t) => t.id === next);
-      if (tr && tr.units[0]) {
-        setSelectedUnitId(tr.units[0].id);
+      const firstUid = tr?.units[0]?.id;
+      if (firstUid) {
+        const progress = readLearningProgress();
+        const savedStep = getUnitLastStep(progress, pillarId, firstUid);
+        const stepKey: TibetanStepKey =
+          savedStep === 'grammar' || savedStep === 'dialogue' || savedStep === 'vocab' || savedStep === 'readings' || savedStep === 'drills'
+            ? savedStep
+            : 'grammar';
+        setSelectedUnitId(firstUid);
+        setActiveStep(stepKey);
+        setVisitedSteps(Object.fromEntries(getUnitVisitedSteps(progress, pillarId, firstUid).map((k) => [k, true])));
+        onUnitChange?.(firstUid, next, stepKey);
       }
       if (next === 'tibetan_old') setReadingFont('dunhuang');
       else if (readingFont === 'dunhuang') setReadingFont('uchen');
+    } else {
+      setActiveStep('grammar');
+      setVisitedSteps({});
     }
   };
 

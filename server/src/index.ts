@@ -54,6 +54,8 @@ export interface PrakriyaUserState {
   scriptMode: 'both' | 'devanagari' | 'iast';
   srsSanskrit: Record<string, { ease: number; intervalDays: number; reps: number; nextDue: number }>;
   ankiFsrs: Record<string, unknown>;
+  learningProgress: Record<string, unknown>;
+  sanskritBootcampCleared: string[];
   completedUnits: string[];
   notes: Record<string, string>;
   updatedAt: string;
@@ -64,6 +66,8 @@ const DEFAULT_STATE: PrakriyaUserState = {
   scriptMode: 'both',
   srsSanskrit: {},
   ankiFsrs: {},
+  learningProgress: {},
+  sanskritBootcampCleared: [],
   completedUnits: [],
   notes: {},
   updatedAt: new Date().toISOString(),
@@ -78,6 +82,11 @@ function readState(): PrakriyaUserState {
       ...raw,
       srsSanskrit: raw?.srsSanskrit && typeof raw.srsSanskrit === 'object' ? raw.srsSanskrit : {},
       ankiFsrs: raw?.ankiFsrs && typeof raw.ankiFsrs === 'object' ? raw.ankiFsrs : {},
+      learningProgress:
+        raw?.learningProgress && typeof raw.learningProgress === 'object' ? raw.learningProgress : {},
+      sanskritBootcampCleared: Array.isArray(raw?.sanskritBootcampCleared)
+        ? raw.sanskritBootcampCleared
+        : [],
       completedUnits: Array.isArray(raw?.completedUnits) ? raw.completedUnits : [],
       notes: raw?.notes && typeof raw.notes === 'object' ? raw.notes : {},
     };
@@ -94,6 +103,12 @@ function writeState(next: Partial<PrakriyaUserState>): PrakriyaUserState {
     ...next,
     srsSanskrit: next.srsSanskrit ? { ...current.srsSanskrit, ...next.srsSanskrit } : current.srsSanskrit,
     ankiFsrs: next.ankiFsrs ? { ...current.ankiFsrs, ...next.ankiFsrs } : current.ankiFsrs,
+    learningProgress: next.learningProgress
+      ? { ...current.learningProgress, ...next.learningProgress }
+      : current.learningProgress,
+    sanskritBootcampCleared: Array.isArray(next.sanskritBootcampCleared)
+      ? next.sanskritBootcampCleared
+      : current.sanskritBootcampCleared,
     notes: next.notes ? { ...current.notes, ...next.notes } : current.notes,
     updatedAt: new Date().toISOString(),
   };
