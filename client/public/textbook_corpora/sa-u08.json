@@ -604,7 +604,9 @@
       "stimulusTranslit": "pūrvasmin kāle gaṅgāyāḥ tīre andhaḥ gṛdhraḥ avasat |",
       "answer": "從前，在恆河岸邊住著一隻盲眼的禿鷲。",
       "rawGloss": "\\num (M.L10.Q1)\n\\ex Maurer Lesson 10 Reading #1 (p.128)\n\\gla पूर्वस्मिन् काले गङ्गायाः तीरे अन्धः गृध्रः अवसत् ।\n\\glb pūrvasmin kāle gaṅgāyāḥ tīre andhaḥ gṛdhraḥ avasat |\n\\glc 先.LOC.SG.M 時.LOC.SG.M 恆河.GEN.SG.F 岸.LOC.SG.N 盲.NOM.SG.M 鷲.NOM.SG.M 居.IPFV.3SG |\n\\ft 從前，在恆河岸邊住著一隻盲眼的禿鷲。",
-      "explanationZh": "`pūrvasmin` 為代詞型形容詞 `pūrva` 的位格單數（仿照 `tad → tasmin` 變格），修飾 `kāle`；`gaṅgāyāḥ`（-ā 陰性屬格單數）；`avasat`（√vas 第 1 類未完成時第 3 人稱單數）。"
+      "explanationZh": "`pūrvasmin` 為代詞型形容詞 `pūrva` 的位格單數（仿照 `tad → tasmin` 變格），修飾 `kāle`；`gaṅgāyāḥ`（-ā 陰性屬格單數）；`avasat`（√vas 第 1 類未完成時第 3 人稱單數）。",
+      "authorCommentaryLabel": "Maurer 原著詳解 (Notes & Commentary)",
+      "authorCommentaryZh": "本題聚焦【代詞型形容詞 pūrva 與 -i/-ā 詞幹格位】：`pūrvasmin` 為代詞型形容詞 `pūrva` 的位格單數（仿照 `tad → tasmin` 變格），修飾 `kāle`；`gaṅgāyāḥ`（-ā 陰性屬格單數）；`avasat`（√vas 第 1 類未完成時第 3 人稱單數）。"
     },
     {
       "id": "sa-u08-maurer-l10-q02",
@@ -638,7 +640,9 @@
       "stimulusTranslit": "atha kadācid kaścid mārjāraḥ teṣāṃ vihagānāṃ śāvakān bhakṣayituṃ tatra āgataḥ |",
       "answer": "後來有一天，有隻貓來到那裡，想吃掉那些鳥兒的雛鳥。",
       "rawGloss": "\\num (M.L10.Q3)\n\\ex Maurer Lesson 10 Reading #3 (p.128)\n\\gla अथ कदाचिद् कश्चिद् मार्जारः तेषाम् विहगानाम् शावकान् भक्षयितुम् तत्र आगतः ।\n\\glb atha kadācid kaścid mārjāraḥ teṣām vihagānām śāvakān bhakṣayitum tatra āgataḥ |\n\\glc 爾時.ADV 某日.ADV 某.NOM.SG.M 貓.NOM.SG.M 彼.GEN.PL.M 鳥.GEN.PL.M 雛鳥.ACC.PL.M 食.INF 彼處.ADV 來到.PPP.NOM.SG.M |\n\\ft 後來有一天，有隻貓來到那裡，想吃掉那些鳥兒的雛鳥。",
-      "explanationZh": "`bhakṣayitum` 為 √bhakṣ 的不定式，表來此之目的；`āgataḥ`（ā-√gam 之 PPP）因動詞本身不及物而表主動過去義（「來了」）。"
+      "explanationZh": "`bhakṣayitum` 為 √bhakṣ 的不定式，表來此之目的；`āgataḥ`（ā-√gam 之 PPP）因動詞本身不及物而表主動過去義（「來了」）。",
+      "authorCommentaryLabel": "Maurer 原著詳解 (Notes & Commentary)",
+      "authorCommentaryZh": "本題聚焦【不定式表目的（-itum）與不及物過去被動分詞表主動】：`bhakṣayitum` 為 √bhakṣ 的不定式，表來此之目的；`āgataḥ`（ā-√gam 之 PPP）因動詞本身不及物而表主動過去義（「來了」）。"
     },
     {
       "id": "sa-u08-maurer-l10-q04",
@@ -708,7 +712,9 @@
       "stimulusTranslit": "evaṃ uktvā saḥ gṛdhrasya samīpaṃ upagamya taroḥ pāde tatra eva atiṣṭhat |",
       "answer": "說完這番話，牠走近禿鷲身旁，就停留在那棵樹的樹腳下。",
       "rawGloss": "\\num (M.L10.Q7)\n\\ex Maurer Lesson 10 Reading #7 (p.128)\n\\gla एवम् उक्त्वा सः गृध्रस्य समीपम् उपगम्य तरोः पादे तत्र एव अतिष्ठत् ।\n\\glb evam uktvā saḥ gṛdhrasya samīpam upagamya taroḥ pāde tatra eva atiṣṭhat |\n\\glc 如此.ADV 說.CVB 彼.NOM.SG.M 鷲.GEN.SG.M 近處.ACC.SG.N 走近.CVB 樹.GEN.SG.M 腳下.LOC.SG.M 彼處.ADV 正.PTCL 立.IPFV.3SG |\n\\ft 說完這番話，牠走近禿鷲身旁，就停留在那棵樹的樹腳下。",
-      "explanationZh": "`taroḥ` 為本課核心 -u 陽性詞幹 `taru` 的屬格單數（-u → Guṇa -oḥ，對比 `bhānoḥ`）；`upagamya` 為 `upa-√gam` 帶前綴先時分詞。"
+      "explanationZh": "`taroḥ` 為本課核心 -u 陽性詞幹 `taru` 的屬格單數（-u → Guṇa -oḥ，對比 `bhānoḥ`）；`upagamya` 為 `upa-√gam` 帶前綴先時分詞。",
+      "authorCommentaryLabel": "Maurer 原著詳解 (Notes & Commentary)",
+      "authorCommentaryZh": "本題聚焦【-u 詞幹 taru 屬格單數（taroḥ）】：`taroḥ` 為本課核心 -u 陽性詞幹 `taru` 的屬格單數（-u → Guṇa -oḥ，對比 `bhānoḥ`）；`upagamya` 為 `upa-√gam` 帶前綴先時分詞。"
     },
     {
       "id": "sa-u08-maurer-l10-q08",
@@ -760,7 +766,9 @@
       "stimulusTranslit": "ahaṃ mama jātyā eva niścitaṃ tvayā na vadhyaḥ |",
       "answer": "「僅憑我的出身本性，你斷然不該殺我。」",
       "rawGloss": "\\num (M.L10.Q10)\n\\ex Maurer Lesson 10 Reading #10 (p.128)\n\\gla अहम् मम जात्या एव निश्चितम् त्वया न वध्यः ।\n\\glb aham mama jātyā eva niścitam tvayā na vadhyaḥ |\n\\glc 我.NOM.1SG 我.GEN.1SG 出生/種姓.INS.SG.F 僅.PTCL 必定.ADV 汝.INS.2SG 不.NEG 當殺.GDV.NOM.SG.M |\n\\ft 「僅憑我的出身本性，你斷然不該殺我。」",
-      "explanationZh": "`jātyā` 為陰性短 -i 詞幹 `jāti` 的具格單數（本課重點規則：陰性作 `-yā`，與 `matyā` 同，異於陽性 `agninā`）；`vadhyaḥ` 為義務分詞配施事具格 `tvayā`。"
+      "explanationZh": "`jātyā` 為陰性短 -i 詞幹 `jāti` 的具格單數（本課重點規則：陰性作 `-yā`，與 `matyā` 同，異於陽性 `agninā`）；`vadhyaḥ` 為義務分詞配施事具格 `tvayā`。",
+      "authorCommentaryLabel": "Maurer 原著詳解 (Notes & Commentary)",
+      "authorCommentaryZh": "本題聚焦【陰性 -i 詞幹 jāti 之具格單數（jātyā）與義務分詞 vadhya】：`jātyā` 為陰性短 -i 詞幹 `jāti` 的具格單數（本課重點規則：陰性作 `-yā`，與 `matyā` 同，異於陽性 `agninā`）；`vadhyaḥ` 為義務分詞配施事具格 `tvayā`。"
     },
     {
       "id": "sa-u08-maurer-l10-q11",
@@ -812,7 +820,9 @@
       "stimulusTranslit": "anyad ca kiṃ araye api gṛhaṃ āgatāya ātithyaṃ na yacchasi |",
       "answer": "「而且，哪怕是來到家門口的敵人，難道你不給他賓客之禮嗎？」",
       "rawGloss": "\\num (M.L10.Q13)\n\\ex Maurer Lesson 10 Reading #13 (p.128–129)\n\\gla अन्यद् च किम् अरये अपि गृहम् आगताय आतिथ्यम् न यच्छसि ।\n\\glb anyad ca kim araye api gṛham āgatāya ātithyam na yacchasi |\n\\glc 更.ADV 且.CONJ 豈.PTCL 敵.DAT.SG.M 即使.PTCL 家.ACC.SG.N 來到.PPP.DAT.SG.M 款待.ACC.SG.N 不.NEG 給.PRS.2SG |\n\\ft 「而且，哪怕是來到家門口的敵人，難道你不給他賓客之禮嗎？」",
-      "explanationZh": "`araye` 為陽性 -i 詞幹 `ari`（「敵人」）的與格單數（對比 `agnaye`），形容詞性分詞 `āgatāya` 與其保持性數格一致（DAT.SG.M）。"
+      "explanationZh": "`araye` 為陽性 -i 詞幹 `ari`（「敵人」）的與格單數（對比 `agnaye`），形容詞性分詞 `āgatāya` 與其保持性數格一致（DAT.SG.M）。",
+      "authorCommentaryLabel": "Maurer 原著詳解 (Notes & Commentary)",
+      "authorCommentaryZh": "本題聚焦【-i 詞幹 ari 與格單數（araye）】：`araye` 為陽性 -i 詞幹 `ari`（「敵人」）的與格單數（對比 `agnaye`），形容詞性分詞 `āgatāya` 與其保持性數格一致（DAT.SG.M）。"
     },
     {
       "id": "sa-u08-maurer-l10-q14",
@@ -828,7 +838,9 @@
       "stimulusTranslit": "candraḥ cāṇḍālagṛhāt api jyotsnāṃ na saṃharate |",
       "answer": "「月亮就連對旃陀羅的屋舍也不會收回它的月光。」",
       "rawGloss": "\\num (M.L10.Q14)\n\\ex Maurer Lesson 10 Reading #14 (p.129)\n\\gla चन्द्रः चाण्डाल-गृहात् अपि ज्योत्स्नाम् न संहरते ।\n\\glb candraḥ cāṇḍāla-gṛhāt api jyotsnām na saṃharate |\n\\glc 月.NOM.SG.M 旃陀羅-家.ABL.SG.N 即使.PTCL 月光.ACC.SG.F 不.NEG 收回.PRS.MID.3SG |\n\\ft 「月亮就連對旃陀羅的屋舍也不會收回它的月光。」",
-      "explanationZh": "`cāṇḍālagṛhāt`（持業／依主複合詞，ABL.SG.N）作分離從格；`saṃharate` 為 `sam-√hṛ` 的為自言現在時第 3 人稱單數。"
+      "explanationZh": "`cāṇḍālagṛhāt`（持業／依主複合詞，ABL.SG.N）作分離從格；`saṃharate` 為 `sam-√hṛ` 的為自言現在時第 3 人稱單數。",
+      "authorCommentaryLabel": "Maurer 原著詳解 (Notes & Commentary)",
+      "authorCommentaryZh": "本題聚焦【從格表遠離與為自言動詞 saṃharate】：`cāṇḍālagṛhāt`（持業／依主複合詞，ABL.SG.N）作分離從格；`saṃharate` 為 `sam-√hṛ` 的為自言現在時第 3 人稱單數。"
     },
     {
       "id": "sa-u08-maurer-l10-q15",
@@ -844,7 +856,9 @@
       "stimulusTranslit": "āsu matiṣu guravaḥ na vivadante iti manye iti saḥ mārjāraḥ taṃ gṛdhraṃ pratyabhāṣata |",
       "answer": "「我想在這些道理上師長們是不會有異議的。」那隻貓如此回答禿鷲。",
       "rawGloss": "\\num (M.L10.Q15)\n\\ex Maurer Lesson 10 Reading #15 (p.129)\n\\gla आसु मतिषु गुरवः न विवदन्ते इति मन्ये इति सः मार्जारः तम् गृध्रम् प्रत्यभाषत ।\n\\glb āsu matiṣu guravaḥ na vivadante iti manye iti saḥ mārjāraḥ tam gṛdhram pratyabhāṣata |\n\\glc 此.LOC.PL.F 見解.LOC.PL.F 師長.NOM.PL.M 不.NEG 爭論.PRS.MID.3PL 引語.PTCL 認為.PRS.MID.1SG 引語.PTCL 彼.NOM.SG.M 貓.NOM.SG.M 彼.ACC.SG.M 鷲.ACC.SG.M 回答.IPFV.MID.3SG |\n\\ft 「我想在這些道理上師長們是不會有異議的。」那隻貓如此回答禿鷲。",
-      "explanationZh": "雙層 `iti`：內層 `iti manye`（「我認為……」），外層 `iti ... pratyabhāṣata` 收束貓自第 9 句以來的整段陳詞。`matiṣu`（陰性 -i 位格複數）配 `āsu`（`idam` 陰位複）；`guravaḥ`（陽性 -u 主格複數，對比 `bhānavaḥ`）。"
+      "explanationZh": "雙層 `iti`：內層 `iti manye`（「我認為……」），外層 `iti ... pratyabhāṣata` 收束貓自第 9 句以來的整段陳詞。`matiṣu`（陰性 -i 位格複數）配 `āsu`（`idam` 陰位複）；`guravaḥ`（陽性 -u 主格複數，對比 `bhānavaḥ`）。",
+      "authorCommentaryLabel": "Maurer 原著詳解 (Notes & Commentary)",
+      "authorCommentaryZh": "本題聚焦【陰性 -i 詞幹 mati 位格複數與陽性 -u 詞幹 guru 主格複數】：雙層 `iti`：內層 `iti manye`（「我認為……」），外層 `iti ... pratyabhāṣata` 收束貓自第 9 句以來的整段陳詞。`matiṣu`（陰性 -i 位格複數）配 `āsu`（`idam` 陰位複）；`guravaḥ`（陽性 -u 主格複數，對比 `bhānavaḥ`）。"
     },
     {
       "id": "sa-u08-maurer-l10-q16",
@@ -878,7 +892,9 @@
       "stimulusTranslit": "tataḥ katipayeṣu dineṣu atīteṣu mārjāreṇa śāvakāḥ ekaikaśaḥ pratyahaṃ ākramya koṭaraṃ ānīya vyāpāditāḥ khāditāḥ ca |",
       "answer": "此後過了幾天，貓每天逐一襲擊雛鳥，帶進樹洞裡殺死並吃掉。",
       "rawGloss": "\\num (M.L10.Q17)\n\\ex Maurer Lesson 10 Reading #17 (p.129)\n\\gla ततः कतिपयेषु दिनेषु अतीतेषु मार्जारेण शावकाः एकैकशः प्रत्यहम् आक्रम्य कोटरम् आनीय व्यापादिताः खादिताः च ।\n\\glb tataḥ katipayeṣu dineṣu atīteṣu mārjāreṇa śāvakāḥ ekaikaśaḥ pratyaham ākramya koṭaram ānīya vyāpāditāḥ khāditāḥ ca |\n\\glc 隨後.ADV 若干.LOC.PL.N 日.LOC.PL.N 過去.PPP.LOC.PL.N 貓.INS.SG.M 雛鳥.NOM.PL.M 逐一.ADV 每日.ADV 襲擊.CVB 樹洞.ACC.SG.N 帶至.CVB 殺害.CAUS.PPP.NOM.PL.M 吞食.PPP.NOM.PL.M 並.CONJ |\n\\ft 此後過了幾天，貓每天逐一襲擊雛鳥，帶進樹洞裡殺死並吃掉。",
-      "explanationZh": "① `katipayeṣu dineṣu atīteṣu` 為標準時間獨立位格（「數日既過」）；② 注：Maurer 原書第 129 頁第 4 行印刷將 `मार्जारेण` 誤植為 `माजरिण`，依語法正作 `मार्जारेण`（INS.SG.M）；③ `ākramya`、`ānīya` 串聯先時動作，主語仍指全句施事 `mārjāreṇa`。"
+      "explanationZh": "① `katipayeṣu dineṣu atīteṣu` 為標準時間獨立位格（「數日既過」）；② 注：Maurer 原書第 129 頁第 4 行印刷將 `मार्जारेण` 誤植為 `माजरिण`，依語法正作 `मार्जारेण`（INS.SG.M）；③ `ākramya`、`ānīya` 串聯先時動作，主語仍指全句施事 `mārjāreṇa`。",
+      "authorCommentaryLabel": "Maurer 原著詳解 (Notes & Commentary)",
+      "authorCommentaryZh": "本題聚焦【獨立位格（katipayeṣu dineṣu atīteṣu）與被動連串敘事】：① `katipayeṣu dineṣu atīteṣu` 為標準時間獨立位格（「數日既過」）；② 注：Maurer 原書第 129 頁第 4 行印刷將 `मार्जारेण` 誤植為 `माजरिण`，依語法正作 `मार्जारेण`（INS.SG.M）；③ `ākramya`、`ānīya` 串聯先時動作，主語仍指全句施事 `mārjāreṇa`。"
     },
     {
       "id": "sa-u08-maurer-l10-q18",
@@ -894,7 +910,9 @@
       "stimulusTranslit": "anyaiḥ vihagaiḥ jijñāsāyām ārabdhāyām saḥ mārjāraḥ koṭaraṃ tyaktvā apasṛtaḥ |",
       "answer": "當其他鳥兒展開調查時，那隻貓便棄洞逃走了。",
       "rawGloss": "\\num (M.L10.Q18)\n\\ex Maurer Lesson 10 Reading #18 (p.129)\n\\gla अन्यैः विहगैः जिज्ञासायाम् आरब्धायाम् सः मार्जारः कोटरम् त्यक्त्वा अपसृतः ।\n\\glb anyaiḥ vihagaiḥ jijñāsāyām ārabdhāyām saḥ mārjāraḥ koṭaram tyaktvā apasṛtaḥ |\n\\glc 他.INS.PL.M 鳥.INS.PL.M 調查.LOC.SG.F 開始.PPP.LOC.SG.F 彼.NOM.SG.M 貓.NOM.SG.M 樹洞.ACC.SG.N 捨棄.CVB 逃離.PPP.NOM.SG.M |\n\\ft 當其他鳥兒展開調查時，那隻貓便棄洞逃走了。",
-      "explanationZh": "`jijñāsāyām ārabdhāyām` 為陰性單數獨立位格（「當調查被開始時」），其中被動意味的分詞 `ārabdhāyām` 仍可搭配具格施事 `anyaiḥ vihagaiḥ`（「被其他鳥兒」）。"
+      "explanationZh": "`jijñāsāyām ārabdhāyām` 為陰性單數獨立位格（「當調查被開始時」），其中被動意味的分詞 `ārabdhāyām` 仍可搭配具格施事 `anyaiḥ vihagaiḥ`（「被其他鳥兒」）。",
+      "authorCommentaryLabel": "Maurer 原著詳解 (Notes & Commentary)",
+      "authorCommentaryZh": "本題聚焦【陰性獨立位格（jijñāsāyām ārabdhāyām）】：`jijñāsāyām ārabdhāyām` 為陰性單數獨立位格（「當調查被開始時」），其中被動意味的分詞 `ārabdhāyām` 仍可搭配具格施事 `anyaiḥ vihagaiḥ`（「被其他鳥兒」）。"
     },
     {
       "id": "sa-u08-maurer-l10-q19",
@@ -910,7 +928,9 @@
       "stimulusTranslit": "bahūnāṃ śāvakānāṃ kaṅkālaiḥ pūrṇaṃ koṭaraṃ dṛṣṭvā anena eva śāvakāḥ bhakṣitāḥ iti niścitya taiḥ vihagaiḥ saḥ gṛdhraḥ tatra eva sahasā vyāpāditaḥ |",
       "answer": "眾鳥看見樹洞裡滿是許多雛鳥的骸骨，認定「就是這傢伙吃了雛鳥」，於是當場立刻將那隻禿鷲殺死了。",
       "rawGloss": "\\num (M.L10.Q19)\n\\ex Maurer Lesson 10 Reading #19 (p.129)\n\\gla बहूनाम् शावकानाम् कङ्कालैः पूर्णम् कोटरम् दृष्ट्वा अनेन एव शावकाः भक्षिताः इति निश्चित्य तैः विहगैः सः गृध्रः तत्र एव सहसा व्यापादितः ।\n\\glb bahūnām śāvakānām kaṅkālaiḥ pūrṇam koṭaram dṛṣṭvā anena eva śāvakāḥ bhakṣitāḥ iti niścitya taiḥ vihagaiḥ saḥ gṛdhraḥ tatra eva sahasā vyāpāditaḥ |\n\\glc 眾多.GEN.PL.M 雛鳥.GEN.PL.M 骸骨.INS.PL.N 滿.PPP.ACC.SG.N 樹洞.ACC.SG.N 見.CVB 此.INS.SG.M 正.PTCL 雛鳥.NOM.PL.M 食.PPP.NOM.PL.M 引語.PTCL 斷定.CVB 彼.INS.PL.M 鳥.INS.PL.M 彼.NOM.SG.M 鷲.NOM.SG.M 彼處.ADV 正.PTCL 立刻.ADV 殺害.CAUS.PPP.NOM.SG.M |\n\\ft 眾鳥看見樹洞裡滿是許多雛鳥的骸骨，認定「就是這傢伙吃了雛鳥」，於是當場立刻將那隻禿鷲殺死了。",
-      "explanationZh": "`bahūnām`（-u 詞幹 `bahu` 屬複拉長主題元音，同 `bhānūnām`）；`niścitya`（短元音詞根 `nis-√ci` 帶前綴先時分詞須插 `-t-`）；`anena` 為 `idam` 具格單數陽性。"
+      "explanationZh": "`bahūnām`（-u 詞幹 `bahu` 屬複拉長主題元音，同 `bhānūnām`）；`niścitya`（短元音詞根 `nis-√ci` 帶前綴先時分詞須插 `-t-`）；`anena` 為 `idam` 具格單數陽性。",
+      "authorCommentaryLabel": "Maurer 原著詳解 (Notes & Commentary)",
+      "authorCommentaryZh": "本題聚焦【長元音 -ū 形容詞 bahu（bahūnām）與先時分詞 niścitya】：`bahūnām`（-u 詞幹 `bahu` 屬複拉長主題元音，同 `bhānūnām`）；`niścitya`（短元音詞根 `nis-√ci` 帶前綴先時分詞須插 `-t-`）；`anena` 為 `idam` 具格單數陽性。"
     },
     {
       "id": "sa-u08-maurer-l10-e1",
@@ -944,7 +964,9 @@
       "answerScript": "ते विहगाः कृपया तस्य जीवनाय तस्मै प्रत्यहं आहारं अयच्छन् ।",
       "answerTranslit": "te vihagāḥ kṛpayā tasya jīvanāya tasmai pratyahaṃ āhāraṃ ayacchan |",
       "rawGloss": "\\num (M.L10.E2)\n\\ex Maurer Lesson 10 English-to-Sanskrit #2 (p.133)\n\\gla ते विहगाः कृपया तस्य जीवनाय तस्मै प्रत्यहम् आहारम् अयच्छन् ।\n\\glb te vihagāḥ kṛpayā tasya jīvanāya tasmai pratyaham āhāram ayacchan |\n\\glc 彼.NOM.PL.M 鳥.NOM.PL.M 悲憫.INS.SG.F 彼.GEN.SG.M 維生.DAT.SG.N 彼.DAT.SG.M 每日.ADV 食物.ACC.SG.M 給.IPFV.3PL |\n\\ft 這些鳥兒出於慈悲，為了維持牠的生命，每天都給牠送來食物。",
-      "explanationZh": "`kṛpayā`（`kṛpā`「悲憫」之具格表原因）；`jīvanāya` 為目的與格，`tasmai` 為授受與格。"
+      "explanationZh": "`kṛpayā`（`kṛpā`「悲憫」之具格表原因）；`jīvanāya` 為目的與格，`tasmai` 為授受與格。",
+      "authorCommentaryLabel": "Maurer 原著詳解 (Notes & Commentary)",
+      "authorCommentaryZh": "本題聚焦【目的與格（jīvanāya）與未完成時】：`kṛpayā`（`kṛpā`「悲憫」之具格表原因）；`jīvanāya` 為目的與格，`tasmai` 為授受與格。"
     },
     {
       "id": "sa-u08-maurer-l10-e3",
@@ -1014,7 +1036,9 @@
       "answerScript": "मार्जारः अहं । त्वां अभिवन्दे इति मार्जारः प्रत्यभाषत ।",
       "answerTranslit": "mārjāraḥ ahaṃ | tvāṃ abhivande iti mārjāraḥ pratyabhāṣata |",
       "rawGloss": "\\num (M.L10.E6)\n\\ex Maurer Lesson 10 English-to-Sanskrit #6 (p.133–134)\n\\gla मार्जारः अहम् । त्वाम् अभिवन्दे इति मार्जारः प्रत्यभाषत ।\n\\glb mārjāraḥ aham | tvām abhivande iti mārjāraḥ pratyabhāṣata |\n\\glc 貓.NOM.SG.M 我.NOM.1SG | 汝.ACC.2SG 禮敬.PRS.MID.1SG 引語.PTCL 貓.NOM.SG.M 回答.IPFV.MID.3SG |\n\\ft 「我是貓，向您致敬！」那隻貓回答道。",
-      "explanationZh": "直接仿照課文第 6 句與第 15 句句型；`abhivande` 與 `pratyabhāṣata` 皆用為自言（Ātmanepada）。"
+      "explanationZh": "直接仿照課文第 6 句與第 15 句句型；`abhivande` 與 `pratyabhāṣata` 皆用為自言（Ātmanepada）。",
+      "authorCommentaryLabel": "Maurer 原著詳解 (Notes & Commentary)",
+      "authorCommentaryZh": "本題聚焦【直接引語與為自言動詞 pratyabhāṣata】：直接仿照課文第 6 句與第 15 句句型；`abhivande` 與 `pratyabhāṣata` 皆用為自言（Ātmanepada）。"
     },
     {
       "id": "sa-u08-maurer-l10-e7",
@@ -1030,7 +1054,9 @@
       "answerScript": "तस्य मार्जारः अहं इति वचनं श्रुत्वा गृध्रः अवदत् । यदि त्वं मार्जारः भवसि तदा सत्वरं अपगच्छ इति ।",
       "answerTranslit": "tasya mārjāraḥ ahaṃ iti vacanaṃ śrutvā gṛdhraḥ avadat | yadi tvaṃ mārjāraḥ bhavasi tadā satvaraṃ apagaccha iti |",
       "rawGloss": "\\num (M.L10.E7)\n\\ex Maurer Lesson 10 English-to-Sanskrit #7 (p.134)\n\\gla तस्य मार्जारः अहम् इति वचनम् श्रुत्वा गृध्रः अवदत् । यदि त्वम् मार्जारः भवसि तदा सत्वरम् अपगच्छ इति ।\n\\glb tasya mārjāraḥ aham iti vacanam śrutvā gṛdhraḥ avadat | yadi tvam mārjāraḥ bhavasi tadā satvaram apagaccha iti |\n\\glc 彼.GEN.SG.M 貓.NOM.SG.M 我.NOM.1SG 引語.PTCL 話語.ACC.SG.N 聞.CVB 鷲.NOM.SG.M 說.IPFV.3SG | 若.CONJ 汝.NOM.2SG 貓.NOM.SG.M 是.PRS.2SG 則.ADV 速.ADV 離去.IMP.2SG 引語.PTCL |\n\\ft 聽見牠說「我是貓」這話後，禿鷲便說：「如果你是貓，那就趕快離開！」",
-      "explanationZh": "`mārjāraḥ aham iti vacanam` 展示以 `iti` 將整句引言同位修飾名詞 `vacanam` 的典型梵語構句法。"
+      "explanationZh": "`mārjāraḥ aham iti vacanam` 展示以 `iti` 將整句引言同位修飾名詞 `vacanam` 的典型梵語構句法。",
+      "authorCommentaryLabel": "Maurer 原著詳解 (Notes & Commentary)",
+      "authorCommentaryZh": "本題聚焦【條件句 yadi ... tadā 與命令式 apagaccha】：`mārjāraḥ aham iti vacanam` 展示以 `iti` 將整句引言同位修飾名詞 `vacanam` 的典型梵語構句法。"
     },
     {
       "id": "sa-u08-maurer-l10-e8",
@@ -1118,7 +1144,9 @@
       "stimulusTranslit": "putrā me ciragatāḥ | gaccha śīghraṃ gaccha | pitṝṇāṃ te gatiṃ anviccha |",
       "answer": "「我的兒子們久去不返。去吧，快去！去追尋你父輩們的下落。」",
       "rawGloss": "\\num (M.L23.Q2)\n\\ex Maurer Lesson 23 Reading #2 (p.296)\n\\gla पुत्राः मे चिरगताः । गच्छ शीघ्रम् गच्छ । पितॄणाम् ते गतिम् अन्विच्छ ।\n\\glb putrāḥ me ciragatāḥ | gaccha śīghram gaccha | pitṝṇām te gatim anviccha |\n\\glc 子.NOM.PL.M 我.GEN.1SG 久去.PPP.NOM.PL.M | 去.IMP.2SG 速.ADV 去.IMP.2SG | 父祖.GEN.PL.M 汝.GEN.2SG 去向.ACC.SG.F 追尋.IMP.2SG |\n\\ft 「我的兒子們久去不返。去吧，快去！去追尋你父輩們的下落。」",
-      "explanationZh": "`pitṝṇām` 展示 -ṛ 詞幹屬格複數標誌性的長音 `ṝ`；`me` 與 `te` 為附屬代詞屬格（「我的」、「你的」）。`anviccha` = `anu + iccha`（命令式）。"
+      "explanationZh": "`pitṝṇām` 展示 -ṛ 詞幹屬格複數標誌性的長音 `ṝ`；`me` 與 `te` 為附屬代詞屬格（「我的」、「你的」）。`anviccha` = `anu + iccha`（命令式）。",
+      "authorCommentaryLabel": "Maurer 原著詳解 (Notes & Commentary)",
+      "authorCommentaryZh": "本題聚焦【親屬 -ṛ 詞幹複數屬格 pitṝṇām（長 ṝ）】：`pitṝṇām` 展示 -ṛ 詞幹屬格複數標誌性的長音 `ṝ`；`me` 與 `te` 為附屬代詞屬格（「我的」、「你的」）。`anviccha` = `anu + iccha`（命令式）。"
     },
     {
       "id": "sa-u08-maurer-l23-q03",
@@ -1188,7 +1216,9 @@
       "stimulusTranslit": "tataḥ sa mahātmabhiḥ pitṛbhiḥ khātaṃ antarbhaumaṃ mārgaṃ prapede |",
       "answer": "隨後，他踏入了那條由偉大父輩們開鑿出的地下通道。",
       "rawGloss": "\\num (M.L23.Q6)\n\\ex Maurer Lesson 23 Reading #6 (p.296)\n\\gla ततः सः महात्मभिः पितृभिः खातम् अन्तर्भौमम् मार्गम् प्रपेदे ।\n\\glb tataḥ saḥ mahātmabhiḥ pitṛbhiḥ khātam antarbhaumam mārgam prapede |\n\\glc 隨後.ADV 彼.NOM.SG.M 大魂.INS.PL.M 父祖.INS.PL.M 掘.PPP.ACC.SG.M 地下.ACC.SG.M 道.ACC.SG.M 踏入.PRF.MID.3SG |\n\\ft 隨後，他踏入了那條由偉大父輩們開鑿出的地下通道。",
-      "explanationZh": "`pitṛbhiḥ`（`pitṛ` 具格複數）；`prapede` 為 `pra-√pad` 的為自言完成時第 3 人稱單數。"
+      "explanationZh": "`pitṛbhiḥ`（`pitṛ` 具格複數）；`prapede` 為 `pra-√pad` 的為自言完成時第 3 人稱單數。",
+      "authorCommentaryLabel": "Maurer 原著詳解 (Notes & Commentary)",
+      "authorCommentaryZh": "本題聚焦【親屬 -ṛ 詞幹具格複數 pitṛbhiḥ】：`pitṛbhiḥ`（`pitṛ` 具格複數）；`prapede` 為 `pra-√pad` 的為自言完成時第 3 人稱單數。"
     },
     {
       "id": "sa-u08-maurer-l23-q07",
@@ -1222,7 +1252,9 @@
       "stimulusTranslit": "tadanantaraṃ sa taṃ mahāhastinaṃ pradakṣiṇaṃ kṛtvā nirāmayaṃ ca pṛṣṭvā pitṝn vājihartāraṃ ca paripapraccha |",
       "answer": "隨後，他向右繞行那頭巨象並問候安康，接著便探問父輩們與盜馬賊的下落。",
       "rawGloss": "\\num (M.L23.Q8)\n\\ex Maurer Lesson 23 Reading #8 (p.296)\n\\gla तदनन्तरम् सः तम् महाहस्तिनम् प्रदक्षिणम् कृत्वा निरामयम् च पृष्ट्वा पितॄन् वाजि-हर्तारम् च परिपप्रच्छ ।\n\\glb tadanantaram saḥ tam mahāhastinam pradakṣiṇam kṛtvā nirāmayam ca pṛṣṭvā pitṝn vāji-hartāram ca paripapraccha |\n\\glc 隨後.ADV 彼.NOM.SG.M 彼.ACC.SG.M 大象.ACC.SG.M 右繞.ACC.SG.N 作.CVB 安康.ACC.SG.M 且.CONJ 問.CVB 父祖.ACC.PL.M 馬-竊賊.ACC.SG.M 及.CONJ 探問.PRF.3SG |\n\\ft 隨後，他向右繞行那頭巨象並問候安康，接著便探問父輩們與盜馬賊的下落。",
-      "explanationZh": "`pitṝn`（`pitṛ` 賓格複數，長音 `ṝ`）；`vājihartāram`（`hartṛ` 賓格單數強幹 `-tāram`）；`√prach` 帶雙賓語或直接以所詢事物作賓語，`paripapraccha` 為其完成時 3SG。"
+      "explanationZh": "`pitṝn`（`pitṛ` 賓格複數，長音 `ṝ`）；`vājihartāram`（`hartṛ` 賓格單數強幹 `-tāram`）；`√prach` 帶雙賓語或直接以所詢事物作賓語，`paripapraccha` 為其完成時 3SG。",
+      "authorCommentaryLabel": "Maurer 原著詳解 (Notes & Commentary)",
+      "authorCommentaryZh": "本題聚焦【親屬 -ṛ 複賓 pitṝn 與施事 -tṛ 單賓 vājihartāram】：`pitṝn`（`pitṛ` 賓格複數，長音 `ṝ`）；`vājihartāram`（`hartṛ` 賓格單數強幹 `-tāram`）；`√prach` 帶雙賓語或直接以所詢事物作賓語，`paripapraccha` 為其完成時 3SG。"
     },
     {
       "id": "sa-u08-maurer-l23-q09",
@@ -1256,7 +1288,9 @@
       "stimulusTranslit": "tasya hastinas tad vacanaṃ ākarṇya tataḥ sarvān eva diśāgajān yathākramaṃ yathāyogyaṃ ca praṣṭuṃ samupacakrame |",
       "answer": "聽了那頭象的這番話後，他接著便依序如禮向所有的鎮方巨象一一探問。",
       "rawGloss": "\\num (M.L23.Q10)\n\\ex Maurer Lesson 23 Reading #10 (p.296)\n\\gla तस्य हस्तिनः तद् वचनम् आकर्ण्य ततः सर्वान् एव दिशागजान् यथाक्रमम् यथायोग्यम् च प्रष्टुम् समुपचक्रमे ।\n\\glb tasya hastinaḥ tad vacanam ākarṇya tataḥ sarvān eva diśāgajān yathākramam yathāyogyam ca praṣṭum samupacakrame |\n\\glc 彼.GEN.SG.M 象.GEN.SG.M 彼.ACC.SG.N 言.ACC.SG.N 聽聞.CVB 爾後.ADV 一切.ACC.PL.M 正.PTCL 鎮方象.ACC.PL.M 依序.ADV 如禮.ADV 且.CONJ 問.INF 開始.PRF.MID.3SG |\n\\ft 聽了那頭象的這番話後，他接著便依序如禮向所有的鎮方巨象一一探問。",
-      "explanationZh": "`ākarṇya`（名動詞 `ākarṇaya-` 之先時分詞）；`yathākramam` 與 `yathāyogyam` 為不變複合詞（Avyayībhāva）；`praṣṭum`（√prach 不定式）配 `samupacakrame`（「著手進行」）。"
+      "explanationZh": "`ākarṇya`（名動詞 `ākarṇaya-` 之先時分詞）；`yathākramam` 與 `yathāyogyam` 為不變複合詞（Avyayībhāva）；`praṣṭum`（√prach 不定式）配 `samupacakrame`（「著手進行」）。",
+      "authorCommentaryLabel": "Maurer 原著詳解 (Notes & Commentary)",
+      "authorCommentaryZh": "本題聚焦【名動詞 ākarṇya 與不定式 praṣṭum 配 samupacakrame】：`ākarṇya`（名動詞 `ākarṇaya-` 之先時分詞）；`yathākramam` 與 `yathāyogyam` 為不變複合詞（Avyayībhāva）；`praṣṭum`（√prach 不定式）配 `samupacakrame`（「著手進行」）。"
     },
     {
       "id": "sa-u08-maurer-l23-q11",
@@ -1272,7 +1306,9 @@
       "stimulusTranslit": "sarve te gajā evaṃ tena pṛṣṭās tvaṃ sahayaḥ pratyāgamiṣyasīti taṃ ūcuḥ |",
       "answer": "那些象全都這樣被他問過後，都對他說：「你必將帶著馬歸來。」",
       "rawGloss": "\\num (M.L23.Q11)\n\\ex Maurer Lesson 23 Reading #11 (p.296)\n\\gla सर्वे ते गजाः एवम् तेन पृष्टाः त्वम् सहयः प्रत्यागमिष्यसि इति तम् ऊचुः ।\n\\glb sarve te gajāḥ evam tena pṛṣṭāḥ tvam sahayaḥ pratyāgamiṣyasi iti tam ūcuḥ |\n\\glc 一切.NOM.PL.M 彼.NOM.PL.M 象.NOM.PL.M 如此.ADV 彼.INS.SG.M 問.PPP.NOM.PL.M 汝.NOM.2SG 攜馬.NOM.SG.M 歸來.FUT.2SG 引語.PTCL 彼.ACC.SG.M 說.PRF.3PL |\n\\ft 那些象全都這樣被他問過後，都對他說：「你必將帶著馬歸來。」",
-      "explanationZh": "`ūcuḥ` 為 `√vac` 之完成時第 3 人稱複數（強幹 `uvāca` vs. 弱幹縮音 `ūcuḥ`）。"
+      "explanationZh": "`ūcuḥ` 為 `√vac` 之完成時第 3 人稱複數（強幹 `uvāca` vs. 弱幹縮音 `ūcuḥ`）。",
+      "authorCommentaryLabel": "Maurer 原著詳解 (Notes & Commentary)",
+      "authorCommentaryZh": "本題聚焦【√vac 完成時複數 ūcuḥ】：`ūcuḥ` 為 `√vac` 之完成時第 3 人稱複數（強幹 `uvāca` vs. 弱幹縮音 `ūcuḥ`）。"
     },
     {
       "id": "sa-u08-maurer-l23-q12",
@@ -1324,7 +1360,9 @@
       "stimulusTranslit": "tadā tato 'vidūrataś carantaṃ yajñiyaṃ aśvaṃ dadarśa |",
       "answer": "這時，他看見那匹祭馬就在離那裡不遠處吃草漫步。",
       "rawGloss": "\\num (M.L23.Q14)\n\\ex Maurer Lesson 23 Reading #14 (p.296)\n\\gla तदा ततः अविदूरतः चरन्तम् यज्ञियम् अश्वम् ददर्श ।\n\\glb tadā tataḥ avidūrataḥ carantam yajñiyam aśvam dadarśa |\n\\glc 彼時.ADV 自彼處.ADV 不遠處.ADV 游牧.PRS.PTCP.ACC.SG.M 祭祀用.ACC.SG.M 馬.ACC.SG.M 見.PRF.3SG |\n\\ft 這時，他看見那匹祭馬就在離那裡不遠處吃草漫步。",
-      "explanationZh": "`carantam` 為 `√car` 現在主動分詞（ACC.SG.M），修飾賓語 `aśvam`（動詞 `dadarśa` 表知覺「看見某物正在……」常配現在分詞）。"
+      "explanationZh": "`carantam` 為 `√car` 現在主動分詞（ACC.SG.M），修飾賓語 `aśvam`（動詞 `dadarśa` 表知覺「看見某物正在……」常配現在分詞）。",
+      "authorCommentaryLabel": "Maurer 原著詳解 (Notes & Commentary)",
+      "authorCommentaryZh": "本題聚焦【現在主動分詞 carantam 與視尾連音 tato 'vidūrataś】：`carantam` 為 `√car` 現在主動分詞（ACC.SG.M），修飾賓語 `aśvam`（動詞 `dadarśa` 表知覺「看見某物正在……」常配現在分詞）。"
     },
     {
       "id": "sa-u08-maurer-l23-q15",
@@ -1358,7 +1396,9 @@
       "stimulusTranslit": "samantato nipuṇāṃ dṛṣṭiṃ visārya suparṇanāmānaṃ pitṝṇāṃ mātulaṃ khagamādhipaṃ dadarśa |",
       "answer": "他向四面八方投以敏銳的目光，便看見了眾鳥之王、父輩們的舅父——名叫蘇波爾那的神鳥。",
       "rawGloss": "\\num (M.L23.Q16)\n\\ex Maurer Lesson 23 Reading #16 (p.296)\n\\gla समन्ततः निपुणाम् दृष्टिम् विसार्य सुपर्ण-नामानम् पितॄणाम् मातुलम् खगम-अधिपम् ददर्श ।\n\\glb samantataḥ nipuṇām dṛṣṭim visārya suparṇa-nāmānam pitṝṇām mātulam khagama-adhipam dadarśa |\n\\glc 四方.ADV 敏銳.ACC.SG.F 目光.ACC.SG.F 投射.CAUS.CVB 妙翅-名.ACC.SG.M 父輩.GEN.PL.M 舅父.ACC.SG.M 飛鳥-王.ACC.SG.M 見.PRF.3SG |\n\\ft 他向四面八方投以敏銳的目光，便看見了眾鳥之王、父輩們的舅父——名叫蘇波爾那的神鳥。",
-      "explanationZh": "`dṛṣṭim`（陰性 -i 詞幹賓單）；`suparṇanāmānam`（-an 詞幹 Bahuvrīhi 賓單，陽性強幹長 `-ān-`）；`visārya`（`vi-√sṛ` 致使先時分詞）。"
+      "explanationZh": "`dṛṣṭim`（陰性 -i 詞幹賓單）；`suparṇanāmānam`（-an 詞幹 Bahuvrīhi 賓單，陽性強幹長 `-ān-`）；`visārya`（`vi-√sṛ` 致使先時分詞）。",
+      "authorCommentaryLabel": "Maurer 原著詳解 (Notes & Commentary)",
+      "authorCommentaryZh": "本題聚焦【-i 詞幹 dṛṣṭi（dṛṣṭim）與 -ṛ 詞幹 pitṝṇām】：`dṛṣṭim`（陰性 -i 詞幹賓單）；`suparṇanāmānam`（-an 詞幹 Bahuvrīhi 賓單，陽性強幹長 `-ān-`）；`visārya`（`vi-√sṛ` 致使先時分詞）。"
     },
     {
       "id": "sa-u08-maurer-l23-q17",
@@ -1410,7 +1450,9 @@
       "stimulusTranslit": "laukikaṃ eva salilaṃ pitṝṇāṃ te bhasmanāṃ pāvanārthaṃ prayoktuṃ na śaknoṣi |",
       "answer": "「你不能用凡俗世間的水來淨化你父輩們的骨灰。」",
       "rawGloss": "\\num (M.L23.Q19)\n\\ex Maurer Lesson 23 Reading #19 (p.297)\n\\gla लौकिकम् एव सलिलम् पितॄणाम् ते भस्मनाम् पावन-अर्थम् प्रयोक्तुम् न शक्नोषि ।\n\\glb laukikam eva salilam pitṝṇām te bhasmanām pāvana-artham prayoktum na śaknoṣi |\n\\glc 世俗.ACC.SG.N 僅.PTCL 水.ACC.SG.N 父輩.GEN.PL.M 汝.GEN.2SG 骨灰.GEN.PL.N 淨化-目的.ACC.SG.M 使用.INF 不.NEG 能.PRS.2SG |\n\\ft 「你不能用凡俗世間的水來淨化你父輩們的骨灰。」",
-      "explanationZh": "`prayoktum`（`pra-√yuj` 不定式）；`bhasmanām`（中性 -an 詞幹 `bhasman` 屬格複數）；`pāvanārtham`（表目的複合詞「為了淨化」）。"
+      "explanationZh": "`prayoktum`（`pra-√yuj` 不定式）；`bhasmanām`（中性 -an 詞幹 `bhasman` 屬格複數）；`pāvanārtham`（表目的複合詞「為了淨化」）。",
+      "authorCommentaryLabel": "Maurer 原著詳解 (Notes & Commentary)",
+      "authorCommentaryZh": "本題聚焦【不定式 prayoktum 配 śaknoṣi 與 -an 詞幹 bhasmanām】：`prayoktum`（`pra-√yuj` 不定式）；`bhasmanām`（中性 -an 詞幹 `bhasman` 屬格複數）；`pāvanārtham`（表目的複合詞「為了淨化」）。"
     },
     {
       "id": "sa-u08-maurer-l23-q20",
@@ -1480,7 +1522,9 @@
       "stimulusTranslit": "aśvaṃ ādāya gaccha puruṣarṣabha | pitāmahasya yajñaṃ nirvartayituṃ arhasīti |",
       "answer": "「人中龍鳳啊，帶著馬兒回去吧！你應該協助完成祖父的祭祀。」",
       "rawGloss": "\\num (M.L23.Q23)\n\\ex Maurer Lesson 23 Reading #23 (p.297)\n\\gla अश्वम् आदाय गच्छ पुरुष-ऋषभ । पितामहस्य यज्ञम् निर्वर्तयितुम् अर्हसि इति ।\n\\glb aśvam ādāya gaccha puruṣa-ṛṣabha | pitāmahasya yajñam nirvartayitum arhasi iti |\n\\glc 馬.ACC.SG.M 攜.CVB 去.IMP.2SG 人-牛(=英傑).VOC.SG.M | 祖父.GEN.SG.M 祭祀.ACC.SG.M 完成.CAUS.INF 應當.PRS.2SG 引語.PTCL |\n\\ft 「人中龍鳳啊，帶著馬兒回去吧！你應該協助完成祖父的祭祀。」",
-      "explanationZh": "`puruṣarṣabha` = `puruṣa + ṛṣabha`（「人中之牛」，Guṇa 連音 `a + ṛ → ar`，呼格單數）；`arhasīti` = `arhasi + iti`。"
+      "explanationZh": "`puruṣarṣabha` = `puruṣa + ṛṣabha`（「人中之牛」，Guṇa 連音 `a + ṛ → ar`，呼格單數）；`arhasīti` = `arhasi + iti`。",
+      "authorCommentaryLabel": "Maurer 原著詳解 (Notes & Commentary)",
+      "authorCommentaryZh": "本題聚焦【致使不定式 nirvartayitum 與稱謂複合詞 puruṣarṣabha】：`puruṣarṣabha` = `puruṣa + ṛṣabha`（「人中之牛」，Guṇa 連音 `a + ṛ → ar`，呼格單數）；`arhasīti` = `arhasi + iti`。"
     },
     {
       "id": "sa-u08-maurer-l23-q24",
@@ -1496,7 +1540,9 @@
       "stimulusTranslit": "suparṇavacanaṃ śrutvaiva mahātapā aṃśumān hayaṃ gṛhītvā sagarasya rājñaḥ samīpaṃ tvaritaṃ pratyājagāma |",
       "answer": "一聽到蘇波爾那的話，苦行深厚的大德盎舒曼便牽著馬，迅速回到薩迦羅王身邊。",
       "rawGloss": "\\num (M.L23.Q24)\n\\ex Maurer Lesson 23 Reading #24 (p.297)\n\\gla सुपर्ण-वचनम् श्रुत्वा एव महातपाः अंशुमान् हयम् गृहीत्वा सगरस्य राज्ञः समीपम् त्वरितम् प्रत्याजगाम ।\n\\glb suparṇa-vacanam śrutvā eva mahātapāḥ aṃśumān hayam gṛhītvā sagarasya rājñaḥ samīpam tvaritam pratyājagāma |\n\\glc 妙翅-言.ACC.SG.N 聞.CVB 一…就.PTCL 大苦行.NOM.SG.M 盎舒曼.NOM.SG.M 馬.ACC.SG.M 牽.CVB 薩迦羅.GEN.SG.M 王.GEN.SG.M 近旁.ACC.SG.N 速.ADV 歸來.PRF.3SG |\n\\ft 一聽到蘇波爾那的話，苦行深厚的大德盎舒曼便牽著馬，迅速回到薩迦羅王身邊。",
-      "explanationZh": "`śrutvaiva` = `śrutvā + eva`（Vṛddhi 連音 `ā + e → ai`，意為「一聽到就……」）；`rājñaḥ`（`rājan` 屬單）；`pratyājagāma`（`prati-ā-√gam` 完成時 3SG）。"
+      "explanationZh": "`śrutvaiva` = `śrutvā + eva`（Vṛddhi 連音 `ā + e → ai`，意為「一聽到就……」）；`rājñaḥ`（`rājan` 屬單）；`pratyājagāma`（`prati-ā-√gam` 完成時 3SG）。",
+      "authorCommentaryLabel": "Maurer 原著詳解 (Notes & Commentary)",
+      "authorCommentaryZh": "本題聚焦【先時分詞＋eva（śrutvaiva）與完成時 pratyājagāma】：`śrutvaiva` = `śrutvā + eva`（Vṛddhi 連音 `ā + e → ai`，意為「一聽到就……」）；`rājñaḥ`（`rājan` 屬單）；`pratyājagāma`（`prati-ā-√gam` 完成時 3SG）。"
     },
     {
       "id": "sa-u08-maurer-l23-q25",
@@ -1512,7 +1558,9 @@
       "stimulusTranslit": "tasya samīpaṃ pratyāgamya yathāvṛttaṃ tathā taṃ nyavedayat |",
       "answer": "回到國王身邊後，他便把所發生的一切如實稟報給他。",
       "rawGloss": "\\num (M.L23.Q25)\n\\ex Maurer Lesson 23 Reading #25 (p.297)\n\\gla तस्य समीपम् प्रत्यागम्य यथावृत्तम् तथा तम् न्यवेदयत् ।\n\\glb tasya samīpam pratyāgamya yathāvṛttam tathā tam nyavedayat |\n\\glc 彼.GEN.SG.M 近旁.ACC.SG.N 歸來.CVB 如實.ADV 如是.ADV 彼.ACC.SG.M 稟告.CAUS.IPFV.3SG |\n\\ft 回到國王身邊後，他便把所發生的一切如實稟報給他。",
-      "explanationZh": "`nyavedayat` = `ni + avedayat`（`ni-√vid` 致使過去未完成時 3SG）；`yathāvṛttam` 既作副詞（「如所發生那樣」）亦常名物化表「實情始末」。"
+      "explanationZh": "`nyavedayat` = `ni + avedayat`（`ni-√vid` 致使過去未完成時 3SG）；`yathāvṛttam` 既作副詞（「如所發生那樣」）亦常名物化表「實情始末」。",
+      "authorCommentaryLabel": "Maurer 原著詳解 (Notes & Commentary)",
+      "authorCommentaryZh": "本題聚焦【不變複合詞 yathāvṛttam 與致使未完成時 nyavedayat】：`nyavedayat` = `ni + avedayat`（`ni-√vid` 致使過去未完成時 3SG）；`yathāvṛttam` 既作副詞（「如所發生那樣」）亦常名物化表「實情始末」。"
     },
     {
       "id": "sa-u08-maurer-l23-q26",
@@ -1528,7 +1576,9 @@
       "stimulusTranslit": "aṃśumato vākyaṃ śrutvā tena mahīpatināśvamedho yathākalpaṃ nirvartitaḥ |",
       "answer": "聽了盎舒曼的稟報後，那位國王便依循禮法圓滿完成了馬祭。",
       "rawGloss": "\\num (M.L23.Q26)\n\\ex Maurer Lesson 23 Reading #26 (p.297)\n\\gla अंशुमतः वाक्यम् श्रुत्वा तेन मही-पतिना अश्व-मेधः यथाकल्पम् निर्वर्तितः ।\n\\glb aṃśumataḥ vākyam śrutvā tena mahī-patinā aśva-medhaḥ yathākalpam nirvartitaḥ |\n\\glc 盎舒曼.GEN.SG.M 言.ACC.SG.N 聞.CVB 彼.INS.SG.M 地-主(=王).INS.SG.M 馬-祭.NOM.SG.M 依儀軌.ADV 完成.CAUS.PPP.NOM.SG.M |\n\\ft 聽了盎舒曼的稟報後，那位國王便依循禮法圓滿完成了馬祭。",
-      "explanationZh": "`mahīpatināśvamedho` = `mahīpatinā + aśvamedhaḥ`（注意複合詞 `mahīpati` 尾詞為 `-pati`，作複合詞末項時依規則短 `-i` 陽性變格，故具格單數作 `mahīpatinā`，而非單獨用時的不規則 `patyā`！）。"
+      "explanationZh": "`mahīpatināśvamedho` = `mahīpatinā + aśvamedhaḥ`（注意複合詞 `mahīpati` 尾詞為 `-pati`，作複合詞末項時依規則短 `-i` 陽性變格，故具格單數作 `mahīpatinā`，而非單獨用時的不規則 `patyā`！）。",
+      "authorCommentaryLabel": "Maurer 原著詳解 (Notes & Commentary)",
+      "authorCommentaryZh": "本題聚焦【被動式與外部元音連音 mahīpatināśvamedho】：`mahīpatināśvamedho` = `mahīpatinā + aśvamedhaḥ`（注意複合詞 `mahīpati` 尾詞為 `-pati`，作複合詞末項時依規則短 `-i` 陽性變格，故具格單數作 `mahīpatinā`，而非單獨用時的不規則 `patyā`！）。"
     },
     {
       "id": "sa-u08-maurer-l23-q27",
@@ -1616,7 +1666,9 @@
       "answerScript": "सर्वैः तैः गजैः त्वं सहाश्वः प्रत्यागमिष्यसि इति उक्तः तेषां वचनैः अभिचोदितो सः यत्र स्थाने सागराः महर्षिणा कपिलेन भस्मराशीकृताः तत् स्थानं अविलम्बं आजगाम ।",
       "answerTranslit": "sarvaiḥ taiḥ gajaiḥ tvaṃ sahāśvaḥ pratyāgamiṣyasi iti uktaḥ teṣāṃ vacanaiḥ abhicodito saḥ yatra sthāne sāgarāḥ maharṣiṇā kapilena bhasmarāśīkṛtāḥ tat sthānaṃ avilambaṃ ājagāma |",
       "rawGloss": "\\num (M.L23.E3)\n\\ex Maurer Lesson 23 English-to-Sanskrit #3 (p.303)\n\\gla सर्वैः तैः गजैः त्वम् सहाश्वः प्रत्यागमिष्यसि इति उक्तः तेषाम् वचनैः अभिचोदितः सः यत्र स्थाने सागराः महर्षिणा कपिलेन भस्मराशीकृताः तत् स्थानम् अविलम्बम् आजगाम ।\n\\glb sarvaiḥ taiḥ gajaiḥ tvam sahāśvaḥ pratyāgamiṣyasi iti uktaḥ teṣām vacanaiḥ abhicoditaḥ saḥ yatra sthāne sāgarāḥ maharṣiṇā kapilena bhasmarāśīkṛtāḥ tat sthānam avilambam ājagāma |\n\\glc 一切.INS.PL.M 彼.INS.PL.M 象.INS.PL.M 汝.NOM.2SG 攜馬.NOM.SG.M 歸來.FUT.2SG 引語.PTCL 被告知.PPP.NOM.SG.M 彼.GEN.PL.M 言.INS.PL.N 激勵.CAUS.PPP.NOM.SG.M 彼.NOM.SG.M 何處.ADV 處.LOC.SG.N 薩迦羅諸子.NOM.PL.M 大仙.INS.SG.M 迦毘羅.INS.SG.M 化灰堆.PPP.NOM.PL.M 彼.ACC.SG.N 處.ACC.SG.N 立刻.ADV 來到.PRF.3SG |\n\\ft 被所有大象告知「你將帶著馬歸來」後，他受牠們話語的激勵，毫不遲疑地來到了薩迦羅諸子被大仙迦毘羅焚化為灰堆的地方。",
-      "explanationZh": "梵語用直接引語＋`iti` 表達「被告知他將會……」（`tvaṃ sahāśvaḥ pratyāgamiṣyasi iti uktaḥ`）；`sāgarāḥ` 複數專指「薩迦羅王的兒子們」。"
+      "explanationZh": "梵語用直接引語＋`iti` 表達「被告知他將會……」（`tvaṃ sahāśvaḥ pratyāgamiṣyasi iti uktaḥ`）；`sāgarāḥ` 複數專指「薩迦羅王的兒子們」。",
+      "authorCommentaryLabel": "Maurer 原著詳解 (Notes & Commentary)",
+      "authorCommentaryZh": "本題聚焦【引語轉述與關係場所從句 yatra ... tatra】：梵語用直接引語＋`iti` 表達「被告知他將會……」（`tvaṃ sahāśvaḥ pratyāgamiṣyasi iti uktaḥ`）；`sāgarāḥ` 複數專指「薩迦羅王的兒子們」。"
     },
     {
       "id": "sa-u08-maurer-l23-e4",
@@ -1632,7 +1684,9 @@
       "answerScript": "भस्मराशिं दृष्ट्वा सः परमदुःखवशं गत्वा चिरं चुक्रोश ।",
       "answerTranslit": "bhasmarāśiṃ dṛṣṭvā saḥ paramaduḥkhavaśaṃ gatvā ciraṃ cukrośa |",
       "rawGloss": "\\num (M.L23.E4)\n\\ex Maurer Lesson 23 English-to-Sanskrit #4 (p.303)\n\\gla भस्म-राशिम् दृष्ट्वा सः परम-दुःख-वशम् गत्वा चिरम् चुक्रोश ।\n\\glb bhasma-rāśim dṛṣṭvā saḥ parama-duḥkha-vaśam gatvā ciram cukrośa |\n\\glc 灰-堆.ACC.SG.M 見.CVB 彼.NOM.SG.M 極-苦-支配.ACC.SG.M 陷.CVB 良久.ADV 哭泣.PRF.3SG |\n\\ft 看見那堆骨灰後，他陷入極度的悲痛之中，痛哭良久。",
-      "explanationZh": "`rāśi`（陽性 -i 詞幹「堆」）賓格單數作 `rāśim`；`cukrośa` 為 `√kruś` 完成時第 3 人稱單數。"
+      "explanationZh": "`rāśi`（陽性 -i 詞幹「堆」）賓格單數作 `rāśim`；`cukrośa` 為 `√kruś` 完成時第 3 人稱單數。",
+      "authorCommentaryLabel": "Maurer 原著詳解 (Notes & Commentary)",
+      "authorCommentaryZh": "本題聚焦【先時分詞與完成時 cukrośa】：`rāśi`（陽性 -i 詞幹「堆」）賓格單數作 `rāśim`；`cukrośa` 為 `√kruś` 完成時第 3 人稱單數。"
     },
     {
       "id": "sa-u08-maurer-l23-e5",
@@ -1738,7 +1792,9 @@
       "answerScript": "ततः ते अश्वमेधं यथाकल्पं निर्वर्तयितुं समुपक्रमन्त ।",
       "answerTranslit": "tataḥ te aśvamedhaṃ yathākalpaṃ nirvartayituṃ samupakramanta |",
       "rawGloss": "\\num (M.L23.E10)\n\\ex Maurer Lesson 23 English-to-Sanskrit #10 (p.304)\n\\gla ततः ते अश्व-मेधम् यथाकल्पम् निर्वर्तयितुम् समुपक्रमन्त ।\n\\glb tataḥ te aśva-medham yathākalpam nirvartayitum samupakramanta |\n\\glc 爾後.ADV 彼.NOM.PL.M 馬-祭.ACC.SG.M 依儀軌.ADV 完成.CAUS.INF 開始.IPFV.MID.3PL |\n\\ft 於是，他們開始依禮法如儀完成馬祭。",
-      "explanationZh": "`sam-upa-√kram`（第 1 類為自言／為他言）未完成時複數 `samupakramanta`（亦可用完成時 `samupacakramire`）搭配致使不定式 `nirvartayitum`；「如儀／依禮法」用課文詞彙 `yathākalpam`。"
+      "explanationZh": "`sam-upa-√kram`（第 1 類為自言／為他言）未完成時複數 `samupakramanta`（亦可用完成時 `samupacakramire`）搭配致使不定式 `nirvartayitum`；「如儀／依禮法」用課文詞彙 `yathākalpam`。",
+      "authorCommentaryLabel": "Maurer 原著詳解 (Notes & Commentary)",
+      "authorCommentaryZh": "本題聚焦【致使不定式 nirvartayitum 配 samupakramanta 與 yathākalpam】：`sam-upa-√kram`（第 1 類為自言／為他言）未完成時複數 `samupakramanta`（亦可用完成時 `samupacakramire`）搭配致使不定式 `nirvartayitum`；「如儀／依禮法」用課文詞彙 `yathākalpam`。"
     },
     {
       "id": "sa-u08-goldman-l3-er01",

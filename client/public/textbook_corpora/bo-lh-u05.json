@@ -444,7 +444,7 @@
       "script": "སྦྲག་འཛིན་སྦྱར་ཡོད། ཡིག་སྐོགས་ནང་ལ་པར་བླུག་ན་འགྲིག་གི་རེད་པས། — འགྲིག་གི་རེད།",
       "translit": "ṭạntsin cạr-yö'. yịko' nạng-la pār lụ'-na ṭị'-kire'-pä' — ṭị'-kire' | sbrag 'dzin sbyar yod / yig skogs nang la par blug na 'grig gi red pas / — 'grig gi red /",
       "translationZh": "郵票貼好了。信封裡面放照片可以嗎？——可以的。",
-      "rawGloss": "\\num (T5.A3)\n\\ex Tournadre L19 對話：委婉請求許可句型「V + ན་འགྲིག་གི་རེད་པས」\n\\gla ཡིག་སྐོགས ནང་ལ པར བླུག ན འགྲིག་གི་རེད་པས། — འགྲིག་གི་རེད།\n\\glb yig.skogs nang=la par blug=na 'grig.gi.red=pas — 'grig.gi.red\n\\glc 信封 裡面=LOC 照片 放入=COND 合適.FUT.FACT=Q — 合適.FUT.FACT\n\\ft 郵票貼好了。信封裡面放照片可以嗎？——可以的。",
+      "rawGloss": "\\num (T5.A3)\n\\ex Tournadre L19 對話：委婉請求許可句型「V + ན་འགྲིག་གི་རེད་པས」\n\\gla ཡིག་སྐོགས ནང་ལ པར བླུག་ན འགྲིག་གི་རེད་པས། — འགྲིག་གི་རེད།\n\\glb yig.skogs nang=la par blug=na 'grig.gi.red=pas — 'grig.gi.red\n\\glc 信封 裡面=LOC 照片 放入=COND 合適.FUT.FACT=Q — 合適.FUT.FACT\n\\ft 郵票貼好了。信封裡面放照片可以嗎？——可以的。",
       "authorCommentaryLabel": "Tournadre & Dorje 原著解析",
       "authorCommentaryZh": "除使用情態動詞 `ཆོག` 外，拉薩日常詢問「這樣做行不行／可以嗎？」更常用條件式 `V + ན་འགྲིག་གི་རེད་པས`（字面「如果……合適嗎？」），回答 `འགྲིག་གི་རེད`（可以）。",
       "analysisZh": "`ཡིག་སྐོགས`（yịko' 信封）由 `ཡིག`（信）＋`སྐོགས`（殼／皮）構成。"
@@ -460,7 +460,7 @@
       "script": "དེའི་ཞོར་ལ་ཇོ་ཁང་དང་ཁྲོམ་ལ་ཕེབས་ན། — འོ་ཡོང་ང་།",
       "translit": "thẹ: shọr-la chōkhang-tang ṭhōm-la phēp-na — ọ yọŋ-nga | de'i zhor la jo khang dang khrom la phebs na / — 'o yong nga /",
       "translationZh": "順便也去大昭寺和市場怎麼樣？——好啊！",
-      "rawGloss": "\\num (T5.A4)\n\\ex Tournadre L19 對話：省略主句的 ན 尾建議語氣與慣用語 དེའི་ཞོར་ལ（順便）\n\\gla དེའི ཞོར་ལ ཇོ་ཁང དང ཁྲོམ་ལ ཕེབས ན། — འོ་ཡོང་ང་།\n\\glb de='i zhor=la jo.khang dang khrom=la phebs=na — 'o.yong.nga\n\\glc 那=GEN 順帶=OBL 大昭寺 和 市場=LOC 去.H=COND — 好啊\n\\ft 順便也去大昭寺和市場怎麼樣？——好啊！",
+      "rawGloss": "\\num (T5.A4)\n\\ex Tournadre L19 對話：省略主句的 ན 尾建議語氣與慣用語 དེའི་ཞོར་ལ（順便）\n\\gla དེའི ཞོར་ལ ཇོ་ཁང དང ཁྲོམ་ལ ཕེབས་ན། — འོ་ཡོང་ང་།\n\\glb de='i zhor=la jo.khang dang khrom=la phebs=na — 'o.yong.nga\n\\glc 那=GEN 順帶=OBL 大昭寺 和 市場=LOC 去.H=COND — 好啊\n\\ft 順便也去大昭寺和市場怎麼樣？——好啊！",
       "authorCommentaryLabel": "Tournadre & Dorje 原著解析",
       "authorCommentaryZh": "在動詞後以升揚語調單說條件助詞 `ན (-na)`（省略「好不好？」），是拉薩口語提出友善建議最地道的句式；`དེའི་ཞོར་ལ` 意為「順道、順便」。",
       "analysisZh": "答話 `འོ་ཡོང་ང་` 表爽快贊同。"
@@ -556,7 +556,7 @@
       "script": "མ་བརྗེད་པར་བྱེད་ཨ།",
       "translit": "mạ cẹ'-par chẹ'-a | ma brjed par byed a /",
       "translationZh": "千萬別忘了！（字面：務必做到不遺忘！）",
-      "rawGloss": "\\num (T5.A10)\n\\ex Tournadre L19 §19.3.1：非自主動詞藉 པར་བྱེད 構成祈使句\n\\gla མ་བརྗེད པར བྱེད ཨ།\n\\glb ma.brjed=par byed=a\n\\glc NEG.忘記=ADV 做.IMP=PTCL.URGE\n\\ft 千萬別忘了！（字面：務必做到不遺忘！）",
+      "rawGloss": "\\num (T5.A10)\n\\ex Tournadre L19 §19.3.1：非自主動詞藉 པར་བྱེད 構成祈使句\n\\gla མ་བརྗེད་པར བྱེད་ཨ།\n\\glb ma.brjed=par byed=a\n\\glc NEG.忘記=ADV 做.IMP=PTCL.URGE\n\\ft 千萬別忘了！（字面：務必做到不遺忘！）",
       "authorCommentaryLabel": "Tournadre & Dorje 原著解析",
       "authorCommentaryZh": "Tournadre 解開重要語法難題：非自主動詞（如 `བརྗེད` 忘記、`ཤོར` 走失／脫手）原本不能直接構成命令句（不能說 `*མ་བརྗེད་ཨ`），必須加上「設法使之……」結構 `-པར་བྱེད (-par che')` 方可祈使！",
       "analysisZh": "句末加緊急叮嚀助詞 `ཨ (-a)`，是日常交代要事最高頻句子。"
@@ -608,6 +608,54 @@
       "authorCommentaryLabel": "Tournadre & Dorje 原著解析",
       "authorCommentaryZh": "Tournadre 第 19 課詞彙表精煉呈現藏語三大語域層次：普通 `ཁ་པར་གཏོང`；下對上謙敬（humilific）用受事指向敬語 `ཞལ་པར་འབུལ`（「向您敬呈電話」）；上對下或尊稱對方動作則用 `ཞལ་པར་གནང`。",
       "analysisZh": "理解謙敬動詞 `འབུལ`（獻上）與敬語動詞 `གནང`（賜予）的區別，可大幅提升高級口語修養。"
+    },
+    {
+      "id": "bolh5-lhr-ex1",
+      "grammarBlockIndex": 0,
+      "source": "LhasaReader",
+      "sourceRef": "《拉薩口語讀本》第 4 課生詞 & 4.4 禮貌請求助動詞 p.60, 66 (PDF p.66)",
+      "lessonGroup": "拉薩口語讀本 L4",
+      "itemNumber": "L4 §4.4 禮貌請求",
+      "readerPage": 66,
+      "script": "དེབ་འདི་ང་ལ་གཡར་རོགས་གནང་།",
+      "translit": "deb 'di nga la g.yar rogs gnang /",
+      "translationZh": "請您把這本書借給我。（動詞＋རོགས་གནང 表示禮貌請求）",
+      "rawGloss": "\\num (LHR.L4.1)\n\\ex 《拉薩口語讀本》第 4 課：禮貌請求助動詞 རོགས་གནང（p.66）\n\\gla དེབ་ འདི་ ང་ལ་ གཡར་ རོགས་གནང་།\n\\glb deb 'di nga-la g.yar rogs.gnang\n\\glc 書 這 1SG-DAT 借 請.POL.IMP\n\\ft 請您把這本書借給我。",
+      "authorCommentaryLabel": "《拉薩口語讀本》原著語法註解",
+      "authorCommentaryZh": "《拉薩口語讀本》第 4 課介紹禮貌請求式「動詞＋རོགས་གནང（讀 ro'nang）」，字面為「請賜予協助」，加於自主動詞之後即可將光桿祈使句化為溫和有禮的「請您……」。",
+      "analysisZh": "句中 དེབ་འདི（這本書）為直接賓語，ང་ལ（給我）為接受者，核心動詞 གཡར（借）接 རོགས་གནང 構成標準拉薩客氣請求句。"
+    },
+    {
+      "id": "bolh5-lhr-ex2",
+      "grammarBlockIndex": 0,
+      "source": "LhasaReader",
+      "sourceRef": "《拉薩口語讀本》第 5 課 §5.5 語氣詞 དོ（號召共同行動）p.86 (PDF p.89)",
+      "lessonGroup": "拉薩口語讀本 L5",
+      "itemNumber": "L5 §5.5 語氣詞 དོ",
+      "readerPage": 89,
+      "script": "ང་གཉིས་མཉམ་དུ་འགྲོ་དོ། · ལས་ཀ་བྱེད་དོ།",
+      "translit": "nga gnyis mnyam du 'gro do / · las ka byed do /",
+      "translationZh": "咱倆一塊兒走吧！ · 一起幹吧！（現在／未然動詞＋དོ 表邀請同行）",
+      "rawGloss": "\\num (LHR.L5.5)\n\\ex 《拉薩口語讀本》第 5 課 §5.5：招呼共同行動語氣詞 དོ（p.89）\n\\gla ང་གཉིས་ མཉམ་དུ་ འགྲོ་དོ།\n\\glb nga.gnyis mnyam.du 'gro-do\n\\glc 我們倆 一起 走-HORT\n\\ft 咱倆一塊兒走吧！",
+      "authorCommentaryLabel": "《拉薩口語讀本》原著語法註解",
+      "authorCommentaryZh": "《拉薩口語讀本》§5.5 說明：語氣詞 དོ（拉薩口語亦常見 དང་ / ཨཱ）置於句尾現未時動詞之後，專門用於說話者熱情招呼對方一起做某事，相當於漢語「咱們……吧！」。",
+      "analysisZh": "與本單元光桿祈使句（單向命令對方）對照，དོ 帶有「包含說話人與聽話人雙方」的第一人稱複數邀約語氣（hortative）。"
+    },
+    {
+      "id": "bolh5-lhr-ex3",
+      "grammarBlockIndex": 1,
+      "source": "LhasaReader",
+      "sourceRef": "《拉薩口語讀本》第 5 課 §5.4 動作目的連詞 གར + 趨向動詞 p.86 (PDF p.89)",
+      "lessonGroup": "拉薩口語讀本 L5",
+      "itemNumber": "L5 §5.4 目的構式 གར",
+      "readerPage": 89,
+      "script": "ང་ལྷ་མོ་འཚོལ་གར་འགྲོ་གི་ཡིན། · ཁོ་ཁ་ལག་ཟ་གར་ཡོང་གི་འདུག",
+      "translit": "nga lha mo 'tshol gar 'gro gi yin / · kho kha lag za gar yong gi 'dug",
+      "translationZh": "我去找拉姆。 · 他正過來吃飯。（自主動詞＋གར＋འགྲོ/ཡོང 表「去／來做某事」）",
+      "rawGloss": "\\num (LHR.L5.4)\n\\ex 《拉薩口語讀本》第 5 課 §5.4：一般自主動詞＋གར＋趨向動詞表目的（p.89）\n\\gla ང་ ལྷ་མོ་ འཚོལ་གར་ འགྲོ་གི་ཡིན།\n\\glb nga lha.mo 'tshol-gar 'gro-gi.yin\n\\glc 1SG 拉姆 尋找-PURP 去-FUT.EGO\n\\ft 我去找拉姆。",
+      "authorCommentaryLabel": "《拉薩口語讀本》原著語法註解",
+      "authorCommentaryZh": "《拉薩口語讀本》§5.4 指出：拉薩口語將「目的動作（現未幹）＋གར（-ga'）＋趨向動詞 འགྲོ/ཕྱིན/ཡོང」連用，簡潔表達「去／來幹……」，是日常會話極高頻連動結構。",
+      "analysisZh": "留意 གར 專接自主動詞現在／未來幹（如 འཚོལ 找、གཡར 借、ཟ 吃），後接的趨向動詞才承擔時體與示證標記（-གི་ཡིན / -གི་འདུག）。"
     }
   ],
   "readings": [
@@ -663,6 +711,24 @@
       "authorCommentaryZh": "Tournadre §19.3.1–2 提醒：`rogs gnang` 接在「現在－將來幹」後（不用特殊祈使幹），而且只搭配敬語動詞（非敬語則用 `rogs byed`）。",
       "authorCommentaryLabel": "Tournadre & Dorje 原著會話解析",
       "readerPage": 243
+    },
+    {
+      "id": "bolh5-lhr-rd1",
+      "source": "LhasaReader",
+      "sourceRef": "《拉薩口語讀本》第 5 課課文節選〈星期日與同學邀約學習〉p.78–86 (PDF p.81–89)",
+      "lessonGroup": "拉薩口語讀本 L5",
+      "readerPage": 83,
+      "titleZh": "《拉薩口語讀本》第 5 課日常對話：星期日複習藏文與邀約同行",
+      "linkedTopics": [
+        "禮貌請求 རོགས་གནང",
+        "號召語氣詞 དོ",
+        "目的連動 གར་འགྲོ",
+        "讓步連詞 ཡིན་ནའང"
+      ],
+      "rawGloss": "\\num (LHR.L5.R1)\n\\ex 《拉薩口語讀本》第 5 課：星期日練習藏文與邀約出門對話（p.81–89）\n\\gla དེ་རིང་ གཟའ་ཉི་མ་ ཡིན་ནའང་ ང་ བོད་ཡིག་ བསྐྱར་སྦྱོང་ བྱེད་ཀྱི་ཡོད། ཅུང་ཙམ་ ཁག་པོ་ འདུག་གས། གལ་མི་འདུག ང་གཉིས་ དཔེ་མཛོད་ཁང་ལ་ དེབ་ གཡར་གར་ འགྲོ་དོ།\n\\glb de.ring gza'.nyi.ma yin.na'ang nga bod.yig bskyar.sbyong byed-kyi.yod cung.tsam khag.po 'dug-gas gal.mi.'dug nga.gnyis dpe.mdzod.khang-la deb g.yar-gar 'gro-do\n\\glc 今天 星期日 雖然是 1SG 藏文 複習 做-IPFV.EGO 一點兒 困難 SENS-Q 沒關係 我們倆 圖書館-LOC 書 借-PURP 去-HORT\n\\ft 今天雖然是星期日，我正在複習藏文。覺得有點兒難嗎？沒關係，咱倆一起去圖書館借書吧！",
+      "walkthroughZh": "本段改編自《拉薩口語讀本》第 5 課生詞與語法例句（PDF p.81–89），串聯本課四大日常口語句型：① 讓步連詞 `ཡིན་ནའང`（雖然是……，口語讀 yinnää）；② 雙音節形容詞 `ཁག་པོ`（困難的）配感官疑問 `འདུག་གས`；③ 實用應答 `གལ་མི་འདུག`（沒關係）；④ 目的連動 `གཡར་གར`（去借）與共同號召語氣詞 `འགྲོ་དོ`（咱倆走吧）。",
+      "authorCommentaryLabel": "《拉薩口語讀本》原著語法註解",
+      "authorCommentaryZh": "《拉薩口語讀本》第 5 課透過「星期日複習藏文」的校園真實情境，集中訓練自主動詞未完成體、目的連詞 གར 以及邀約語氣 དོ 的自然銜接。"
     }
   ],
   "exercises": [
@@ -1481,7 +1547,7 @@
       "answer": "ངས་ཁ་པར་བཏང་ན་འགྲིག་གི་རེད་པས།（或 ཁ་པར་གཏོང་ན་འགྲིག་གི་རེད་པས།）",
       "answerScript": "ངས་ཁ་པར་བཏང་ན་འགྲིག་གི་རེད་པས།",
       "answerTranslit": "ngä' khāpar tāng-na ṭị'-kire'-pä'",
-      "rawGloss": "\\num (T5.AE3)\n\\ex Tournadre L19 19.4.1 (6)：V-ན་འགྲིག་གི་རེད་པས 禮貌請求許可\n\\gla ངས ཁ་པར བཏང ན འགྲིག་གི་རེད་པས།\n\\glb nga=s kha.par btang=na 'grig.gi.red=pas\n\\glc 1SG=ERG 電話 打.PST=COND 合適.FUT.FACT=Q\n\\ft 我打個電話可以嗎？",
+      "rawGloss": "\\num (T5.AE3)\n\\ex Tournadre L19 19.4.1 (6)：V-ན་འགྲིག་གི་རེད་པས 禮貌請求許可\n\\gla ངས ཁ་པར བཏང་ན འགྲིག་གི་རེད་པས།\n\\glb nga=s kha.par btang=na 'grig.gi.red=pas\n\\glc 1SG=ERG 電話 打.PST=COND 合適.FUT.FACT=Q\n\\ft 我打個電話可以嗎？",
       "authorCommentaryLabel": "Tournadre & Dorje 原著解析",
       "authorCommentaryZh": "Tournadre 特別提示直譯「如果我打電話，合適嗎？」對應拉薩口語最客氣的許可請求模板 `[動詞] + ན་འགྲིག་གི་རེད་པས`。",
       "explanationZh": "比直說 `ཆོག་གི་རེད་པས` 更顯柔和有禮。"
@@ -1691,7 +1757,7 @@
       "answer": "མ་བརྗེད་པར་བྱེད་ཨ།（或 མ་བརྗེད་པ་བྱེད་དང་།）",
       "answerScript": "མ་བརྗེད་པར་བྱེད་ཨ།",
       "answerTranslit": "mạ cẹ'-par chẹ'-a | ma brjed par byed a /",
-      "rawGloss": "\\num (T5.AE13)\n\\ex Tournadre L19 §19.3.1：非自主動詞 བརྗེད 藉 པར་བྱེད་ཨ 祈使\n\\gla མ་བརྗེད པར བྱེད ཨ།\n\\glb ma.brjed=par byed=a\n\\glc NEG.忘記=ADV 做.IMP=PTCL.URGE\n\\ft 千萬別忘了！",
+      "rawGloss": "\\num (T5.AE13)\n\\ex Tournadre L19 §19.3.1：非自主動詞 བརྗེད 藉 པར་བྱེད་ཨ 祈使\n\\gla མ་བརྗེད་པར བྱེད་ཨ།\n\\glb ma.brjed=par byed=a\n\\glc NEG.忘記=ADV 做.IMP=PTCL.URGE\n\\ft 千萬別忘了！",
       "authorCommentaryLabel": "Tournadre & Dorje 原著解析",
       "authorCommentaryZh": "因為「忘記」是非自主心理過程，無法直接命令，須透過自主動詞 `བྱེད`（「做到」）包覆成「務必做到不忘記」。",
       "explanationZh": "類似用法如叮嚀家長看好孩子：`ཕྲུ་གུ་མ་ཤོར་པ་བྱེད་དང་།`（別把孩子弄丟了！）。"
@@ -1714,6 +1780,70 @@
       "authorCommentaryLabel": "Tournadre & Dorje 原著解析",
       "authorCommentaryZh": "複合動詞否定時，否定詞 `མ` 插在名詞與輕動詞之間（`སེམས་ཁྲལ་མ་བྱེད་ཨ`，不可放句首作 `*མ་སེམས་ཁྲལ་བྱེད`）！",
       "explanationZh": "助詞 `ཨ (-a)` 賦予句子急切、關愛或鄭重叮嚀的語氣。"
+    },
+    {
+      "id": "bolh5-lhr-er1",
+      "source": "LhasaReader",
+      "sourceRef": "《拉薩口語讀本》第 5 課 §5.4 目的連動 p.86 (PDF p.89)",
+      "lessonGroup": "拉薩口語讀本 L5",
+      "itemNumber": "L5 §5.4 目的連動翻譯",
+      "readerPage": 89,
+      "kind": "translate_to_zh",
+      "linkedTopicZh": "目的連詞 གར ＋ 趨向動詞",
+      "promptZh": "翻譯《拉薩口語讀本》第 5 課例句（2），並指出 གར 的語法作用：",
+      "stimulusScript": "ང་དེབ་གཡར་གར་འགྲོ་གི་ཡོད།",
+      "stimulusTranslit": "nga deb g.yar gar 'gro gi yod /",
+      "answer": "我正在去借書。（གར 接在自主動詞 གཡར 後、趨向動詞 འགྲོ 前，表示行動的目的）",
+      "rawGloss": "\\num (LHR.L5.E1)\n\\ex 《拉薩口語讀本》第 5 課 §5.4 例句（2）翻譯（p.89）\n\\gla ང་ དེབ་ གཡར་གར་ འགྲོ་གི་ཡོད།\n\\glb nga deb g.yar-gar 'gro-gi.yod\n\\glc 1SG 書 借-PURP 去-IPFV.EGO\n\\ft 我正在去借書。",
+      "authorCommentaryLabel": "《拉薩口語讀本》原著語法註解",
+      "authorCommentaryZh": "《拉薩口語讀本》§5.4 列此句為「正在去幹某事」的標準範式，區別於未來計劃 འགྲོ་གི་ཡིན。",
+      "explanationZh": "動詞 གཡར（借）＋目的連詞 གར＋趨向動詞 འགྲོ（去）＋未完成進行體 གི་ཡོད，完整對應「正在去借」。",
+      "answerScript": "ང་དེབ་གཡར་གར་འགྲོ་གི་ཡོད།",
+      "answerTranslit": "nga deb g.yar gar 'gro gi yod /"
+    },
+    {
+      "id": "bolh5-lhr-er2",
+      "source": "LhasaReader",
+      "sourceRef": "《拉薩口語讀本》第 5 課 §5.5 語氣詞 དོ p.86 (PDF p.89)",
+      "lessonGroup": "拉薩口語讀本 L5",
+      "itemNumber": "L5 §5.5 邀約語氣選擇",
+      "readerPage": 89,
+      "kind": "mcq",
+      "linkedTopicZh": "共同行動號召語氣詞 དོ",
+      "promptZh": "在《拉薩口語讀本》第 5 課中，想熱情招呼朋友「咱倆一塊兒走吧！」，句尾動詞 འགྲོ 後應加哪個語氣詞？",
+      "stimulusScript": "ང་གཉིས་མཉམ་དུ་འགྲོ་ ___",
+      "stimulusTranslit": "nga gnyis mnyam du 'gro ___",
+      "answer": "དོ（འགྲོ་དོ། 表招呼對方共同行動）",
+      "rawGloss": "\\num (LHR.L5.E2)\n\\ex 《拉薩口語讀本》第 5 課 §5.5 語氣詞 དོ 練習（p.89）\n\\gla ང་གཉིས་ མཉམ་དུ་ འགྲོ་དོ།\n\\glb nga.gnyis mnyam.du 'gro-do\n\\glc 我們倆 一起 走-HORT\n\\ft 咱倆一塊兒走吧！",
+      "authorCommentaryLabel": "《拉薩口語讀本》原著語法註解",
+      "authorCommentaryZh": "《拉薩口語讀本》§5.5 舉 འགྲོ་དོ（走吧！）與 བྱེད་དོ（幹吧！）兩例說明 དོ 的共同邀約語氣。",
+      "explanationZh": "དོ 專表「咱們一起……吧」，不可與過去目擊 སོང 或客觀事實 རེད 混用。",
+      "options": [
+        "དོ（འགྲོ་དོ། 表招呼對方共同行動）",
+        "སོང་（འགྲོ་སོང་། 表已經走了）",
+        "བཞག་（འགྲོ་བཞག 表結果推斷）",
+        "པས（འགྲོ་པས། 表是非疑問）"
+      ]
+    },
+    {
+      "id": "bolh5-lhr-er3",
+      "source": "LhasaReader",
+      "sourceRef": "《拉薩口語讀本》第 4 課 §4.4 禮貌請求 p.66 (PDF p.66)",
+      "lessonGroup": "拉薩口語讀本 L4",
+      "itemNumber": "禮貌請求句改寫",
+      "readerPage": 66,
+      "kind": "transform",
+      "linkedTopicZh": "將光桿動詞改寫為禮貌請求式 རོགས་གནང",
+      "promptZh": "將「請告訴我（བཤད 告訴）」用《拉薩口語讀本》第 4 課所學的禮貌請求助動詞 རོགས་གནང 寫成完整句子「請您告訴我」：",
+      "stimulusScript": "ང་ལ་བཤད",
+      "stimulusTranslit": "nga la bshad",
+      "answer": "ང་ལ་བཤད་རོགས་གནང་།",
+      "rawGloss": "\\num (LHR.L4.E3)\n\\ex 《拉薩口語讀本》第 4 課禮貌請求改寫（p.66）\n\\gla ང་ལ་ བཤད་ རོགས་གནང་།\n\\glb nga-la bshad rogs.gnang\n\\glc 1SG-DAT 說/告訴 請.POL.IMP\n\\ft 請您告訴我。",
+      "authorCommentaryLabel": "《拉薩口語讀本》原著語法註解",
+      "authorCommentaryZh": "《拉薩口語讀本》第 4 課將 རོགས་གནང 註釋為「請××（加在動詞後面，表示請您幹××）」。",
+      "explanationZh": "賓語／對象「向我」用 ང་ལ，動詞 བཤད 後直接加 རོགས་གནང 即得體而自然。",
+      "answerScript": "ང་ལ་བཤད་རོགས་གནང་།",
+      "answerTranslit": "nga la bshad rogs gnang /"
     }
   ],
   "vocab": [

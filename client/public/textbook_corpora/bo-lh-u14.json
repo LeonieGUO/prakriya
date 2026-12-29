@@ -608,6 +608,54 @@
       "authorCommentaryZh": "Tournadre L18 對話示範 `ན་འགྲིག་གི་རེད` 的肯定許可回應，並呈現「睡」`གཟིམ`（普通 `ཉལ`）與「留住」`བཞུགས`（普通 `སྡོད`）兩大必背待客敬語動詞。",
       "authorCommentaryLabel": "Tournadre & Dorje 原著解析",
       "analysisZh": "下句客人米歇爾回應自己會住兩三天時，立刻準確切回普通動詞 `ཉི་མ་གཉིས་གསུམ་སྡོད་ཀྱི་ཡིན`。"
+    },
+    {
+      "id": "bolh14-lhr-ex1",
+      "grammarBlockIndex": 0,
+      "source": "LhasaReader",
+      "sourceRef": "《拉薩口語讀本》第 14 課〈參觀布達拉宮〉§14.2.1–14.2.2 測度語氣 p.270 (PDF p.267)",
+      "lessonGroup": "拉薩口語讀本 L14",
+      "itemNumber": "L14 §14.2 測度語氣對比",
+      "readerPage": 267,
+      "script": "ལྷ་སའི་དབྱར་ཁའི་གནམ་གཤིས་གྲང་མོའང་མི་འདུག་ཚ་པོའང་མི་འདུག ཡག་པོ་ཡོད་པ་རེད།",
+      "translit": "lha sa'i dbyar kha'i gnam gshis grang mo'ang mi 'dug tsha po'ang mi 'dug / yag po yod pa red /",
+      "translationZh": "噢！原來拉薩夏天的天氣既不冷也不熱，真好啊！（ཡོད་པ་རེད 表恍然得知「原來有／原來如此」）",
+      "rawGloss": "\\num (LHR.L14.2)\n\\ex 《拉薩口語讀本》第 14 課 §14.2.1：恍然得知語氣 ཡོད་པ་རེད（p.267）\n\\gla ལྷ་སའི་ དབྱར་ཁའི་ གནམ་གཤིས་ ཡག་པོ་ ཡོད་པ་རེད།\n\\glb lha.sa-'i dbyar.kha-'i gnam.gshis yag.po yod.pa.red\n\\glc 拉薩-GEN 夏天-GEN 天氣 好 EX.MIRATIVE/FACT\n\\ft 原來拉薩夏天的天氣這麼好啊！",
+      "authorCommentaryLabel": "《拉薩口語讀本》原著語法註解",
+      "authorCommentaryZh": "《拉薩口語讀本》§14.2.1–14.2.2 精闢對比兩組口語測度尾：ཡོད་པ་རེད（原來有這回事／經了解恍然得知）vs. ཡོད་ཀྱི་རེད（憑經驗推測大概有，如「您去過拉薩，大概參觀過布達拉宮」）。",
+      "analysisZh": "對比第 14 課原書例句「原來咱們班有 25 人呐！」與「您倆是朋友，他的情況您大概知道（མཁྱེན་གྱི་ཡོད་ཀྱི་རེད）」，可精準掌握敬語對話中的推測與驚覺語氣。"
+    },
+    {
+      "id": "bolh14-lhr-ex2",
+      "grammarBlockIndex": 0,
+      "source": "LhasaReader",
+      "sourceRef": "《拉薩口語讀本》第 14 課生詞與敬語〈參觀布達拉宮〉p.265–268 (PDF p.264, 267)",
+      "lessonGroup": "拉薩口語讀本 L14",
+      "itemNumber": "L14 敬語動詞 གཟིགས / མཁྱེན / བཞེངས",
+      "readerPage": 264,
+      "script": "ཁྱེད་རང་སྔོན་མ་ལྷ་སར་ཕེབས་མྱོང་ན། ཕོ་བྲང་པོ་ཏ་ལར་གཟིགས་སྐོར་གནང་ཡོད་ཀྱི་རེད།",
+      "translit": "khyed rang sngon ma lha sar phebs myong na / pho brang po ta lar gzigs skor gnang yod kyi red /",
+      "translationZh": "您以前去過拉薩的話，大概參觀過布達拉宮吧。（完整敬語鏈：ཕེབས・གཟིགས་སྐོར་གནང・ཡོད་ཀྱི་རེད）",
+      "rawGloss": "\\num (LHR.L14.3)\n\\ex 《拉薩口語讀本》第 14 課：完整敬語詞彙與推測 ཡོད་ཀྱི་རེད（p.267）\n\\gla ཁྱེད་རང་ སྔོན་མ་ ལྷ་སར་ ཕེབས་མྱོང་ན། ཕོ་བྲང་པོ་ཏ་ལར་ གཟིགས་སྐོར་གནང་ ཡོད་ཀྱི་རེད།\n\\glb khyed.rang sngon.ma lha.sa-r phebs-myong-na pho.brang.po.ta.la-r gzigs.skor.gnang yod.kyi.red\n\\glc 2SG.HON 以前 拉薩-LOC 去.HON-EXP-COND 布達拉宮-LOC 參觀.HON EX.EPIST.PROB\n\\ft 您以前去過拉薩的話，大概參觀過布達拉宮吧。",
+      "authorCommentaryLabel": "《拉薩口語讀本》原著語法註解",
+      "authorCommentaryZh": "《拉薩口語讀本》第 14 課圍繞「參觀布達拉宮」引入一整套高階拉薩敬語：ཕེབས（去・敬）、གཟིགས་སྐོར་གནང（參觀・敬）、བཞེངས（建立・敬）、མཁྱེན（知道・敬），並結合推測尾 ཡོད་ཀྱི་རེད 使敬語對話委婉得體。",
+      "analysisZh": "留意本句敬語一致性：主語用 ཁྱེད་རང，去用 ཕེབས，參觀用 གཟིགས་སྐོར（敬語「看」གཟིགས ＋ 巡遊 སྐོར）配輕動詞敬語 གནང，絕不可混用普通詞 བལྟ 或 བྱེད。"
+    },
+    {
+      "id": "bolh14-lhr-ex3",
+      "grammarBlockIndex": 1,
+      "source": "LhasaReader",
+      "sourceRef": "《拉薩口語讀本》第 14 課 §14.4 自動與使動動詞配對 p.272 (PDF p.268–269)",
+      "lessonGroup": "拉薩口語讀本 L14",
+      "itemNumber": "L14 §14.4 自動／使動動詞對",
+      "readerPage": 268,
+      "script": "བཅག་ vs. ཆག · བཅད་ vs. ཆད · བསྙལ་ vs. ཉལ།",
+      "translit": "bcag vs. chag · bcad vs. chad · bsnyal vs. nyal",
+      "translationZh": "砸碎 vs. 碎了 · 砍斷 vs. 斷了 · 哄睡 vs. 睡著（拉薩口語核心使動—自動對立）",
+      "rawGloss": "\\num (LHR.L14.4)\n\\ex 《拉薩口語讀本》第 14 課 §14.4：拉薩話使動（及物）與自動（不及物）配對（p.268–269）\n\\gla བཅག་ ཆག་ བཅད་ ཆད་ བསྙལ་ ཉལ།\n\\glb bcag chag bcad chad bsnyal nyal\n\\glc 砸碎.CAUS.PST 碎了.INTR.PST 砍斷.CAUS.PST 斷了.INTR.PST 哄睡.CAUS.PST 睡.INTR\n\\ft 砸碎／碎了；砍斷／斷了；哄睡／睡著。",
+      "authorCommentaryLabel": "《拉薩口語讀本》原著語法註解",
+      "authorCommentaryZh": "《拉薩口語讀本》§14.4 列舉多組拉薩口語日常必備的使動／自動動詞對，如原書對話：「暖瓶誰砸碎（བཅག）的？我沒砸（མ་བཅག），碰一下桌子自己摔碎（ཆག）了！」。",
+      "analysisZh": "語音上使動（他動）多帶清不送氣／高調前加（བཅག [tɕaʔ˥˧]、བཅད [tɕɛʔ˥˧]），自動（不及物）則為送氣（ཆག [tɕʰaʔ˥˧]、ཆད [tɕʰɛʔ˥˧]），與古典藏語造詞律一脈相承。"
     }
   ],
   "readings": [
@@ -661,6 +709,24 @@
       "walkthroughZh": "這段對話緊密串接本單元兩大文法：`nyal khang min 'gro` 展示推測助詞 `min 'gro` 的肯定猜測用法；`phru gu tsho'i nyal sa` 展示 `-sa` 名物化；而「睡」分別對孩子用普通詞 `nyal sa`、對客人用敬語 `gzim na`，「住／坐」用敬語 `bzhugs`，極其自然。",
       "authorCommentaryZh": "Tournadre 註解：`lhod lhod byas` 是形容詞 `lhod lhod` 加 `byas` 構成方式副詞（「安閒自在地」）；`yar phebs` 用方向詞 `yar`（「往上／往裡」）表示「請進來」。",
       "authorCommentaryLabel": "Tournadre & Dorje 原著解析"
+    },
+    {
+      "id": "bolh14-lhr-rd1",
+      "source": "LhasaReader",
+      "sourceRef": "《拉薩口語讀本》第 14 課課文精編〈參觀布達拉宮〉p.265–271 (PDF p.263–267)",
+      "lessonGroup": "拉薩口語讀本 L14",
+      "readerPage": 264,
+      "titleZh": "《拉薩口語讀本》第 14 課敬語會話：參觀紅山布達拉宮與敬語測度",
+      "linkedTopics": [
+        "完整敬語系統 ཞེ་ས",
+        "推測語氣 ཡོད་ཀྱི་རེད",
+        "恍然語氣 ཡོད་པ་རེད",
+        "自動與使動配對"
+      ],
+      "rawGloss": "\\num (LHR.L14.R1)\n\\ex 《拉薩口語讀本》第 14 課〈參觀布達拉宮〉敬語對話選讀（p.264–267）\n\\gla ཕོ་བྲང་པོ་ཏ་ལ་ དམར་པོ་རིའི་ སྒང་ལ་ བཞེངས་པ་རེད། ཐོག་བརྩེགས་ བཅུ་གསུམ་ ཡོད་པ་རེད། ཁྱེད་རང་གིས་ དེའི་ ལོ་རྒྱུས་ མཁྱེན་གྱི་ ཡོད་ཀྱི་རེད།\n\\glb pho.brang.po.ta.la dmar.po.ri-'i sgang-la bzhengs-pa.red thog.brtsegs bcu.gsum yod.pa.red khyed.rang-gis de-'i lo.rgyus mkhyen-gyi yod.kyi.red\n\\glc 布達拉宮 紅山-GEN 山頂-LOC 建立.HON-PST.FACT 樓層 十三 EX.FACT 2SG.HON-ERG 那-GEN 歷史 知道.HON-IPFV EX.PROB\n\\ft 布達拉宮修建於紅山之巔，共有十三層樓；您大概了解它的歷史吧。",
+      "walkthroughZh": "本語篇取材自《拉薩口語讀本》第 14 課〈參觀〉核心生詞與語法點（PDF p.264–267）：① 歷史建築敬語動詞 `བཞེངས`（興建・敬）；② 專名 `ཕོ་བྲང་པོ་ཏ་ལ`（布達拉宮）與 `དམར་པོ་རི`（紅山）；③ 敬語心理動詞 `མཁྱེན`（知道・敬，對應普通詞 ཤེས）配合推測尾 `ཡོད་ཀྱི་རེད`（大概……吧），體現高階拉薩藏語的優雅禮貌語域。",
+      "authorCommentaryLabel": "《拉薩口語讀本》原著語法註解",
+      "authorCommentaryZh": "《拉薩口語讀本》第 14 課借「參觀布達拉宮」將歷史文化詞彙、高階敬語動詞與認識測度語氣無縫融合。"
     }
   ],
   "exercises": [
@@ -1602,6 +1668,74 @@
         "ཕུལ (phul · 一般謙語，未抬高施事者)",
         "གནང (gnang · 一般敬語，表上賜下)"
       ]
+    },
+    {
+      "id": "bolh14-lhr-er1",
+      "source": "LhasaReader",
+      "sourceRef": "《拉薩口語讀本》第 14 課 §14.2 測度語氣 p.270 (PDF p.267)",
+      "lessonGroup": "拉薩口語讀本 L14",
+      "itemNumber": "ཡོད་པ་རེད vs. ཡོད་ཀྱི་རེད 語氣辨異",
+      "readerPage": 267,
+      "kind": "mcq",
+      "linkedTopicZh": "恍然得知 ཡོད་པ་རེད 與經驗推測 ཡོད་ཀྱི་རེད",
+      "promptZh": "依《拉薩口語讀本》第 14 課 §14.2，當你想對朋友說「你們倆是好朋友，他的情況您大概知道（憑經驗推測）」，句尾應選用：",
+      "stimulusScript": "ཁྱེད་རང་གིས་ཁོང་གི་གནས་ཚུལ་མཁྱེན་གྱི་ ___",
+      "stimulusTranslit": "khyed rang gis khong gi gnas tshul mkhyen gyi ___",
+      "answer": "ཡོད་ཀྱི་རེད（表憑經驗或感覺推測「大概有／大概知道」）",
+      "rawGloss": "\\num (LHR.L14.E1)\n\\ex 《拉薩口語讀本》第 14 課 §14.2.2 推測語氣（p.267）\n\\gla ཁྱེད་རང་གིས་ ཁོང་གི་ གནས་ཚུལ་ མཁྱེན་གྱི་ཡོད་ཀྱི་རེད།\n\\glb khyed.rang-gis khong-gi gnas.tshul mkhyen-gyi.yod.kyi.red\n\\glc 2SG.HON-ERG 3SG.HON-GEN 情況 知道.HON-IPFV.PROB\n\\ft 他的情況您大概知道吧。",
+      "authorCommentaryLabel": "《拉薩口語讀本》原著語法註解",
+      "authorCommentaryZh": "《拉薩口語讀本》p.267 明確對比：§14.2.1 ཡོད་པ་རེད 表「原來有這回事」，§14.2.2 ཡོད་ཀྱི་རེད 表「大概有／可能有」。",
+      "explanationZh": "原書此例句（PDF p.267）正以 མཁྱེན་གྱི་ཡོད་ཀྱི་རེད 示範委婉推測對方對友人近況的了解。",
+      "options": [
+        "ཡོད་ཀྱི་རེད（表憑經驗或感覺推測「大概有／大概知道」）",
+        "འདུག（表說話人親眼看見對方腦中所知）",
+        "པ་ཡིན（表第一人稱自主過去行為）",
+        "བྱུང་（表事件朝向第一人稱發生）"
+      ]
+    },
+    {
+      "id": "bolh14-lhr-er2",
+      "source": "LhasaReader",
+      "sourceRef": "《拉薩口語讀本》第 14 課 §14.4 使動與自動 p.272 (PDF p.268–269)",
+      "lessonGroup": "拉薩口語讀本 L14",
+      "itemNumber": "使動 བཅག vs. 自動 ཆག 辨異",
+      "readerPage": 269,
+      "kind": "mcq",
+      "linkedTopicZh": "使動（及物）與自動（不及物）動詞選詞",
+      "promptZh": "依《拉薩口語讀本》第 14 課 §14.4 例句（1），孩子解釋「我沒砸碎暖瓶，是它自己摔碎的」，兩處「砸碎（人為他動）」與「摔碎（自然自動）」依序應選哪一對動詞過去幹？",
+      "stimulusScript": "ངས་མ་___། རང་བཞིན་གྱིས་___སོང་།",
+      "stimulusTranslit": "ngas ma ___ / rang bzhin gyis ___ song /",
+      "answer": "བཅག（砸碎・使動）與 ཆག（碎了・自動）",
+      "rawGloss": "\\num (LHR.L14.E2)\n\\ex 《拉薩口語讀本》第 14 課 §14.4 བཅག / ཆག 配對（p.269）\n\\gla ངས་ མ་བཅག ཆག་སོང་།\n\\glb nga-s ma-bcag chag-song\n\\glc 1SG-ERG NEG-砸碎.CAUS.PST 碎了.INTR.PST-PST.SENS\n\\ft 我沒砸，是它自己碎了。",
+      "authorCommentaryLabel": "《拉薩口語讀本》原著語法註解",
+      "authorCommentaryZh": "《拉薩口語讀本》§14.4 專表並列 བཅག/ཆག（砸碎/碎）、བཅད/ཆད（砍斷/斷）、བསྙལ/ཉལ（哄睡/睡）等使動自動對，並以打破暖瓶對話作首例。",
+      "explanationZh": "人為施加動作須用及物使動 བཅག（配作格 ངས），物體自行碎裂須用不及物自動 ཆག（配 སོང）。",
+      "options": [
+        "བཅག（砸碎・使動）與 ཆག（碎了・自動）",
+        "ཆག（砸碎）與 བཅག（碎了）",
+        "བཅད（砸碎）與 ཉལ（碎了）",
+        "ཉལ（砸碎）與 བསྙལ（碎了）"
+      ]
+    },
+    {
+      "id": "bolh14-lhr-er3",
+      "source": "LhasaReader",
+      "sourceRef": "《拉薩口語讀本》第 14 課敬語替換練習 p.267–272",
+      "lessonGroup": "拉薩口語讀本 L14",
+      "itemNumber": "普通語轉完整敬語句",
+      "readerPage": 267,
+      "kind": "transform",
+      "linkedTopicZh": "普通動詞 འགྲོ / བལྟ 轉換為敬語 ཕེབས / གཟིགས",
+      "promptZh": "將普通語句「ཁྱོད་རང་བོད་ལ་འགྲོ་མྱོང་ན། པོ་ཏ་ལར་ལྟ་སྐོར་བྱས་ཡོད་ཀྱི་རེད།」改寫為對長輩或賓客使用的完整拉薩敬語句：",
+      "stimulusScript": "ཁྱོད་རང་བོད་ལ་འགྲོ་མྱོང་ན། པོ་ཏ་ལར་ལྟ་སྐོར་བྱས་ཡོད་ཀྱི་རེད།",
+      "stimulusTranslit": "khyod rang bod la 'gro myong na / po ta lar lta skor byas yod kyi red /",
+      "answer": "ཁྱེད་རང་བོད་ལ་ཕེབས་མྱོང་ན། ཕོ་བྲང་པོ་ཏ་ལར་གཟིགས་སྐོར་གནང་ཡོད་ཀྱི་རེད།",
+      "rawGloss": "\\num (LHR.L14.E3)\n\\ex 《拉薩口語讀本》第 14 課普通語轉敬語練習（p.267）\n\\gla ཁྱེད་རང་ བོད་ལ་ ཕེབས་མྱོང་ན། ཕོ་བྲང་པོ་ཏ་ལར་ གཟིགས་སྐོར་གནང་ ཡོད་ཀྱི་རེད།\n\\glb khyed.rang bod-la phebs-myong-na pho.brang.po.ta.la-r gzigs.skor.gnang yod.kyi.red\n\\glc 2SG.HON 西藏-LOC 去.HON-EXP-COND 布達拉宮-LOC 參觀.HON EX.PROB\n\\ft 您去過西藏的話，大概參觀過布達拉宮吧。",
+      "authorCommentaryLabel": "《拉薩口語讀本》原著語法註解",
+      "authorCommentaryZh": "敬語轉換須全句連貫：代詞 ཁྱོད་རང → ཁྱེད་རང、去 འགྲོ → ཕེབས、看／參觀 ལྟ་སྐོར་བྱས → གཟིགས་སྐོར་གནང。",
+      "explanationZh": "切忌只改代詞 ཁྱེད་རང 卻漏改後面的動詞 འགྲོ 與 བྱས，否則在拉薩語社交場域會顯得半敬半俗。",
+      "answerScript": "ཁྱེད་རང་བོད་ལ་ཕེབས་མྱོང་ན། ཕོ་བྲང་པོ་ཏ་ལར་གཟིགས་སྐོར་གནང་ཡོད་ཀྱི་རེད།",
+      "answerTranslit": "khyed rang bod la phebs myong na / pho brang po ta lar gzigs skor gnang yod kyi red /"
     }
   ],
   "vocab": [

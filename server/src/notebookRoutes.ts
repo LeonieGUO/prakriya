@@ -1,3 +1,5 @@
+import * as fs from 'node:fs';
+import * as path from 'node:path';
 import { Router } from 'express';
 import { v4 as uuidv4 } from 'uuid';
 import {
@@ -13,6 +15,8 @@ import {
   type NotebookStudioKind,
   type NotebookStudioNote,
 } from './notebookService.js';
+import { PROJECT_ROOT, saveReaderDocument } from './readerStorage.js';
+import type { ReaderDocumentRecord } from './readerTypes.js';
 
 export function createNotebookRouter(): Router {
   const router = Router();
@@ -251,6 +255,125 @@ export function createNotebookRouter(): Router {
     }
     saveNotebookWorkspace(ws);
     res.json({ ok: true });
+  });
+
+  // Serve structured cross-textbook Knowledge Graph & Discoveries registry
+  router.get('/discoveries', (_req, res) => {
+    try {
+      const candidates = [
+        path.join(PROJECT_ROOT, 'client/dist/textbook_corpora/knowledge_graph.json'),
+        path.join(PROJECT_ROOT, 'client/public/textbook_corpora/knowledge_graph.json'),
+      ];
+      for (const p of candidates) {
+        if (fs.existsSync(p)) {
+          res.json(JSON.parse(fs.readFileSync(p, 'utf-8')));
+          return;
+        }
+      }
+      res.status(404).json({ error: 'knowledge_graph.json not found' });
+    } catch (err) {
+      res.status(500).json({ error: err instanceof Error ? err.message : String(err) });
+    }
+  });
+
+  // Run cross-textbook association synthesis on selected sources AND persist back into Knowledge Base as a permanent source!
+  router.post('/discover-synthesis', async (req, res) => {
+    try {
+      const body = req.body || {};
+      const ws = loadNotebookWorkspace();
+      const selectedDocIds = Array.isArray(body.selectedDocIds)
+        ? body.selectedDocIds.filter((x: unknown): x is string => typeof x === 'string')
+        : ws.selectedDocIds;
+      const focusTopic = String(body.topic || '').trim();
+
+      if (selectedDocIds.length === 0) {
+        res.status(400).json({ error: '請先在左側勾選至少一份教材來源' });
+        return;
+      }
+
+      const synthPrompt = focusTopic
+        ? `請深度整理並結構化已勾選來源中有關「${focusTopic}」的跨教材關聯、術語異同、歷時演化或教學互補發現，提出 3–5 點具體且附 [S# §#] 出處的新洞見與對照表。`
+        : '請深度掃描已勾選的多部教材來源，發掘其中跨書的結構關聯、學者觀點分歧、術語對應與歷時演化線索，整理出 3–5 點附精確 [S# §#] 出處的新研究發現。';
+
+      const result = await runNotebookChatStream({
+        question: synthPrompt,
+        selectedDocIds,
+        onDelta: () => {},
+      });
+
+      const now = new Date().toISOString();
+      const docId = `kb-discovery-custom-${uuidv4().slice(0, 8)}`;
+      const titleCore =
+        focusTopic ||
+        result.sourceRefs
+          .slice(0, 2)
+          .map((s) => s.docTitle.split(/[:：(（]/)[0].trim())
+          .join(' × ');
+      const docTitle = `【知識庫新發現】${titleCore}`;
+
+      // Split markdown response into structured paragraphs
+      const sections = result.answer
+        .split(/\n{2,}/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+
+      const paragraphs = [
+        {
+          id: `${docId}-intro`,
+          index: 0,
+          kind: 'paragraph' as const,
+          source: `**${docTitle}**\n\n由雲端教材知識庫對 **${result.sourceRefs.length} 份原典來源**（${result.sourceRefs
+            .slice(0, 5)
+            .map((r) => `《${r.docTitle}》`)
+            .join('、')}）進行跨書結構化發掘生成，並已自動回補入知識庫作為永久可檢索來源。`,
+          translation: `Structured cross-textbook discovery synthesized from ${result.sourceRefs.length} library sources (${result.engineUsed}) and indexed back into the Knowledge Base.`,
+          pageRange: '發現總覽',
+          pageNumber: 1,
+        },
+        ...sections.map((sec, i) => ({
+          id: `${docId}-p-${i + 1}`,
+          index: i + 1,
+          kind: sec.startsWith('#') ? ('heading' as const) : ('paragraph' as const),
+          headingLevel: sec.startsWith('###') ? 3 : sec.startsWith('#') ? 2 : undefined,
+          source: sec,
+          translation: '',
+          pageRange: `發現 §${i + 1}`,
+          pageNumber: i + 2,
+        })),
+      ];
+
+      const newDoc: ReaderDocumentRecord = {
+        id: docId,
+        title: docTitle,
+        authors: `Prakriyā 知識庫發現引擎（${result.engineUsed}）`,
+        citation: `跨書結構化新發現 · 整合 ${result.sourceRefs.length} 份教材來源（${new Date().toLocaleDateString('zh-TW')}）。`,
+        sourceLang: 'zh',
+        category: 'online_resource',
+        originType: 'markdown',
+        folderId: 'folder-kb-discoveries',
+        tags: ['知識庫發現', '跨書對勘', 'AI 結構化'],
+        paragraphs,
+        createdAt: now,
+        updatedAt: now,
+      };
+
+      const savedDoc = saveReaderDocument(newDoc);
+
+      // Automatically add newly created discovery back into active NotebookLM sources!
+      const freshWs = loadNotebookWorkspace();
+      if (!freshWs.selectedDocIds.includes(savedDoc.id)) {
+        freshWs.selectedDocIds = [savedDoc.id, ...freshWs.selectedDocIds];
+        saveNotebookWorkspace(freshWs);
+      }
+
+      res.status(201).json({
+        document: savedDoc,
+        engineUsed: result.engineUsed,
+        sourceRefs: result.sourceRefs,
+      });
+    } catch (err) {
+      res.status(500).json({ error: err instanceof Error ? err.message : String(err) });
+    }
   });
 
   // Synthesize & stream Audio Overview podcast turn audio (cached M4A)

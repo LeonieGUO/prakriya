@@ -9,6 +9,7 @@ import type {
 const SEED_TS = '2026-12-24T00:00:00.000Z';
 
 export const READER_FOLDER_IDS = {
+  KB_DISCOVERIES: 'folder-kb-discoveries',
   ONLINE_SANSKRIT: 'folder-online-sanskrit',
   ONLINE_TIBETAN: 'folder-online-tibetan',
   TEXTBOOKS_SANSKRIT: 'folder-textbooks-sanskrit',
@@ -19,6 +20,14 @@ export const READER_FOLDER_IDS = {
 
 export function getSeedFolders(): ReaderFolderRecord[] {
   return [
+    {
+      id: READER_FOLDER_IDS.KB_DISCOVERIES,
+      name: '知識庫結構化發現與跨書關聯',
+      description: '從全庫原典教材結構化整理發掘的跨書對勘總譜、歷時演化與類型學專題報告（自動納入 NotebookLM 來源）',
+      icon: 'sparkles',
+      createdAt: SEED_TS,
+      links: [],
+    },
     {
       id: READER_FOLDER_IDS.ONLINE_SANSKRIT,
       name: '梵語線上課程與語料庫',

@@ -1570,7 +1570,44 @@
       "analysisZh": "展示名詞短語中專名同位語與 `zhes bya ba zhig` 結構。"
     }
   ],
-  "readings": [],
+  "readings": [
+    {
+      "id": "bocl1-b22-rd1",
+      "source": "Bialek2022",
+      "sourceRef": "Bialek 2022 L1–L3 Corpus Reading (MB D 139r2, 140r6 & GLR 22r5) p.56, 61 (PDF p.69, 74)",
+      "lessonGroup": "Bialek L1–L3",
+      "readerPage": 74,
+      "titleZh": "Bialek 第 1–3 課原典入門精讀：《賢愚經》大車王與摩訶薩埵名謂句組",
+      "linkedTopics": [
+        "名詞短語右向擴展",
+        "群體格標記 (Gruppenflexion)",
+        "處所格 ན་ 與存在 ཡོད",
+        "判斷繫詞 ཡིན"
+      ],
+      "rawGloss": "\\num (B22.U1.R1)\n\\ex Bialek 2022 L2–L3 原典入門句組（MB D 139r2, 140r6 & GLR 22r5, PDF p.69, 74）\n\\gla འཛམ་བུ་གླིང་ འདི་ ན་ རྒྱལ་པོ་ ཤིང་རྟ་ཆེན་པོ་ ཡོད། བདག་ རྒྱལ་བུ་ སེམས་ཅན་ཆེན་པོ་ ཡིན། ང་ དགེ་བསྙེན་ ཡིན།\n\\glb 'dzam.bu.gling 'di na rgyal.po shing.rta.chen.po yod bdag rgyal.bu sems.can.chen.po yin nga dge.bsnyen yin\n\\glc 瞻部洲 此 LOC 國王 大車(專名) 存在 1SG.HUM 王子 摩訶薩埵 COP 1SG 優婆塞/近事男 COP\n\\ft 此瞻部洲有大車王。我是王子摩訶薩埵。我是近事男（優婆塞）。",
+      "walkthroughZh": "本篇精讀集結 Bialek（2022）第 2–3 課最早出現的三句真實古典藏文原典句（出《賢愚經》MB D 139r2、140r6 與《王統世系明鏡》GLR 22r5），專為零基礎古典藏語學習者貫通本單元核心規則：① 右向擴展與群體屈折：`[འཛམ་བུ་གླིང་འདི་]ན་` 中指示詞 `འདི` 後置修飾核心名詞，處所格 `ན` 僅附於整個短語末端；② 主格零標記（絕對格 ABS）與基本 SOV 語序；③ 存在動詞 `ཡོད`（某處有某人）與判斷繫詞 `ཡིན`（甲是乙）的清晰分工；④ 謙稱代詞 `བདག`（我・謙）與普通代詞 `ང་` 的初階辨認。",
+      "authorCommentaryLabel": "Bialek 原著註釋",
+      "authorCommentaryZh": "Bialek 在 L2（p.52）與 L3（p.61）指出：古典藏語名謂句 `[S]ABS [P]ABS ཡིན` 不分人稱與單複數，且 `འཛམ་བུ་གླིང་འདི་ན` 展現了藏語典型的黏著語「群體屈折（Gruppenflexion）」。"
+    },
+    {
+      "id": "bocl1-hahn-rd2",
+      "source": "Hahn",
+      "sourceRef": "Hahn《Textbook of Classical Literary Tibetan》Lesson 6 §6.5–6.6 p.36–37 (PDF p.42–43)",
+      "lessonGroup": "Hahn L6",
+      "readerPage": 42,
+      "titleZh": "Hahn 第 6 課原典入門精讀：不定助詞 ཞིག、句末終結助詞 འོ 與是非問句 འམ",
+      "linkedTopics": [
+        "不定助詞 cig/zhig/shig",
+        "終結助詞 slar bsdu ('o)",
+        "終結助詞作獨立繫詞",
+        "是非疑問終結助詞 'am"
+      ],
+      "rawGloss": "\\num (HAHN.U1.R2)\n\\ex Hahn Lesson 6 §6.5–6.6 經典教學連句：終結助詞 འོ 與疑問助詞 འམ 同化示範（PDF p.42–43）\n\\gla ཉི་མ་ འཆར་ རོ། བུ་མོ་ མཛེས་པ་ སྐྱེས་ སོ། བྲམ་ཟེ་ དེ་ དབུལ་པོ་ ཞིག་ གོ། ཁྱིམ་ དེ་ ཆེན་པོའོ། མི་ དེ་ དགྲ་ ཡིན་ ནམ།\n\\glb nyi.ma 'char ro bu.mo mdzes.pa skyes so bram.ze de dbul.po zhig go khyim de chen.po-'o mi de dgra yin nam\n\\glc 太陽 升起 FNL(-r同化) 女孩 美麗 誕生.PST FNL(-s同化) 婆羅門 那 貧窮者 INDF FNL.COP(-g同化) 房屋 那 大-FNL.COP 人 那 敵人 COP Q(-n同化)\n\\ft 太陽升起了。一位美麗的女孩誕生了。那個婆羅門是個窮人。那棟房子很大。那個人是敵人嗎？",
+      "walkthroughZh": "本篇選自 Michael Hahn《古典書面藏語教材》第 6 課核心範例句組（PDF p.42–43），將本單元第二個語法板塊的「不定助詞與終結助詞音韻同化表」全部活學活用：① 動詞句終結：`འཆར་རོ`（-ར 尾複製 ར+ོ）、`སྐྱེས་སོ`（-ས 尾複製 ས+ོ）；② 終結助詞兼代繫詞 `ཡིན`：`དབུལ་པོ་ཞིག་གོ`（不定助詞 `ཞིག` 接開音節 `པོ`，再由 `-ག` 觸發 `གོ` 兼表「是一個窮人」）、`ཆེན་པོའོ`（元音尾直接黏附 `འོ` 不留音節點）；③ 是非疑問終結助詞 `འམ` 遇 `-ན` 同化為 `ནམ`（`ཡིན་ནམ`）。",
+      "authorCommentaryLabel": "Hahn 原著註釋",
+      "authorCommentaryZh": "Hahn 在 §6.5（p.36）區分終結助詞 `འོ` 兩大語用：接於動詞後僅標記陳述句終結（不另譯），接於名詞／形容詞後則兼充獨立判斷繫詞（相當於 `ཡིན་ནོ`）。"
+    }
+  ],
   "exercises": [
     {
       "id": "bo-cl-u01-b22-l1-q01",

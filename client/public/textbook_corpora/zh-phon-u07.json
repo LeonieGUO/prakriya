@@ -252,9 +252,98 @@
       "authorCommentaryLabel": "音韻學教材原著講解要點",
       "authorCommentaryZh": "不僅宕江曾梗，通攝與山攝入聲亦存在深刻文白分層：通攝三等屋韻「六」文讀 lù（保留於「六安、六合」地名及「陸」大寫），白讀 liù（保留三等 -i- 介音且韻腹圓唇複化為 -ou/-iu）；「熟」文讀 shú（熟悉），白讀 shóu（飯熟了）；山攝「血」文讀 xuè（血液），白讀 xiě（流血、雞血，失 -u- 轉開口且讀上聲）。",
       "analysisZh": "通觀全書入聲文白大律：當一個入聲字同時擁有兩個現代讀音時，讀作單元音（或帶撮口 üe）者幾乎必為「文讀層」（讀書音／書面複合詞），而讀作複元音（ai、ao、iao、ou、iu）或改讀開口者幾乎必為「白讀層」（北方活口語底層）。"
+    },
+    {
+      "id": "zhphon7-add-ex1",
+      "grammarBlockIndex": 0,
+      "source": "ZhPhonCorpus",
+      "sourceRef": "唐作藩《音韻學教程》第三章 §2 · 韻頭四呼定型",
+      "lessonGroup": "第 7 課 · 教材例證",
+      "itemNumber": "(19)",
+      "script": "中古二等見系開口滋生 -i- 介音：家（古牙切）→ jiā・江（古雙切）→ jiāng・間（古閑切）→ jiān",
+      "translit": "MC 家 kɣa¹ / 江 kɣɔŋ¹ / 間 kɣæn¹（均開二無 -j-）→ 近代生 -i- 並顎化為 jiā / jiāng / jiān",
+      "translationZh": "中古開口二等本無介音，但見系曉組（牙喉音）二等字在近代官話普遍滋生 -i- 介音並進一步顎化",
+      "authorCommentaryZh": "對比同屬開二的幫組「巴 bā、邦 bāng、班 bān」（不生 -i-）與見組「家 jiā、江 jiāng、間 jiān」（生 -i- 且顎化），即可看出中古二等「咽化／央化色彩」在舌根音後轉化為前高介音 -i- 的精妙條件音變！",
+      "authorCommentaryLabel": "音韻學教材原著要點",
+      "analysisZh": "① 幫組開二（巴、班、邦）保持開口呼；② 牙喉音開二（家、間、江、下、巷、學）一律生出齊齒介音 -i- 並觸發見系顎化（g/k/h → j/q/x）。"
+    },
+    {
+      "id": "zhphon7-add-ex2",
+      "grammarBlockIndex": 0,
+      "source": "ZhPhonCorpus",
+      "sourceRef": "王力《漢語語音史》§35 · 撮口呼（-y-）的誕生",
+      "lessonGroup": "第 7 課 · 教材例證",
+      "itemNumber": "(20)",
+      "script": "撮口呼歷史來源：居（九魚切）・權（巨員切）・君（舉云切）・月（魚厥切）",
+      "translit": "MC 合口三四等（-ju- / -jw-）融合為前圓唇元音／介音 y-（ü）：jū / quán / jūn / yuè",
+      "translationZh": "中古合口三等（-jw-）與魚虞韻三等在近代官話發生元音融合，催生全新的「撮口呼」",
+      "authorCommentaryZh": "中古《廣韻》只有「開口／合口 × 一二三四等」兩呼四等，尚無撮口呼；元明以降，合口三等（及少數合口四等如「玄、決」）的 `-j-` 與 `-w-` 相互同化，合成前圓唇音 `y-`（ü），最終形成明清「開、齊、合、撮」四呼格局。",
+      "authorCommentaryLabel": "音韻學教材原著要點",
+      "analysisZh": "① 凡普通話撮口呼（ü / üe / üan / ün）字，追本溯源幾乎全來自中古合口三等（含魚虞韻三等）與少數合口四等；② 唇音字（如非組「方、分」）與捲舌音字則因異化作用丟失前圓唇特徵，轉為開口或合口。"
+    },
+    {
+      "id": "zhphon7-add-ex3",
+      "grammarBlockIndex": 1,
+      "source": "ZhPhonCorpus",
+      "sourceRef": "唐作藩《音韻學教程》第三章 §2 · 蟹攝與效攝韻尾演變",
+      "lessonGroup": "第 7 課 · 教材例證",
+      "itemNumber": "(21)",
+      "script": "蟹攝開三四與止攝合流 vs. 效攝四等齊整演變：雞（古奚切）→ jī・祭（子例切）→ jì ｜ 高（古勞切）→ gāo・交（古肴切）→ jiāo",
+      "translit": "MC 蟹開三四 -iɛi / -ei → 併入止攝 -i（齊微部） ｜ 效攝一二三四等（豪肴宵蕭）→ -ao / -iao",
+      "translationZh": "蟹攝細音（齊祭韻）丟失主元音併入止攝 -i，效攝四等則全面保持 -u 尾分化為 -ao 與 -iao",
+      "authorCommentaryZh": "《廣韻》中「雞（蟹開四齊韻）」與「基（止開三之韻）」主元音迥異，但近代以來蟹攝三四等前元音高化併入止攝，現代同讀 jī；效攝一等「高 gāo」與二等「交 jiāo（見系生 -i-）」、三四等「嬌、澆 jiāo」則構成極整齊的洪細對立。",
+      "authorCommentaryLabel": "音韻學教材原著要點",
+      "analysisZh": "① 蟹攝一二等（改 gǎi、皆 jiē/jiāi）保留複元音或單元音化，三四等（祭、齊）全面高化歸 -i；② 遇攝（模魚虞）分化為 -u（古、夫）與 -ü（居、女），但唇音「夫、無」與捲舌「書、豬」讀 -u。"
+    },
+    {
+      "id": "zhphon7-add-ex4",
+      "grammarBlockIndex": 1,
+      "source": "ZhPhonCorpus",
+      "sourceRef": "王力《漢語語音史》§37 · 宕江梗曾四攝入聲文白異讀",
+      "lessonGroup": "第 7 課 · 教材例證",
+      "itemNumber": "(22)",
+      "script": "文白異讀經典三對：學（胡覺切）xué / xiáo ｜ 薄（傍各切）bó / báo ｜ 熟（殊六切）shú / shóu",
+      "translit": "MC 學 ɣɔk⁴（江開二入覺） / 薄 bɑk⁴（宕開一入鐸） / 熟 dʑjuk⁴（通合三入屋）",
+      "translationZh": "普通話中同一中古 -k 尾入聲字常並存「文讀（單韻母）」與「白讀（複韻母）」兩套歷史層次",
+      "authorCommentaryZh": "「學」在書面詞「學校」讀文讀 xué，在口語詞「學徒（老派）」讀 xiáo；「薄」在「薄弱」讀 bó，在「薄餅」讀 báo；「熟」在「熟悉」讀 shú，在「熟了」讀 shóu。這是北方口語 `-k` 尾元音化為 `-u/-i`（白讀）與後起官話文讀直接失尾（文讀）疊加的生動例證。",
+      "authorCommentaryLabel": "音韻學教材原著要點",
+      "analysisZh": "① 宕攝鐸藥韻與江攝覺韻的白讀常作 -ao / -iao（薄 báo、藥 yào、腳 jiǎo），文讀常作 -o / -üe（薄 bó、略 lüè、覺 jué）；② 梗曾攝入聲白讀多作 -ai / -ei（白 bái、黑 hēi、色 shǎi），文讀多作 -o / -e（伯 bó、色 sè）。"
     }
   ],
-  "readings": [],
+  "readings": [
+    {
+      "id": "zhphon7-add-rd1",
+      "source": "ZhPhonCorpus",
+      "sourceRef": "杜甫《春望》（757 CE，五言律詩）· 中古三套鼻音與入聲韻尾實證",
+      "lessonGroup": "第 7 課 · 原典選讀",
+      "titleZh": "杜甫《春望》韻腳與閉口韻解剖：深攝 -m 與真山 -n 的歷史合流",
+      "linkedTopics": [
+        "中古韻尾三大簡併潮",
+        "深咸攝 -m 併入 -n",
+        "入聲 -p/-t/-k 脫落與文白異讀"
+      ],
+      "rawGloss": "\\num (ZHP7.R1)\n\\ex 杜甫《春望》首四句（中古《廣韻》音讀與深攝韻腳「深・心・金・簪」）\n\\gla 國 破 山 河 在 ， 城 春 草 木 深 。 感 時 花 濺 淚 ， 恨 別 鳥 驚 心 。\n\\glb kwok phaH sræn ha dzojX , dzyeng tsyhwin tshawX muwk syim . komX dzyi xwae dzjenH lwijH , honH bjet tewX kjaeng sim .\n\\glc 德入-k 過開 山二-n 歌一 海一 ， 清三-ŋ 諄三-n 皓一 屋入-k 侵韻-m 。 感一-m 之三 麻二 線三-n 至三 ， 恨一-n 薛入-t 篠四 庚三-ŋ 侵韻-m 。\n\\ft 國都殘破但山河依舊存在，長安城春天草木深深茂盛。感傷時局連花兒也彷彿濺落淚珠，痛恨離別聽見鳥鳴也驚動內心。",
+      "walkthroughZh": "杜甫《春望》全詩四個韻腳「深、心、金、簪」在《廣韻》全屬**深攝侵韻（收雙唇鼻音韻尾 -m）**，且詩中同時出現了中古三套陽聲韻尾與入聲塞音韻尾的精彩切片：\n1. **閉口韻 -m 併入 -n**：韻腳「深 syim、心 sim、金 kim、簪 tsrim」以及詩中「感 komX」皆收 `-m` 尾；現代普通話一律演變為舌尖鼻音 `-n`（shēn, xīn, jīn, zān, gǎn），但在粵語仍嚴格收 `-m`（sam¹, gam¹, gam²）。\n2. **鼻音韻尾三分**：山（-n）、春（-n）、恨（-n）收 `-n`；城（-ŋ）、驚（-ŋ）收 `-ŋ`；深、心、感收 `-m`。\n3. **入聲韻尾消失**：國（kwok → guó）、木（muwk → mù）、別（bjet → bié）三個入聲字在唐代各自收 `-k`、`-k`、`-t`，今日普通話已完全脫落輔音韻尾並轉為開音節或複元音。",
+      "authorCommentaryLabel": "唐作藩《音韻學教程》第三章 §2 韻尾演變解讀",
+      "authorCommentaryZh": "唐宋詩詞壓深攝（侵韻）與咸攝（覃談鹽添咸銜嚴凡）韻腳時，絕不與臻山攝（-n 尾）通押，正是因為閉口韻尾 `-m` 直到明代中葉才在北方官話徹底併入 `-n`。"
+    },
+    {
+      "id": "zhphon7-add-rd2",
+      "source": "ZhPhonCorpus",
+      "sourceRef": "蘇軾《念奴嬌·赤壁懷古》（1082 CE）· 詞林正韻入聲與文白異讀實錄",
+      "lessonGroup": "第 7 課 · 原典選讀",
+      "titleZh": "蘇軾《念奴嬌·赤壁懷古》入聲韻腳（物・壁・雪・傑・滅）的韻母大分化",
+      "linkedTopics": [
+        "入聲韻尾脫落後主元音分化",
+        "文白異讀（白・百・藥・學）",
+        "十六攝演變總脈絡"
+      ],
+      "rawGloss": "\\num (ZHP7.R2)\n\\ex 蘇軾《念奴嬌·赤壁懷古》上片入聲押韻字音變對照\n\\gla 大 江 東 去 ， 浪 淘 盡 千 古 風 流 人 物 。 故 壘 西 邊 ， 人 道 是 三 國 周 郎 赤 壁 。\n\\glb daH kaewng tuwng khjoH , langH daw dzinX tshen kuX pjuwng ljuw nyin mjut . kuH lwijX sej pen , nyin dawX dzyeX sam kwok tsyuw lang tshyek pjek .\n\\glc 泰一 江二 東一 御三 ， 宕一 豪一 軫三 先四 姥一 東三 尤三 真三 物入-t 。 暮一 旨三 齊四 先四 ， 真三 皓一 紙三 談一 德入-k 尤三 唐一 昔入-k 昔入-k 。\n\\ft 長江浩蕩向東流去，波浪淘盡了千古的風流人物。舊營壘的西邊，人們說那就是三國時期周瑜破敵的赤壁。",
+      "walkthroughZh": "蘇軾此詞全篇以入聲字押韻（物・壁・雪・傑・發・滅・髮・月），在宋代詞韻（詞林正韻第十八部）中，`-t` 與 `-k` 尾業已弱化為喉塞音 `-ʔ`，故能渾然通押；但傳到現代普通話後，塞尾脫落導致韻母徹底分化：\n1. **臻攝物韻（-t）**：「物」mjut → 變為合口單元音 wù（-u）。\n2. **梗攝昔韻（-k）**：「壁」pjek → 變為齊齒單元音 bì（-i）；若換作同攝二等字「白、百、麥」，則出現文讀 bó/bò 與白讀 bái/bǎi/mài 的雙層分化！\n3. **山攝薛・月韻（-t）**：「雪 sjwet → xuě（-üe）」、「傑 gjet → jié（-ie）」、「滅 mjet → miè（-ie）」、「髮 pjwot → fà（-a）」，原為同押的入聲字今讀成 -u、-i、-üe、-ie、-a 五種完全不押韻的韻母！",
+      "authorCommentaryLabel": "王力《漢語語音史》§36 入聲韻母演變與文白異讀解讀",
+      "authorCommentaryZh": "凡遇「唐宋原為同押入聲，今讀分化出 -ai/-ei/-ao/-ou（白讀）vs. -o/-e/-u（文讀）」者（如白 bái/bó、學 xué/xiáo、藥 yào/yuè），正是中古梗、曾、宕、江四攝 `-k` 尾脫落過程中，白讀保留元音化滑音 `-i/-u` 而文讀直接失尾的歷史層次見證。"
+    }
+  ],
   "exercises": [
     {
       "id": "zhp-u07-exer01",
@@ -643,6 +732,44 @@
       "authorCommentaryLabel": "音韻學教材原著解析",
       "authorCommentaryZh": "唐作藩強調學習韻母演變不可零碎背單字，而應「以攝統韻、以呼御字」：十六攝合併為現代普通話的主要軌跡即——止遇蟹效流果假（七陰聲攝）＋通、宕江、曾梗、臻深、山咸（九陽聲與入聲攝）。",
       "explanationZh": "這八組涵蓋了從中古陰聲七攝到陽聲九攝的最核心對應，是從《廣韻》跨越《中原音韻》直達現代普通話韻母系統的完整地圖。"
+    },
+    {
+      "id": "zhphon7-add-exer1",
+      "source": "ZhPhonCorpus",
+      "sourceRef": "唐作藩《音韻學教程》第三章 §2 習題",
+      "lessonGroup": "第 7 課 · 鞏固練習",
+      "itemNumber": "Ex. 21",
+      "kind": "mcq",
+      "linkedTopicZh": "中古開口二等見系滋生 -i- 介音規律",
+      "promptZh": "中古「巴（幫母麻開二）」今讀 bā，「家（見母麻開二）」今讀 jiā；「邦（幫母江開二）」今讀 bāng，「江（見母江開二）」今讀 jiāng。造成同為中古開口二等卻在現代分裂為開口呼與齊齒呼的核心條件是什麼？",
+      "stimulusScript": "巴 bā vs. 家 jiā ｜ 邦 bāng vs. 江 jiāng",
+      "stimulusTranslit": "MC 巴 pɣa¹ / 家 kɣa¹ ｜ 邦 pɣɔŋ¹ / 江 kɣɔŋ¹",
+      "options": [
+        "中古開口二等韻中，唯獨見系曉組（牙喉音）聲母後滋生了前高介音 -i- 並進一步觸發顎化",
+        "幫母在中古原本讀作合口呼，後來才丟失 -u- 介音",
+        "「家、江」在《廣韻》原本屬於三等韻，只是後世誤寫在二等",
+        "現代普通話所有韻母逢見系聲母都必須變成齊齒呼"
+      ],
+      "answer": "中古開口二等韻中，唯獨見系曉組（牙喉音）聲母後滋生了前高介音 -i- 並進一步觸發顎化",
+      "explanationZh": "這是中古二等演變至普通話最標誌性的條件分化：牙喉音開二生 -i- 介音並顎化（家 jiā、間 jiān、江 jiāng、下 xià），而唇舌齒開二不生 -i-（巴 bā、班 bān、邦 bāng、山 shān）。",
+      "authorCommentaryLabel": "音韻學原典詳解",
+      "authorCommentaryZh": "本條聚焦【中古開口二等見系滋生 -i- 介音規律】：這是中古二等演變至普通話最標誌性的條件分化：牙喉音開二生 -i- 介音並顎化（家 jiā、間 jiān、江 jiāng、下 xià），而唇舌齒開二不生 -i-（巴 bā、班 bān、邦 bāng、山 shān）。"
+    },
+    {
+      "id": "zhphon7-add-exer2",
+      "source": "ZhPhonCorpus",
+      "sourceRef": "文白異讀與中古入聲來源解析練習",
+      "lessonGroup": "第 7 課 · 鞏固練習",
+      "itemNumber": "Ex. 22",
+      "kind": "parse",
+      "linkedTopicZh": "中古 -k 入聲字的文白異讀層次",
+      "promptZh": "請分析下列三組文白異讀字的中古攝別、韻尾，並指出哪個讀音是文讀、哪個讀音是白讀：(1) 白（bó / bái）；(2) 剝（bō / bāo）；(3) 勒（lè / lēi）。",
+      "stimulusScript": "白（傍陌切）｜ 剝（北角切）｜ 勒（盧則切）",
+      "stimulusTranslit": "白 MC bɐk⁴（梗入）｜ 剝 MC pɔk⁴（江入）｜ 勒 MC lək⁴（曾入）",
+      "answer": "(1) 白（梗攝開二陌韻 -k）：文讀 bó（如李白舊讀／伯）、白讀 bái（白色）；(2) 剝（江攝開二覺韻 -k）：文讀 bō（剝削）、白讀 bāo（剝皮）；(3) 勒（曾攝開一德韻 -k）：文讀 lè（勒令）、白讀 lēi（勒緊）。",
+      "explanationZh": "三字皆為中古 `-k` 尾入聲字：白讀保留 `-k` 尾弱化後的複元音滑音（-ai / -ao / -ei），文讀則直接丟失塞尾成為單元音韻母（-o / -e）。",
+      "authorCommentaryLabel": "音韻學原典詳解",
+      "authorCommentaryZh": "本條聚焦【中古 -k 入聲字的文白異讀層次】：三字皆為中古 `-k` 尾入聲字：白讀保留 `-k` 尾弱化後的複元音滑音（-ai / -ao / -ei），文讀則直接丟失塞尾成為單元音韻母（-o / -e）。"
     }
   ],
   "vocab": [

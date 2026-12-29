@@ -592,6 +592,54 @@
       "authorCommentaryZh": "Tournadre 附錄一總結道：從書面藏文跨越到標準口語，最大的結構躍遷正是「示證範疇（evidentiality）」——每一句口語謂語幾乎都強制標示說話者「怎麼知道這件事」。",
       "authorCommentaryLabel": "Tournadre & Dorje 原著解析",
       "analysisZh": "這也是為什麼 Prakriyā 將古典藏文（書面）與現代拉薩藏語（口語）設為獨立雙支柱並行教學的根本語言學理由。"
+    },
+    {
+      "id": "bolh15-lhr-ex1",
+      "grammarBlockIndex": 0,
+      "source": "LhasaReader",
+      "sourceRef": "《拉薩口語讀本》第 15 課 §15.3 時間構式「མ་ + 過去幹 + གོང་ལ」p.293 (PDF p.289)",
+      "lessonGroup": "拉薩口語讀本 L15",
+      "itemNumber": "L15 §15.3 強制否定「……之前」",
+      "readerPage": 289,
+      "script": "ལྷ་སར་མ་ཕྱིན་གོང་ལ། · ཁ་ལག་མ་བཟས་གོང་ལ།",
+      "translit": "lha sar ma phyin gong la / · kha lag ma bzas gong la /",
+      "translationZh": "去拉薩之前…… · 吃飯之前……（藏語表「做某事之前」強制用否定 མ་＋過去幹＋གོང་ལ）",
+      "rawGloss": "\\num (LHR.L15.3)\n\\ex 《拉薩口語讀本》第 15 課 §15.3：強制否定式時間狀語 མ་+PST+གོང་ལ（p.289）\n\\gla ལྷ་སར་ མ་ཕྱིན་ གོང་ལ། ཁ་ལག་ མ་བཟས་ གོང་ལ།\n\\glb lha.sa-r ma-phyin gong-la kha.lag ma-bzas gong-la\n\\glc 拉薩-LOC NEG-去.PST 之前-LOC 飯菜 NEG-吃.PST 之前-LOC\n\\ft 去拉薩之前……；吃飯之前……",
+      "authorCommentaryLabel": "《拉薩口語讀本》原著語法註解",
+      "authorCommentaryZh": "《拉薩口語讀本》§15.3 鄭重提醒漢語母語者：漢語可說肯定「去拉薩之前」或否定「沒去拉薩以前」，但拉薩藏語「只能用否定式 མ་…གོང་ལ（未做之前）配動詞過去詞幹，絕不能用肯定式」！",
+      "analysisZh": "此為本單元「避錯總整」最易出錯的語法陷阱之一：動詞務必取過去幹（ཕྱིན、བཟས）且前面必加過去否定詞 མ།。"
+    },
+    {
+      "id": "bolh15-lhr-ex2",
+      "grammarBlockIndex": 0,
+      "source": "LhasaReader",
+      "sourceRef": "《拉薩口語讀本》第 15 課 §15.1.6 要求主語加 ལ 之特殊動詞 p.291 (PDF p.287–288)",
+      "lessonGroup": "拉薩口語讀本 L15",
+      "itemNumber": "L15 §15.1.6 主語加 ལ 動詞群",
+      "readerPage": 287,
+      "script": "ཁྱེད་རང་ལ་སྤ་སེ་རག་སོང་ངས། ང་ལ་རག་བྱུང་། · ཁྱེད་རང་ལ་མིང་ག་རེ་ཟེར་གྱི་ཡོད།",
+      "translit": "khyed rang la spa se rag song ngas / nga la rag byung / · khyed rang la ming ga re zer gyi yod /",
+      "translationZh": "您拿到票了嗎？我拿到了。 · 您叫什麼名字？（རག/ཐོབ/དགོས/ཟེར 要求經歷者主語帶斜格 ལ）",
+      "rawGloss": "\\num (LHR.L15.1)\n\\ex 《拉薩口語讀本》第 15 課 §15.1.6：特殊動詞要求主語帶斜格 ལ（p.287）\n\\gla ཁྱེད་རང་ལ་ སྤ་སེ་ རག་སོང་ངས། ང་ལ་ རག་བྱུང་།\n\\glb khyed.rang-la spa.se rag-song-ngas nga-la rag-byung\n\\glc 2SG.HON-DAT 票 得到-PST.SENS-Q 1SG-DAT 得到-PST.EGO.RECP\n\\ft 您拿到票了嗎？我拿到了。",
+      "authorCommentaryLabel": "《拉薩口語讀本》原著語法註解",
+      "authorCommentaryZh": "《拉薩口語讀本》§15.1.6 總結一整組要求主語加 ལ 的高頻動詞：རག（得到）、ཐོབ（獲得）、རྒྱལ（獲勝）、དགོས（需要）、ཟེར（叫做），同時對比要求賓語加 ལ 的心理動詞（དགའ 喜歡、ཞེད་སྣང 害怕）。",
+      "analysisZh": "注意問答示證與格位的雙重配合：得到（རག）屬非自主動詞，故主語標 ལ（經歷者），第一人稱過去答句配向心 བྱུང（ང་ལ་རག་བྱུང）。"
+    },
+    {
+      "id": "bolh15-lhr-ex3",
+      "grammarBlockIndex": 1,
+      "source": "LhasaReader",
+      "sourceRef": "《拉薩口語讀本》第 15 課 §15.2 論說短語 དཔེར་ཆ་བཞག་ན p.292 (PDF p.288–289)",
+      "lessonGroup": "拉薩口語讀本 L15",
+      "itemNumber": "L15 §15.2 舉例構式 དཔེར་ཆ་བཞག་ན",
+      "readerPage": 288,
+      "script": "དཔེར་ཆ་བཞག་ན། ལྷ་སའི་གནམ་གཤིས་དགུན་ཁ་དྲོ་པོ་དང་དབྱར་ཁ་བསིལ་པོ་ཡོད་རེད།",
+      "translit": "dper cha bzhag na / lha sa'i gnam gshis dgun kha dro po dang dbyar kha bsil po yod red /",
+      "translationZh": "舉例來說，拉薩的氣候冬暖夏涼。（口語舉例短語 དཔེར་ཆ་བཞག་ན vs. 書面語 དཔེར་ན）",
+      "rawGloss": "\\num (LHR.L15.2)\n\\ex 《拉薩口語讀本》第 15 課 §15.2：拉薩口語舉例論述短語 དཔེར་ཆ་བཞག་ན（p.288–289）\n\\gla དཔེར་ཆ་བཞག་ན། ལྷ་སའི་ གནམ་གཤིས་ དགུན་ཁ་ དྲོ་པོ་ དང་ དབྱར་ཁ་ བསིལ་པོ་ ཡོད་རེད།\n\\glb dper.cha.bzhag-na lha.sa-'i gnam.gshis dgun.kha dro.po dang dbyar.kha bsil.po yod.red\n\\glc 舉例來說-COND 拉薩-GEN 氣候 冬天 暖和 和 夏天 涼爽 EX.FACT\n\\ft 舉例來說，拉薩的氣候冬暖夏涼。",
+      "authorCommentaryLabel": "《拉薩口語讀本》原著語法註解",
+      "authorCommentaryZh": "《拉薩口語讀本》§15.2 說明：དཔེར་ཆ་བཞག་ན（字面「把例子擺出來的話」）為拉薩口語發表觀點、舉例論證的標誌性短語，對應古典書面語簡練形式 དཔེར་ན（例如）。",
+      "analysisZh": "此對比呼應本單元核心主題「口語（ཁ་སྐད）vs. 書面語（ཡིག་སྐད）分水嶺」：口語常用完整動詞性分析短語，書面語則高度凝練。"
     }
   ],
   "readings": [
@@ -645,6 +693,24 @@
       "walkthroughZh": "本對話示範了豐富的高階拉薩話特徵：開頭的縮略問句 `ga par phebs pa`（省略 `yin`）、推測結構 `yod pa 'dra`、列舉三項馬術動作時前兩句省略助動詞（`mdung btsugs`, `mda' brgyab`），以及迎請聖物必用的謙敬動詞詞組 `gdan 'dren zhus`。",
       "authorCommentaryZh": "Tournadre 民俗註釋：望果節（`'ong skor`）是藏曆八、九月收穫前夕的重要民俗節慶，兼有賽馬、射箭等民間競技與迎請「身語意三所依」繞田祈禱豐收的宗教儀式。",
       "authorCommentaryLabel": "Tournadre & Dorje 原著解析"
+    },
+    {
+      "id": "bolh15-lhr-rd1",
+      "source": "LhasaReader",
+      "sourceRef": "《拉薩口語讀本》第 15 課〈故鄉新面貌〉綜合語篇 p.284–293 (PDF p.280–289)",
+      "lessonGroup": "拉薩口語讀本 L15",
+      "readerPage": 284,
+      "titleZh": "《拉薩口語讀本》第 15 課總結選讀：故鄉日喀則風光與高階口語句法總整",
+      "linkedTopics": [
+        "位格助詞 ལ 六大功能",
+        "強制否定 མ་+PST+གོང་ལ",
+        "觀點舉例 དཔེར་ཆ་བཞག་ན",
+        "口語 vs. 書面語對照"
+      ],
+      "rawGloss": "\\num (LHR.L15.R1)\n\\ex 《拉薩口語讀本》第 15 課〈故鄉新面貌〉綜合語篇（p.280–289）\n\\gla ངའི་ ཕ་ཡུལ་ གཞིས་ཀ་རྩེ་ལ་ བཀྲ་ཤིས་ལྷུན་པོ་ ཡོད་རེད། ལོ་ལྟར་ ཕྱི་རྒྱལ་གྱི་ སྐུ་མགྲོན་ མང་པོ་ ཕེབས་ཀྱི་ཡོད་རེད། ལྷ་སར་ མ་ཕེབས་གོང་ལ་ དེར་ གཟིགས་སྐོར་གནང་ རོགས་གནང་།\n\\glb nga-'i pha.yul gzhis.ka.rtse-la bkra.shis.lhun.po yod.red lo.ltar phyi.rgyal-gyi sku.mgron mang.po phebs-kyi.yod.red lha.sa-r ma-phebs-gong.la der gzigs.skor.gnang rogs.gnang\n\\glc 1SG-GEN 故鄉 日喀則-LOC 扎什倫布寺 EX.FACT 每年 外國-GEN 貴賓.HON 很多 來.HON-HAB.FACT 拉薩-LOC NEG-去.HON-之前 那裡.LOC 參觀.HON 請.POL\n\\ft 我的故鄉日喀則有扎什倫布寺，每年都有許多外國貴賓前來；去拉薩之前，請您去那裡參觀一下。",
+      "walkthroughZh": "本篇作為拉薩藏語全 15 課的總結閱讀，取材自《拉薩口語讀本》收官課〈故鄉新面貌〉（PDF p.280–289），一舉整合：存在格 `གཞིས་ཀ་རྩེ་ལ … ཡོད་རེད`、敬語名詞 `སྐུ་མགྲོན`（貴賓）與習慣體 `ཕེབས་ཀྱི་ཡོད་རེད`、壓軸強制否定時間狀語 `མ་ཕེབས་གོང་ལ`（去之前）以及禮貌邀請 `གཟིགས་སྐོར་གནང་རོགས་གནང`，展現地道流暢的拉薩口語表達力。",
+      "authorCommentaryLabel": "《拉薩口語讀本》原著語法註解",
+      "authorCommentaryZh": "《拉薩口語讀本》第 15 課以〈故鄉新面貌〉為全書收束，系統綜述斜格 ལ 六大用法、論說短語 དཔེར་ཆ་བཞག་ན 與時間句 མ་…གོང་ལ，銜接向古典書面藏語的進階閱讀。"
     }
   ],
   "exercises": [
@@ -1629,6 +1695,74 @@
       "stimulusTranslit": "de dag gis zas zos nas smras so /",
       "answerScript": "ཁོང་ཚོས་ཁ་ལག་བཟས་ནས་སྐད་ཆ་བཤད་སོང་།",
       "answerTranslit": "khong tshos kha lag bzas nas skad cha bshad song / (khongtshö' khala' sä'-nä' käca shä'-song)"
+    },
+    {
+      "id": "bolh15-lhr-er1",
+      "source": "LhasaReader",
+      "sourceRef": "《拉薩口語讀本》第 15 課 §15.3 強制否定「之前」p.293 (PDF p.289)",
+      "lessonGroup": "拉薩口語讀本 L15",
+      "itemNumber": "時間構式 མ་+PST+གོང་ལ 避錯",
+      "readerPage": 289,
+      "kind": "mcq",
+      "linkedTopicZh": "「去拉薩之前」的正確藏語結構",
+      "promptZh": "依《拉薩口語讀本》第 15 課 §15.3（PDF p.289），下列哪一句是地道正確的拉薩藏語「去拉薩之前」？",
+      "stimulusScript": "去拉薩之前",
+      "stimulusTranslit": "lha sar ma phyin gong la",
+      "answer": "ལྷ་སར་མ་ཕྱིན་གོང་ལ།（強制使用否定前綴 མ ＋ 過去幹 ཕྱིན ＋ གོང་ལ）",
+      "rawGloss": "\\num (LHR.L15.E1)\n\\ex 《拉薩口語讀本》第 15 課 §15.3 避錯辨識（p.289）\n\\gla ལྷ་སར་ མ་ཕྱིན་ གོང་ལ།\n\\glb lha.sa-r ma-phyin gong-la\n\\glc 拉薩-LOC NEG-去.PST 之前-LOC\n\\ft 去拉薩之前……",
+      "authorCommentaryLabel": "《拉薩口語讀本》原著語法註解",
+      "authorCommentaryZh": "《拉薩口語讀本》p.289 專設「請注意」警告：藏語表達「在幹某事之前」只能用否定式 མ་…གོང་ལ，絕不能套漢語直譯為肯定式 *ཕྱིན་གོང་ལ。",
+      "explanationZh": "因為在事件發生「之前」，該動作尚未發生（處於未然／否定狀態），故藏語邏輯要求必帶 མ＋過去詞幹。",
+      "options": [
+        "ལྷ་སར་མ་ཕྱིན་གོང་ལ།（強制使用否定前綴 མ ＋ 過去幹 ཕྱིན ＋ གོང་ལ）",
+        "ལྷ་སར་འགྲོ་གོང་ལ།（直接用現在幹肯定式）",
+        "ལྷ་སར་མི་འགྲོ་གོང་ལ།（用現在否定前綴 མི）",
+        "ལྷ་སར་ཕྱིན་པ་གོང་ལ།（用肯定過去名物化式）"
+      ]
+    },
+    {
+      "id": "bolh15-lhr-er2",
+      "source": "LhasaReader",
+      "sourceRef": "《拉薩口語讀本》第 15 課 §15.1.6 斜格主語動詞 p.291 (PDF p.287–288)",
+      "lessonGroup": "拉薩口語讀本 L15",
+      "itemNumber": "主語加 ལ 動詞辨識",
+      "readerPage": 287,
+      "kind": "mcq",
+      "linkedTopicZh": "斜格 ལ 標記經歷者主語的動詞群",
+      "promptZh": "依《拉薩口語讀本》第 15 課 §15.1.6 總結，下列哪一組動詞在拉薩藏語中要求「主語」後面加斜格助詞 ལ（而非作格 གིས）？",
+      "stimulusScript": "རག་ · ཐོབ་ · དགོས་ · ཟེར།",
+      "stimulusTranslit": "rag · thob · dgos · zer",
+      "answer": "རག（得到）、ཐོབ（獲得）、དགོས（需要）、ཟེར（叫做）",
+      "rawGloss": "\\num (LHR.L15.E2)\n\\ex 《拉薩口語讀本》第 15 課主語帶 ལ 動詞群（p.287–288）\n\\gla ང་ལ་ སྤ་སེ་ རག་བྱུང་།\n\\glb nga-la spa.se rag-byung\n\\glc 1SG-DAT 票 得到-PST.RECP\n\\ft 我拿到票了。",
+      "authorCommentaryLabel": "《拉薩口語讀本》原著語法註解",
+      "authorCommentaryZh": "《拉薩口語讀本》p.287–288 將「主語加 ལ 動詞」與「賓語加 ལ 心理動詞」分表總結，指出前者多為承受／獲得／命名類非自主謂語。",
+      "explanationZh": "其餘選項多為自主及物動詞（需要作格主語）或不及物移動動詞（絕對格主語）。",
+      "options": [
+        "རག（得到）、ཐོབ（獲得）、དགོས（需要）、ཟེར（叫做）",
+        "བཟས（吃）、བྲིས（寫）、བཅག（砸碎）、བསད（殺）",
+        "འགྲོ（去）、ཡོང（來）、ཉལ（睡）、བསྡད（坐）",
+        "བལྟས（看）、ཉན（聽）、བཀླགས（讀）、བཤད（說）"
+      ]
+    },
+    {
+      "id": "bolh15-lhr-er3",
+      "source": "LhasaReader",
+      "sourceRef": "《拉薩口語讀本》第 15 課 §15.3 句型轉換 p.293 (PDF p.289)",
+      "lessonGroup": "拉薩口語讀本 L15",
+      "itemNumber": "「吃飯之前」藏語造句轉換",
+      "readerPage": 289,
+      "kind": "transform",
+      "linkedTopicZh": "運用 མ་+PST+གོང་ལ 構造時間從句",
+      "promptZh": "依《拉薩口語讀本》第 15 課 §15.3，將「吃飯（ཁ་ལག་ཟ，過去幹 བཟས）」改寫為「吃飯之前要洗手（ལག་པ་འཁྲུ་དགོས）」：",
+      "stimulusScript": "ཁ་ལག་ཟ · ལག་པ་འཁྲུ་དགོས",
+      "stimulusTranslit": "kha lag za · lag pa 'khru dgos",
+      "answer": "ཁ་ལག་མ་བཟས་གོང་ལ་ལག་པ་འཁྲུ་དགོས།",
+      "rawGloss": "\\num (LHR.L15.E3)\n\\ex 《拉薩口語讀本》第 15 課 མ་…གོང་ལ 造句（p.289）\n\\gla ཁ་ལག་ མ་བཟས་ གོང་ལ་ ལག་པ་ འཁྲུ་དགོས།\n\\glb kha.lag ma-bzas gong-la lag.pa 'khru-dgos\n\\glc 飯菜 NEG-吃.PST 之前-LOC 手 洗-必須\n\\ft 吃飯之前必須洗手。",
+      "authorCommentaryLabel": "《拉薩口語讀本》原著語法註解",
+      "authorCommentaryZh": "《拉薩口語讀本》p.289 直接列舉 ཁ་ལག་མ་བཟས་གོང་ལ（吃飯之前）作為例（2），強調必須取 ཟ 的過去幹 བཟས 並加 མ。",
+      "explanationZh": "先以 ཁ་ལག་མ་བཟས་གོང་ལ 構成時間狀語從句，再接主句 ལག་པ་འཁྲུ་དགོས（必須洗手）。",
+      "answerScript": "ཁ་ལག་མ་བཟས་གོང་ལ་ལག་པ་འཁྲུ་དགོས།",
+      "answerTranslit": "kha lag ma bzas gong la lag pa 'khru dgos /"
     }
   ],
   "vocab": [

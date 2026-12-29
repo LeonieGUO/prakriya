@@ -608,6 +608,54 @@
       "authorCommentaryZh": "Tournadre L30 對話完美呈現第一人稱能力受挫的標準表達 `བཟོ་ཐུབ་མ་བྱུང`（向心非自主否定過去），並與後半自主來訪的 `ཡོང་པ་ཡིན` 鮮明對比。",
       "authorCommentaryLabel": "Tournadre & Dorje 原著解析",
       "analysisZh": "引語動詞 `ཟེར` 後直接加目的後綴 `གར (gar)` 表「特來稟問／來說……」。"
+    },
+    {
+      "id": "bolh12-lhr-ex1",
+      "grammarBlockIndex": 0,
+      "source": "LhasaReader",
+      "sourceRef": "《拉薩口語讀本》第 12 課 §12.4 形容詞詞尾重疊 p.227 (PDF p.224)",
+      "lessonGroup": "拉薩口語讀本 L12",
+      "itemNumber": "L12 §12.4 顏色形容詞重疊",
+      "readerPage": 224,
+      "script": "ནག་པོ་ནག་རྐྱང་ · དམར་པོ་དམར་རྐྱང་ · སྔོན་པོ་སྔོ་རྐྱང་",
+      "translit": "nag po nag rkyang · dmar po dmar rkyang · sngon po sngo rkyang",
+      "translationZh": "黑黝黝的（頭髮／烏雲） · 紅彤彤的（鮮紅） · 藍湛湛的（晴空）（形容詞重疊增強生動色彩）",
+      "rawGloss": "\\num (LHR.L12.4)\n\\ex 《拉薩口語讀本》第 12 課 §12.4：形容詞重疊生動化構式（p.224）\n\\gla ནག་པོ་ནག་རྐྱང་ དམར་པོ་དམར་རྐྱང་ སྔོན་པོ་སྔོ་རྐྱང་\n\\glb nag.po.nag.rkyang dmar.po.dmar.rkyang sngon.po.sngo.rkyang\n\\glc 黑黝黝 紅彤彤 藍湛湛\n\\ft 黑黝黝的、紅彤彤的、藍湛湛的。",
+      "authorCommentaryLabel": "《拉薩口語讀本》原著語法註解",
+      "authorCommentaryZh": "《拉薩口語讀本》§12.4 詳列拉薩口語極具表現力的形容詞詞尾重疊：在 ནག་པོ（黑）、དམར་པོ（紅）等顏色詞後疊加詞根＋描摹尾，如同漢語 ABB 式「黑黝黝、黑洞洞、紅彤彤」，廣泛用於描寫天氣、風景與外貌。",
+      "analysisZh": "描寫高原旅行天氣時，用 ནམ་མཁའ་སྔོན་པོ་སྔོ་རྐྱང་འདུག（天空藍湛湛的）或烏雲密布 སྤྲིན་པ་ནག་པོ་ནག་རྐྱང་འདུག，較普通單詞鮮活數倍。"
+    },
+    {
+      "id": "bolh12-lhr-ex2",
+      "grammarBlockIndex": 0,
+      "source": "LhasaReader",
+      "sourceRef": "《拉薩口語讀本》第 12 課 §12.5 條件與連詞用法 p.224 (PDF p.221–224)",
+      "lessonGroup": "拉薩口語讀本 L12",
+      "itemNumber": "L12 §12.5 條件句 ན 與 གལ་སྲིད",
+      "readerPage": 221,
+      "script": "སང་ཉིན་གནམ་གཤིས་ཡག་པོ་འདུག་ན། ང་ཚོ་གླིང་ག་གཏོང་གར་འགྲོ་གི་ཡིན།",
+      "translit": "sang nyin gnam gshis yag po 'dug na / nga tsho gling ga gtong gar 'gro gi yin /",
+      "translationZh": "如果明天天氣好的話，我們就去過林卡（郊遊）。（條件分句標記 ན）",
+      "rawGloss": "\\num (LHR.L12.5)\n\\ex 《拉薩口語讀本》第 12 課：條件從句標記 ན 與天氣出行句（p.221）\n\\gla སང་ཉིན་ གནམ་གཤིས་ ཡག་པོ་ འདུག་ན། ང་ཚོ་ གླིང་ག་ གཏོང་གར་ འགྲོ་གི་ཡིན།\n\\glb sang.nyin gnam.gshis yag.po 'dug-na nga.tsho gling.ga gtong-gar 'gro-gi.yin\n\\glc 明天 天氣 好 EX-COND 1PL 林卡/公園 過(林卡)-PURP 去-FUT.EGO\n\\ft 如果明天天氣好，我們就去過林卡（郊遊）。",
+      "authorCommentaryLabel": "《拉薩口語讀本》原著語法註解",
+      "authorCommentaryZh": "《拉薩口語讀本》第 12 課講解條件與轉折複句連接：從句謂語末尾加 ན（若、如果），主句承接後果或行動計畫。",
+      "analysisZh": "拉薩文化高頻動詞短語 གླིང་ག་གཏོང（過林卡／郊遊野餐）配合 གར་འགྲོ 目的構式，是夏日天氣對話的核心表達。"
+    },
+    {
+      "id": "bolh12-lhr-ex3",
+      "grammarBlockIndex": 1,
+      "source": "LhasaReader",
+      "sourceRef": "《拉薩口語讀本》第 12 課〈披著羊皮的狼〉寓言與 ཐུབ（能夠）p.219 (PDF p.216–220)",
+      "lessonGroup": "拉薩口語讀本 L12",
+      "itemNumber": "L12 寓言與情態 ཐུབ",
+      "readerPage": 216,
+      "script": "སྤྱང་ཀིས་ལུག་པགས་གྱོན་ནའང་། རྫི་བོ་མགོ་སྐོར་གཏོང་མ་ཐུབ་པ་རེད།",
+      "translit": "spyang kis lug pags gyon na'ang / rdzi bo mgo skor gtong ma thub pa red /",
+      "translationZh": "狼雖然披上了羊皮，卻沒能騙過牧羊人。（讓步 ནའང ＋ 能力情態 ཐུབ）",
+      "rawGloss": "\\num (LHR.L12.1)\n\\ex 《拉薩口語讀本》第 12 課〈披著羊皮的狼〉：讓步 ནའང 與情態否定 མ་ཐུབ（p.216）\n\\gla སྤྱང་ཀིས་ ལུག་པགས་ གྱོན་ནའང་། རྫི་བོ་ མགོ་སྐོར་ གཏོང་ མ་ཐུབ་པ་རེད།\n\\glb spyang.ki-s lug.pags gyon-na'ang rdzi.bo mgo.skor gtong ma-thub-pa.red\n\\glc 狼-ERG 羊皮 穿-CONC 牧羊人 欺騙 施放(輕動詞) NEG-能-PST.FACT\n\\ft 狼雖然披上了羊皮，卻沒能騙過牧羊人。",
+      "authorCommentaryLabel": "《拉薩口語讀本》原著語法註解",
+      "authorCommentaryZh": "《拉薩口語讀本》第 12 課以著名民間寓言〈披著羊皮的狼〉為課文，將讓步條件 ནའང（雖然……）、動詞輕動詞搭配 མགོ་སྐོར་གཏོང（欺騙）及能力助動詞 ཐུབ 融為一體。",
+      "analysisZh": "留意三種「能」的分工：ཐུབ 表客觀能力／辦得到，ཤེས 表學會技能，ཆོག 表獲准許可；此處「未能騙成」屬辦不到，故用 མ་ཐུབ。"
     }
   ],
   "readings": [
@@ -680,6 +728,24 @@
       "walkthroughZh": "**Tournadre L30 牧區投宿核心片段導讀（p.315–317）**\n• 多傑見帳篷狗猛提醒：`ཨོ། གཟབ་གཟབ་གནང་ཨ། སྐད་མ་བཏང་ནས་སྦྲ་ནག་རྩར་མ་གཏོགས་ཐད་ཀར་ཕྱིན་ན་ཁྱིས་སོ་རྒྱག་གི་རེད་ད།`（小心！不先喊一聲就直接往黑帳篷走的話，狗會咬人的！）\n• 洛桑高喊牧羊人拴狗：`ཨ་མོ། ཁྱི་བཀག་རོགས་གནང་།`（喂！請把狗攔住／拴住！）\n• 那曲牧婦熱情相迎，並帶出那曲方言示證特色：`གདའ (gda')`（相當於拉薩 `འདུག`）、`ལེ་རེད (le red)`（相當於拉薩 `པ་རེད`）、`འོད་ལེ་རེད ('od le red)`（相當於拉薩 `ཡོད་རེད`）。\n• 洛桑用 `ག་འདྲས་འདུག` 問今年乳製品收成好不好、用 `ག་འདྲས་ཟེ་ཕུ་རྒྱག་དགོས་རེད` 問風箱該怎麼吹火！",
       "authorCommentaryZh": "Tournadre 第 158 條腳註特別指出：西藏各地詞彙與文法大抵互通，日常溝通差異最明顯就在句尾示證助動詞（如那曲的 `གདའ / ལེ་རེད` 對應拉薩的 `འདུག / པ་རེད`），讀懂這些就能聽懂大半牧區藏語。",
       "authorCommentaryLabel": "Tournadre & Dorje 原著方言與會話賞析"
+    },
+    {
+      "id": "bolh12-lhr-rd1",
+      "source": "LhasaReader",
+      "sourceRef": "《拉薩口語讀本》第 12 課課文精編〈披著羊皮的狼〉p.219–223 (PDF p.216–220)",
+      "lessonGroup": "拉薩口語讀本 L12",
+      "readerPage": 216,
+      "titleZh": "《拉薩口語讀本》第 12 課寓言選讀：披著羊皮的狼（條件・讓步與情態）",
+      "linkedTopics": [
+        "條件句 ན",
+        "讓步連詞 ནའང",
+        "三種「能」ཐུབ",
+        "顏色詞重疊"
+      ],
+      "rawGloss": "\\num (LHR.L12.R1)\n\\ex 《拉薩口語讀本》第 12 課課文〈披著羊皮的狼〉精選段（p.216–220）\n\\gla ཉིན་གཅིག་ སྤྱང་ཀི་ ཞིག་གིས་ ལུག་པགས་ དཀར་པོ་ ཞིག་ གྱོན་ནས་ ལུག་ཁྱུའི་ ནང་ལ་ འཛུལ་པ་རེད། ཡིན་ནའང་ རྫི་བོས་ མགྱོགས་པོ་ ཤེས་པ་རེད།\n\\glb nyin.gcig spyang.ki zhig-gis lug.pags dkar.po zhig gyon-nas lug.khyu-'i nang-la 'dzul-pa.red yin.na'ang rdzi.bo-s mgyogs.po shes-pa.red\n\\glc 有一天 狼 INDF-ERG 羊皮 白色 INDF 穿-CVB 羊群-GEN 裡面-LOC 鑽進-PST.FACT 但是 牧羊人-ERG 很快 察覺-PST.FACT\n\\ft 有一天，一隻狼披上一張白羊皮鑽進了羊群裡；但是牧羊人很快就察覺了。",
+      "walkthroughZh": "本篇取材自《拉薩口語讀本》第 12 課課文〈披著羊皮的狼〉（PDF p.216–220），以敘事事實過去時 `-པ་རེད` 講述完整寓言情節：首句示範群體格標記 `སྤྱང་ཀི་ཞིག་གིས`（作格附於整個名詞短語末端 ཞིག 之後）、先時副動詞 `གྱོན་ནས`（披上之後）與處所短語 `ལུག་ཁྱུའི་ནང་ལ`（羊群裡面）；次句以轉折 `ཡིན་ནའང` 與副詞 `མགྱོགས་པོ`（很快地）收束。",
+      "authorCommentaryLabel": "《拉薩口語讀本》原著語法註解",
+      "authorCommentaryZh": "《拉薩口語讀本》自第 12 課起引入拉薩民間故事與寓言體，訓練學生從短對話過渡到連貫敘事體的副動詞銜接與事實過去時 `-པ་རེད`。"
     }
   ],
   "exercises": [
@@ -1596,6 +1662,74 @@
       "explanationZh": "「拉風箱」固定搭配輕動詞 `རྒྱག་པ`。",
       "answerScript": "སྦུད་པ་འདི་འདྲས་བྱས་ནས་རྒྱག་དགོས་རེད་པས།",
       "answerTranslit": "sbud pa 'di 'dras byas nas rgyag dgos red pas / (püpa tinträ'-chä'-nä' kya' ko-re'-pä')"
+    },
+    {
+      "id": "bolh12-lhr-er1",
+      "source": "LhasaReader",
+      "sourceRef": "《拉薩口語讀本》第 12 課 §12.4 形容詞重疊 p.227 (PDF p.224)",
+      "lessonGroup": "拉薩口語讀本 L12",
+      "itemNumber": "形容詞詞尾重疊辨識",
+      "readerPage": 224,
+      "kind": "mcq",
+      "linkedTopicZh": "拉薩口語顏色形容詞重疊修辭",
+      "promptZh": "依《拉薩口語讀本》第 12 課 §12.4，將基本顏色詞 ནག་པོ（黑色）擴展為 ནག་པོ་ནག་རྐྱང 或 དམར་པོ（紅色）擴展為 དམར་པོ་དམར་རྐྱང，其語義功能是：",
+      "stimulusScript": "ནག་པོ་ནག་རྐྱང་ · དམར་པོ་དམར་རྐྱང་",
+      "stimulusTranslit": "nag po nag rkyang · dmar po dmar rkyang",
+      "answer": "增強形象色彩與程度生動感（如「黑黝黝」「紅彤彤」）",
+      "rawGloss": "\\num (LHR.L12.E1)\n\\ex 《拉薩口語讀本》第 12 課形容詞重疊（p.224）\n\\gla ནག་པོ་ནག་རྐྱང་ དམར་པོ་དམར་རྐྱང་\n\\glb nag.po.nag.rkyang dmar.po.dmar.rkyang\n\\glc 黑黝黝 紅彤彤\n\\ft 黑黝黝的、紅彤彤的。",
+      "authorCommentaryLabel": "《拉薩口語讀本》原著語法註解",
+      "authorCommentaryZh": "《拉薩口語讀本》§12.4 明言：「形容詞詞尾重疊形式有增加色彩的作用」，並列舉 ནག་པོ 與 དམར་པོ 多組口語生動重疊形。",
+      "explanationZh": "這種重疊在拉薩口語描景敘事中極常見，並非表示複數或過去時，而是加強視覺質感與語氣。",
+      "options": [
+        "增強形象色彩與程度生動感（如「黑黝黝」「紅彤彤」）",
+        "表示複數名詞主語（如「很多黑色物體」）",
+        "構成否定意義（如「一點也不黑」）",
+        "將形容詞轉為禮貌敬語動詞"
+      ]
+    },
+    {
+      "id": "bolh12-lhr-er2",
+      "source": "LhasaReader",
+      "sourceRef": "《拉薩口語讀本》第 12 課條件從句 p.221 (PDF p.221)",
+      "lessonGroup": "拉薩口語讀本 L12",
+      "itemNumber": "條件句 ན 翻譯",
+      "readerPage": 221,
+      "kind": "translate_to_zh",
+      "linkedTopicZh": "天氣條件從句 ན",
+      "promptZh": "翻譯下列條件句，並指出條件標記 ན 在藏語從句中的位置：",
+      "stimulusScript": "སང་ཉིན་གནམ་གཤིས་ཡག་པོ་འདུག་ན། ང་ཚོ་གླིང་ག་གཏོང་གར་འགྲོ་གི་ཡིན།",
+      "stimulusTranslit": "sang nyin gnam gshis yag po 'dug na / nga tsho gling ga gtong gar 'gro gi yin /",
+      "answer": "如果明天天氣好的話，我們就去過林卡（郊遊）。（條件連詞 ན 固定置於條件從句的謂語末尾）",
+      "rawGloss": "\\num (LHR.L12.E2)\n\\ex 《拉薩口語讀本》第 12 課條件句翻譯（p.221）\n\\gla སང་ཉིན་ གནམ་གཤིས་ ཡག་པོ་ འདུག་ན། ང་ཚོ་ གླིང་ག་གཏོང་གར་ འགྲོ་གི་ཡིན།\n\\glb sang.nyin gnam.gshis yag.po 'dug-na nga.tsho gling.ga.gtong-gar 'gro-gi.yin\n\\glc 明天 天氣 好 EX-COND 1PL 郊遊-PURP 去-FUT.EGO\n\\ft 如果明天天氣好，我們就去過林卡。",
+      "authorCommentaryLabel": "《拉薩口語讀本》原著語法註解",
+      "authorCommentaryZh": "藏語條件標記 ན 屬從句末後置連詞，與漢語句首「如果」方向相反，閱讀時須從 ན 向前收束整個條件子句。",
+      "explanationZh": "先解條件子句「明天・天氣・好・若」，再解主句「我們・過林卡去・將要去」。",
+      "answerScript": "སང་ཉིན་གནམ་གཤིས་ཡག་པོ་འདུག་ན། ང་ཚོ་གླིང་ག་གཏོང་གར་འགྲོ་གི་ཡིན།",
+      "answerTranslit": "sang nyin gnam gshis yag po 'dug na / nga tsho gling ga gtong gar 'gro gi yin /"
+    },
+    {
+      "id": "bolh12-lhr-er3",
+      "source": "LhasaReader",
+      "sourceRef": "《拉薩口語讀本》第 12 課〈披著羊皮的狼〉情態動詞 p.216–220",
+      "lessonGroup": "拉薩口語讀本 L12",
+      "itemNumber": "三種「能」（ཐུབ / ཤེས / ཆོག）區辨",
+      "readerPage": 216,
+      "kind": "mcq",
+      "linkedTopicZh": "能力情態 ཐུབ vs. 技能 ཤེས vs. 許可 ཆོག",
+      "promptZh": "在句子「སྤྱང་ཀིས་རྫི་བོ་མགོ་སྐོར་གཏོང་མ་ཐུབ་པ་རེད།（狼沒能騙過牧羊人）」中，選用情態動詞 ཐུབ 而非 ཤེས 或 ཆོག 的原因是：",
+      "stimulusScript": "མགོ་སྐོར་གཏོང་མ་ཐུབ་པ་རེད།",
+      "stimulusTranslit": "mgo skor gtong ma thub pa red /",
+      "answer": "ཐུབ 表示客觀能力上「能夠／辦得到」，否定 མ་ཐུབ 表「沒能辦成」",
+      "rawGloss": "\\num (LHR.L12.E3)\n\\ex 《拉薩口語讀本》第 12 課情態動詞 ཐུབ 辨識（p.216）\n\\gla མགོ་སྐོར་ གཏོང་ མ་ཐུབ་པ་རེད།\n\\glb mgo.skor gtong ma-thub-pa.red\n\\glc 欺騙 施放 NEG-能-PST.FACT\n\\ft 沒能欺騙成功。",
+      "authorCommentaryLabel": "《拉薩口語讀本》原著語法註解",
+      "authorCommentaryZh": "拉薩藏語嚴格區分三種「能」：ཐུབ（客觀力所能及）、ཤེས（習得的技藝知識，如會說藏語）、ཆོག（獲准可以，如可以進來）。",
+      "explanationZh": "狼並非「不懂如何撒謊（ཤེས）」或「未獲許可（ཆོག）」，而是最終「未能得逞（མ་ཐུབ）」。",
+      "options": [
+        "ཐུབ 表示客觀能力上「能夠／辦得到」，否定 མ་ཐུབ 表「沒能辦成」",
+        "ཐུབ 專門表示獲得長輩或法律許可的「可以」",
+        "ཐུབ 專門表示學會讀寫、游泳等後天技能的「會」",
+        "ཐུབ 是 ཤེས 的最高級敬語形式"
+      ]
     }
   ],
   "vocab": [

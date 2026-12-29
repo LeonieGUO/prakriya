@@ -15,6 +15,7 @@ import {
   MessageSquare,
   Minimize2,
   Minus,
+  Network,
   Plus,
   Quote,
   Search,
@@ -75,6 +76,7 @@ import {
 } from '../../utils/readerHelpers';
 import { normalizeForSearch, tokenizeSearchQuery } from '../../utils/searchNormalize';
 import { NotebookChatPanel } from './NotebookChatPanel';
+import { NotebookDiscoveriesPanel } from './NotebookDiscoveriesPanel';
 import { NotebookStudioModal } from './NotebookStudioModal';
 import { NotebookStudioPanel } from './NotebookStudioPanel';
 import { ReaderFootnotePanel } from './ReaderFootnotePanel';
@@ -99,8 +101,8 @@ export function TextbookReaderView({ initialDocId, initialPage }: TextbookReader
   const [documents, setDocuments] = useState<ReaderDocumentSummary[]>([]);
   const [activeDoc, setActiveDoc] = useState<ReaderDocumentRecord | null>(null);
 
-  // NotebookLM 3-pane layout state: Left (Sources/Outline) | Center (Chat or Reader) | Right (Studio or Footnotes)
-  const [centerMode, setCenterMode] = useState<'chat' | 'reader'>(
+  // NotebookLM 3-pane layout state: Left (Sources/Outline) | Center (Chat / Reader / Discoveries) | Right (Studio or Footnotes)
+  const [centerMode, setCenterMode] = useState<'chat' | 'reader' | 'discoveries'>(
     initialDocId ? 'reader' : 'chat',
   );
   const [leftMode, setLeftMode] = useState<'library' | 'outline' | 'hidden'>('library');
@@ -880,6 +882,15 @@ export function TextbookReaderView({ initialDocId, initialPage }: TextbookReader
                   <BookOpen className="w-3.5 h-3.5" />
                   <span>雙語原典精讀</span>
                 </button>
+                <button
+                  type="button"
+                  data-active={centerMode === 'discoveries'}
+                  onClick={() => setCenterMode('discoveries')}
+                  className="apple-segmented-item px-3 py-1 inline-flex items-center gap-1.5 font-semibold cursor-pointer"
+                >
+                  <Network className="w-3.5 h-3.5" />
+                  <span>跨書發現與圖譜</span>
+                </button>
               </div>
 
               {centerMode === 'reader' && activeDoc && (
@@ -987,6 +998,25 @@ export function TextbookReaderView({ initialDocId, initialPage }: TextbookReader
               <Loader2 className="w-4 h-4 animate-spin" style={{ color: 'var(--accent)' }} />
               <span>正在載入雲端教材知識庫與雙語索引…</span>
             </div>
+          ) : centerMode === 'discoveries' ? (
+            <NotebookDiscoveriesPanel
+              selectedSourceIds={selectedSourceIds}
+              onOpenDocAtPage={(docId, page) => void openDocument(docId, undefined, page, true)}
+              onStartFocusedChat={(docIds, prompt) => {
+                const validDocIds = docIds.filter((id) => documents.some((d) => d.id === id));
+                if (validDocIds.length > 0) {
+                  void commitSelectedSources(validDocIds);
+                }
+                setCenterMode('chat');
+                setDraftChatPrompt(prompt);
+              }}
+              onDiscoveryAddedToKb={async (newDocId) => {
+                await refreshBootstrap();
+                await refreshNotebookState();
+                showToast('新跨書發現已寫入知識庫來源！');
+                void openDocument(newDocId, undefined, undefined, false);
+              }}
+            />
           ) : centerMode === 'chat' ? (
             <NotebookChatPanel
               selectedDocs={selectedDocs}

@@ -150,3 +150,77 @@ export function deleteNotebookNoteApi(id: string): Promise<{ ok: boolean }> {
 export function getNotebookAudioTurnUrl(noteId: string, turnIdx: number): string {
   return `./api/notebook/audio/${encodeURIComponent(noteId)}/${turnIdx}`;
 }
+
+export interface KnowledgeCrossBookLink {
+  docId: string;
+  bookShort: string;
+  page: number;
+  section: string;
+  roleZh: string;
+}
+
+export interface KnowledgeDiscoveryItem {
+  id: string;
+  monographDocId: string;
+  domain: string;
+  domainLabel: string;
+  titleZh: string;
+  titleEn: string;
+  taglineZh: string;
+  tags: string[];
+  keyFindings: string[];
+  crossBookLinks: KnowledgeCrossBookLink[];
+  starterPrompt: string;
+}
+
+export interface KnowledgeConceptNode {
+  id: string;
+  labelZh: string;
+  domain: string;
+  summaryZh: string;
+  books: Array<{
+    docId: string;
+    bookShort: string;
+    page: number;
+    treatmentZh: string;
+  }>;
+  relations: Array<{
+    targetId: string;
+    relation: string;
+    labelZh: string;
+  }>;
+}
+
+export interface KnowledgeGraphPayload {
+  generatedAt: string;
+  version: string;
+  stats: {
+    totalDiscoveries: number;
+    totalConcepts: number;
+    totalRelations: number;
+    linkedBooks: number;
+  };
+  discoveries: KnowledgeDiscoveryItem[];
+  concepts: KnowledgeConceptNode[];
+}
+
+export function fetchKnowledgeGraphApi(): Promise<KnowledgeGraphPayload> {
+  return req<KnowledgeGraphPayload>('./api/notebook/discoveries');
+}
+
+export function synthesizeDiscoveryToKbApi(payload: {
+  selectedDocIds: string[];
+  topic?: string;
+}): Promise<{
+  document: { id: string; title: string };
+  engineUsed: string;
+}> {
+  return req<{ document: { id: string; title: string }; engineUsed: string }>(
+    './api/notebook/discover-synthesis',
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    },
+  );
+}

@@ -480,6 +480,70 @@
       "authorCommentaryZh": "Maurer 開篇以 saṃskṛta（「經完善修飾者」，對應 prākṛta「自然俗語」）說明梵語的語文學定位；varṇamālā（字母花鬘）一詞即指依語音學部位排列的字母總表。",
       "authorCommentaryLabel": "Maurer 原著詳解",
       "analysisZh": "練習辨識 ṃs (ंस), kṛ (कृ), vyā (व्या), ṇa (ण), cc (च्च) 等高頻基礎音組。"
+    },
+    {
+      "id": "sa-u01-avg-ex1",
+      "grammarBlockIndex": 0,
+      "source": "AVG",
+      "sourceRef": "AVG《Basic Structure》Topic I Letters/Sounds p.3–4 (PDF p.16–17)",
+      "lessonGroup": "AVG Topic I",
+      "itemNumber": "Topic I §1–4",
+      "readerPage": 17,
+      "script": "अ आ इ ई उ ऊ ऋ ॠ ऌ · ए ऐ ओ औ · अंशुः (aṃśuḥ)",
+      "translit": "a ā i ī u ū ṛ ṝ ḷ · e ai o au · aṃśuḥ",
+      "translationZh": "五組單純元音（短 hrasva / 長 dīrgha）、四組複合長元音，以及隨韻（anusvāra）與止聲（visarga）實例「光芒」",
+      "rawGloss": "\\num (AVG.U1.1)\n\\ex AVG Topic I（p.17）：梵語元音長短對立與隨韻・止聲實例 अंशुः\n\\gla अंशुः ह्रस्वः दीर्घः\n\\glb aṃśuḥ hrasvaḥ dīrghaḥ\n\\glc 光芒.NOM.SG(隨韻+止聲) 短元音.NOM.SG 長元音.NOM.SG\n\\ft 光芒（同時含隨韻 ṃ 與止聲 ḥ）；短元音；長元音。",
+      "authorCommentaryLabel": "AVG（Medhā Michika）傳統視覺語法註解",
+      "authorCommentaryZh": "Medhā Michika 在 Topic I（p.3–4）強調梵語是嚴格的「音素對應語言（sound-based language）」：書寫符號與發音一一對應；舉 `अंशुः (aṃśuḥ)` 同時示範元音上點的隨韻（anusvāra）與音節末雙點的止聲（visarga）。",
+      "analysisZh": "將 25 個類輔音按「5 發音部位 × 5 發音方法」排成矩陣，加上 4 半元音（y r l v）與 4 擦／喉音（ś ṣ s h），即構成整套波你尼音韻體系基石。"
+    },
+    {
+      "id": "sa-u01-avg-ex2",
+      "grammarBlockIndex": 1,
+      "source": "AVG",
+      "sourceRef": "AVG《Basic Structure》Topic I Symbols in Devanāgarī p.4 (PDF p.17)",
+      "lessonGroup": "AVG Topic I",
+      "itemNumber": "Topic I Halanta & Daṇḍa",
+      "readerPage": 17,
+      "script": "क् · त् · रामः वनं गच्छति ।",
+      "translit": "k · t · rāmaḥ vanaṃ gacchati |",
+      "translationZh": "去元音止音符 Halanta/Virāma（क् = 純輔音 k）與句末單豎線 Daṇḍa（।）",
+      "rawGloss": "\\num (AVG.U1.2)\n\\ex AVG Topic I（p.17）：止音符 halanta（्）與單豎線 daṇḍa（।）示範\n\\gla रामः वनं गच्छति ।\n\\glb rāmaḥ vanaṃ gacchati |\n\\glc 羅摩.NOM.SG 森林.ACC.SG 去.PRS.3SG 句末豎線\n\\ft 羅摩前往森林。",
+      "authorCommentaryLabel": "AVG（Medhā Michika）傳統視覺語法註解",
+      "authorCommentaryZh": "AVG 特別教導初學者印度傳統術語：`हलन्तः (halantaḥ)`（輔音下方斜撇，即 virāma，剝除內含短 a 使純輔音獨立）與 `दण्डः (daṇḍaḥ)`（單豎線斷句、雙豎線 `॥` 結束詩頌）。",
+      "analysisZh": "比較 `क (ka)` 與 `क् (k)`、以及 `वनम् (vanam)` 句中遇輔音轉隨韻 `वनं (vanaṃ)`，可立刻明白為何天城體本質上是音節字母（abugida）。"
+    },
+    {
+      "id": "sa-u01-lrb-ex1",
+      "grammarBlockIndex": 0,
+      "source": "LittleRedBook",
+      "sourceRef": "Little Red Book《Sanskrit Paradigms》The Alphabet p.vii–viii (PDF p.7–8)",
+      "lessonGroup": "Little Red Book p.vii",
+      "itemNumber": "Alphabet Table",
+      "readerPage": 7,
+      "script": "क ख ग घ ङ · च छ ज झ ञ · ट ठ ड ढ ण · त थ द ध न · प फ ब भ म",
+      "translit": "ka kha ga gha ṅa · ca cha ja jha ña · ṭa ṭha ḍa ḍha ṇa · ta tha da dha na · pa pha ba bha ma",
+      "translationZh": "二十五類塞音（喉／腭／捲舌／齒／唇）標準詞典排序總表",
+      "rawGloss": "\\num (LRB.U1.1)\n\\ex Little Red Book p.vii–viii：天城體與 IAST 二十五類塞音對照表\n\\gla कवर्गः चवर्गः टवर्गः तवर्गः पवर्गः\n\\glb kavargaḥ cavargaḥ ṭavargaḥ tavargaḥ pavargaḥ\n\\glc 喉音類.NOM.SG 硬腭音類.NOM.SG 捲舌音類.NOM.SG 齒音類.NOM.SG 唇音類.NOM.SG\n\\ft 喉音類、硬腭音類、捲舌音類、齒音類、唇音類。",
+      "authorCommentaryLabel": "Little Red Book（McComas Taylor）範式總表註解",
+      "authorCommentaryZh": "McComas Taylor 在《The Little Red Book》開篇 p.vii–viii 提供緊湊的 Devanāgarī ↔ IAST 字母速查表，提醒查閱 Monier-Williams 等梵語詞典時必須嚴守「清不送氣→清送氣→濁不送氣→濁送氣→鼻音」的五列次序。",
+      "analysisZh": "尤須留意隨韻 `अं (ṃ)` 與止聲 `अः (ḥ)` 緊跟在元音之後、輔音 `क (ka)` 之前，這是梵語詞典檢索的固定順位。"
+    },
+    {
+      "id": "sa-u01-lrb-ex2",
+      "grammarBlockIndex": 2,
+      "source": "LittleRedBook",
+      "sourceRef": "Little Red Book《Sanskrit Paradigms》Tricky Combinations p.ix (PDF p.9)",
+      "lessonGroup": "Little Red Book p.ix",
+      "itemNumber": "Tricky Combinations",
+      "readerPage": 9,
+      "script": "क्ष (kṣa) · ज्ञ (jña) · त्र (tra) · श्र (śra) · हृ (hṛ)",
+      "translit": "kṣa · jña · tra · śra · hṛ",
+      "translationZh": "五大高頻難認合字與特殊組合（क्ष/ज्ञ/त्र/श्र 造型完全脫離單字母原貌）",
+      "rawGloss": "\\num (LRB.U1.2)\n\\ex Little Red Book p.ix：天城體易混特殊合字實詞示範\n\\gla क्षेत्रम् ज्ञानम् मन्त्रः श्रुतिः हृदयम्\n\\glb kṣetram jñānam mantraḥ śrutiḥ hṛdayam\n\\glc 田野.NOM.SG 智慧.NOM.SG 真言.NOM.SG 聖聞.NOM.SG 心臟.NOM.SG\n\\ft 田野、智慧、真言、聖聞、心臟。",
+      "authorCommentaryLabel": "Little Red Book（McComas Taylor）範式總表註解",
+      "authorCommentaryZh": "McComas Taylor 專設 p.ix「Tricky Combinations」一頁，集中收錄 22 個初學者最容易辨識錯誤的合字與元音組合（包括 `क्ष kṣa`, `ज्ञ jña`, `त्र tra`, `श्र śra`, `हृ hṛ`, `रु ru` vs. `रू rū`）。",
+      "analysisZh": "在佛典與吠檀多經典中，`ज्ञानम् (jñānam)`、`श्रुतिः (śrutiḥ)` 與 `हृदयम् (hṛdayam)` 出現頻率極高，入門第一週即應整體識別。"
     }
   ],
   "readings": [
@@ -1039,7 +1103,9 @@
       "answer": "(1)ṝ (2)u (3)e (4)ḷ (5)a (6)ī (7)o (8)i (9)ai (10)ṛ (11)au (12)ū (13)ḹ (14)ā",
       "answerTranslit": "ṝ u e ḷ a ī o i ai ṛ au ū ḹ ā",
       "rawGloss": "\\num (BD.Ex1.1)\n\\ex 北塔拼讀練習一·1 (14 元音)\n\\gla ॠ उ ए ऌ अ ई ओ इ ऐ ऋ औ ऊ ॡ आ\n\\glb ṝ u e ḷ a ī o i ai ṛ au ū ḹ ā\n\\glc 長ṝ 短u 長e 短ḷ 短a 長ī 長o 短i 雙ai 短ṛ 雙au 長ū 長ḹ 長ā\n\\ft 依序為：(1)ṝ (2)u (3)e (4)ḷ (5)a (6)ī (7)o (8)i (9)ai (10)ṛ (11)au (12)ū (13)ḹ (14)ā。",
-      "explanationZh": "留意區分 (1)ॠ ṝ 與 (10)ऋ ṛ（長 ṝ 下有雙勾）、(4)ऌ ḷ 與 (13)ॡ ḹ（長 ḹ 多一弧卷）、以及 (3)ए e 與 (9)ऐ ai（頂部多一斜撇）。"
+      "explanationZh": "留意區分 (1)ॠ ṝ 與 (10)ऋ ṛ（長 ṝ 下有雙勾）、(4)ऌ ḷ 與 (13)ॡ ḹ（長 ḹ 多一弧卷）、以及 (3)ए e 與 (9)ऐ ai（頂部多一斜撇）。",
+      "authorCommentaryLabel": "北塔般燈原書講解",
+      "authorCommentaryZh": "本題聚焦【14 個獨立元音天城體辨識與 IAST 轉寫】：留意區分 (1)ॠ ṝ 與 (10)ऋ ṛ（長 ṝ 下有雙勾）、(4)ऌ ḷ 與 (13)ॡ ḹ（長 ḹ 多一弧卷）、以及 (3)ए e 與 (9)ऐ ai（頂部多一斜撇）。"
     },
     {
       "id": "sa-u01-bandeng-ex1-2",
@@ -1055,7 +1121,9 @@
       "answerScript": "ई अ उ ऌ ऐ ए ऋ आ इ ओ ॡ औ ॠ ऊ",
       "answerTranslit": "ī a u ḷ ai e ṛ ā i o ḹ au ṝ ū",
       "rawGloss": "\\num (BD.Ex1.2)\n\\ex 北塔拼讀練習一·2 (藏→梵元音)\n\\gla ई अ उ ऌ ऐ ए ऋ आ इ ओ ॡ औ ॠ ऊ\n\\glb ī a u ḷ ai e ṛ ā i o ḹ au ṝ ū\n\\glc 藏ཨཱི 藏ཨ 藏ཨུ 藏ལྀ 藏ཨཻ 藏ཨེ 藏རྀ 藏ཨཱ 藏ཨི 藏ཨོ 藏ལཱྀ 藏ཨཽ 藏རཱྀ 藏ཨཱུ\n\\ft 藏文轉寫對應梵文元音：(1)ई ī (2)अ a (3)उ u (4)ऌ ḷ (5)ऐ ai (6)ए e (7)ऋ ṛ (8)आ ā (9)इ i (10)ओ o (11)ॡ ḹ (12)औ au (13)ॠ ṝ (14)ऊ ū。",
-      "explanationZh": "藏文轉寫梵語長元音時於字下加小 आ (འ་ཆུང་ ཱ)，如 ཨཱི = ī、ཨཱུ = ū；雙元音 e/ai、o/au 分別對應單雙頂符 ེ/ཻ 與 ོ/ཽ。"
+      "explanationZh": "藏文轉寫梵語長元音時於字下加小 आ (འ་ཆུང་ ཱ)，如 ཨཱི = ī、ཨཱུ = ū；雙元音 e/ai、o/au 分別對應單雙頂符 ེ/ཻ 與 ོ/ཽ。",
+      "authorCommentaryLabel": "北塔般燈原書講解",
+      "authorCommentaryZh": "本題聚焦【藏文轉寫梵音 ↔ 天城體獨立元音轉換】：藏文轉寫梵語長元音時於字下加小 आ (འ་ཆུང་ ཱ)，如 ཨཱི = ī、ཨཱུ = ū；雙元音 e/ai、o/au 分別對應單雙頂符 ེ/ཻ 與 ོ/ཽ。"
     },
     {
       "id": "sa-u01-bandeng-ex1-3",
@@ -1072,7 +1140,9 @@
       "answerScript": "ऐ ऊ ऋ ए ॠ इ आ ऌ उ औ ॡ ई ओ अ",
       "answerTranslit": "ai ū ṛ e ṝ i ā ḷ u au ḹ ī o a",
       "rawGloss": "\\num (BD.Ex1.3)\n\\ex 北塔拼讀練習一·3 (IAST→梵藏元音)\n\\gla ऐ ऊ ऋ ए ॠ इ आ ऌ उ औ ॡ ई ओ अ\n\\glb ai ū ṛ e ṝ i ā ḷ u au ḹ ī o a\n\\glc ཨཻ ཨཱུ རྀ ཨེ རཱྀ ཨི ཨཱ ལྀ ཨུ ཨཽ ལཱྀ ཨཱི ཨོ ཨ\n\\ft 14 個 IAST 元音對應之天城體與藏文轉寫。",
-      "explanationZh": "注意區別單純元音（a/ā, i/ī, u/ū, ṛ/ṝ, ḷ/ḹ）與複合元音（e, ai, o, au）在天城體與藏文中的標記對照。"
+      "explanationZh": "注意區別單純元音（a/ā, i/ī, u/ū, ṛ/ṝ, ḷ/ḹ）與複合元音（e, ai, o, au）在天城體與藏文中的標記對照。",
+      "authorCommentaryLabel": "北塔般燈原書講解",
+      "authorCommentaryZh": "本題聚焦【IAST → 天城體與藏文元音雙向轉換】：注意區別單純元音（a/ā, i/ī, u/ū, ṛ/ṝ, ḷ/ḹ）與複合元音（e, ai, o, au）在天城體與藏文中的標記對照。"
     },
     {
       "id": "sa-u01-bandeng-ex2-1",
@@ -1088,7 +1158,9 @@
       "answer": "(1)ca (2)ya (3)ṇa (4)ḍha (5)na (6)la (7)ha (8)ḍa (9)dha (10)ṣa (11)śa (12)ṭha (13)ra (14)bha (15)tha (16)ṭa (17)kha (18)ja (19)va (20)ña (21)ta (22)ga (23)da (24)ṅa (25)ba (26)ṣa (27)sa (28)cha",
       "answerTranslit": "ca ya ṇa ḍha na la ha ḍa dha ṣa śa ṭha ra bha tha ṭa kha ja va ña ta ga da ṅa ba ṣa sa cha",
       "rawGloss": "\\num (BD.Ex2.1)\n\\ex 北塔拼讀練習二·1 (28 單輔音)\n\\gla च य ण ढ न ल ह ड ध ष श ठ र भ थ ट ख ज व ञ त ग द ङ ब ष स छ\n\\glb ca ya ṇa ḍha na la ha ḍa dha ṣa śa ṭha ra bha tha ṭa kha ja va ña ta ga da ṅa ba ṣa sa cha\n\\glc 腭清不送氣 腭半元音 頂鼻音 頂濁送氣 齒鼻音 齒半元音 喉濁擦音 頂濁不送氣 齒濁送氣 頂清擦音 腭清擦音 頂清送氣 頂半元音 唇濁送氣 齒清送氣 頂清不送氣 喉清送氣 腭濁不送氣 唇半元音 腭鼻音 齒清不送氣 喉濁不送氣 齒濁不送氣 喉鼻音 唇濁不送氣 頂清擦音 齒清擦音 腭清送氣\n\\ft 依序為 ca, ya, ṇa, ḍha, na, la, ha, ḍa, dha, ṣa, śa, ṭha, ra, bha, tha, ṭa, kha, ja, va, ña, ta, ga, da, ṅa, ba, ṣa, sa, cha（註：原書第 10 與第 26 項均印 ष ṣa）。",
-      "explanationZh": "留意最易混淆字對：(4)ढ ḍha vs (23)द da、(8)ड ḍa vs (24)ङ ṅa、(9)ध dha vs (15)थ tha vs (2)य ya、(14)भ bha vs (2)य? 不，भ vs म、(17)ख kha vs (13)र+(19)व。"
+      "explanationZh": "留意最易混淆字對：(4)ढ ḍha vs (23)द da、(8)ड ḍa vs (24)ङ ṅa、(9)ध dha vs (15)थ tha vs (2)य ya、(14)भ bha vs (2)य? 不，भ vs म、(17)ख kha vs (13)र+(19)व。",
+      "authorCommentaryLabel": "北塔般燈原書講解",
+      "authorCommentaryZh": "本題聚焦【28 個單輔音天城體隨機辨識】：留意最易混淆字對：(4)ढ ḍha vs (23)द da、(8)ड ḍa vs (24)ङ ṅa、(9)ध dha vs (15)थ tha vs (2)य ya、(14)भ bha vs (2)य? 不，भ vs म、(17)ख kha vs (13)र+(19)व。"
     },
     {
       "id": "sa-u01-bandeng-ex2-2a",
@@ -1104,7 +1176,9 @@
       "answer": "apagama ānayana āmalaka ālabhana akaraṇa anapara aiḍa aiḍaka ekatama augha abhaya apasada etaśa ekatara auḍava",
       "answerTranslit": "apagama ānayana āmalaka ālabhana akaraṇa anapara aiḍa aiḍaka ekatama augha abhaya apasada etaśa ekatara auḍava",
       "rawGloss": "\\num (BD.Ex2.2a)\n\\ex 北塔拼讀練習二·2 二.2a（1–15）\n\\gla अपगम आनयन आमलक आलभन अकरण अनपर ऐड ऐडक एकतम औघ अभय अपसद एतश एकतर औडव\n\\glb apagama ānayana āmalaka ālabhana akaraṇa anapara aiḍa aiḍaka ekatama augha abhaya apasada etaśa ekatara auḍava\n\\glc 離去 引來 餘甘子 執持 無作 無後 羊群.相關 綿羊 其一 洪流 無畏 卑賤者 駿馬 二者之一 五聲音階\n\\ft 詞首為獨立元音（अ आ इ ई उ ऊ ऋ ए ऐ ओ औ），其後輔音皆為無附標短 a。",
-      "explanationZh": "這組詞專練「詞首獨立元音 + 裸輔音」：注意 ओष (oṣa)、औघ (augha)、ऋण (ṛṇa)、ऊहन (ūhana) 等詞首獨立元音的準確辨識。"
+      "explanationZh": "這組詞專練「詞首獨立元音 + 裸輔音」：注意 ओष (oṣa)、औघ (augha)、ऋण (ṛṇa)、ऊहन (ūhana) 等詞首獨立元音的準確辨識。",
+      "authorCommentaryLabel": "北塔般燈原書講解",
+      "authorCommentaryZh": "本題聚焦【詞首獨立元音＋無附標短 a 輔音拼讀】：這組詞專練「詞首獨立元音 + 裸輔音」：注意 ओष (oṣa)、औघ (augha)、ऋण (ṛṇa)、ऊहन (ūhana) 等詞首獨立元音的準確辨識。"
     },
     {
       "id": "sa-u01-bandeng-ex2-2b",
@@ -1120,7 +1194,9 @@
       "answer": "audaka itara eṣaṇa ekadhana ekapara oṣa ilava iva iṣa ūṣaṇa ūṣara ūhana ṛṇa udaka udaya",
       "answerTranslit": "audaka itara eṣaṇa ekadhana ekapara oṣa ilava iva iṣa ūṣaṇa ūṣara ūhana ṛṇa udaka udaya",
       "rawGloss": "\\num (BD.Ex2.2b)\n\\ex 北塔拼讀練習二·2 二.2b（16–30）\n\\gla औदक इतर एषण एकधन एकपर ओष इलव इव इष ऊषण ऊषर ऊहन ऋण उदक उदय\n\\glb audaka itara eṣaṇa ekadhana ekapara oṣa ilava iva iṣa ūṣaṇa ūṣara ūhana ṛṇa udaka udaya\n\\glc 水生的 其餘 尋求 獨財 專一 燒灼 伊羅婆(專名) 猶如 水.力 胡椒.辛熱 鹽鹼地 推論 債務 水 升起\n\\ft 詞首為獨立元音（अ आ इ ई उ ऊ ऋ ए ऐ ओ औ），其後輔音皆為無附標短 a。",
-      "explanationZh": "這組詞專練「詞首獨立元音 + 裸輔音」：注意 ओष (oṣa)、औघ (augha)、ऋण (ṛṇa)、ऊहन (ūhana) 等詞首獨立元音的準確辨識。"
+      "explanationZh": "這組詞專練「詞首獨立元音 + 裸輔音」：注意 ओष (oṣa)、औघ (augha)、ऋण (ṛṇa)、ऊहन (ūhana) 等詞首獨立元音的準確辨識。",
+      "authorCommentaryLabel": "北塔般燈原書講解",
+      "authorCommentaryZh": "本題聚焦【詞首獨立元音＋無附標短 a 輔音拼讀】：這組詞專練「詞首獨立元音 + 裸輔音」：注意 ओष (oṣa)、औघ (augha)、ऋण (ṛṇa)、ऊहन (ūhana) 等詞首獨立元音的準確辨識。"
     },
     {
       "id": "sa-u01-bandeng-ex2-3a",
@@ -1136,7 +1212,9 @@
       "answerScript": "अवसर आसन आलोक आहरण अभयद ऐभ ऐलव ऐश ऐण औरस असमय असहन औपल अवरज",
       "answerTranslit": "avasara āsana āloka āharaṇa abhayada aibha ailava aiśa aiṇa aurasa asamaya asahana aupala avaraja",
       "rawGloss": "\\num (BD.Ex2.3a)\n\\ex 北塔拼讀練習二·3 二.3a（1–14）\n\\gla अवसर आसन आलोक आहरण अभयद ऐभ ऐलव ऐश ऐण औरस असमय असहन औपल अवरज\n\\glb avasara āsana āloka āharaṇa abhayada aibha ailava aiśa aiṇa aurasa asamaya asahana aupala avaraja\n\\glc ཨ་ཝ་ས་ར། ཨཱ་ས་ན། ཨཱ་ལོ་ཀ ཨཱ་ཧ་ར་ཎ། ཨ་བྷ་ཡ་ད། ཨཻ་བྷ། ཨཻ་ལ་ཝ། ཨཻ་ཤ ཨཻ་ཎ། ཨཽ་ར་ས། ཨ་ས་མ་ཡ། ཨ་ས་ཧ་ན། ཨཽ་པ་ལ། ཨ་ཝ་ར་ཛ།\n\\ft 藏文轉寫梵詞還原為天城體與 IAST。",
-      "explanationZh": "留意藏文 ཥ (ṣ) 與 ཤ (ś)、ཌ (ḍ) 與 ད (d)、ཎ (ṇ) 與 ན (n) 的對位，不可混淆。"
+      "explanationZh": "留意藏文 ཥ (ṣ) 與 ཤ (ś)、ཌ (ḍ) 與 ད (d)、ཎ (ṇ) 與 ན (n) 的對位，不可混淆。",
+      "authorCommentaryLabel": "北塔般燈原書講解",
+      "authorCommentaryZh": "本題聚焦【藏文音譯梵詞還原為天城體與 IAST】：留意藏文 ཥ (ṣ) 與 ཤ (ś)、ཌ (ḍ) 與 ད (d)、ཎ (ṇ) 與 ན (n) 的對位，不可混淆。"
     },
     {
       "id": "sa-u01-bandeng-ex2-3b",
@@ -1152,7 +1230,9 @@
       "answerScript": "औषध औषस एकल एकवर एकवसन एकशत ईशक ईशन ऋतसदन ऋषभ अदर ऋत ऊम ऊष",
       "answerTranslit": "auṣadha auṣasa ekala ekavara ekavasana ekaśata īśaka īśana ṛtasadana ṛṣabha adara ṛta ūma ūṣa",
       "rawGloss": "\\num (BD.Ex2.3b)\n\\ex 北塔拼讀練習二·3 二.3b（15–28）\n\\gla औषध औषस एकल एकवर एकवसन एकशत ईशक ईशन ऋतसदन ऋषभ अदर ऋत ऊम ऊष\n\\glb auṣadha auṣasa ekala ekavara ekavasana ekaśata īśaka īśana ṛtasadana ṛṣabha adara ṛta ūma ūṣa\n\\glc ཨཽ་ཥ་དྷ། ཨཽ་ཥ་ས། ཨེ་ཀ་ལ། ཨེ་ཀ་ཝ་ར། ཨེ་ཀ་ཝ་ས་ན། ཨེ་ཀ་ཤ་ཏ། ཨཱི་ཤ་ཀ ཨཱི་ཤ་ན། རྀ་ཏ་ས་ད་ན། རྀ་ཥ་བྷ། ཨ་ད་ར། རྀ་ཏ། ཨཱུ་མ། ཨཱུ་ཥ།\n\\ft 藏文轉寫梵詞還原為天城體與 IAST。",
-      "explanationZh": "留意藏文 ཥ (ṣ) 與 ཤ (ś)、ཌ (ḍ) 與 ད (d)、ཎ (ṇ) 與 ན (n) 的對位，不可混淆。"
+      "explanationZh": "留意藏文 ཥ (ṣ) 與 ཤ (ś)、ཌ (ḍ) 與 ད (d)、ཎ (ṇ) 與 ན (n) 的對位，不可混淆。",
+      "authorCommentaryLabel": "北塔般燈原書講解",
+      "authorCommentaryZh": "本題聚焦【藏文音譯梵詞還原為天城體與 IAST】：留意藏文 ཥ (ṣ) 與 ཤ (ś)、ཌ (ḍ) 與 ད (d)、ཎ (ṇ) 與 ན (n) 的對位，不可混淆。"
     },
     {
       "id": "sa-u01-bandeng-ex2-4",
@@ -1169,7 +1249,9 @@
       "answerScript": "मद · सोम · उभय · इहहित · गज",
       "answerTranslit": "mada · soma · ubhaya · ihahita · gaja",
       "rawGloss": "\\num (BD.Ex2.4)\n\\ex 北塔拼讀練習二·4\n\\gla मद सोम उभय इहहित गज\n\\glb mada soma ubhaya ihahita gaja\n\\glc མ་ད། སོ་མ། ཨུ་བྷ་ཡ། ཨི་ཧ་ཧི་ཏ། ག་ཛ།\n\\ft 五個基礎詞彙之天城體與藏文轉寫。",
-      "explanationZh": "留意 उभय 與 इहहित 首字用獨立元音 उ/इ，而 इहहित 第三音節 हि 為輔音 ह 加短 ि 附標。"
+      "explanationZh": "留意 उभय 與 इहहित 首字用獨立元音 उ/इ，而 इहहित 第三音節 हि 為輔音 ह 加短 ि 附標。",
+      "authorCommentaryLabel": "北塔般燈原書講解",
+      "authorCommentaryZh": "本題聚焦【IAST → 天城體與藏文轉寫雙向輸出】：留意 उभय 與 इहहित 首字用獨立元音 उ/इ，而 इहहित 第三音節 हि 為輔音 ह 加短 ि 附標。"
     },
     {
       "id": "sa-u01-bandeng-ex2-5",
@@ -1186,7 +1268,9 @@
       "answerScript": "ञ · ङ · ण · न · न · न · ञ · म · ण · न",
       "answerTranslit": "ñ · ṅ · ṇ · n · n · n · ñ · m · ṇ · n",
       "rawGloss": "\\num (BD.Ex2.5)\n\\ex 北塔拼讀練習二·5 (同部位鼻音)\n\\gla ञ ङ ण न न न ञ म ण न\n\\glb ñ ṅ ṇ n n n ñ m ṇ n\n\\glc श的同部位鼻音(腭) ख的同部位鼻音(喉) ड的同部位鼻音(頂) स的同部位鼻音(齒) ध的同部位鼻音(齒) ल的同部位鼻音(齒) च的同部位鼻音(腭) फ的同部位鼻音(唇) ष的同部位鼻音(頂) त的同部位鼻音(齒)\n\\ft 依發音部位：腭音(श,च)→ञ；喉音(ख)→ङ；頂音(ड,ष)→ण；齒音(स,ध,ल,त)→न；唇音(फ)→म。",
-      "explanationZh": "鼻音隨韻同化規則即由此發音部位矩陣推導：喉→ङ、腭→ञ、頂→ण、齒→न、唇→म。"
+      "explanationZh": "鼻音隨韻同化規則即由此發音部位矩陣推導：喉→ङ、腭→ञ、頂→ण、齒→न、唇→म。",
+      "authorCommentaryLabel": "北塔般燈原書講解",
+      "authorCommentaryZh": "本題聚焦【五處發音部位同位鼻音判定】：鼻音隨韻同化規則即由此發音部位矩陣推導：喉→ङ、腭→ञ、頂→ण、齒→न、唇→म。"
     },
     {
       "id": "sa-u01-bandeng-ex2-6",
@@ -1203,7 +1287,9 @@
       "answerScript": "व · र · य · ल · र · य · व",
       "answerTranslit": "v · r · y · l · r · y · v",
       "rawGloss": "\\num (BD.Ex2.6)\n\\ex 北塔拼讀練習二·6 (元音→半元音)\n\\gla व र य ल र य व\n\\glb v r y l r y v\n\\glc ऊ對應半元音 ऋ對應半元音 इ對應半元音 ऌ對應半元音 ॠ對應半元音 ई對應半元音 उ對應半元音\n\\ft i/ī→y、u/ū→v、ṛ/ṝ→r、ḷ→l。",
-      "explanationZh": "這四組元音與半元音互變關係正是波你尼語法「Yaṇ 連音」(iko yaṇ aci) 與「Samprasāraṇa」之核心。"
+      "explanationZh": "這四組元音與半元音互變關係正是波你尼語法「Yaṇ 連音」(iko yaṇ aci) 與「Samprasāraṇa」之核心。",
+      "authorCommentaryLabel": "北塔般燈原書講解",
+      "authorCommentaryZh": "本題聚焦【元音 → 同部位半元音對應 (Yaṇ 基礎)】：這四組元音與半元音互變關係正是波你尼語法「Yaṇ 連音」(iko yaṇ aci) 與「Samprasāraṇa」之核心。"
     },
     {
       "id": "sa-u01-bandeng-ex2-7",
@@ -1220,7 +1306,9 @@
       "answerScript": "ऋ/ॠ · इ/ई · उ/ऊ · ऌ",
       "answerTranslit": "ṛ/ṝ · i/ī · u/ū · ḷ",
       "rawGloss": "\\num (BD.Ex2.7)\n\\ex 北塔拼讀練習二·7 (半元音→元音)\n\\gla ऋ/ॠ इ/ई उ/ऊ ऌ\n\\glb ṛ/ṝ i/ī u/ū ḷ\n\\glc र對應元音 य對應元音 व對應元音 ल對應元音\n\\ft र→ऋ/ॠ、य→इ/ई、व→उ/ऊ、ल→ऌ。",
-      "explanationZh": "半元音還原為相應短元音稱為「元音化」（samprasāraṇa），常見於過去被動分詞與完成時詞幹（如 √vac → ukta、√yaj → iṣṭa）。"
+      "explanationZh": "半元音還原為相應短元音稱為「元音化」（samprasāraṇa），常見於過去被動分詞與完成時詞幹（如 √vac → ukta、√yaj → iṣṭa）。",
+      "authorCommentaryLabel": "北塔般燈原書講解",
+      "authorCommentaryZh": "本題聚焦【半元音 → 替生元音對應 (Samprasāraṇa 基礎)】：半元音還原為相應短元音稱為「元音化」（samprasāraṇa），常見於過去被動分詞與完成時詞幹（如 √vac → ukta、√yaj → iṣṭa）。"
     },
     {
       "id": "sa-u01-bandeng-ex3-2",
@@ -1236,7 +1324,9 @@
       "answerScript": "कौपीन देव आदि महायान सौमितिक लोक गुरु कृतयुग गौतम बोधि भार उपालि अनुकुल तुरिय कमलशील पौरुष",
       "answerTranslit": "kaupīna deva ādi mahāyāna saumitika loka guru kṛtayuga gautama bodhi bhāra upāli anukula turiya kamalaśīla pauruṣa",
       "rawGloss": "\\num (BD.Ex3.2)\n\\ex 北塔拼讀練習三·2 (藏→梵含附標詞)\n\\gla कौपीन देव आदि महायान सौमितिक लोक गुरु कृतयुग गौतम बोधि भार उपालि अनुकुल तुरिय कमलशील पौरुष\n\\glb kaupīna deva ādi mahāyāna saumitika loka guru kṛtayuga gautama bodhi bhāra upāli anukula turiya kamalaśīla pauruṣa\n\\glc ཀཽ་པཱི་ན། དེ་ཝ། ཨཱ་དི། མ་ཧཱ་ཡཱ་ན། སཽ་མི་ཏི་ཀ ལོ་ཀ གུ་རུ། ཀྀ་ཏ་ཡུ་ག གཽ་ཏ་མ། བོ་དྷི། བྷཱ་ར། ཨུ་པཱ་ལི། ཨ་ནུ་ཀུ་ལ། ཏུ་རི་ཡ། ཀ་མ་ལ་ཤཱི་ལ། པཽ་རུ་ཥ།\n\\ft 注意 (7)गुरु 與 (16)पौरुष 中 र + 短 u 皆寫作 रु；(8)कृतयुग 中 क + ṛ 寫作 कृ（藏文 ཀྀ）；(13)अनुकुल 與 (14)तुरिय 依藏文短母音轉寫（古典常見形式另作 अनुकूल, तुरीय）。",
-      "explanationZh": "這 16 詞全面測驗 ा ā、ि i、ी ī、ु u、ृ ṛ、े e、ो o、ौ au 與 र+ु (रु) 附標組合。"
+      "explanationZh": "這 16 詞全面測驗 ा ā、ि i、ी ī、ु u、ृ ṛ、े e、ो o、ौ au 與 र+ु (रु) 附標組合。",
+      "authorCommentaryLabel": "北塔般燈原書講解",
+      "authorCommentaryZh": "本題聚焦【藏文音譯含附標梵詞還原為天城體與 IAST】：這 16 詞全面測驗 ा ā、ि i、ी ī、ु u、ृ ṛ、े e、ो o、ौ au 與 र+ु (रु) 附標組合。"
     },
     {
       "id": "sa-u01-bandeng-ex3-3",
@@ -1253,7 +1343,9 @@
       "answerScript": "रूप कायभोग वेदना समाधि उपनाह विचार तथता शाठ तुषित कुशल चेतसो पापीय",
       "answerTranslit": "rūpa kāyabhoga vedanā samādhi upanāha vicāra tathatā śāṭha tuṣita kuśala cetaso pāpīya",
       "rawGloss": "\\num (BD.Ex3.3)\n\\ex 北塔拼讀練習三·3 (IAST→梵藏佛學術語)\n\\gla रूप कायभोग वेदना समाधि उपनाह विचार तथता शाठ तुषित कुशल चेतसो पापीय\n\\glb rūpa kāyabhoga vedanā samādhi upanāha vicāra tathatā śāṭha tuṣita kuśala cetaso pāpīya\n\\glc རཱུ་པ། ཀཱ་ཡ་བྷོ་ག ཝེ་ད་ནཱ། ས་མཱ་དྷི། ཨུ་པ་ནཱ་ཧ། ཝི་ཙཱ་ར། ཏ་ཐ་ཏཱ། ཤཱ་ཋ། ཏུ་ཥི་ཏ། ཀུ་ཤ་ལ། ཙེ་ཏ་སོ། པཱ་པཱི་ཡ།\n\\ft 12 個佛學核心術語（色、身受用、受、三昧、恨、伺、真如、諂、兜率、善、心意、惡者）之天城體與藏文轉寫。",
-      "explanationZh": "留意 (1)रूप rūpa 須寫長 ū 鉤（रू，不可誤作 रु）；(4)समाधि samādhi 之 धि 頂線不可封死線圈；(8)शाठ śāṭha 為捲舌 ठ ṭha。"
+      "explanationZh": "留意 (1)रूप rūpa 須寫長 ū 鉤（रू，不可誤作 रु）；(4)समाधि samādhi 之 धि 頂線不可封死線圈；(8)शाठ śāṭha 為捲舌 ठ ṭha。",
+      "authorCommentaryLabel": "北塔般燈原書講解",
+      "authorCommentaryZh": "本題聚焦【佛學基礎術語 IAST → 天城體與藏文轉寫】：留意 (1)रूप rūpa 須寫長 ū 鉤（रू，不可誤作 रु）；(4)समाधि samādhi 之 धि 頂線不可封死線圈；(8)शाठ śāṭha 為捲舌 ठ ṭha。"
     },
     {
       "id": "sa-u01-luohong-l1-q1",
@@ -1290,7 +1382,10 @@
         "止聲 ḥ 永遠只發音如英語詞首的 h，與前一個元音無關"
       ],
       "answer": "正音中隨韻只出現在 y, r, l, v, ś, ṣ, s, h 之前；e/ai 為喉腭音，o/au 為喉唇音",
-      "explanationZh": "依羅鴻 §1.3 與 §1.5：e/ai 由 a(喉)+i(腭) 構成，屬喉腭音；o/au 由 a(喉)+u(唇) 構成，屬喉唇音；正音中隨韻只出現在半元音、三擦音與 h 之前，不可讀成 anśa/hansa。"
+      "explanationZh": "依羅鴻 §1.3 與 §1.5：e/ai 由 a(喉)+i(腭) 構成，屬喉腭音；o/au 由 a(喉)+u(唇) 構成，屬喉唇音；正音中隨韻只出現在半元音、三擦音與 h 之前，不可讀成 anśa/hansa。",
+      "authorCommentaryLabel": "羅鴻原書解析",
+      "authorCommentaryZh": "本題聚焦【隨韻 (Anusvāra) 出現條件與複合元音喉位】：依羅鴻 §1.3 與 §1.5：e/ai 由 a(喉)+i(腭) 構成，屬喉腭音；o/au 由 a(喉)+u(唇) 構成，屬喉唇音；正音中隨韻只出現在半元音、三擦音與 h 之前，不可讀成 anśa/hansa。",
+      "rawGloss": "\\num (L1.2)\n\\ex 羅鴻《雅言拾級》第1課 §1.3–§1.5 p.4–6 (PDF p.4–6)\n\\gla संस्कृतम्\n\\glb saṃskṛtam\n\\glc 隨韻(Anusvāra)出現條件與複合元音喉位\n\\ft 正音中隨韻只出現在 y, r, l, v, ś, ṣ, s, h 之前；e/ai 為喉腭音，o/au 為喉唇音"
     },
     {
       "id": "sa-u01-luohong-l2-q1",
@@ -1652,6 +1747,94 @@
       "stimulusTranslit": "gacchanti · manasvinaḥ",
       "answerScript": "गच्छन्ति · मनस्विनः",
       "answerTranslit": "gacchanti · manasvinaḥ"
+    },
+    {
+      "id": "sa-u01-avg-er1",
+      "source": "AVG",
+      "sourceRef": "AVG《Basic Structure》Topic I p.4 (PDF p.17)",
+      "lessonGroup": "AVG Topic I",
+      "itemNumber": "傳統音韻術語辨識",
+      "readerPage": 17,
+      "kind": "mcq",
+      "linkedTopicZh": "Halanta（Virāma）、Anusvāra 與 Visarga 術語辨識",
+      "promptZh": "依 AVG（Topic I p.4）所列天城體基本符號，置於輔音下方表示「剝除內含短元音 a、僅保留純輔音」的斜撇（如 क् 中的 ्）在印度傳統語法中稱為：",
+      "stimulusScript": "क (ka) → क् (k)",
+      "stimulusTranslit": "ka → k",
+      "answer": "हलन्तः (halantaḥ / virāmaḥ)",
+      "rawGloss": "\\num (AVG.U1.E1)\n\\ex AVG Topic I 止音符 halanta 功能辨識（p.17）\n\\gla क क्\n\\glb ka k\n\\glc 含短a音節 純輔音(halanta)\n\\ft 帶內含短 a 的音節 ka vs. 去元音純輔音 k。",
+      "authorCommentaryLabel": "AVG（Medhā Michika）傳統視覺語法註解",
+      "authorCommentaryZh": "AVG 在 p.17 詞彙表中要求熟記六大基礎音韻術語：hrasva（短）、dīrgha（長）、guṇa（二合）、vṛddhi（長合）、anusvāra（隨韻）、visarga（止聲）及 halanta（止音符）。",
+      "explanationZh": "「hal」在波你尼《濕婆經》中指所有輔音，故 `hal-anta` 字面即「以純輔音收尾」。",
+      "options": [
+        "हलन्तः (halantaḥ / virāmaḥ)",
+        "अनुस्वारः (anusvāraḥ)",
+        "विसर्गः (visargaḥ)",
+        "दण्डः (daṇḍaḥ)"
+      ]
+    },
+    {
+      "id": "sa-u01-avg-er2",
+      "source": "AVG",
+      "sourceRef": "AVG《Basic Structure》Topic I p.4 (PDF p.17)",
+      "lessonGroup": "AVG Topic I",
+      "itemNumber": "अंशुः 符號拆解",
+      "readerPage": 17,
+      "kind": "parse",
+      "linkedTopicZh": "拆解詞彙 अंशुः 中的隨韻、元音附標與止聲",
+      "promptZh": "依 AVG Topic I（p.17）範例 `अंशुः (aṃśuḥ「光芒」)`，逐一指出其中的獨立元音、隨韻、輔音、元音附標與止聲：",
+      "stimulusScript": "अंशुः",
+      "stimulusTranslit": "aṃśuḥ",
+      "answer": "अ（獨立短元音 a）＋ ं（anusvāra 隨韻 ṃ）＋ श（硬腭清擦音 ś）＋ ु（短 u 附標）＋ ः（visarga 止聲 ḥ）",
+      "rawGloss": "\\num (AVG.U1.E2)\n\\ex AVG Topic I अंशुः 音素結構拆解（p.17）\n\\gla अंशुः\n\\glb a-ṃ-ś-u-ḥ\n\\glc 光芒.NOM.SG\n\\ft 光芒（包含隨韻 ṃ 與止聲 ḥ）。",
+      "authorCommentaryLabel": "AVG（Medhā Michika）傳統視覺語法註解",
+      "authorCommentaryZh": "AVG 以 `अंशुः` 示範天城體中附加符號如何以單一核心字母為中心向「上（ं）、下（ु）、右（ः）」立體排布。",
+      "explanationZh": "留意隨韻點 `ं` 寫在元音上方，止聲雙點 `ः` 寫在整字右側，唸作輕氣息回聲（此處隨 u 音帶輕微 hu 氣流）。",
+      "answerScript": "अ + ं + श् + उ + ः = अंशुः",
+      "answerTranslit": "a + ṃ + ś + u + ḥ = aṃśuḥ"
+    },
+    {
+      "id": "sa-u01-lrb-er1",
+      "source": "LittleRedBook",
+      "sourceRef": "Little Red Book《Sanskrit Paradigms》Tricky Combinations p.ix (PDF p.9)",
+      "lessonGroup": "Little Red Book p.ix",
+      "itemNumber": "五大難認合字辨識",
+      "readerPage": 9,
+      "kind": "mcq",
+      "linkedTopicZh": "高頻特殊合字 क्ष / ज्ञ / त्र / श्र / हृ 轉寫",
+      "promptZh": "依《The Little Red Book》p.ix「Tricky Combinations」，下列哪一組天城體合字與 IAST 轉寫完全對應無誤？",
+      "stimulusScript": "क्ष · ज्ञ · श्र · हृ",
+      "stimulusTranslit": "kṣa · jña · śra · hṛ",
+      "answer": "क्ष = kṣa、ज्ञ = jña、श्र = śra、हृ = hṛ",
+      "rawGloss": "\\num (LRB.U1.E1)\n\\ex Little Red Book p.ix 特殊合字轉寫測驗\n\\gla क्ष ज्ञ श्र हृ\n\\glb kṣa jña śra hṛ\n\\glc k+ṣa j+ña ś+ra h+ṛ\n\\ft kṣa, jña, śra, hṛ。",
+      "authorCommentaryLabel": "Little Red Book（McComas Taylor）範式總表註解",
+      "authorCommentaryZh": "Taylor 在 p.ix 將此組列為初學必背難字，尤其提醒 `हृ (hṛ)` 的元音 `ṛ` 附標嵌於 `ह` 腹內而非正下方，不可誤看為 `ह्य`。",
+      "explanationZh": "其餘選項混淆了 `क्ष (k+ṣ)` 與 `ज्ञ (j+ñ)`，或將 `श्र (ś+r)` 誤認作 `त्र (t+r)`。",
+      "options": [
+        "क्ष = kṣa、ज्ञ = jña、श्र = śra、हृ = hṛ",
+        "क्ष = jña、ज्ञ = kṣa、श्र = tra、हृ = hya",
+        "क्ष = kṣa、ज्ञ = jña、श्र = sra、हृ = hru",
+        "क्ष = kta、ज्ञ = jya、श्र = śra、हृ = hṛ"
+      ]
+    },
+    {
+      "id": "sa-u01-lrb-er2",
+      "source": "LittleRedBook",
+      "sourceRef": "Little Red Book《Sanskrit Paradigms》Alphabet p.vii–viii (PDF p.7–8)",
+      "lessonGroup": "Little Red Book p.vii–viii",
+      "itemNumber": "捲舌音 vs. 齒音精準轉寫",
+      "readerPage": 8,
+      "kind": "parse",
+      "linkedTopicZh": "區分捲舌塞音（ṭ/ṭh/ḍ/ḍh/ṇ）與齒塞音（t/th/d/dh/n）",
+      "promptZh": "將下列來自《The Little Red Book》p.viii 的天城體字母精準轉寫為標準 IAST（務必區分捲舌下點）：ट ठ ड ढ ण · त थ द ध न",
+      "stimulusScript": "ट ठ ड ढ ण · त थ द ध न",
+      "stimulusTranslit": "ṭa ṭha ḍa ḍha ṇa · ta tha da dha na",
+      "answer": "捲舌音：ṭa, ṭha, ḍa, ḍha, ṇa｜齒音：ta, tha, da, dha, na",
+      "rawGloss": "\\num (LRB.U1.E2)\n\\ex Little Red Book p.viii 捲舌音與齒音對照\n\\gla टवर्गः तवर्गः\n\\glb ṭavargaḥ tavargaḥ\n\\glc 捲舌類(ṭ-ṭh-ḍ-ḍh-ṇ) 齒音類(t-th-d-dh-n)\n\\ft 捲舌音類與齒音類。",
+      "authorCommentaryLabel": "Little Red Book（McComas Taylor）範式總表註解",
+      "authorCommentaryZh": "Taylor 在 p.viii 並列捲舌行與齒音行，提示 IAST 中所有捲舌塞音與捲舌鼻音一律在字母下方加點（ṭ, ṭh, ḍ, ḍh, ṇ），以與無點齒音嚴格區隔。",
+      "explanationZh": "辨清 `ड (ḍa)` vs. `द (da)` 以及 `ण (ṇa)` vs. `न (na)` 是正確閱讀梵語合字與內部頂化律（ṇatva）的先決條件。",
+      "answerScript": "ट(ṭa) ठ(ṭha) ड(ḍa) ढ(ḍha) ण(ṇa) | त(ta) थ(tha) द(da) ध(dha) न(na)",
+      "answerTranslit": "ṭa ṭha ḍa ḍha ṇa | ta tha da dha na"
     }
   ],
   "vocab": [
