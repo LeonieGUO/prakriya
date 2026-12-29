@@ -19,6 +19,7 @@ import {
   PARADIGM_TABLES_ADVANCED,
   SANDHI_LAB_RULES_ADVANCED,
 } from '../data/sanskrit_lessons_advanced';
+import { EXTRA_UNIT_SANDHI_RULES } from '../data/sanskrit_sandhi_by_unit';
 import { ALL_CHANDA_METERS } from '../utils/chandaAnalyzer';
 import { ChandasLab } from './ChandasLab';
 import { ALL_TREEBANK_ENTRIES, CorpusTreebankView } from './CorpusTreebankView';
@@ -29,7 +30,7 @@ import type { TibetanSubMode } from './TibetanWorkbenchView';
 export type ReferenceTabKey = 'paradigms' | 'sandhi' | 'chandas' | 'corpus' | 'ie_comparative' | 'charts' | 'syllabus';
 
 const ALL_PARADIGMS = [...PARADIGM_TABLES, ...PARADIGM_TABLES_ADVANCED];
-const ALL_SANDHI = [...SANDHI_LAB_RULES, ...SANDHI_LAB_RULES_ADVANCED];
+const ALL_SANDHI = [...SANDHI_LAB_RULES, ...SANDHI_LAB_RULES_ADVANCED, ...EXTRA_UNIT_SANDHI_RULES];
 
 export function RoadmapAndChartsView({
   scriptMode = 'both',

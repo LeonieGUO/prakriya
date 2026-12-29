@@ -27,6 +27,7 @@ import {
   SANDHI_LAB_RULES_ADVANCED,
   YOUTUBE_RECITATIONS_ADVANCED,
 } from '../data/sanskrit_lessons_advanced';
+import { EXTRA_UNIT_SANDHI_RULES, UNIT_SANDHI_TOPICS } from '../data/sanskrit_sandhi_by_unit';
 import { AcademicShadowPlayer, InlineAudioButton, YouTubeRecitationCard } from './AudioShadowPlayer';
 import { ChandasLab } from './ChandasLab';
 import { ALL_TREEBANK_ENTRIES, CorpusTreebankView } from './CorpusTreebankView';
@@ -53,7 +54,7 @@ import {
 
 const SANSKRIT_UNITS = roadmapData.tracks.find((t) => t.id === 'sanskrit_core')?.units || [];
 const ALL_RICH_UNITS = { ...RICH_SANSKRIT_UNITS, ...RICH_SANSKRIT_UNITS_ADVANCED };
-const ALL_SANDHI_RULES = [...SANDHI_LAB_RULES, ...SANDHI_LAB_RULES_ADVANCED];
+const ALL_SANDHI_RULES = [...SANDHI_LAB_RULES, ...SANDHI_LAB_RULES_ADVANCED, ...EXTRA_UNIT_SANDHI_RULES];
 const ALL_PARADIGM_TABLES = [...PARADIGM_TABLES, ...PARADIGM_TABLES_ADVANCED];
 const ALL_YOUTUBE = [...YOUTUBE_RECITATIONS, ...YOUTUBE_RECITATIONS_ADVANCED];
 
@@ -146,10 +147,11 @@ export function LessonWorkbenchView({
   const matchedReadings = textbookBundle.readings;
   const matchedExercises = textbookBundle.exercises;
   const matchedVocab = textbookBundle.vocab || [];
-  const unitSandhi = useMemo(() => {
-    const exact = ALL_SANDHI_RULES.filter((r) => r.unitId === unit.id);
-    return exact.length > 0 ? exact : ALL_SANDHI_RULES.slice(0, 6);
-  }, [unit.id]);
+  const unitSandhi = useMemo(
+    () => ALL_SANDHI_RULES.filter((r) => r.unitId === unit.id),
+    [unit.id],
+  );
+  const unitSandhiTopic = UNIT_SANDHI_TOPICS[unit.id];
 
   const unitParadigms = useMemo(
     () => ALL_PARADIGM_TABLES.filter((p) => p.unitId === unit.id),
@@ -510,9 +512,11 @@ export function LessonWorkbenchView({
             )}
 
             <InteractiveSandhiLab
+              key={unit.id}
               rules={unitSandhi}
               mode="lesson"
-              title="本課連音規則練習（Sandhi）"
+              title={unitSandhiTopic?.titleZh || '本課連音規則練習（Sandhi）'}
+              subtitle={unitSandhiTopic?.subtitleZh}
               onOpenFullLab={onOpenSandhiLab || onOpenReferenceTables}
             />
           </div>
