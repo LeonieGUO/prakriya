@@ -252,6 +252,62 @@
       "authorCommentaryZh": "中古日母（ȵ-）在唐代藏漢對音及西夏對音中呈現「鼻音與濁擦音並存（ȵʑ-）」的過渡色彩（故日語吳音作 ni-/nyu-，漢音作 zi-/zyu-）；至近代官話完全失鼻音成為捲舌擦音 r-（日 rì），唯逢止攝開口韻韻母捲舌化而失去聲母，演變為零聲母捲舌韻 er（兒 ér、耳 ěr、二 èr）。",
       "authorCommentaryLabel": "音韻學教材原著要點",
       "analysisZh": "① 結合梵藏夏對音與日語吳/漢音層次，可以精密重建日母從 ȵ- → ȵʑ- → ʐ- (r-) 的連續時間軸；② 現代普通話唯一例外「兒、耳、二、餌」等讀 er 而不讀 r-，皆嚴格受限於「日母＋止攝開口」條件。"
+    },
+    {
+      "id": "zhphon1-add-ex1",
+      "grammarBlockIndex": 0,
+      "source": "ZhPhonCorpus",
+      "sourceRef": "唐作藩《音韻學教程》緒論 · 王力《漢語語音史》§1",
+      "lessonGroup": "第 1 課 · 教材例證",
+      "itemNumber": "(19)",
+      "script": "「音韻系統」vs.「單字語形」：古（公戶切）與 苦（康杜切）",
+      "translit": "MC 古 kuo²（見・遇合上姥） / 苦 kʰuo²（溪・遇合上姥） ｜ 現代 gǔ / kǔ",
+      "translationZh": "同時代音位體系中的清送氣對立（k- : kʰ-）與歷史單字語形演變的分層觀察",
+      "authorCommentaryZh": "平山久雄指出：音韻史必須區分「體系層面的音位對立」與「詞彙層面的單字語形」。見母與溪母在中古至現代始終保持不送氣／送氣對立（古 k- : 苦 kʰ-），屬於體系結構的穩定延續。",
+      "authorCommentaryLabel": "音韻學教材原著要點",
+      "analysisZh": "① 「古、苦」皆屬遇攝合一姥韻上聲，僅聲母全清 k- 與次清 kʰ- 對立；② 現代普通話仍嚴格保留此最小對立對（gǔ : kǔ），說明歷史音變並非漫無規律，而是以音類條件成系統推移。"
+    },
+    {
+      "id": "zhphon1-add-ex2",
+      "grammarBlockIndex": 1,
+      "source": "ZhPhonCorpus",
+      "sourceRef": "王力《漢語語音史》§3 · 現代方言比較實證",
+      "lessonGroup": "第 1 課 · 教材例證",
+      "itemNumber": "(20)",
+      "script": "三（蘇甘切）・山（所間切）・商（式羊切）的方言韻尾三足鼎立",
+      "translit": "MC 三 sɑm¹（咸開一） / 山 ʂæn¹（山開二） / 商 ɕiaŋ¹（宕開三） ｜ 粵語 saam¹ / saan¹ / soeng¹ ｜ 普通話 sān / shān / shāng",
+      "translationZh": "粵語保留中古 -m / -n / -ŋ 三套鼻音韻尾，而普通話已將 -m 併入 -n",
+      "authorCommentaryZh": "現代活方言是檢驗歷史語音演變的「活化石」。普通話裡「三、山」同為 -n 尾，但粵語、客家話、閩南語均清晰區分「三 -m」與「山 -n」，直接印證《廣韻》咸深兩攝收雙唇鼻音韻尾 -m。",
+      "authorCommentaryLabel": "音韻學教材原著要點",
+      "analysisZh": "① 中古陽聲韻尾完整對應 -m（咸深）、-n（山臻）、-ŋ（宕江梗曾通）；② 現代北方官話在明清之際完成閉口韻 -m → -n 合流，方言比較使歷史演變路徑一目了然。"
+    },
+    {
+      "id": "zhphon1-add-ex3",
+      "grammarBlockIndex": 1,
+      "source": "ZhPhonCorpus",
+      "sourceRef": "羅常培《唐五代西北方音》· 異域借詞與對音實證",
+      "lessonGroup": "第 1 課 · 教材例證",
+      "itemNumber": "(21)",
+      "script": "「般若」（布還切・而灼切）與「阿彌陀」（烏何・武移・徒何）",
+      "translit": "Skt. prajñā → 般若 MC pwɑn¹-ȵiak⁴ ｜ Skt. Amitābha → 阿彌陀 MC ʔɑ¹-mjie¹-dɑ¹",
+      "translationZh": "梵漢佛經對音揭示中古日母含鼻音成分（ȵ-）與定母讀全濁（d-）",
+      "authorCommentaryZh": "漢譯佛典以「若」譯梵文 jñā（顎鼻音），以「彌」譯 mi-，以「陀」譯 tā/da，以「阿」譯零聲母元音 a-，成為構擬中古音值不可或缺的外部鐵證。",
+      "authorCommentaryLabel": "音韻學教材原著要點",
+      "analysisZh": "① 「若」對譯梵文顎化鼻音複輔音 jñā，證實中古日母並非現代捲舌擦音 ʐ-，而具明顯鼻音性 ȵ-；② 漢語域外譯音（日語吳音漢音、朝鮮漢字音、越南漢越音及梵藏對音）共同構成中古擬音的外部座標。"
+    },
+    {
+      "id": "zhphon1-add-ex4",
+      "grammarBlockIndex": 2,
+      "source": "ZhPhonCorpus",
+      "sourceRef": "王力《漢語語音史》§4 · 漢語語音史四大分期",
+      "lessonGroup": "第 1 課 · 教材例證",
+      "itemNumber": "(22)",
+      "script": "「百」（博陌切）與「白」（傍陌切）歷代演變四期座標",
+      "translit": "OC *pˤrak / *bˤrak → MC pɐk⁴ / bɐk⁴ → 近代 pai³ / pai² → 現代 bǎi / bái",
+      "translationZh": "同一對諧聲字貫穿上古、中古、近代、現代四大語音史分期的完整音變軌跡",
+      "authorCommentaryZh": "「百」與「白」在上古同屬鐸部（*-ak），中古同為梗攝開二入聲陌韻，僅聲母清濁有別；經唐宋後全濁清化、近代《中原音韻》入派三聲與 -k 尾脫落，終致現代陰陽調分化（上聲 bǎi vs. 陽平 bái）。",
+      "authorCommentaryLabel": "音韻學教材原著要點",
+      "analysisZh": "① 縱貫四期：上古（複聲母與長短元音／咽化）→ 中古（《切韻》清濁對立與入聲 -p/-t/-k）→ 近代（《中原音韻》濁音清化與入聲消失）→ 現代；② 歷史音韻學正以中古《廣韻》為樞紐，上推上古、下貫今音。"
     }
   ],
   "readings": [
@@ -266,7 +322,7 @@
         "漢語音韻學研究方法",
         "南北讀書音綜合標準"
       ],
-      "rawGloss": "\\num (ZHP1.R1)\n\\ex 陸法言《切韻序》（仁壽元年 601 CE）\n\\gla 欲 廣 文 路 ， 自 可 兼 清 濁 ； 若 賞 知 音 ， 即 須 輕 重 有 異 。 因 論 南 北 是 非 ， 古 今 通 塞 。\n\\glb jowk kwangX mjun luH , dzijH khaX kjem tshjeng drjowk ; nyak syangX trje 'im , tsik sju khjeng drjwongX hjuwX yiH . 'in lwon nom pok dzyeX pjwij , kuX kim thung sok .\n\\glc 欲 擴寬 文辭 途徑 ， 自然 可以 兼收 清音 濁音 ； 若 賞識 通曉 音律 ， 便 須 輕音 重音 有 區別 。 於是 議論 南音 北音 正音 訛音 ， 古音 今音 貫通 阻滯 。\n\\ft 若想拓寬詩文用韻的門路，自然可以兼收並蓄；若要賞識真正通曉音律之士，就必須把輕重清濁區分清楚。於是（八人）討論起南方與北方讀音的正誤、古音與今音的流變通塞。" ,
+      "rawGloss": "\\num (ZHP1.R1)\n\\ex 陸法言《切韻序》（仁壽元年 601 CE）\n\\gla 欲 廣 文 路 ， 自 可 兼 清 濁 ； 若 賞 知 音 ， 即 須 輕 重 有 異 。 因 論 南 北 是 非 ， 古 今 通 塞 。\n\\glb jowk kwangX mjun luH , dzijH khaX kjem tshjeng drjowk ; nyak syangX trje 'im , tsik sju khjeng drjwongX hjuwX yiH . 'in lwon nom pok dzyeX pjwij , kuX kim thung sok .\n\\glc 欲 擴寬 文辭 途徑 ， 自然 可以 兼收 清音 濁音 ； 若 賞識 通曉 音律 ， 便 須 輕音 重音 有 區別 。 於是 議論 南音 北音 正音 訛音 ， 古音 今音 貫通 阻滯 。\n\\ft 若想拓寬詩文用韻的門路，自然可以兼收並蓄；若要賞識真正通曉音律之士，就必須把輕重清濁區分清楚。於是（八人）討論起南方與北方讀音的正誤、古音與今音的流變通塞。",
       "walkthroughZh": "陸法言在開皇初年與劉臻、顏之推、蕭該等八人夜酌談論音韻，確立了《切韻》「兼顧南北細微對立、折衷古今讀書雅音」的編纂總綱。這段話解釋了為何《廣韻》分韻高達 206 韻（遠細於任一單一活方言），從而成為貫穿中古今音學、上推上古音、下推近代與各方言的共同歷史樞紐。",
       "authorCommentaryZh": "周祖謨、李榮與平山久雄均據此段序文駁正早期學者認《切韻》為單一長安話之誤：所謂「論南北是非，古今通塞，欲更捃選精切，除削疏緩」，正指以六朝洛陽—金陵雅音為骨幹，對南北方言尚存之音類區別採取「寧分勿混」的綜合原則。"
     },
@@ -675,6 +731,44 @@
       "authorCommentaryZh": "逆向溯源練習旨在訓練學習者建立「共時普通話讀音 ↔ 歷時中古座標」的雙向反射能力，也是後續學習反切系聯與方言比較的必備功底。",
       "authorCommentaryLabel": "音韻學教材原著解析",
       "explanationZh": "注意第④字「木 mù」：次濁（明微泥娘疑喻來日）平聲變陽平、上聲不變去（如 馬、老）、去聲維持去聲，唯獨**次濁入聲一律派入去聲**（如 木、目、力、日、月、立），因此看見次濁去聲字時別忘了還要排查是否為古入聲！"
+    },
+    {
+      "id": "zhphon1-add-exer1",
+      "source": "ZhPhonCorpus",
+      "sourceRef": "唐作藩《音韻學教程》緒論習題",
+      "lessonGroup": "第 1 課 · 鞏固練習",
+      "itemNumber": "Ex. 21",
+      "kind": "mcq",
+      "linkedTopicZh": "語音演變五大實證來源（域外對音與方言比較）",
+      "promptZh": "佛教漢譯以「若」（中古日母）對譯梵文 prajñā（般若）中的音節 jñā，這項梵漢對音證據最能說明中古日母的哪一項語音特徵？",
+      "stimulusScript": "般若 ← Skt. prajñā",
+      "stimulusTranslit": "MC 般 pwɑn¹ · 若 ȵiak⁴",
+      "options": [
+        "中古日母帶有顯著的硬顎鼻音成分（ȵ-），而非現代普通話的捲舌擦音 r-",
+        "中古日母已經完全脫落成為零聲母",
+        "中古日母讀作雙唇清塞音 p-",
+        "中古漢語不存在入聲韻尾 -k"
+      ],
+      "answer": "中古日母帶有顯著的硬顎鼻音成分（ȵ-），而非現代普通話的捲舌擦音 r-",
+      "explanationZh": "梵文 jñā 含硬顎鼻音 ñ，譯經師選用中古日母「若」對音，結合日語吳音 nyaku 與藏漢對音，充分證明中古日母構擬為硬顎鼻音 ȵ-（或 ȵʑ-）。",
+      "authorCommentaryLabel": "音韻學原典詳解",
+      "authorCommentaryZh": "本條聚焦【語音演變五大實證來源（域外對音與方言比較）】：梵文 jñā 含硬顎鼻音 ñ，譯經師選用中古日母「若」對音，結合日語吳音 nyaku 與藏漢對音，充分證明中古日母構擬為硬顎鼻音 ȵ-（或 ȵʑ-）。"
+    },
+    {
+      "id": "zhphon1-add-exer2",
+      "source": "ZhPhonCorpus",
+      "sourceRef": "王力《漢語語音史》分期總覽練習",
+      "lessonGroup": "第 1 課 · 鞏固練習",
+      "itemNumber": "Ex. 22",
+      "kind": "parse",
+      "linkedTopicZh": "漢語音韻學三大分科與中古樞紐地位",
+      "promptZh": "請簡述漢語音韻學傳統三大分科（今音學、古音學、等韻／北音學）各自的核心代表文獻，並說明為何《切韻／廣韻》是貫通全史的樞紐。",
+      "stimulusScript": "《詩經》＋諧聲 ← 《切韻／廣韻》 → 《中原音韻》＋現代方言",
+      "stimulusTranslit": "OC ← MC（樞紐）→ EMC/Mandarin & Dialects",
+      "answer": "今音學以《切韻》《廣韻》為核心，古音學以《詩經》押韻與《說文》諧聲為核心，等韻學／北音學以《韻鏡》與元代《中原音韻》為核心；《廣韻》音類最為細密且上承漢魏、下啟近現代方言，因此成為上推上古音、下推近代與方言演變的共同基準點。",
+      "explanationZh": "中古《廣韻》記錄了 206 韻與極細密的聲韻對立（包含南北雅音區別），離開《廣韻》音類坐標便無法系統比較上古韻部或現代各方言的對應規律。",
+      "authorCommentaryLabel": "音韻學原典詳解",
+      "authorCommentaryZh": "本條聚焦【漢語音韻學三大分科與中古樞紐地位】：中古《廣韻》記錄了 206 韻與極細密的聲韻對立（包含南北雅音區別），離開《廣韻》音類坐標便無法系統比較上古韻部或現代各方言的對應規律。"
     }
   ],
   "vocab": [
