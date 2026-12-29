@@ -604,7 +604,7 @@ export default function App() {
             { id: 'zh_phon_syllabus', label: '音韻路線 (12課)', icon: ListOrdered, active: view === 'zh_phon_syllabus', onClick: openZhPhonSyllabus },
             { id: 'zh_phon_lessons', label: '1–12 音韻課堂', icon: BookOpen, active: view === 'zh_phon', onClick: () => openZhPhonLesson(zhPhonUnitId) },
             { id: 'zh_phon_studio', label: '音變推演器與 206 韻表', icon: Table2, active: view === 'zh_phon_studio', onClick: openZhPhonStudio },
-            { id: 'reader', label: '教材閱讀器', icon: BookOpenText, active: false, isTool: true, onClick: () => openReader() },
+            { id: 'reader', label: '雲端教材知識庫', icon: BookOpenText, active: false, isTool: true, onClick: () => openReader() },
           ]
       : activeSpace === 'tangut'
         ? [
@@ -612,7 +612,7 @@ export default function App() {
             { id: 'txg_syllabus', label: '西夏語路線 (12章)', icon: ListOrdered, active: view === 'txg_syllabus', onClick: openTangutSyllabus },
             { id: 'txg_lessons', label: '1–12 西夏語課堂', icon: BookOpen, active: view === 'tangut', onClick: () => openTangutLesson(tangutUnitId) },
             { id: 'txg_studio', label: '14槽位模板與動詞工坊', icon: Layers, active: view === 'tangut_studio', onClick: openTangutStudio },
-            { id: 'reader', label: '教材閱讀器', icon: BookOpenText, active: false, isTool: true, onClick: () => openReader() },
+            { id: 'reader', label: '雲端教材知識庫', icon: BookOpenText, active: false, isTool: true, onClick: () => openReader() },
           ]
       : activeSpace === 'sanskrit'
         ? [
@@ -622,7 +622,7 @@ export default function App() {
             { id: 'lessons', label: '② 正課 (1–16)', icon: BookOpen, active: view === 'lessons', onClick: () => openSanskritLesson(lessonUnitId, 'overview') },
             { id: 'lexicon', label: '詞彙閃卡', icon: BookMarked, active: view === 'lexicon', isTool: true, onClick: () => openLexicon(lexiconUnitFilter) },
             { id: 'tables', label: '語法查詢', icon: Table2, active: view === 'tables', isTool: true, onClick: () => openTables('paradigms') },
-            { id: 'reader', label: '教材閱讀器', icon: BookOpenText, active: false, isTool: true, onClick: () => openReader() },
+            { id: 'reader', label: '雲端教材知識庫', icon: BookOpenText, active: false, isTool: true, onClick: () => openReader() },
           ]
         : activeSpace === 'tibetan_classical'
           ? [
@@ -673,7 +673,7 @@ export default function App() {
                 isTool: true,
                 onClick: () => openTibetan('lexicon'),
               },
-              { id: 'reader', label: '教材閱讀器', icon: BookOpenText, active: false, isTool: true, onClick: () => openReader() },
+              { id: 'reader', label: '雲端教材知識庫', icon: BookOpenText, active: false, isTool: true, onClick: () => openReader() },
             ]
           : activeSpace === 'tibetan_old'
             ? [
@@ -736,7 +736,7 @@ export default function App() {
                 isTool: true,
                 onClick: () => openTibetan('lexicon'),
               },
-              { id: 'reader', label: '教材閱讀器', icon: BookOpenText, active: false, isTool: true, onClick: () => openReader() },
+              { id: 'reader', label: '雲端教材知識庫', icon: BookOpenText, active: false, isTool: true, onClick: () => openReader() },
             ];
 
   return (

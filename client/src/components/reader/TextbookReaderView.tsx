@@ -12,23 +12,42 @@ import {
   ListTree,
   Loader2,
   Maximize2,
+  MessageSquare,
   Minimize2,
   Minus,
   Plus,
   Quote,
   Search,
+  Sparkles,
   SplitSquareHorizontal,
   X,
 } from 'lucide-react';
 import type {
+  NotebookChatMessage,
+  NotebookCitationMapEntry,
+  NotebookEngineMode,
+  NotebookEngineStatus,
+  NotebookStudioKind,
+  NotebookStudioNote,
   ReaderDocumentRecord,
   ReaderDocumentSummary,
   ReaderFolderRecord,
   ReaderFootnoteEntry,
   ReaderLayoutMode,
+  ReaderParagraphItem,
   ReaderTagRecord,
   ReaderViewMode,
 } from '../../types/reader';
+import {
+  clearNotebookChatApi,
+  createNotebookNoteApi,
+  deleteNotebookNoteApi,
+  fetchNotebookStateApi,
+  generateStudioArtifactApi,
+  streamNotebookChatApi,
+  updateNotebookNoteApi,
+  updateNotebookSettingsApi,
+} from '../../utils/notebookApi';
 import {
   addReaderFolderLinkApi,
   createReaderFolderApi,
@@ -55,6 +74,9 @@ import {
   writeLocalReaderProgress,
 } from '../../utils/readerHelpers';
 import { normalizeForSearch, tokenizeSearchQuery } from '../../utils/searchNormalize';
+import { NotebookChatPanel } from './NotebookChatPanel';
+import { NotebookStudioModal } from './NotebookStudioModal';
+import { NotebookStudioPanel } from './NotebookStudioPanel';
 import { ReaderFootnotePanel } from './ReaderFootnotePanel';
 import { ReaderImportModal } from './ReaderImportModal';
 import { ReaderOutlineSidebar } from './ReaderOutlineSidebar';
@@ -77,12 +99,36 @@ export function TextbookReaderView({ initialDocId, initialPage }: TextbookReader
   const [documents, setDocuments] = useState<ReaderDocumentSummary[]>([]);
   const [activeDoc, setActiveDoc] = useState<ReaderDocumentRecord | null>(null);
 
-  // Vyutpatti 3-pane layout state
+  // NotebookLM 3-pane layout state: Left (Sources/Outline) | Center (Chat or Reader) | Right (Studio or Footnotes)
+  const [centerMode, setCenterMode] = useState<'chat' | 'reader'>(
+    initialDocId ? 'reader' : 'chat',
+  );
   const [leftMode, setLeftMode] = useState<'library' | 'outline' | 'hidden'>('library');
-  const [leftPaneWidth, setLeftPaneWidth] = useState(300);
-  const [rightPaneWidth, setRightPaneWidth] = useState(320);
+  const [rightMode, setRightMode] = useState<'studio' | 'footnotes' | 'hidden'>('studio');
+  const [leftPaneWidth, setLeftPaneWidth] = useState(304);
+  const [rightPaneWidth, setRightPaneWidth] = useState(340);
   const [resizingPane, setResizingPane] = useState<'left' | 'right' | null>(null);
   const [focusMode, setFocusMode] = useState(false);
+
+  // NotebookLM Workspace State
+  const [selectedSourceIds, setSelectedSourceIds] = useState<string[]>([]);
+  const [chatMessages, setChatMessages] = useState<NotebookChatMessage[]>([]);
+  const [studioNotes, setStudioNotes] = useState<NotebookStudioNote[]>([]);
+  const [engineStatus, setEngineStatus] = useState<NotebookEngineStatus | null>(null);
+  const [notebookSettings, setNotebookSettings] = useState<{
+    engineMode: NotebookEngineMode;
+    ollamaUrl: string;
+    ollamaModel: string;
+    geminiModel: string;
+    hasGeminiKey: boolean;
+  } | null>(null);
+  const [suggestedQuestions, setSuggestedQuestions] = useState<string[]>([]);
+  const [streamingChat, setStreamingChat] = useState(false);
+  const [streamingText, setStreamingText] = useState('');
+  const [draftChatPrompt, setDraftChatPrompt] = useState<string>('');
+  const [generatingStudioKind, setGeneratingStudioKind] = useState<NotebookStudioKind | null>(null);
+  const [inspectedStudioNote, setInspectedStudioNote] = useState<NotebookStudioNote | null>(null);
+  const chatAbortRef = useRef<AbortController | null>(null);
 
   // Reading preferences
   const [layout, setLayout] = useState<ReaderLayoutMode>(() => {
@@ -106,7 +152,7 @@ export function TextbookReaderView({ initialDocId, initialPage }: TextbookReader
     return 16.5;
   });
 
-  // View mode: bilingual text, original PDF, side-by-side Text+PDF, or live embedded web page
+  // View mode inside Reader: bilingual text, original PDF, side-by-side Text+PDF, or live embedded web page
   const [viewMode, setViewMode] = useState<ReaderViewMode>('text');
   const [pdfPage, setPdfPage] = useState<number>(1);
   const [pdfPageInput, setPdfPageInput] = useState<string>('1');
@@ -121,7 +167,6 @@ export function TextbookReaderView({ initialDocId, initialPage }: TextbookReader
   // Active paragraph, footnotes & scroll-spy
   const [activeParagraphId, setActiveParagraphId] = useState<string | null>(null);
   const [currentVisibleParaId, setCurrentVisibleParaId] = useState<string | null>(null);
-  const [footnotePanelOpen, setFootnotePanelOpen] = useState(false);
   const [activeNoteId, setActiveNoteId] = useState<string | null>(null);
   const [restoredToast, setRestoredToast] = useState<string | null>(null);
 
@@ -133,6 +178,11 @@ export function TextbookReaderView({ initialDocId, initialPage }: TextbookReader
 
   const readerMainRef = useRef<HTMLDivElement | null>(null);
   const progressTimerRef = useRef<number | null>(null);
+
+  const showToast = useCallback((msg: string) => {
+    setRestoredToast(msg);
+    setTimeout(() => setRestoredToast(null), 3200);
+  }, []);
 
   // Apply reader font size CSS variable
   useEffect(() => {
@@ -152,7 +202,7 @@ export function TextbookReaderView({ initialDocId, initialPage }: TextbookReader
     }
   }, [layout]);
 
-  // Global Cmd+K / Ctrl+K shortcut for Vyutpatti Search Modal
+  // Global Cmd+K / Ctrl+K shortcut for Knowledge Base Search Modal
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
@@ -173,14 +223,35 @@ export function TextbookReaderView({ initialDocId, initialPage }: TextbookReader
     return data;
   }, []);
 
+  const refreshNotebookState = useCallback(async () => {
+    try {
+      const nb = await fetchNotebookStateApi();
+      setSelectedSourceIds(nb.selectedDocIds);
+      setChatMessages(nb.chatMessages);
+      setStudioNotes(nb.studioNotes);
+      setEngineStatus(nb.engineStatus);
+      setNotebookSettings(nb.settings);
+      setSuggestedQuestions(nb.suggestedQuestions);
+    } catch {
+      // non-fatal
+    }
+  }, []);
+
   const openDocument = useCallback(
-    async (docId: string, jumpParagraphId?: string, jumpPage?: number) => {
+    async (
+      docId: string,
+      jumpParagraphId?: string,
+      jumpPage?: number,
+      switchToReader = true,
+    ) => {
       setLoadingDoc(true);
       setError('');
       setInDocQuery('');
       setParaFilter('all');
       setVisibleLimit(140);
       setWebPreviewTitle('');
+      if (switchToReader) setCenterMode('reader');
+
       try {
         const doc = await fetchReaderDocument(docId);
         setActiveDoc(doc);
@@ -190,7 +261,6 @@ export function TextbookReaderView({ initialDocId, initialPage }: TextbookReader
           // ignore
         }
 
-        // Choose default best viewMode based on document type
         if (jumpPage && doc.hasPdf) {
           setViewMode(doc.pdfMeta?.needsOcr ? 'pdf' : 'split_pdf');
         } else if (doc.hasPdf && doc.pdfMeta?.needsOcr) {
@@ -211,6 +281,7 @@ export function TextbookReaderView({ initialDocId, initialPage }: TextbookReader
         let resolvedParaId = jumpParagraphId || null;
         if (!resolvedParaId && jumpPage) {
           const pageMatch = doc.paragraphs.find((p) => {
+            if (p.pageNumber === jumpPage) return true;
             const m = (p.pageRange || '').match(/\d+/);
             return m && Number(m[0]) === jumpPage;
           });
@@ -228,18 +299,15 @@ export function TextbookReaderView({ initialDocId, initialPage }: TextbookReader
             el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
           }, 90);
           if (jumpPage) {
-            setRestoredToast(`已跳轉至教材第 ${jumpPage} 頁`);
-            setTimeout(() => setRestoredToast(null), 3200);
-          } else if (!jumpParagraphId && freshest && freshest.paragraphIndex > 1) {
-            setRestoredToast(`已續讀至上次位置 §${freshest.paragraphIndex + 1}`);
-            setTimeout(() => setRestoredToast(null), 3200);
+            showToast(`已跳轉至教材第 ${jumpPage} 頁`);
+          } else if (!jumpParagraphId && freshest && freshest.paragraphIndex > 1 && switchToReader) {
+            showToast(`已續讀至上次位置 §${freshest.paragraphIndex + 1}`);
           }
         } else {
           setActiveParagraphId(null);
           readerMainRef.current?.scrollTo({ top: 0 });
           if (jumpPage) {
-            setRestoredToast(`已跳轉至原書 PDF 第 ${jumpPage} 頁`);
-            setTimeout(() => setRestoredToast(null), 3200);
+            showToast(`已跳轉至原書 PDF 第 ${jumpPage} 頁`);
           }
         }
       } catch (err) {
@@ -248,14 +316,14 @@ export function TextbookReaderView({ initialDocId, initialPage }: TextbookReader
         setLoadingDoc(false);
       }
     },
-    [],
+    [showToast],
   );
 
-  // Initial load
+  // Initial load: bootstrap library + NotebookLM workspace state in parallel
   useEffect(() => {
     setLoading(true);
-    void refreshBootstrap()
-      .then((data) => {
+    void Promise.all([refreshBootstrap(), refreshNotebookState()])
+      .then(([data]) => {
         const savedId = (() => {
           try {
             return localStorage.getItem(LAST_READER_DOC_KEY);
@@ -268,22 +336,28 @@ export function TextbookReaderView({ initialDocId, initialPage }: TextbookReader
           (savedId && data.documents.find((d) => d.id === savedId)?.id) ||
           data.documents.find((d) => d.id === 'online-columbia-sanskrit')?.id ||
           data.documents[0]?.id;
+
         if (preferred) {
-          return openDocument(preferred, undefined, initialDocId && preferred === initialDocId ? initialPage : undefined);
+          return openDocument(
+            preferred,
+            undefined,
+            initialDocId && preferred === initialDocId ? initialPage : undefined,
+            Boolean(initialDocId),
+          );
         }
       })
       .catch((err) => setError(err instanceof Error ? err.message : String(err)))
       .finally(() => setLoading(false));
-  }, [initialDocId, initialPage, refreshBootstrap, openDocument]);
+  }, [initialDocId, initialPage, refreshBootstrap, refreshNotebookState, openDocument]);
 
   // Resizable Pane Splitter
   useEffect(() => {
     if (!resizingPane) return;
     const onMove = (e: MouseEvent) => {
       if (resizingPane === 'left') {
-        setLeftPaneWidth(Math.min(440, Math.max(220, e.clientX)));
+        setLeftPaneWidth(Math.min(440, Math.max(240, e.clientX)));
       } else {
-        setRightPaneWidth(Math.min(460, Math.max(240, window.innerWidth - e.clientX)));
+        setRightPaneWidth(Math.min(480, Math.max(270, window.innerWidth - e.clientX)));
       }
     };
     const onUp = () => setResizingPane(null);
@@ -295,7 +369,185 @@ export function TextbookReaderView({ initialDocId, initialPage }: TextbookReader
     };
   }, [resizingPane]);
 
-  // Footnotes extraction & cross-reference mapping (Vyutpatti Footnote Engine)
+  // Persist source selection changes to server
+  const commitSelectedSources = useCallback(async (nextIds: string[]) => {
+    setSelectedSourceIds(nextIds);
+    try {
+      const updated = await updateNotebookSettingsApi({ selectedDocIds: nextIds });
+      setSuggestedQuestions(updated.suggestedQuestions);
+    } catch {
+      // ignore transient network error
+    }
+  }, []);
+
+  const handleToggleSource = useCallback(
+    (docId: string) => {
+      const exists = selectedSourceIds.includes(docId);
+      const next = exists
+        ? selectedSourceIds.filter((id) => id !== docId)
+        : [...selectedSourceIds, docId];
+      void commitSelectedSources(next);
+    },
+    [selectedSourceIds, commitSelectedSources],
+  );
+
+  const handleToggleManySources = useCallback(
+    (docIds: string[], select: boolean) => {
+      const set = new Set(selectedSourceIds);
+      for (const id of docIds) {
+        if (select) set.add(id);
+        else set.delete(id);
+      }
+      void commitSelectedSources(Array.from(set));
+    },
+    [selectedSourceIds, commitSelectedSources],
+  );
+
+  const handleSelectAllSources = useCallback(
+    (selectAll: boolean) => {
+      const next = selectAll ? documents.map((d) => d.id) : [];
+      void commitSelectedSources(next);
+    },
+    [documents, commitSelectedSources],
+  );
+
+  // NotebookLM Chat Actions
+  const handleSendNotebookQuestion = useCallback(
+    (question: string) => {
+      if (streamingChat || selectedSourceIds.length === 0) return;
+      setCenterMode('chat');
+      setStreamingChat(true);
+      setStreamingText('');
+
+      const optimisticUser: NotebookChatMessage = {
+        id: `pending-${Date.now()}`,
+        role: 'user',
+        content: question,
+        createdAt: new Date().toISOString(),
+        selectedDocIds: selectedSourceIds,
+      };
+      setChatMessages((prev) => [...prev, optimisticUser]);
+
+      const controller = new AbortController();
+      chatAbortRef.current = controller;
+
+      void streamNotebookChatApi(
+        { question, selectedDocIds: selectedSourceIds },
+        {
+          onDelta: (chunk) => setStreamingText((prev) => prev + chunk),
+          onDone: ({ userMessage, assistantMessage }) => {
+            setChatMessages((prev) => [
+              ...prev.filter((m) => m.id !== optimisticUser.id),
+              userMessage,
+              assistantMessage,
+            ]);
+            setStreamingText('');
+            setStreamingChat(false);
+          },
+          onError: (msg) => {
+            setChatMessages((prev) => [
+              ...prev,
+              {
+                id: `err-${Date.now()}`,
+                role: 'assistant',
+                content: `⚠️ 知識庫生成回應時發生錯誤：${msg}`,
+                createdAt: new Date().toISOString(),
+              },
+            ]);
+            setStreamingText('');
+            setStreamingChat(false);
+          },
+        },
+        controller.signal,
+      ).catch(() => {
+        setStreamingChat(false);
+      });
+    },
+    [streamingChat, selectedSourceIds],
+  );
+
+  const handleStopStream = useCallback(() => {
+    chatAbortRef.current?.abort();
+    setStreamingChat(false);
+    setStreamingText('');
+  }, []);
+
+  const handleClearChat = useCallback(async () => {
+    await clearNotebookChatApi();
+    setChatMessages([]);
+  }, []);
+
+  const handlePinMessageToNote = useCallback(
+    async (msg: NotebookChatMessage) => {
+      const firstLine = msg.content
+        .replace(/[#*`]/g, '')
+        .split('\n')
+        .map((l) => l.trim())
+        .find((l) => l.length > 4);
+      const note = await createNotebookNoteApi({
+        title: `釘選問答 · ${(firstLine || '知識庫摘錄').slice(0, 32)}`,
+        content: msg.content,
+        sourceDocIds: msg.selectedDocIds || selectedSourceIds,
+        sourceRefs: msg.sourceRefs,
+        citationMap: msg.citationMap,
+      });
+      setStudioNotes((prev) => [note, ...prev]);
+      setRightMode('studio');
+      showToast('已釘選保存至右側 Studio 筆記');
+    },
+    [selectedSourceIds, showToast],
+  );
+
+  const handleGenerateStudio = useCallback(
+    async (kind: Exclude<NotebookStudioKind, 'custom_note'>, focusTopic?: string) => {
+      if (selectedSourceIds.length === 0 || generatingStudioKind) return;
+      setGeneratingStudioKind(kind);
+      try {
+        const note = await generateStudioArtifactApi({
+          kind,
+          selectedDocIds: selectedSourceIds,
+          focusTopic,
+        });
+        setStudioNotes((prev) => [note, ...prev]);
+        setInspectedStudioNote(note);
+      } catch (err) {
+        showToast(`Studio 生成失敗：${err instanceof Error ? err.message : String(err)}`);
+      } finally {
+        setGeneratingStudioKind(null);
+      }
+    },
+    [selectedSourceIds, generatingStudioKind, showToast],
+  );
+
+  const handleJumpCitation = useCallback(
+    (entry: NotebookCitationMapEntry) => {
+      void openDocument(entry.docId, entry.paragraphId, entry.pageNumber, true);
+    },
+    [openDocument],
+  );
+
+  const handleAskAboutParagraph = useCallback(
+    (para: ReaderParagraphItem) => {
+      if (!activeDoc) return;
+      if (!selectedSourceIds.includes(activeDoc.id)) {
+        void commitSelectedSources([...selectedSourceIds, activeDoc.id]);
+      }
+      const excerpt = (para.source || '').replace(/\s+/g, ' ').slice(0, 180);
+      const prompt = `請結合已選教材，深度解析《${activeDoc.title}》${
+        para.pageRange ? `（${para.pageRange}）` : `§${para.index + 1}`
+      } 的以下段落，並與其他教材對照：\n「${excerpt}」`;
+      setDraftChatPrompt(prompt);
+      setCenterMode('chat');
+    },
+    [activeDoc, selectedSourceIds, commitSelectedSources],
+  );
+
+  const selectedDocs = useMemo(() => {
+    const set = new Set(selectedSourceIds);
+    return documents.filter((d) => set.has(d.id));
+  }, [documents, selectedSourceIds]);
+
+  // Footnotes extraction & cross-reference mapping
   const { bodyParagraphs, footnoteEntries, knownNoteIds, paraToNoteIds } = useMemo(() => {
     if (!activeDoc) {
       return {
@@ -361,13 +613,6 @@ export function TextbookReaderView({ initialDocId, initialPage }: TextbookReader
     };
   }, [activeDoc]);
 
-  // Auto-open footnote panel if the current document has footnotes
-  useEffect(() => {
-    setFootnotePanelOpen(footnoteEntries.length > 0);
-    setActiveNoteId(null);
-  }, [activeDoc?.id, footnoteEntries.length]);
-
-  // Filtered paragraphs for current view
   const filteredParagraphs = useMemo(() => {
     const terms = tokenizeSearchQuery(inDocQuery);
     return bodyParagraphs.filter((p) => {
@@ -432,6 +677,7 @@ export function TextbookReaderView({ initialDocId, initialPage }: TextbookReader
       setPdfPageInput(String(page));
     }
     if (!activeDoc) return;
+    setCenterMode('reader');
     const idx = filteredParagraphs.findIndex((p) => p.id === paragraphId);
     if (idx >= visibleLimit) {
       setVisibleLimit(idx + 50);
@@ -457,10 +703,11 @@ export function TextbookReaderView({ initialDocId, initialPage }: TextbookReader
   const handleOpenWebUrl = (url: string, title?: string) => {
     setActiveWebUrl(url);
     if (title) setWebPreviewTitle(title);
+    setCenterMode('reader');
     setViewMode('web');
   };
 
-  // Mutations
+  // Document mutations
   const syncDocUpdate = (updated: ReaderDocumentRecord) => {
     setActiveDoc((prev) => (prev ? { ...updated, hasPdf: prev.hasPdf } : updated));
     void refreshBootstrap();
@@ -514,9 +761,9 @@ export function TextbookReaderView({ initialDocId, initialPage }: TextbookReader
 
   return (
     <div className="h-[calc(100vh-3.5rem)] flex flex-col overflow-hidden">
-      {/* Main 3-Pane Vyutpatti Workspace */}
+      {/* Main NotebookLM 3-Pane Workspace: Sources | Chat / Bilingual Reader | Studio */}
       <div className="flex-1 flex min-h-0 overflow-hidden">
-        {/* Left Pane: Library Sidebar OR Outline Sidebar */}
+        {/* Left Pane: NotebookLM Sources Sidebar OR Document Outline */}
         {!focusMode && leftMode === 'library' && (
           <>
             <ReaderSidebar
@@ -525,7 +772,11 @@ export function TextbookReaderView({ initialDocId, initialPage }: TextbookReader
               folders={folders}
               tags={tags}
               activeDocId={activeDoc?.id || null}
-              onSelectDocument={(id) => void openDocument(id)}
+              selectedSourceIds={selectedSourceIds}
+              onToggleSource={handleToggleSource}
+              onToggleManySources={handleToggleManySources}
+              onSelectAllSources={handleSelectAllSources}
+              onSelectDocument={(id) => void openDocument(id, undefined, undefined, true)}
               onOpenOutline={() => setLeftMode('outline')}
               onOpenImport={(fid) => {
                 setImportDefaultFolderId(fid);
@@ -559,6 +810,9 @@ export function TextbookReaderView({ initialDocId, initialPage }: TextbookReader
               onDeleteDocument={async (id) => {
                 await deleteReaderDocumentApi(id);
                 const next = await refreshBootstrap();
+                if (selectedSourceIds.includes(id)) {
+                  void commitSelectedSources(selectedSourceIds.filter((x) => x !== id));
+                }
                 if (activeDoc?.id === id) {
                   setActiveDoc(null);
                   if (next.documents[0]) void openDocument(next.documents[0].id);
@@ -569,7 +823,7 @@ export function TextbookReaderView({ initialDocId, initialPage }: TextbookReader
               className="pane-resizer hidden lg:block"
               data-dragging={resizingPane === 'left'}
               onMouseDown={() => setResizingPane('left')}
-              title="拖曳調整左側欄寬度"
+              title="拖曳調整左側來源欄寬度"
             />
           </>
         )}
@@ -596,18 +850,178 @@ export function TextbookReaderView({ initialDocId, initialPage }: TextbookReader
           </>
         )}
 
-        {/* Center Pane: Document Header + Text / PDF / Split / Web Reader */}
+        {/* Center Pane: Top NotebookLM Mode Bar + (Chat Workspace OR Bilingual Reader) */}
         <main className="flex-1 flex flex-col min-w-0 overflow-hidden">
-          {loading || loadingDoc ? (
+          {/* Unified Top NotebookLM Mode Header */}
+          <div
+            className="px-4 sm:px-5 py-2 border-b flex flex-wrap items-center justify-between gap-2.5 shrink-0"
+            style={{
+              borderColor: 'var(--border-hairline)',
+              backgroundColor: 'var(--bg-surface)',
+            }}
+          >
+            <div className="flex items-center gap-2.5 min-w-0 flex-1">
+              <div className="apple-segmented inline-flex items-center text-[12px] shrink-0">
+                <button
+                  type="button"
+                  data-active={centerMode === 'chat'}
+                  onClick={() => setCenterMode('chat')}
+                  className="apple-segmented-item px-3 py-1 inline-flex items-center gap-1.5 font-semibold cursor-pointer"
+                >
+                  <MessageSquare className="w-3.5 h-3.5" />
+                  <span>知識庫對話</span>
+                </button>
+                <button
+                  type="button"
+                  data-active={centerMode === 'reader'}
+                  onClick={() => setCenterMode('reader')}
+                  className="apple-segmented-item px-3 py-1 inline-flex items-center gap-1.5 font-semibold cursor-pointer"
+                >
+                  <BookOpen className="w-3.5 h-3.5" />
+                  <span>雙語原典精讀</span>
+                </button>
+              </div>
+
+              {centerMode === 'reader' && activeDoc && (
+                <div className="min-w-0 flex-1 hidden md:block">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <h1
+                      className="text-[14px] font-semibold m-0 truncate"
+                      style={{ color: 'var(--text-primary)' }}
+                      title={activeDoc.title}
+                    >
+                      {webPreviewTitle && viewMode === 'web' ? webPreviewTitle : activeDoc.title}
+                    </h1>
+                    {hasPdf && activeDoc.pdfMeta && (
+                      <span
+                        className="text-[10.5px] font-mono px-2 py-0.5 rounded-full shrink-0"
+                        style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }}
+                      >
+                        {activeDoc.pdfMeta.totalPages}p PDF
+                      </span>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {centerMode === 'chat' && (
+                <div className="hidden md:flex items-center gap-1.5 text-[12px] truncate" style={{ color: 'var(--text-muted)' }}>
+                  <Sparkles className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent)' }} />
+                  <span className="truncate font-medium" style={{ color: 'var(--text-primary)' }}>
+                    雲端教材知識庫
+                  </span>
+                  <span>· Google NotebookLM 模式</span>
+                </div>
+              )}
+            </div>
+
+            {/* Right contextual toolbar: Reader view modes when in Reader */}
+            {centerMode === 'reader' && activeDoc && (
+              <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+                <div className="apple-segmented inline-flex items-center text-[11.5px]">
+                  <button
+                    type="button"
+                    data-active={viewMode === 'text'}
+                    onClick={() => setViewMode('text')}
+                    className="apple-segmented-item px-2.5 py-1 inline-flex items-center gap-1 font-medium cursor-pointer"
+                  >
+                    <BookOpen className="w-3 h-3" />
+                    <span>雙語文本</span>
+                  </button>
+
+                  {hasPdf && (
+                    <>
+                      <button
+                        type="button"
+                        data-active={viewMode === 'split_pdf'}
+                        onClick={() => setViewMode('split_pdf')}
+                        className="apple-segmented-item px-2.5 py-1 inline-flex items-center gap-1 font-medium cursor-pointer"
+                      >
+                        <SplitSquareHorizontal className="w-3 h-3" />
+                        <span>文本＋PDF</span>
+                      </button>
+                      <button
+                        type="button"
+                        data-active={viewMode === 'pdf'}
+                        onClick={() => setViewMode('pdf')}
+                        className="apple-segmented-item px-2.5 py-1 inline-flex items-center gap-1 font-medium cursor-pointer"
+                      >
+                        <FileText className="w-3 h-3" />
+                        <span>原書 PDF</span>
+                      </button>
+                    </>
+                  )}
+
+                  {hasWeb && (
+                    <button
+                      type="button"
+                      data-active={viewMode === 'web'}
+                      onClick={() => {
+                        if (!activeWebUrl && (activeDoc.embeddableUrl || activeDoc.sourceUrl)) {
+                          setActiveWebUrl(activeDoc.embeddableUrl || activeDoc.sourceUrl || '');
+                        }
+                        setViewMode('web');
+                      }}
+                      className="apple-segmented-item px-2.5 py-1 inline-flex items-center gap-1 font-medium cursor-pointer"
+                    >
+                      <Globe className="w-3 h-3" />
+                      <span>線上原網頁</span>
+                    </button>
+                  )}
+                </div>
+
+                <a
+                  href={getReaderExportUrl(activeDoc.id)}
+                  download
+                  className="ghost-btn p-1.5 inline-flex items-center justify-center no-underline"
+                  title="匯出雙語 Markdown 與筆記"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                </a>
+              </div>
+            )}
+          </div>
+
+          {loading ? (
             <div className="flex-1 flex items-center justify-center gap-2 text-[13px]" style={{ color: 'var(--text-muted)' }}>
               <Loader2 className="w-4 h-4 animate-spin" style={{ color: 'var(--accent)' }} />
-              <span>正在載入教材與書庫索引…</span>
+              <span>正在載入雲端教材知識庫與雙語索引…</span>
+            </div>
+          ) : centerMode === 'chat' ? (
+            <NotebookChatPanel
+              selectedDocs={selectedDocs}
+              totalDocsCount={documents.length}
+              messages={chatMessages}
+              streamingText={streamingText}
+              streaming={streamingChat}
+              suggestedQuestions={suggestedQuestions}
+              engineStatus={engineStatus}
+              settings={notebookSettings}
+              draftPrompt={draftChatPrompt}
+              onConsumeDraftPrompt={() => setDraftChatPrompt('')}
+              onSendQuestion={handleSendNotebookQuestion}
+              onStopStream={handleStopStream}
+              onClearChat={() => void handleClearChat()}
+              onPinMessageToNote={handlePinMessageToNote}
+              onJumpCitation={handleJumpCitation}
+              onJumpDoc={(docId) => void openDocument(docId, undefined, undefined, true)}
+              onSaveSettings={async (patch) => {
+                const updated = await updateNotebookSettingsApi({ settings: patch });
+                setEngineStatus(updated.engineStatus);
+                setNotebookSettings(updated.settings);
+                showToast(`已切換推理引擎：${updated.engineStatus.activeLabel}`);
+              }}
+            />
+          ) : loadingDoc ? (
+            <div className="flex-1 flex items-center justify-center gap-2 text-[13px]" style={{ color: 'var(--text-muted)' }}>
+              <Loader2 className="w-4 h-4 animate-spin" style={{ color: 'var(--accent)' }} />
+              <span>正在載入教材雙語文本…</span>
             </div>
           ) : error ? (
             <div className="flex-1 flex items-center justify-center p-8 text-center">
               <div className="paper-card rounded-2xl p-6 max-w-md space-y-2">
                 <div className="text-[14px] font-semibold" style={{ color: '#f87171' }}>
-                  教材閱讀器載入失敗
+                  雲端教材知識庫載入失敗
                 </div>
                 <div className="text-[12.5px]" style={{ color: 'var(--text-secondary)' }}>
                   {error}
@@ -619,115 +1033,15 @@ export function TextbookReaderView({ initialDocId, initialPage }: TextbookReader
               <div className="space-y-3 max-w-md">
                 <BookOpen className="w-10 h-10 mx-auto" style={{ color: 'var(--accent)' }} />
                 <div className="text-[16px] font-semibold" style={{ color: 'var(--text-primary)' }}>
-                  選擇左側教材或線上課程開始閱讀
+                  點擊左側任一教材開始雙語精讀
                 </div>
                 <p className="text-[13px] m-0" style={{ color: 'var(--text-muted)' }}>
-                  支援雙語精讀、原書 PDF 雙欄對照、互動目錄跳轉、個人筆記書籤與跨教材全文搜尋。
+                  支援雙語對照、原書 PDF 雙欄檢視、互動目錄、個人筆記與單段發問至知識庫。
                 </p>
               </div>
             </div>
           ) : (
             <>
-              {/* Document Top Toolbar */}
-              <div
-                className="px-4 sm:px-6 py-2.5 border-b flex flex-wrap items-center justify-between gap-2.5 shrink-0"
-                style={{
-                  borderColor: 'var(--border-hairline)',
-                  backgroundColor: 'var(--bg-surface)',
-                }}
-              >
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-2 min-w-0">
-                    <h1
-                      className="text-[15px] font-semibold m-0 truncate"
-                      style={{ color: 'var(--text-primary)' }}
-                      title={activeDoc.title}
-                    >
-                      {webPreviewTitle && viewMode === 'web' ? webPreviewTitle : activeDoc.title}
-                    </h1>
-                    {hasPdf && activeDoc.pdfMeta && (
-                      <span
-                        className="text-[11px] font-mono px-2 py-0.5 rounded-full shrink-0"
-                        style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }}
-                      >
-                        {activeDoc.pdfMeta.totalPages} 頁 PDF
-                      </span>
-                    )}
-                  </div>
-                  {(activeDoc.authors || activeDoc.citation) && (
-                    <div className="text-[11.5px] truncate mt-0.5" style={{ color: 'var(--text-muted)' }}>
-                      {activeDoc.authors}
-                      {activeDoc.authors && activeDoc.citation ? ' · ' : ''}
-                      {activeDoc.citation}
-                    </div>
-                  )}
-                </div>
-
-                {/* View Mode Switcher (Text / PDF / Split PDF / Live Web) */}
-                <div className="flex flex-wrap items-center gap-2 shrink-0">
-                  <div className="apple-segmented inline-flex items-center text-[12px]">
-                    <button
-                      type="button"
-                      data-active={viewMode === 'text'}
-                      onClick={() => setViewMode('text')}
-                      className="apple-segmented-item px-2.5 py-1 inline-flex items-center gap-1 font-medium cursor-pointer"
-                    >
-                      <BookOpen className="w-3.5 h-3.5" />
-                      <span>雙語文本</span>
-                    </button>
-
-                    {hasPdf && (
-                      <>
-                        <button
-                          type="button"
-                          data-active={viewMode === 'split_pdf'}
-                          onClick={() => setViewMode('split_pdf')}
-                          className="apple-segmented-item px-2.5 py-1 inline-flex items-center gap-1 font-medium cursor-pointer"
-                        >
-                          <SplitSquareHorizontal className="w-3.5 h-3.5" />
-                          <span>文本＋PDF</span>
-                        </button>
-                        <button
-                          type="button"
-                          data-active={viewMode === 'pdf'}
-                          onClick={() => setViewMode('pdf')}
-                          className="apple-segmented-item px-2.5 py-1 inline-flex items-center gap-1 font-medium cursor-pointer"
-                        >
-                          <FileText className="w-3.5 h-3.5" />
-                          <span>原書 PDF</span>
-                        </button>
-                      </>
-                    )}
-
-                    {hasWeb && (
-                      <button
-                        type="button"
-                        data-active={viewMode === 'web'}
-                        onClick={() => {
-                          if (!activeWebUrl && (activeDoc.embeddableUrl || activeDoc.sourceUrl)) {
-                            setActiveWebUrl(activeDoc.embeddableUrl || activeDoc.sourceUrl || '');
-                          }
-                          setViewMode('web');
-                        }}
-                        className="apple-segmented-item px-2.5 py-1 inline-flex items-center gap-1 font-medium cursor-pointer"
-                      >
-                        <Globe className="w-3.5 h-3.5" />
-                        <span>線上原網頁</span>
-                      </button>
-                    )}
-                  </div>
-
-                  <a
-                    href={getReaderExportUrl(activeDoc.id)}
-                    download
-                    className="ghost-btn p-1.5 inline-flex items-center justify-center no-underline"
-                    title="匯出雙語 Markdown 與筆記"
-                  >
-                    <Download className="w-3.5 h-3.5" />
-                  </a>
-                </div>
-              </div>
-
               {/* Sub-bar for Text Search & Paragraph Filter (when text pane is visible) */}
               {(viewMode === 'text' || viewMode === 'split_pdf') && (
                 <div
@@ -806,7 +1120,6 @@ export function TextbookReaderView({ initialDocId, initialPage }: TextbookReader
                         layout === 'split' && viewMode === 'text' ? 'max-w-6xl' : 'max-w-3xl'
                       }`}
                     >
-                      {/* High-res Wall Chart viewer if this is a chart document */}
                       {hasImage && activeDoc.imageUrl && (
                         <div
                           className="rounded-2xl overflow-hidden border p-3 space-y-2"
@@ -835,7 +1148,6 @@ export function TextbookReaderView({ initialDocId, initialPage }: TextbookReader
                         </div>
                       )}
 
-                      {/* OCR Notice Banner for Scanned PDFs */}
                       {hasPdf && activeDoc.pdfMeta?.needsOcr && (
                         <div
                           className="rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3"
@@ -849,7 +1161,7 @@ export function TextbookReaderView({ initialDocId, initialPage }: TextbookReader
                               原書為高清掃描圖像 PDF（共 {activeDoc.pdfMeta.totalPages} 頁）
                             </div>
                             <div style={{ color: 'var(--text-secondary)' }}>
-                              建議切換「原書 PDF」或「文本＋PDF」模式直接翻閱掃描原頁，並於此處記錄重點書籤與筆記。
+                              建議切換「原書 PDF」或「文本＋PDF」模式直接翻閱掃描原頁。
                             </div>
                           </div>
                           <button
@@ -880,7 +1192,7 @@ export function TextbookReaderView({ initialDocId, initialPage }: TextbookReader
                             referencedNoteIds={paraToNoteIds.get(para.id) || []}
                             onFootnoteClick={(nid) => {
                               setActiveNoteId(nid);
-                              setFootnotePanelOpen(true);
+                              setRightMode('footnotes');
                             }}
                             onSelectParagraph={(id) => setActiveParagraphId(id)}
                             onToggleBookmark={(pid, val) => void handleToggleBookmark(pid, val)}
@@ -889,6 +1201,7 @@ export function TextbookReaderView({ initialDocId, initialPage }: TextbookReader
                             onDeleteParagraph={handleDeleteParagraph}
                             onJumpPdfPage={handleJumpPdfPage}
                             onOpenWebUrl={(u) => handleOpenWebUrl(u)}
+                            onAskNotebook={handleAskAboutParagraph}
                           />
                         ))
                       )}
@@ -908,7 +1221,7 @@ export function TextbookReaderView({ initialDocId, initialPage }: TextbookReader
                   </div>
                 )}
 
-                {/* Original PDF Viewer Pane (Fullscreen OR Side-by-Side) */}
+                {/* Original PDF Viewer Pane */}
                 {hasPdf && (viewMode === 'pdf' || viewMode === 'split_pdf') && (
                   <div className="flex-1 flex flex-col min-w-0 bg-[#18181b]">
                     <div
@@ -975,7 +1288,7 @@ export function TextbookReaderView({ initialDocId, initialPage }: TextbookReader
                   </div>
                 )}
 
-                {/* Live Online Web Preview Pane (Columbia / UBC / LearnSanskrit etc.) */}
+                {/* Live Online Web Preview Pane */}
                 {viewMode === 'web' && activeWebUrl && (
                   <div className="flex-1 flex flex-col min-w-0">
                     <div
@@ -1027,8 +1340,41 @@ export function TextbookReaderView({ initialDocId, initialPage }: TextbookReader
           )}
         </main>
 
-        {/* Right Pane: Synchronized Footnotes Panel */}
-        {!focusMode && footnotePanelOpen && footnoteEntries.length > 0 && (
+        {/* Right Pane: NotebookLM Studio Panel OR Synchronized Footnotes Panel */}
+        {!focusMode && rightMode === 'studio' && (
+          <>
+            <div
+              className="pane-resizer hidden lg:block"
+              data-dragging={resizingPane === 'right'}
+              onMouseDown={() => setResizingPane('right')}
+              title="拖曳調整右側 Studio 工作室寬度"
+            />
+            <NotebookStudioPanel
+              widthPx={rightPaneWidth}
+              selectedCount={selectedSourceIds.length}
+              notes={studioNotes}
+              generatingKind={generatingStudioKind}
+              onGenerate={handleGenerateStudio}
+              onCreateCustomNote={async (title, content) => {
+                const created = await createNotebookNoteApi({
+                  title,
+                  content,
+                  sourceDocIds: selectedSourceIds,
+                });
+                setStudioNotes((prev) => [created, ...prev]);
+              }}
+              onOpenNote={(note) => setInspectedStudioNote(note)}
+              onDeleteNote={async (id) => {
+                await deleteNotebookNoteApi(id);
+                setStudioNotes((prev) => prev.filter((n) => n.id !== id));
+                if (inspectedStudioNote?.id === id) setInspectedStudioNote(null);
+              }}
+              onClose={() => setRightMode('hidden')}
+            />
+          </>
+        )}
+
+        {!focusMode && rightMode === 'footnotes' && footnoteEntries.length > 0 && (
           <>
             <div
               className="pane-resizer hidden lg:block"
@@ -1046,13 +1392,13 @@ export function TextbookReaderView({ initialDocId, initialPage }: TextbookReader
                 setActiveNoteId(nid);
                 handleJumpToParagraph(pid);
               }}
-              onClose={() => setFootnotePanelOpen(false)}
+              onClose={() => setRightMode('studio')}
             />
           </>
         )}
       </div>
 
-      {/* Vyutpatti Minimalist Bottom Utility Bar (44px) */}
+      {/* Minimalist Bottom Utility Bar (44px) */}
       <footer
         className="chrome-surface h-11 px-3.5 border-t flex items-center justify-between gap-3 text-[12px] shrink-0"
         style={{ borderColor: 'var(--border-hairline)' }}
@@ -1065,7 +1411,7 @@ export function TextbookReaderView({ initialDocId, initialPage }: TextbookReader
             className="ghost-btn px-2.5 py-1 inline-flex items-center gap-1.5 cursor-pointer"
           >
             <Library className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">書庫</span>
+            <span className="hidden sm:inline">來源 ({selectedSourceIds.length})</span>
           </button>
 
           {activeDoc && (
@@ -1080,11 +1426,21 @@ export function TextbookReaderView({ initialDocId, initialPage }: TextbookReader
             </button>
           )}
 
+          <button
+            type="button"
+            onClick={() => setRightMode((m) => (m === 'studio' ? 'hidden' : 'studio'))}
+            data-active={rightMode === 'studio'}
+            className="ghost-btn px-2.5 py-1 inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <Sparkles className="w-3.5 h-3.5" style={{ color: 'var(--accent)' }} />
+            <span className="hidden sm:inline">Studio ({studioNotes.length})</span>
+          </button>
+
           {footnoteEntries.length > 0 && (
             <button
               type="button"
-              onClick={() => setFootnotePanelOpen((v) => !v)}
-              data-active={footnotePanelOpen}
+              onClick={() => setRightMode((m) => (m === 'footnotes' ? 'studio' : 'footnotes'))}
+              data-active={rightMode === 'footnotes'}
               className="ghost-btn px-2.5 py-1 inline-flex items-center gap-1.5 cursor-pointer"
             >
               <Quote className="w-3.5 h-3.5" />
@@ -1093,55 +1449,66 @@ export function TextbookReaderView({ initialDocId, initialPage }: TextbookReader
           )}
         </div>
 
-        {/* Center: 4-Mode Bilingual Layout Switcher */}
-        <div className="apple-segmented inline-flex items-center text-[11.5px]">
-          {(
-            [
-              { id: 'vertical', label: '上下雙語', icon: AlignJustify },
-              { id: 'split', label: '左右對照', icon: Columns2 },
-              { id: 'source', label: '僅原文', icon: FileText },
-              { id: 'translation', label: '僅譯文', icon: BookOpen },
-            ] as const
-          ).map((item) => {
-            const Icon = item.icon;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                data-active={layout === item.id}
-                onClick={() => setLayout(item.id)}
-                className="apple-segmented-item px-2.5 py-0.5 inline-flex items-center gap-1 font-medium cursor-pointer"
-              >
-                <Icon className="w-3 h-3 hidden md:inline" />
-                <span>{item.label}</span>
-              </button>
-            );
-          })}
-        </div>
+        {/* Center: 4-Mode Bilingual Layout Switcher (visible in Reader) */}
+        {centerMode === 'reader' ? (
+          <div className="apple-segmented inline-flex items-center text-[11.5px]">
+            {(
+              [
+                { id: 'vertical', label: '上下雙語', icon: AlignJustify },
+                { id: 'split', label: '左右對照', icon: Columns2 },
+                { id: 'source', label: '僅原文', icon: FileText },
+                { id: 'translation', label: '僅譯文', icon: BookOpen },
+              ] as const
+            ).map((item) => {
+              const Icon = item.icon;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  data-active={layout === item.id}
+                  onClick={() => setLayout(item.id)}
+                  className="apple-segmented-item px-2.5 py-0.5 inline-flex items-center gap-1 font-medium cursor-pointer"
+                >
+                  <Icon className="w-3 h-3 hidden md:inline" />
+                  <span>{item.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="hidden md:flex items-center gap-2 text-[11.5px]" style={{ color: 'var(--text-muted)' }}>
+            <span>雲端教材知識庫 · 已連結 {selectedSourceIds.length} 份雙語來源</span>
+          </div>
+        )}
 
         {/* Right: Font Size + Search + Focus Mode */}
         <div className="flex items-center gap-1.5">
-          <div className="hidden sm:inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full" style={{ backgroundColor: 'var(--seg-track)' }}>
-            <button
-              type="button"
-              onClick={() => setFontSize((s) => Math.max(13, s - 1))}
-              className="ghost-btn p-1 cursor-pointer"
-              title="縮小字體"
+          {centerMode === 'reader' && (
+            <div
+              className="hidden sm:inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full"
+              style={{ backgroundColor: 'var(--seg-track)' }}
             >
-              <Minus className="w-3 h-3" />
-            </button>
-            <span className="text-[11px] font-mono px-1 tabular-nums" style={{ color: 'var(--text-secondary)' }}>
-              {Math.round(fontSize)}
-            </span>
-            <button
-              type="button"
-              onClick={() => setFontSize((s) => Math.min(24, s + 1))}
-              className="ghost-btn p-1 cursor-pointer"
-              title="放大字體"
-            >
-              <Plus className="w-3 h-3" />
-            </button>
-          </div>
+              <button
+                type="button"
+                onClick={() => setFontSize((s) => Math.max(13, s - 1))}
+                className="ghost-btn p-1 cursor-pointer"
+                title="縮小字體"
+              >
+                <Minus className="w-3 h-3" />
+              </button>
+              <span className="text-[11px] font-mono px-1 tabular-nums" style={{ color: 'var(--text-secondary)' }}>
+                {Math.round(fontSize)}
+              </span>
+              <button
+                type="button"
+                onClick={() => setFontSize((s) => Math.min(24, s + 1))}
+                className="ghost-btn p-1 cursor-pointer"
+                title="放大字體"
+              >
+                <Plus className="w-3 h-3" />
+              </button>
+            </div>
+          )}
 
           <button
             type="button"
@@ -1150,7 +1517,7 @@ export function TextbookReaderView({ initialDocId, initialPage }: TextbookReader
               setSearchOpen(true);
             }}
             className="ghost-btn px-2.5 py-1 inline-flex items-center gap-1 cursor-pointer"
-            title="全書庫搜尋 (⌘K)"
+            title="全知識庫搜尋 (⌘K)"
           >
             <Search className="w-3.5 h-3.5" />
             <span className="hidden md:inline font-mono text-[11px]">⌘K</span>
@@ -1161,14 +1528,14 @@ export function TextbookReaderView({ initialDocId, initialPage }: TextbookReader
             onClick={() => setFocusMode((v) => !v)}
             data-active={focusMode}
             className="ghost-btn p-1.5 cursor-pointer"
-            title={focusMode ? '退出專注模式' : '專注閱讀模式'}
+            title={focusMode ? '退出專注模式' : '專注模式'}
           >
             {focusMode ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
           </button>
         </div>
       </footer>
 
-      {/* Restored Reading Position Toast */}
+      {/* Toast */}
       {restoredToast && (
         <div
           className="fixed bottom-14 left-1/2 -translate-x-1/2 z-40 px-4 py-2 rounded-full text-[12px] font-medium shadow-lg"
@@ -1188,7 +1555,7 @@ export function TextbookReaderView({ initialDocId, initialPage }: TextbookReader
         initialQuery={searchInitialQuery}
         folders={folders}
         onClose={() => setSearchOpen(false)}
-        onJumpToDoc={(docId, paraId) => void openDocument(docId, paraId)}
+        onJumpToDoc={(docId, paraId) => void openDocument(docId, paraId, undefined, true)}
       />
 
       <ReaderImportModal
@@ -1198,8 +1565,24 @@ export function TextbookReaderView({ initialDocId, initialPage }: TextbookReader
         onClose={() => setImportOpen(false)}
         onImported={(doc) => {
           void refreshBootstrap();
-          void openDocument(doc.id);
+          if (!selectedSourceIds.includes(doc.id)) {
+            void commitSelectedSources([...selectedSourceIds, doc.id]);
+          }
+          void openDocument(doc.id, undefined, undefined, true);
         }}
+      />
+
+      <NotebookStudioModal
+        note={inspectedStudioNote}
+        onClose={() => setInspectedStudioNote(null)}
+        onUpdateNote={async (id, patch) => {
+          const updated = await updateNotebookNoteApi(id, patch);
+          setStudioNotes((prev) => prev.map((n) => (n.id === id ? updated : n)));
+          setInspectedStudioNote(updated);
+        }}
+        onJumpCitation={handleJumpCitation}
+        onJumpDoc={(docId) => void openDocument(docId, undefined, undefined, true)}
+        onAskAboutTopic={(prompt) => handleSendNotebookQuestion(prompt)}
       />
     </div>
   );

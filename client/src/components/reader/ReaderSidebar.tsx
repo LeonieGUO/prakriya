@@ -32,6 +32,10 @@ interface ReaderSidebarProps {
   folders: ReaderFolderRecord[];
   tags: ReaderTagRecord[];
   activeDocId: string | null;
+  selectedSourceIds: string[];
+  onToggleSource: (docId: string) => void;
+  onToggleManySources: (docIds: string[], select: boolean) => void;
+  onSelectAllSources: (selectAll: boolean) => void;
   onSelectDocument: (id: string) => void;
   onOpenOutline: () => void;
   onOpenImport: (defaultFolderId?: string) => void;
@@ -51,6 +55,10 @@ export function ReaderSidebar({
   folders,
   tags,
   activeDocId,
+  selectedSourceIds,
+  onToggleSource,
+  onToggleManySources,
+  onSelectAllSources,
   onSelectDocument,
   onOpenOutline,
   onOpenImport,
@@ -134,8 +142,13 @@ export function ReaderSidebar({
     setAddingLinkFolderId(null);
   };
 
+  const selectedSet = useMemo(() => new Set(selectedSourceIds), [selectedSourceIds]);
+  const allSelected = documents.length > 0 && documents.every((d) => selectedSet.has(d.id));
+
   const renderDocRow = (doc: ReaderDocumentSummary) => {
     const isActive = doc.id === activeDocId;
+    const isChecked = selectedSet.has(doc.id);
+    const hasBilingual = (doc.translatedCount || 0) > 0;
     const Icon =
       doc.originType === 'online'
         ? Globe
@@ -150,11 +163,19 @@ export function ReaderSidebar({
         key={doc.id}
         onClick={() => onSelectDocument(doc.id)}
         data-active={isActive}
-        className="nav-row group px-2.5 py-2 cursor-pointer flex items-start gap-2"
+        className="nav-row group px-2 py-2 cursor-pointer flex items-start gap-2"
         style={{
           border: isActive ? '1px solid var(--border-accent)' : '1px solid transparent',
         }}
       >
+        <input
+          type="checkbox"
+          checked={isChecked}
+          onChange={() => onToggleSource(doc.id)}
+          onClick={(e) => e.stopPropagation()}
+          className="mt-0.5 shrink-0 cursor-pointer accent-[var(--accent)]"
+          title={isChecked ? '已納入知識庫檢索來源（點擊取消）' : '勾選納入知識庫檢索來源'}
+        />
         <Icon
           className="w-3.5 h-3.5 mt-0.5 shrink-0"
           style={{
@@ -173,9 +194,17 @@ export function ReaderSidebar({
             {doc.title}
           </div>
           <div className="flex flex-wrap items-center gap-1.5 mt-0.5 text-[10.5px]" style={{ color: 'var(--text-muted)' }}>
-            {doc.authors && <span className="truncate max-w-[130px]">{doc.authors}</span>}
+            {hasBilingual && (
+              <span
+                className="px-1.5 py-0 rounded-full text-[9.5px] font-medium"
+                style={{ backgroundColor: 'rgba(16,185,129,0.14)', color: 'var(--emerald)' }}
+              >
+                雙語
+              </span>
+            )}
+            {doc.authors && <span className="truncate max-w-[110px]">{doc.authors}</span>}
             {doc.hasPdf && doc.pdfMeta?.totalPages && (
-              <span className="font-mono shrink-0">{doc.pdfMeta.totalPages}p PDF</span>
+              <span className="font-mono shrink-0">{doc.pdfMeta.totalPages}p</span>
             )}
             {doc.userNoteCount > 0 && (
               <span className="inline-flex items-center gap-0.5" style={{ color: 'var(--emerald)' }}>
@@ -190,7 +219,7 @@ export function ReaderSidebar({
             type="button"
             onClick={(e) => {
               e.stopPropagation();
-              if (window.confirm(`確定從閱讀器書庫移除《${doc.title}》？`)) {
+              if (window.confirm(`確定從知識庫移除《${doc.title}》？`)) {
                 void onDeleteDocument(doc.id);
               }
             }}
@@ -221,7 +250,7 @@ export function ReaderSidebar({
           <div className="flex items-center gap-1.5 min-w-0">
             <BookOpen className="w-4 h-4 shrink-0" style={{ color: 'var(--accent)' }} />
             <span className="text-[13.5px] font-semibold truncate" style={{ color: 'var(--text-primary)' }}>
-              教材書庫 ({documents.length})
+              來源 Sources ({selectedSourceIds.length}/{documents.length})
             </span>
           </div>
           <div className="flex items-center gap-1">
@@ -240,13 +269,36 @@ export function ReaderSidebar({
               type="button"
               onClick={() => onOpenImport()}
               className="primary-cta px-2.5 py-1 text-[11.5px] font-semibold inline-flex items-center gap-1 cursor-pointer"
-              title="匯入本機 PDF / Markdown 或新增網頁教材"
+              title="新增來源（本機 PDF / Markdown / 線上網頁）"
             >
               <Plus className="w-3.5 h-3.5" />
-              <span>匯入</span>
+              <span>新增</span>
             </button>
           </div>
         </div>
+
+        {/* NotebookLM Master Source Selector */}
+        <label
+          className="flex items-center justify-between px-2.5 py-1.5 rounded-xl cursor-pointer text-[11.5px]"
+          style={{
+            backgroundColor: 'var(--bg-subtle)',
+            border: '1px solid var(--border-hairline)',
+            color: 'var(--text-secondary)',
+          }}
+        >
+          <span className="inline-flex items-center gap-2 font-medium">
+            <input
+              type="checkbox"
+              checked={allSelected}
+              onChange={(e) => onSelectAllSources(e.target.checked)}
+              className="cursor-pointer accent-[var(--accent)]"
+            />
+            <span>選取所有教材來源</span>
+          </span>
+          <span className="font-mono text-[10.5px]" style={{ color: 'var(--accent)' }}>
+            {selectedSourceIds.length} 份已勾選
+          </span>
+        </label>
 
         {/* Filter + Global Search Trigger */}
         <div className="flex items-center gap-1.5">
@@ -363,6 +415,21 @@ export function ReaderSidebar({
                   </div>
                 ) : (
                   <>
+                    {folderDocs.length > 0 && (
+                      <input
+                        type="checkbox"
+                        checked={folderDocs.every((d) => selectedSet.has(d.id))}
+                        onChange={(e) =>
+                          onToggleManySources(
+                            folderDocs.map((d) => d.id),
+                            e.target.checked,
+                          )
+                        }
+                        onClick={(e) => e.stopPropagation()}
+                        className="shrink-0 cursor-pointer accent-[var(--accent)]"
+                        title="全選／取消勾選此資料夾所有教材"
+                      />
+                    )}
                     <button
                       type="button"
                       onClick={() =>

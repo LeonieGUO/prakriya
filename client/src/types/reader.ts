@@ -145,10 +145,119 @@ export interface ReaderDocumentSummary {
   hasPdf: boolean;
   pdfMeta?: ReaderPdfMeta;
   paragraphCount: number;
+  translatedCount?: number;
   userNoteCount: number;
   bookmarkCount: number;
   readingProgress?: ReaderReadingProgress;
   createdAt: string;
+  updatedAt: string;
+}
+
+export type NotebookEngineMode = 'auto' | 'ollama' | 'gemini' | 'retrieval';
+
+export type NotebookStudioKind =
+  | 'study_guide'
+  | 'briefing'
+  | 'faq'
+  | 'glossary'
+  | 'mindmap'
+  | 'quiz'
+  | 'audio_overview'
+  | 'custom_note';
+
+export interface NotebookSourceRef {
+  sourceIndex: number;
+  docId: string;
+  docTitle: string;
+  authors?: string;
+}
+
+export interface NotebookCitationMapEntry {
+  key: string;
+  sourceIndex: number;
+  docId: string;
+  docTitle: string;
+  paragraphId: string;
+  paragraphIndex: number;
+  pageNumber?: number;
+  pageRange?: string;
+  snippet: string;
+}
+
+export interface NotebookChatMessage {
+  id: string;
+  role: 'user' | 'assistant';
+  content: string;
+  createdAt: string;
+  engineUsed?: string;
+  sourceRefs?: NotebookSourceRef[];
+  citationMap?: Record<string, NotebookCitationMapEntry>;
+  selectedDocIds?: string[];
+}
+
+export interface NotebookMindMapNode {
+  id: string;
+  label: string;
+  subtitle?: string;
+  citation?: string;
+  children?: NotebookMindMapNode[];
+}
+
+export interface NotebookQuizItem {
+  id: string;
+  question: string;
+  options: string[];
+  correctIndex: number;
+  explanation: string;
+  citation?: string;
+  flashcardFront?: string;
+  flashcardBack?: string;
+}
+
+export interface NotebookAudioTurn {
+  speaker: 'A' | 'B';
+  speakerName: string;
+  text: string;
+  citation?: string;
+}
+
+export interface NotebookStudioNote {
+  id: string;
+  kind: NotebookStudioKind;
+  title: string;
+  content: string;
+  sourceDocIds: string[];
+  sourceRefs: NotebookSourceRef[];
+  citationMap?: Record<string, NotebookCitationMapEntry>;
+  mindMap?: NotebookMindMapNode;
+  quizItems?: NotebookQuizItem[];
+  audioTurns?: NotebookAudioTurn[];
+  engineUsed?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface NotebookEngineStatus {
+  ollamaAvailable: boolean;
+  ollamaModels: string[];
+  geminiConfigured: boolean;
+  activeEngine: 'gemini' | 'ollama' | 'retrieval';
+  activeLabel: string;
+}
+
+export interface NotebookWorkspaceResponse {
+  selectedDocIds: string[];
+  settings: {
+    engineMode: NotebookEngineMode;
+    ollamaUrl: string;
+    ollamaModel: string;
+    geminiModel: string;
+    hasGeminiKey: boolean;
+  };
+  chatMessages: NotebookChatMessage[];
+  studioNotes: NotebookStudioNote[];
+  engineStatus: NotebookEngineStatus;
+  suggestedQuestions: string[];
   updatedAt: string;
 }
 

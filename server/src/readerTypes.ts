@@ -129,6 +129,7 @@ export interface ReaderDocumentSummary {
   hasPdf: boolean;
   pdfMeta?: ReaderPdfMeta;
   paragraphCount: number;
+  translatedCount: number;
   userNoteCount: number;
   bookmarkCount: number;
   readingProgress?: ReaderReadingProgress;
