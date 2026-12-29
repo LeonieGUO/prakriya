@@ -97,6 +97,9 @@ export function resolvePdfFilePath(relPath?: string): string | null {
 export function buildDocumentSummary(doc: ReaderDocumentRecord): ReaderDocumentSummary {
   const userNoteCount = doc.paragraphs.filter((p) => Boolean(p.userNote?.trim())).length;
   const bookmarkCount = doc.paragraphs.filter((p) => p.bookmarked).length;
+  const translatedCount = doc.paragraphs.filter(
+    (p) => Boolean(p.translation?.trim() && p.translation.trim() !== p.source?.trim()),
+  ).length;
   const hasPdf = Boolean(doc.pdfMeta?.relPath && resolvePdfFilePath(doc.pdfMeta.relPath));
 
   return {
@@ -116,6 +119,7 @@ export function buildDocumentSummary(doc: ReaderDocumentRecord): ReaderDocumentS
     hasPdf,
     pdfMeta: doc.pdfMeta,
     paragraphCount: doc.paragraphs.length,
+    translatedCount,
     userNoteCount,
     bookmarkCount,
     readingProgress: doc.readingProgress,

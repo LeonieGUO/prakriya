@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
+import { createNotebookRouter } from './notebookRoutes.js';
 import { createReaderRouter } from './readerRoutes.js';
 import { createTtsRouter } from './ttsRoute.js';
 
@@ -303,6 +304,9 @@ app.put('/api/state', (req, res) => {
 
 // Migrated Vyutpatti Textbook & Online Resources Reader API
 app.use('/api/reader', createReaderRouter());
+
+// Google NotebookLM-Style Cloud Textbook Knowledge Base API (Grounded Chat + Studio + Audio Overview)
+app.use('/api/notebook', createNotebookRouter());
 
 // Local-first Sanskrit Devanāgarī Pronunciation Synthesis API (cached macOS Lekha)
 app.use('/api/tts', createTtsRouter(DATA_DIR));

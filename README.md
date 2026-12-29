@@ -29,9 +29,9 @@ flowchart LR
 
 ---
 
-## Six Dedicated Learning Pillars (v2.17.1)
+## Six Dedicated Learning Pillars (v2.18.0)
 
-Prakriyā organizes the four-language philological training pipeline into **six dedicated learning spaces**, complemented by a **Bilingual Local Document Reader** and an **Online Philological Resource Directory**:
+Prakriyā organizes the four-language philological training pipeline into **six dedicated learning spaces**, complemented by a **NotebookLM-Style Cloud Textbook Knowledge Base (`雲端教材知識庫`)** and an **Online Philological Resource Directory**:
 
 1. **Sanskrit (`संस्कृतम्`, 7-Step Script Bootcamp + 16 Core Units)** — A linear 23-step path from Devanāgarī phonology, *mātrā* signs, and conjuncts (*saṃyuktākṣara*) to sandhi, nominal/verbal paradigms, compounds (*samāsa*), prosodic meter (*chandas*), dependency treebanks, and Indo-European comparative phonology.
 2. **Classical Literary Tibetan (`བོད་ཡིག་གསར་བཅད།`, Script Studio + 10 Units)** — Dedicated to post-reform Classical Literary & Buddhist Tibetan (8 units) plus Sanskrit–Tibetan Comparative Translation Philology (2 units), paired with 6-script paleography, a historical-to-modern reading decoder, a verb conjugation center, and a lexicon & word-family studio.
@@ -99,10 +99,15 @@ Prakriyā organizes the four-language philological training pipeline into **six 
   - **Searchable *Guangyun* 206-Rime Table** (61 rime series aligned across *Ping*, *Shang*, *Qu*, and *Ru* tones with *she* filters and `獨用`/`同用` tags).
   - **Old Chinese 30-Group Matrix, `*T-` vs. `*L-` Diagnostic Table & Cluster Frontier Reference** covering six-vowel A/B syllables, uvulars (`*q / *qʰ / *ɢ` & `*ɢl-`), `*-r- / *-l-` medials, and `s- / m- / N- / p- / t- / k-` pre-initials.
 
-### 7. Philological Glossing, Local Document Reader & Online Resource Directory
+### 7. Cloud Textbook Knowledge Base (`雲端教材知識庫` · NotebookLM Edition), Philological Glossing & Online Resource Directory
+- **NotebookLM-Style 3-Pane Cloud Textbook Knowledge Base (`雲端教材知識庫`)**:
+  - **Sources Panel (`來源 Sources`)**: Master & folder-level source checkboxes for selective multi-textbook grounding, bilingual readiness badges, multi-level outline TOC with Scroll-Spy, local PDF / Markdown / TXT import (`unpdf`), and `⌘K` diacritic- and script-insensitive full-text search.
+  - **Dual-Mode Center Workspace (`知識庫對話 Chat` ↔ `雙語原典精讀 Reader`)**:
+    - **Grounded Cross-Textbook Chat**: Streaming SSE Q&A grounded strictly in checked textbooks via local **Ollama** (zero token cost), optional **Gemini API**, or instant offline retrieval synthesis — with clickable inline `[S1 §12]` citation pills that jump directly to the cited textbook's exact bilingual paragraph and PDF page.
+    - **Full Bilingual Reader + Original PDF Split View**: 4-mode bilingual layout switcher (`上下雙語` / `左右對照` / `僅原文` / `僅譯文`), synchronized footnotes, bookmarks & personal notes, 1-click **"Ask Knowledge Base"** on every paragraph card, and reusable native macOS Vision OCR + multi-provider bilingualization scripts (`scripts/macos_vision_pdf_ocr.m`, `scripts/bilingualize_reader_library.py`) for local scanned & text-layer PDFs.
+  - **Studio Panel (`Studio 工作室`)**: One-click generation of **Audio Overview** (two-host academic podcast script + cached macOS neural speech M4A playback), **Study Guide**, **Briefing Doc**, **FAQ**, **Terminology & Grammar Matrix**, **Interactive Mind Map** (click any node to ask follow-up questions or jump to citations), **Interactive Quiz & Flip Flashcards**, and persistent research notes.
 - **Online Philological Resource Directory (`梵學、藏學及佛教學在線資源導航`, 59 Sites across 8 Categories)**: Searchable directory of scholarly dictionaries, corpora, manuscript portals, Himalayan art archives, input/parsing/meter tools, Indological historiography, Buddhist databases, and open courses with favorites and 1-click jumps to offline equivalents.
 - **Publication-Grade Leipzig Interlinear Gloss Blocks**: Word-aligned Devanāgarī, Tibetan, and Tangut Unicode with transliteration/phonetic transcription, small-caps grammatical tags, and Modern Chinese free translations, with 1-click export to **LaTeX (`expex`)** and **Typst**.
-- **3-Pane Bilingual Document Reader**: Multi-level outline TOC with Scroll-Spy, 4-mode bilingual layout switcher, synchronized footnotes, personal notes & bookmarks, offline local PDF / Markdown / TXT import (`unpdf`) with original-PDF split view, and `⌘K` diacritic- and script-insensitive full-text search.
 
 ---
 

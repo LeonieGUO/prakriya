@@ -1092,20 +1092,20 @@ export function HomePortalView({
                 style={{ backgroundColor: 'var(--accent-soft)', color: 'var(--accent)' }}
               >
                 <BookOpenText className="w-3.5 h-3.5" />
-                <span>教材閱讀器 · Vyutpatti 雙語精讀引擎</span>
+                <span>雲端教材知識庫 · NotebookLM 雙語精讀與 AI 工作室</span>
               </span>
               <span style={{ color: 'var(--text-muted)' }}>
-                原書 PDF 雙欄對照 · 多層目錄樹 · 連動腳註 · 全書庫 ⌘K 搜尋
+                全書雙語對照 · 跨教材引文問答 · 播客語音總覽 · 心智圖與測驗閃卡
               </span>
             </div>
             <h2
               className="apple-heading text-[20px] sm:text-[22px] font-semibold m-0"
               style={{ color: 'var(--text-primary)' }}
             >
-              雲端原典教材與哥倫比亞／UBC 線上課程，一站精讀
+              雲端教材知識庫
             </h2>
             <p className="text-[13.5px] m-0 leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-              直接翻閱完整梵語與藏語原版 PDF 教材（Goldman、Maurer、Speijer、Bialek、Hahn、Tournadre、周季文等），並內嵌哥倫比亞大學 Introductory Sanskrit、UBC Sanskrit 與 LearnSanskrit 線上課程，支援段落筆記與書籤。
+              Google NotebookLM 風格的三欄學術知識庫：全量補齊 20 部梵藏原典 PDF 教材與線上課程的完整雙語文本，支援自由勾選來源進行跨書目引文問答、點擊引文直達原書雙語段落與 PDF 頁碼，並在 Studio 工作室一鍵生成雙人播客語音總覽、學習指南、互動心智圖與測驗閃卡。
             </p>
             <div className="flex flex-wrap items-center gap-2 pt-1">
               <button
@@ -1151,7 +1151,7 @@ export function HomePortalView({
               className="primary-cta px-6 py-3 text-[14px] font-semibold inline-flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
             >
               <BookOpenText className="w-4 h-4" />
-              <span>開啟教材閱讀器</span>
+              <span>開啟雲端教材知識庫</span>
               <ArrowRight className="w-4 h-4" />
             </button>
             <button

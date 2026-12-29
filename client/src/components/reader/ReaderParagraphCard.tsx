@@ -6,6 +6,7 @@ import {
   ExternalLink,
   FileText,
   Globe,
+  Sparkles,
   StickyNote,
   Tag,
   Trash2,
@@ -30,6 +31,7 @@ interface ReaderParagraphCardProps {
   onDeleteParagraph?: (id: string) => Promise<void>;
   onJumpPdfPage?: (page: number) => void;
   onOpenWebUrl?: (url: string) => void;
+  onAskNotebook?: (paragraph: ReaderParagraphItem) => void;
 }
 
 export function ReaderParagraphCard({
@@ -48,6 +50,7 @@ export function ReaderParagraphCard({
   onDeleteParagraph,
   onJumpPdfPage,
   onOpenWebUrl,
+  onAskNotebook,
 }: ReaderParagraphCardProps) {
   const [editing, setEditing] = useState(false);
   const [draftSource, setDraftSource] = useState(paragraph.source);
@@ -239,6 +242,21 @@ export function ReaderParagraphCard({
               : 'opacity-0 group-hover:opacity-100'
           }`}
         >
+          {onAskNotebook && (
+            <button
+              type="button"
+              onClick={(e) => {
+                e.stopPropagation();
+                onAskNotebook(paragraph);
+              }}
+              className="ghost-btn px-2 py-1 text-[11px] inline-flex items-center gap-1 cursor-pointer"
+              style={{ color: 'var(--accent)' }}
+              title="針對本段落向雲端教材知識庫提問與跨書比較"
+            >
+              <Sparkles className="w-3 h-3" />
+              <span className="hidden sm:inline">問知識庫</span>
+            </button>
+          )}
           <button
             type="button"
             onClick={(e) => {
