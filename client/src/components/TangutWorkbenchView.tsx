@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -16,6 +16,7 @@ import { GlossBlock } from './GlossBlock';
 import { InlineRichText } from './InlineRichText';
 import { SourceMappingPanel } from './SourceMappingPanel';
 import { useUnitTextbookCorpus } from '../utils/textbookCorpusLoader';
+import { getUnitLastStep, readLearningProgress, recordStudyCheckpoint } from '../utils/learningProgress';
 import {
   TextbookExamplesSection,
   TextbookExercisesSection,
@@ -23,25 +24,36 @@ import {
   TextbookVocabularySection,
 } from './TextbookMatchedSections';
 
-type TangutStepKey = 'grammar' | 'tables' | 'vocab' | 'readings' | 'drills';
+export type TangutStepKey = 'grammar' | 'tables' | 'vocab' | 'readings' | 'drills';
 
 export function TangutWorkbenchView({
   initialUnitId = 'txg-u01',
+  initialStep,
   completedUnits = [],
   onToggleComplete,
+  onSelectUnit,
   onBackToSyllabus,
   onOpenStudio,
   onOpenReader,
 }: {
   initialUnitId?: string;
+  initialStep?: TangutStepKey;
   completedUnits?: string[];
   onToggleComplete?: (unitId: string) => void;
+  onSelectUnit?: (unitId: string) => void;
   onBackToSyllabus?: () => void;
   onOpenStudio: () => void;
   onOpenReader?: (docId: string, page?: number) => void;
 }) {
   const [selectedUnitId, setSelectedUnitId] = useState<string>(initialUnitId);
-  const [activeStep, setActiveStep] = useState<TangutStepKey>('grammar');
+  const [activeStep, setActiveStep] = useState<TangutStepKey>(() => {
+    if (initialStep) return initialStep;
+    const saved = getUnitLastStep(readLearningProgress(), 'tangut', initialUnitId);
+    if (saved === 'grammar' || saved === 'tables' || saved === 'vocab' || saved === 'readings' || saved === 'drills') {
+      return saved;
+    }
+    return 'grammar';
+  });
   const [drillAnswers, setDrillAnswers] = useState<Record<string, string>>({});
   const completedSet = useMemo(() => new Set(completedUnits), [completedUnits]);
 
@@ -97,9 +109,27 @@ export function TangutWorkbenchView({
   const prevStep = activeStepIndex > 0 ? steps[activeStepIndex - 1] : null;
   const nextStep = activeStepIndex < steps.length - 1 ? steps[activeStepIndex + 1] : null;
 
+  useEffect(() => {
+    if (!activeUnit) return;
+    recordStudyCheckpoint({
+      pillar: 'tangut',
+      unitId: activeUnit.id,
+      step: currentStep?.key || activeStep,
+      stepLabel: currentStep?.label,
+      unitNumber: activeUnit.unitNumber,
+      unitTitle: activeUnit.titleZh,
+    });
+  }, [activeUnit?.id, activeUnit?.unitNumber, activeUnit?.titleZh, currentStep?.key, currentStep?.label, activeStep]);
+
   const selectUnit = (uid: string) => {
+    const saved = getUnitLastStep(readLearningProgress(), 'tangut', uid);
+    const stepKey: TangutStepKey =
+      saved === 'grammar' || saved === 'tables' || saved === 'vocab' || saved === 'readings' || saved === 'drills'
+        ? saved
+        : 'grammar';
     setSelectedUnitId(uid);
-    setActiveStep('grammar');
+    setActiveStep(stepKey);
+    onSelectUnit?.(uid);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -13,29 +13,41 @@ import roadmapData from '../data/curriculum_roadmap.json';
 import { ZH_PHON_UNITS_CONTENT } from '../data/zh_phon_lessons_content';
 import { InlineRichText } from './InlineRichText';
 import { useUnitTextbookCorpus } from '../utils/textbookCorpusLoader';
+import { getUnitLastStep, readLearningProgress, recordStudyCheckpoint } from '../utils/learningProgress';
 import {
   TextbookExamplesSection,
   TextbookExercisesSection,
   TextbookVocabularySection,
 } from './TextbookMatchedSections';
 
-type ZhPhonStepKey = 'lecture' | 'tables' | 'vocab' | 'examples' | 'drills';
+export type ZhPhonStepKey = 'lecture' | 'tables' | 'vocab' | 'examples' | 'drills';
 
 export function ZhPhonWorkbenchView({
   initialUnitId = 'zh-phon-u01',
+  initialStep,
   completedUnits = [],
   onToggleComplete,
+  onSelectUnit,
   onBackToSyllabus,
   onOpenStudio,
 }: {
   initialUnitId?: string;
+  initialStep?: ZhPhonStepKey;
   completedUnits?: string[];
   onToggleComplete?: (unitId: string) => void;
+  onSelectUnit?: (unitId: string) => void;
   onBackToSyllabus?: () => void;
   onOpenStudio: () => void;
 }) {
   const [selectedUnitId, setSelectedUnitId] = useState<string>(initialUnitId);
-  const [activeStep, setActiveStep] = useState<ZhPhonStepKey>('lecture');
+  const [activeStep, setActiveStep] = useState<ZhPhonStepKey>(() => {
+    if (initialStep) return initialStep;
+    const saved = getUnitLastStep(readLearningProgress(), 'zh_phon', initialUnitId);
+    if (saved === 'lecture' || saved === 'tables' || saved === 'vocab' || saved === 'examples' || saved === 'drills') {
+      return saved;
+    }
+    return 'lecture';
+  });
   const [drillAnswers, setDrillAnswers] = useState<Record<string, string>>({});
   const completedSet = useMemo(() => new Set(completedUnits), [completedUnits]);
 
@@ -89,9 +101,27 @@ export function ZhPhonWorkbenchView({
   const prevStep = activeStepIndex > 0 ? steps[activeStepIndex - 1] : null;
   const nextStep = activeStepIndex < steps.length - 1 ? steps[activeStepIndex + 1] : null;
 
+  useEffect(() => {
+    if (!activeUnit) return;
+    recordStudyCheckpoint({
+      pillar: 'zh_phon',
+      unitId: activeUnit.id,
+      step: currentStep?.key || activeStep,
+      stepLabel: currentStep?.label,
+      unitNumber: activeUnit.unitNumber,
+      unitTitle: activeUnit.titleZh,
+    });
+  }, [activeUnit?.id, activeUnit?.unitNumber, activeUnit?.titleZh, currentStep?.key, currentStep?.label, activeStep]);
+
   const selectUnit = (uid: string) => {
+    const saved = getUnitLastStep(readLearningProgress(), 'zh_phon', uid);
+    const stepKey: ZhPhonStepKey =
+      saved === 'lecture' || saved === 'tables' || saved === 'vocab' || saved === 'examples' || saved === 'drills'
+        ? saved
+        : 'lecture';
     setSelectedUnitId(uid);
-    setActiveStep('lecture');
+    setActiveStep(stepKey);
+    onSelectUnit?.(uid);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 

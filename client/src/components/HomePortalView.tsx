@@ -26,9 +26,20 @@ import verbinatorData from '../data/tibetan_verbinator.json';
 import vrddhiData from '../data/devanagari_cards.json';
 import { readClearedBootcampStages, resolveSanskritNextAction } from '../utils/sanskritProgress';
 import { getPillarBadgeSummary, type AnkiPillarId } from '../utils/ankiFsrsEngine';
+import {
+  LEARNING_PROGRESS_EVENT,
+  PILLAR_META,
+  formatRelativeTimeZh,
+  readLearningProgress,
+  resolvePillarResume,
+  type LearningProgressState,
+  type ProgressPillarId,
+} from '../utils/learningProgress';
 import type { DevanagariSubTab } from './DevanagariLabView';
 import type { ReferenceTabKey } from './RoadmapAndChartsView';
-import type { TibetanSubMode } from './TibetanWorkbenchView';
+import type { TangutStepKey } from './TangutWorkbenchView';
+import type { TibetanStepKey, TibetanSubMode } from './TibetanWorkbenchView';
+import type { ZhPhonStepKey } from './ZhPhonWorkbenchView';
 
 export type AppView =
   | 'home'
@@ -178,17 +189,22 @@ export function HomePortalView({
   onOpenLexicon: (unitId?: string) => void;
   onOpenTables: (subTab?: ReferenceTabKey) => void;
   onOpenTibetanSyllabus: () => void;
-  onOpenTibetan: (section: 'studio' | 'lessons' | 'verbinator', track?: TibetanSubMode, unitId?: string) => void;
+  onOpenTibetan: (
+    section: 'studio' | 'lessons' | 'verbinator',
+    track?: TibetanSubMode,
+    unitId?: string,
+    step?: TibetanStepKey,
+  ) => void;
   onOpenOldTibetanSyllabus: () => void;
-  onOpenOldTibetanLesson: (unitId?: string) => void;
+  onOpenOldTibetanLesson: (unitId?: string, step?: TibetanStepKey) => void;
   onOpenSpokenSyllabus: () => void;
-  onOpenSpokenLesson: (unitId?: string) => void;
+  onOpenSpokenLesson: (unitId?: string, step?: TibetanStepKey) => void;
   onOpenSpokenStudio?: () => void;
   onOpenTangutSyllabus: () => void;
-  onOpenTangutLesson: (unitId?: string) => void;
+  onOpenTangutLesson: (unitId?: string, step?: TangutStepKey) => void;
   onOpenTangutStudio: () => void;
   onOpenZhPhonSyllabus: () => void;
-  onOpenZhPhonLesson: (unitId?: string) => void;
+  onOpenZhPhonLesson: (unitId?: string, step?: ZhPhonStepKey) => void;
   onOpenZhPhonStudio: () => void;
   onOpenAnkiDeck: (pillar: AnkiPillarId, unitId?: string) => void;
   onOpenTibetanVerbDrill: () => void;
@@ -197,22 +213,32 @@ export function HomePortalView({
 }) {
   const [toolsOpen, setToolsOpen] = useState(false);
   const [clearedBootcamp, setClearedBootcamp] = useState<string[]>(readClearedBootcampStages);
+  const [learningProgress, setLearningProgress] = useState<LearningProgressState>(readLearningProgress);
   const completedSet = useMemo(() => new Set(completedUnits), [completedUnits]);
 
   useEffect(() => {
-    const sync = () => setClearedBootcamp(readClearedBootcampStages());
-    window.addEventListener('prakriya-bootcamp-progress', sync);
-    window.addEventListener('storage', sync);
+    const syncBoot = () => setClearedBootcamp(readClearedBootcampStages());
+    const syncLp = () => setLearningProgress(readLearningProgress());
+    window.addEventListener('prakriya-bootcamp-progress', syncBoot);
+    window.addEventListener(LEARNING_PROGRESS_EVENT, syncLp);
+    window.addEventListener('storage', syncBoot);
+    window.addEventListener('storage', syncLp);
     return () => {
-      window.removeEventListener('prakriya-bootcamp-progress', sync);
-      window.removeEventListener('storage', sync);
+      window.removeEventListener('prakriya-bootcamp-progress', syncBoot);
+      window.removeEventListener(LEARNING_PROGRESS_EVENT, syncLp);
+      window.removeEventListener('storage', syncBoot);
+      window.removeEventListener('storage', syncLp);
     };
   }, []);
 
-  // 1. Unified Sanskrit Progress (7 Devanāgarī Bootcamp + 16 Core Lessons = 23 linear steps)
+  // 1. Unified Sanskrit Progress (7 Devanāgarī Bootcamp + 16 Core Lessons + exact last step)
   const sanskritAction = useMemo(
     () => resolveSanskritNextAction(completedUnits, clearedBootcamp),
     [completedUnits, clearedBootcamp],
+  );
+  const sanskritResume = useMemo(
+    () => resolvePillarResume('sanskrit', completedUnits, learningProgress),
+    [completedUnits, learningProgress],
   );
   const sanskritDoneCount = sanskritAction.lessonDoneCount;
   const sanskritPct = sanskritAction.overallPct;
@@ -222,15 +248,9 @@ export function HomePortalView({
     () => CLASSICAL_TIBETAN_UNITS.filter((u) => completedSet.has(u.id)).length,
     [completedSet],
   );
-  const nextClassicalUnit = useMemo(
-    () => CLASSICAL_TIBETAN_UNITS.find((u) => !completedSet.has(u.id)) || CLASSICAL_TIBETAN_UNITS[0],
-    [completedSet],
-  );
-  const nextClassicalTrack = useMemo(
-    () =>
-      (CLASSICAL_TIBETAN_TRACKS.find((t) => t.units.some((u) => u.id === nextClassicalUnit?.id))?.id ||
-        'tibetan_classical') as TibetanSubMode,
-    [nextClassicalUnit],
+  const classicalResume = useMemo(
+    () => resolvePillarResume('classical_tibetan', completedUnits, learningProgress),
+    [completedUnits, learningProgress],
   );
   const classicalPct = Math.round((classicalDoneCount / Math.max(1, CLASSICAL_TIBETAN_UNITS.length)) * 100);
 
@@ -239,9 +259,9 @@ export function HomePortalView({
     () => OLD_TIBETAN_UNITS.filter((u) => completedSet.has(u.id)).length,
     [completedSet],
   );
-  const nextOldTibetanUnit = useMemo(
-    () => OLD_TIBETAN_UNITS.find((u) => !completedSet.has(u.id)) || OLD_TIBETAN_UNITS[0],
-    [completedSet],
+  const oldTibetanResume = useMemo(
+    () => resolvePillarResume('old_tibetan', completedUnits, learningProgress),
+    [completedUnits, learningProgress],
   );
   const oldTibetanPct = Math.round((oldTibetanDoneCount / Math.max(1, OLD_TIBETAN_UNITS.length)) * 100);
 
@@ -250,9 +270,9 @@ export function HomePortalView({
     () => SPOKEN_TIBETAN_UNITS.filter((u) => completedSet.has(u.id)).length,
     [completedSet],
   );
-  const nextSpokenUnit = useMemo(
-    () => SPOKEN_TIBETAN_UNITS.find((u) => !completedSet.has(u.id)) || SPOKEN_TIBETAN_UNITS[0],
-    [completedSet],
+  const spokenResume = useMemo(
+    () => resolvePillarResume('spoken_tibetan', completedUnits, learningProgress),
+    [completedUnits, learningProgress],
   );
   const spokenPct = Math.round((spokenDoneCount / Math.max(1, SPOKEN_TIBETAN_UNITS.length)) * 100);
 
@@ -261,9 +281,9 @@ export function HomePortalView({
     () => TANGUT_UNITS.filter((u) => completedSet.has(u.id)).length,
     [completedSet],
   );
-  const nextTangutUnit = useMemo(
-    () => TANGUT_UNITS.find((u) => !completedSet.has(u.id)) || TANGUT_UNITS[0],
-    [completedSet],
+  const tangutResume = useMemo(
+    () => resolvePillarResume('tangut', completedUnits, learningProgress),
+    [completedUnits, learningProgress],
   );
   const tangutPct = Math.round((tangutDoneCount / Math.max(1, TANGUT_UNITS.length)) * 100);
 
@@ -272,11 +292,44 @@ export function HomePortalView({
     () => ZH_PHON_UNITS.filter((u) => completedSet.has(u.id)).length,
     [completedSet],
   );
-  const nextZhPhonUnit = useMemo(
-    () => ZH_PHON_UNITS.find((u) => !completedSet.has(u.id)) || ZH_PHON_UNITS[0],
-    [completedSet],
+  const zhPhonResume = useMemo(
+    () => resolvePillarResume('zh_phon', completedUnits, learningProgress),
+    [completedUnits, learningProgress],
   );
   const zhPhonPct = Math.round((zhPhonDoneCount / Math.max(1, ZH_PHON_UNITS.length)) * 100);
+
+  // Last-studied cross-pillar quick resume banner
+  const recentPillarResume = useMemo(() => {
+    const pid = learningProgress.lastPillar;
+    if (!pid) return null;
+    const rec = learningProgress.pillars[pid];
+    if (!rec?.lastUnitId) return null;
+    return {
+      pillar: pid,
+      meta: PILLAR_META[pid],
+      target: resolvePillarResume(pid, completedUnits, learningProgress),
+      timeAgo: formatRelativeTimeZh(rec.updatedAt),
+    };
+  }, [learningProgress, completedUnits]);
+
+  const launchPillarResume = (pid: ProgressPillarId) => {
+    if (pid === 'sanskrit') {
+      const t = sanskritResume;
+      onOpenSanskritLesson(t.unitId, (t.step as LessonTabKey) || 'overview');
+    } else if (pid === 'classical_tibetan') {
+      const t = classicalResume;
+      if (t.shouldOpenStudio) onOpenTibetan('studio');
+      else onOpenTibetan('lessons', (t.track as TibetanSubMode) || 'tibetan_classical', t.unitId, t.step as TibetanStepKey | undefined);
+    } else if (pid === 'old_tibetan') {
+      onOpenOldTibetanLesson(oldTibetanResume.unitId, oldTibetanResume.step as TibetanStepKey | undefined);
+    } else if (pid === 'spoken_tibetan') {
+      onOpenSpokenLesson(spokenResume.unitId, spokenResume.step as TibetanStepKey | undefined);
+    } else if (pid === 'tangut') {
+      onOpenTangutLesson(tangutResume.unitId, tangutResume.step as TangutStepKey | undefined);
+    } else if (pid === 'zh_phon') {
+      onOpenZhPhonLesson(zhPhonResume.unitId, zhPhonResume.step as ZhPhonStepKey | undefined);
+    }
+  };
 
   return (
     <div className="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-16 min-h-[calc(100vh-3.5rem)] flex flex-col justify-between gap-14">
@@ -314,6 +367,38 @@ export function HomePortalView({
           >
             選一門想學的課程，點擊下方按鈕開始，之後每頁只要照著「下一步」就能完整學完。
           </p>
+
+          {recentPillarResume && (
+            <div className="pt-2">
+              <button
+                type="button"
+                onClick={() => launchPillarResume(recentPillarResume.pillar)}
+                className="paper-card inline-flex flex-wrap items-center justify-center gap-2.5 px-4 py-2.5 rounded-full text-[13px] cursor-pointer transition-all hover:opacity-95"
+                style={{ borderColor: recentPillarResume.meta.accentColor }}
+              >
+                <span
+                  className="w-2 h-2 rounded-full shrink-0"
+                  style={{ backgroundColor: recentPillarResume.meta.accentColor }}
+                />
+                <span style={{ color: 'var(--text-muted)' }}>上次學到</span>
+                <span className="font-semibold" style={{ color: 'var(--text-primary)' }}>
+                  {recentPillarResume.meta.shortZh} · {recentPillarResume.target.ctaLabel}
+                </span>
+                {recentPillarResume.timeAgo && (
+                  <span className="text-[11.5px]" style={{ color: 'var(--text-muted)' }}>
+                    ({recentPillarResume.timeAgo})
+                  </span>
+                )}
+                <span
+                  className="inline-flex items-center gap-0.5 font-semibold"
+                  style={{ color: recentPillarResume.meta.accentColor }}
+                >
+                  <span>立即接續</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </span>
+              </button>
+            </div>
+          )}
         </header>
 
         {/* Four Calm, High-Craft Monolithic Course Cards (2x2 Balanced Grid) */}
@@ -392,13 +477,19 @@ export function HomePortalView({
               <button
                 type="button"
                 onClick={() =>
-                  sanskritAction.kind === 'bootcamp'
-                    ? onOpenDevanagari('bootcamp', sanskritAction.bootcampStageIndex)
-                    : onOpenSanskritLesson(sanskritAction.lessonUnitId || 'sa-u01', 'overview')
+                  sanskritResume.hasInProgressResume && !completedSet.has(sanskritResume.unitId)
+                    ? onOpenSanskritLesson(sanskritResume.unitId, (sanskritResume.step as LessonTabKey) || 'overview')
+                    : sanskritAction.kind === 'bootcamp'
+                      ? onOpenDevanagari('bootcamp', sanskritAction.bootcampStageIndex)
+                      : onOpenSanskritLesson(sanskritAction.lessonUnitId || 'sa-u01', 'overview')
                 }
                 className="primary-cta w-full px-5 py-3 text-[14px] font-medium inline-flex items-center justify-center gap-2 cursor-pointer"
               >
-                <span>{sanskritAction.ctaLabel}</span>
+                <span>
+                  {sanskritResume.hasInProgressResume && !completedSet.has(sanskritResume.unitId)
+                    ? sanskritResume.ctaLabel
+                    : sanskritAction.ctaLabel}
+                </span>
                 <ArrowRight className="w-4 h-4 shrink-0" />
               </button>
 
@@ -467,15 +558,23 @@ export function HomePortalView({
                 <GuidedSteps
                   accentColor="var(--tibetan)"
                   steps={[
-                    { num: '1', text: '認識 30 個字母、拼讀與六種書體', done: classicalDoneCount > 0, current: classicalDoneCount === 0 },
+                    {
+                      num: '1',
+                      text: '認識 30 個字母、拼讀與六種書體',
+                      done: classicalDoneCount > 0 || Boolean(learningProgress.pillars.classical_tibetan?.studioDone),
+                      current: classicalDoneCount === 0 && !learningProgress.pillars.classical_tibetan?.studioDone,
+                    },
                     {
                       num: '2',
                       text:
-                        classicalDoneCount === 0
+                        classicalResume.resumeSubLabel ||
+                        (classicalDoneCount === 0
                           ? '古典藏語 (8 課) → 梵藏對勘 (2 課)'
-                          : `繼續第 ${nextClassicalUnit.unitNumber} 課 · ${nextClassicalUnit.titleZh}`,
+                          : `繼續第 ${classicalResume.unitNumber} 課 · ${classicalResume.unitTitle}`),
                       done: classicalDoneCount === CLASSICAL_TIBETAN_UNITS.length,
-                      current: classicalDoneCount > 0 && classicalDoneCount < CLASSICAL_TIBETAN_UNITS.length,
+                      current:
+                        classicalDoneCount < CLASSICAL_TIBETAN_UNITS.length &&
+                        (classicalDoneCount > 0 || Boolean(learningProgress.pillars.classical_tibetan?.studioDone)),
                     },
                     { num: '3', text: '748 變化動詞 + Verbinator 與詞族工坊', done: classicalDoneCount === CLASSICAL_TIBETAN_UNITS.length },
                   ]}
@@ -486,18 +585,10 @@ export function HomePortalView({
             <div className="space-y-2.5 pt-1">
               <button
                 type="button"
-                onClick={() =>
-                  classicalDoneCount === 0
-                    ? onOpenTibetan('studio')
-                    : onOpenTibetan('lessons', nextClassicalTrack, nextClassicalUnit?.id)
-                }
+                onClick={() => launchPillarResume('classical_tibetan')}
                 className="primary-cta w-full px-5 py-3 text-[14px] font-medium inline-flex items-center justify-center gap-2 cursor-pointer"
               >
-                <span>
-                  {classicalDoneCount === 0
-                    ? '從字母與書體開始'
-                    : `繼續第 ${nextClassicalUnit?.unitNumber} 課`}
-                </span>
+                <span>{classicalResume.ctaLabel}</span>
                 <ArrowRight className="w-4 h-4 shrink-0" />
               </button>
 
@@ -534,7 +625,7 @@ export function HomePortalView({
                   <span>查看 10 課目錄</span>
                   <ChevronRight className="w-3.5 h-3.5 opacity-70" />
                 </button>
-                {classicalDoneCount === 0 && (
+                {classicalResume.shouldOpenStudio && (
                   <>
                     <span className="opacity-25">·</span>
                     <button
@@ -600,9 +691,10 @@ export function HomePortalView({
                     {
                       num: '2',
                       text:
-                        oldTibetanDoneCount === 0
+                        oldTibetanResume.resumeSubLabel ||
+                        (oldTibetanDoneCount === 0
                           ? 'Ch.3–11：音韻、正字 Table 68、派生與動詞四幹'
-                          : `繼續第 ${nextOldTibetanUnit.unitNumber} 章 · ${nextOldTibetanUnit.titleZh.replace(/^第 \d+ 章 · /, '')}`,
+                          : `繼續第 ${oldTibetanResume.unitNumber} 章 · ${oldTibetanResume.unitTitle}`),
                       done: oldTibetanDoneCount >= 11,
                       current: oldTibetanDoneCount >= 2 && oldTibetanDoneCount < 11,
                     },
@@ -615,14 +707,10 @@ export function HomePortalView({
             <div className="space-y-2.5 pt-1">
               <button
                 type="button"
-                onClick={() => onOpenOldTibetanLesson(nextOldTibetanUnit?.id || 'bo-ot-u01')}
+                onClick={() => launchPillarResume('old_tibetan')}
                 className="primary-cta w-full px-5 py-3 text-[14px] font-medium inline-flex items-center justify-center gap-2 cursor-pointer"
               >
-                <span>
-                  {oldTibetanDoneCount === 0
-                    ? '從 Bialek 第 1 章開始'
-                    : `繼續古藏語第 ${nextOldTibetanUnit?.unitNumber} 章`}
-                </span>
+                <span>{oldTibetanResume.ctaLabel}</span>
                 <ArrowRight className="w-4 h-4 shrink-0" />
               </button>
 
@@ -704,9 +792,10 @@ export function HomePortalView({
                     {
                       num: '2',
                       text:
-                        spokenDoneCount === 0
+                        spokenResume.resumeSubLabel ||
+                        (spokenDoneCount === 0
                           ? '第 6–12 課：時體、飲食購物與旅行對話'
-                          : `繼續第 ${nextSpokenUnit.unitNumber} 課 · ${nextSpokenUnit.titleZh}`,
+                          : `繼續第 ${spokenResume.unitNumber} 課 · ${spokenResume.unitTitle}`),
                       done: spokenDoneCount >= 12,
                       current: spokenDoneCount >= 5 && spokenDoneCount < 12,
                     },
@@ -719,14 +808,10 @@ export function HomePortalView({
             <div className="space-y-2.5 pt-1">
               <button
                 type="button"
-                onClick={() => onOpenSpokenLesson(nextSpokenUnit?.id || 'bo-lh-u01')}
+                onClick={() => launchPillarResume('spoken_tibetan')}
                 className="primary-cta w-full px-5 py-3 text-[14px] font-medium inline-flex items-center justify-center gap-2 cursor-pointer"
               >
-                <span>
-                  {spokenDoneCount === 0
-                    ? '從口語第 1 課開始'
-                    : `繼續口語第 ${nextSpokenUnit?.unitNumber} 課`}
-                </span>
+                <span>{spokenResume.ctaLabel}</span>
                 <ArrowRight className="w-4 h-4 shrink-0" />
               </button>
 
@@ -826,9 +911,10 @@ export function HomePortalView({
                     {
                       num: '2',
                       text:
-                        tangutDoneCount === 0
+                        tangutResume.resumeSubLabel ||
+                        (tangutDoneCount === 0
                           ? 'Ch.3–8：音韻四循環、十四槽位動詞模板與句法'
-                          : `繼續第 ${nextTangutUnit.unitNumber} 章 · ${nextTangutUnit.titleZh}`,
+                          : `繼續第 ${tangutResume.unitNumber} 章 · ${tangutResume.unitTitle}`),
                       done: tangutDoneCount >= 8,
                       current: tangutDoneCount >= 2 && tangutDoneCount < 8,
                     },
@@ -846,14 +932,10 @@ export function HomePortalView({
             <div className="space-y-2.5 pt-1">
               <button
                 type="button"
-                onClick={() => onOpenTangutLesson(nextTangutUnit?.id || 'txg-u01')}
+                onClick={() => launchPillarResume('tangut')}
                 className="primary-cta w-full px-5 py-3 text-[14px] font-medium inline-flex items-center justify-center gap-2 cursor-pointer"
               >
-                <span>
-                  {tangutDoneCount === 0
-                    ? '從西夏語第 1 章開始'
-                    : `繼續西夏語第 ${nextTangutUnit?.unitNumber} 章`}
-                </span>
+                <span>{tangutResume.ctaLabel}</span>
                 <ArrowRight className="w-4 h-4 shrink-0" />
               </button>
 
@@ -940,9 +1022,10 @@ export function HomePortalView({
                     {
                       num: '2',
                       text:
-                        zhPhonDoneCount === 0
+                        zhPhonResume.resumeSubLabel ||
+                        (zhPhonDoneCount === 0
                           ? '第 6–8 課：《廣韻》至普通話聲韻調演變規律'
-                          : `繼續第 ${nextZhPhonUnit.unitNumber} 課 · ${nextZhPhonUnit.titleZh}`,
+                          : `繼續第 ${zhPhonResume.unitNumber} 課 · ${zhPhonResume.unitTitle}`),
                       done: zhPhonDoneCount >= 8,
                       current: zhPhonDoneCount >= 5 && zhPhonDoneCount < 8,
                     },
@@ -960,14 +1043,10 @@ export function HomePortalView({
             <div className="space-y-2.5 pt-1">
               <button
                 type="button"
-                onClick={() => onOpenZhPhonLesson(nextZhPhonUnit?.id || 'zh-phon-u01')}
+                onClick={() => launchPillarResume('zh_phon')}
                 className="primary-cta w-full px-5 py-3 text-[14px] font-medium inline-flex items-center justify-center gap-2 cursor-pointer"
               >
-                <span>
-                  {zhPhonDoneCount === 0
-                    ? '從音韻學第 1 課開始'
-                    : `繼續音韻學第 ${nextZhPhonUnit?.unitNumber} 課`}
-                </span>
+                <span>{zhPhonResume.ctaLabel}</span>
                 <ArrowRight className="w-4 h-4 shrink-0" />
               </button>
 

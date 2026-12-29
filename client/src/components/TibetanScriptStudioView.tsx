@@ -1,5 +1,6 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, ArrowRight, BookOpen, CheckCircle2, Eye, EyeOff, Feather, Shuffle, Sparkles } from 'lucide-react';
+import { markTibetanStudioVisited } from '../utils/learningProgress';
 import {
   SCRIBAL_CONTRACTIONS,
   TIBETAN_30_LETTERS,
@@ -20,6 +21,10 @@ export function TibetanScriptStudioView({
   onStartSpokenLesson1?: () => void;
 } = {}) {
   const [mode, setMode] = useState<'alphabet' | 'reading' | 'clusters' | 'quiz' | 'passages'>('alphabet');
+
+  useEffect(() => {
+    markTibetanStudioVisited();
+  }, []);
   const [activeFont, setActiveFont] = useState<TibetanFontKey>('ume_betsu');
   const [selectedLetter, setSelectedLetter] = useState(TIBETAN_30_LETTERS[0]);
   const [tierFilter, setTierFilter] = useState<string>('all');

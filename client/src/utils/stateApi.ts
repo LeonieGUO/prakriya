@@ -17,6 +17,8 @@ export interface PersistedUserState {
   scriptMode?: 'both' | 'devanagari' | 'iast';
   srsSanskrit?: Record<string, PersistedSrsRecord>;
   ankiFsrs?: Record<string, unknown>;
+  learningProgress?: Record<string, unknown>;
+  sanskritBootcampCleared?: string[];
   completedUnits?: string[];
   notes?: Record<string, string>;
 }

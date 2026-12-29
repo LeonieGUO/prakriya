@@ -37,16 +37,21 @@ import {
 } from './components/SyllabusView';
 import { SpokenTibetanStudioView } from './components/SpokenTibetanStudioView';
 import { TangutStudioView } from './components/TangutStudioView';
-import { TangutWorkbenchView } from './components/TangutWorkbenchView';
+import { TangutWorkbenchView, type TangutStepKey } from './components/TangutWorkbenchView';
 import { TibetanLexiconView } from './components/TibetanLexiconView';
 import { TibetanScriptStudioView } from './components/TibetanScriptStudioView';
 import { TibetanVerbDrillView } from './components/TibetanVerbDrillView';
-import { TibetanWorkbenchView, type TibetanSubMode } from './components/TibetanWorkbenchView';
+import { TibetanWorkbenchView, type TibetanStepKey, type TibetanSubMode } from './components/TibetanWorkbenchView';
 import { ZhPhonStudioView } from './components/ZhPhonStudioView';
-import { ZhPhonWorkbenchView } from './components/ZhPhonWorkbenchView';
+import { ZhPhonWorkbenchView, type ZhPhonStepKey } from './components/ZhPhonWorkbenchView';
 import { TextbookReaderView } from './components/reader/TextbookReaderView';
 import type { BuiltInToolLink } from './data/philology_resources';
 import type { AnkiPillarId } from './utils/ankiFsrsEngine';
+import {
+  mergeServerLearningProgress,
+  readLearningProgress,
+} from './utils/learningProgress';
+import { readClearedBootcampStages, writeClearedBootcampStages } from './utils/sanskritProgress';
 import { fetchLocalState, saveLocalState } from './utils/stateApi';
 
 type ThemeId = 'obsidian' | 'sepia' | 'ivory';
@@ -64,36 +69,61 @@ interface NavSnapshot {
   tibetanSection: TibetanSection;
   tibetanTrack: TibetanSubMode;
   tibetanUnitId: string;
+  tibetanStep?: TibetanStepKey;
   oldTibetanUnitId: string;
+  oldTibetanStep?: TibetanStepKey;
   spokenUnitId: string;
+  spokenStep?: TibetanStepKey;
   tangutUnitId: string;
+  tangutStep?: TangutStepKey;
   zhPhonUnitId: string;
+  zhPhonStep?: ZhPhonStepKey;
   ankiPillar: AnkiPillarId;
   ankiUnitId?: string;
   readerDocId?: string;
   readerPage?: number;
 }
 
-const INITIAL_NAV: NavSnapshot = {
-  view: 'home',
-  lessonUnitId: 'sa-u01',
-  lessonTab: 'overview',
-  devanagariSubTab: 'bootcamp',
-  devanagariStageIndex: undefined,
-  lexiconUnitFilter: 'all',
-  tablesSubTab: 'paradigms',
-  tibetanSection: 'lessons',
-  tibetanTrack: 'tibetan_classical',
-  tibetanUnitId: 'bo-cl-u01',
-  oldTibetanUnitId: 'bo-ot-u01',
-  spokenUnitId: 'bo-lh-u01',
-  tangutUnitId: 'txg-u01',
-  zhPhonUnitId: 'zh-phon-u01',
-  ankiPillar: 'sanskrit',
-  ankiUnitId: undefined,
-  readerDocId: undefined,
-  readerPage: undefined,
-};
+function buildInitialNav(): NavSnapshot {
+  const lp = readLearningProgress();
+  const sa = lp.pillars.sanskrit;
+  const boCl = lp.pillars.classical_tibetan;
+  const boOt = lp.pillars.old_tibetan;
+  const boLh = lp.pillars.spoken_tibetan;
+  const txg = lp.pillars.tangut;
+  const zhp = lp.pillars.zh_phon;
+
+  return {
+    view: 'home',
+    lessonUnitId: sa?.lastUnitId || 'sa-u01',
+    lessonTab: (sa?.lastStep as LessonTabKey) || 'overview',
+    devanagariSubTab: 'bootcamp',
+    devanagariStageIndex: undefined,
+    lexiconUnitFilter: 'all',
+    tablesSubTab: 'paradigms',
+    tibetanSection: 'lessons',
+    tibetanTrack:
+      boCl?.lastTrack === 'sa_bo_bridge' || boCl?.lastTrack === 'tibetan_classical'
+        ? boCl.lastTrack
+        : 'tibetan_classical',
+    tibetanUnitId: boCl?.lastUnitId || 'bo-cl-u01',
+    tibetanStep: boCl?.lastStep as TibetanStepKey | undefined,
+    oldTibetanUnitId: boOt?.lastUnitId || 'bo-ot-u01',
+    oldTibetanStep: boOt?.lastStep as TibetanStepKey | undefined,
+    spokenUnitId: boLh?.lastUnitId || 'bo-lh-u01',
+    spokenStep: boLh?.lastStep as TibetanStepKey | undefined,
+    tangutUnitId: txg?.lastUnitId || 'txg-u01',
+    tangutStep: txg?.lastStep as TangutStepKey | undefined,
+    zhPhonUnitId: zhp?.lastUnitId || 'zh-phon-u01',
+    zhPhonStep: zhp?.lastStep as ZhPhonStepKey | undefined,
+    ankiPillar: 'sanskrit',
+    ankiUnitId: undefined,
+    readerDocId: undefined,
+    readerPage: undefined,
+  };
+}
+
+const INITIAL_NAV: NavSnapshot = buildInitialNav();
 
 const THEME_STORAGE_KEY = 'prakriya_theme_v3';
 const COMPLETED_STORAGE_KEY = 'prakriya_completed_units_v1';
@@ -133,10 +163,15 @@ function isSameNav(a: NavSnapshot, b: NavSnapshot): boolean {
     a.tibetanSection === b.tibetanSection &&
     a.tibetanTrack === b.tibetanTrack &&
     a.tibetanUnitId === b.tibetanUnitId &&
+    a.tibetanStep === b.tibetanStep &&
     a.oldTibetanUnitId === b.oldTibetanUnitId &&
+    a.oldTibetanStep === b.oldTibetanStep &&
     a.spokenUnitId === b.spokenUnitId &&
+    a.spokenStep === b.spokenStep &&
     a.tangutUnitId === b.tangutUnitId &&
+    a.tangutStep === b.tangutStep &&
     a.zhPhonUnitId === b.zhPhonUnitId &&
+    a.zhPhonStep === b.zhPhonStep &&
     a.ankiPillar === b.ankiPillar &&
     a.ankiUnitId === b.ankiUnitId &&
     a.readerDocId === b.readerDocId &&
@@ -235,10 +270,15 @@ export default function App() {
     tibetanSection,
     tibetanTrack,
     tibetanUnitId,
+    tibetanStep,
     oldTibetanUnitId,
+    oldTibetanStep,
     spokenUnitId,
+    spokenStep,
     tangutUnitId,
+    tangutStep,
     zhPhonUnitId,
+    zhPhonStep,
     ankiPillar,
     ankiUnitId,
     readerDocId,
@@ -291,6 +331,42 @@ export default function App() {
             // ignore
           }
           return merged;
+        });
+      }
+      if (Array.isArray(st.sanskritBootcampCleared) && st.sanskritBootcampCleared.length > 0) {
+        const mergedBoot = Array.from(new Set([...readClearedBootcampStages(), ...st.sanskritBootcampCleared]));
+        writeClearedBootcampStages(mergedBoot);
+      }
+      if (st.learningProgress && typeof st.learningProgress === 'object') {
+        const mergedLp = mergeServerLearningProgress(st.learningProgress);
+        setHistoryState((prev) => {
+          if (prev.stack.length !== 1 || prev.stack[0].view !== 'home') return prev;
+          const boCl = mergedLp.pillars.classical_tibetan;
+          const boOt = mergedLp.pillars.old_tibetan;
+          const boLh = mergedLp.pillars.spoken_tibetan;
+          const sa = mergedLp.pillars.sanskrit;
+          const txg = mergedLp.pillars.tangut;
+          const zhp = mergedLp.pillars.zh_phon;
+          const updatedHome: NavSnapshot = {
+            ...prev.stack[0],
+            lessonUnitId: sa?.lastUnitId || prev.stack[0].lessonUnitId,
+            lessonTab: (sa?.lastStep as LessonTabKey) || prev.stack[0].lessonTab,
+            tibetanTrack:
+              boCl?.lastTrack === 'sa_bo_bridge' || boCl?.lastTrack === 'tibetan_classical'
+                ? boCl.lastTrack
+                : prev.stack[0].tibetanTrack,
+            tibetanUnitId: boCl?.lastUnitId || prev.stack[0].tibetanUnitId,
+            tibetanStep: (boCl?.lastStep as TibetanStepKey) || prev.stack[0].tibetanStep,
+            oldTibetanUnitId: boOt?.lastUnitId || prev.stack[0].oldTibetanUnitId,
+            oldTibetanStep: (boOt?.lastStep as TibetanStepKey) || prev.stack[0].oldTibetanStep,
+            spokenUnitId: boLh?.lastUnitId || prev.stack[0].spokenUnitId,
+            spokenStep: (boLh?.lastStep as TibetanStepKey) || prev.stack[0].spokenStep,
+            tangutUnitId: txg?.lastUnitId || prev.stack[0].tangutUnitId,
+            tangutStep: (txg?.lastStep as TangutStepKey) || prev.stack[0].tangutStep,
+            zhPhonUnitId: zhp?.lastUnitId || prev.stack[0].zhPhonUnitId,
+            zhPhonStep: (zhp?.lastStep as ZhPhonStepKey) || prev.stack[0].zhPhonStep,
+          };
+          return { stack: [updatedHome], index: 0 };
         });
       }
     });
@@ -347,19 +423,32 @@ export default function App() {
 
   const openTibetanSyllabus = () => pushNav({ view: 'bo_syllabus' });
   const openOldTibetanSyllabus = () => pushNav({ view: 'bo_ot_syllabus' });
-  const openOldTibetanLesson = (unitId?: string) =>
-    pushNav({ view: 'tibetan_old', ...(unitId ? { oldTibetanUnitId: unitId } : {}) });
+  const openOldTibetanLesson = (unitId?: string, step?: TibetanStepKey) =>
+    pushNav({
+      view: 'tibetan_old',
+      ...(unitId ? { oldTibetanUnitId: unitId } : {}),
+      ...(step ? { oldTibetanStep: step } : { oldTibetanStep: undefined }),
+    });
   const openTibetan = (
     section: TibetanSection = 'lessons',
     track?: TibetanSubMode,
     unitId?: string,
+    step?: TibetanStepKey,
   ) => {
     if (track === 'tibetan_lhasa') {
-      pushNav({ view: 'tibetan_spoken', ...(unitId ? { spokenUnitId: unitId } : {}) });
+      pushNav({
+        view: 'tibetan_spoken',
+        ...(unitId ? { spokenUnitId: unitId } : {}),
+        ...(step ? { spokenStep: step } : { spokenStep: undefined }),
+      });
       return;
     }
     if (track === 'tibetan_old') {
-      pushNav({ view: 'tibetan_old', ...(unitId ? { oldTibetanUnitId: unitId } : {}) });
+      pushNav({
+        view: 'tibetan_old',
+        ...(unitId ? { oldTibetanUnitId: unitId } : {}),
+        ...(step ? { oldTibetanStep: step } : { oldTibetanStep: undefined }),
+      });
       return;
     }
     const nextTrack: TibetanSubMode =
@@ -375,20 +464,33 @@ export default function App() {
       tibetanSection: section,
       tibetanTrack: nextTrack,
       ...(unitId ? { tibetanUnitId: unitId } : {}),
+      ...(step ? { tibetanStep: step } : { tibetanStep: undefined }),
     });
   };
 
   const openSpokenSyllabus = () => pushNav({ view: 'bo_spoken_syllabus' });
-  const openSpokenLesson = (unitId?: string) =>
-    pushNav({ view: 'tibetan_spoken', ...(unitId ? { spokenUnitId: unitId } : {}) });
+  const openSpokenLesson = (unitId?: string, step?: TibetanStepKey) =>
+    pushNav({
+      view: 'tibetan_spoken',
+      ...(unitId ? { spokenUnitId: unitId } : {}),
+      ...(step ? { spokenStep: step } : { spokenStep: undefined }),
+    });
   const openSpokenStudio = () => pushNav({ view: 'bo_spoken_studio' });
   const openTangutSyllabus = () => pushNav({ view: 'txg_syllabus' });
-  const openTangutLesson = (unitId?: string) =>
-    pushNav({ view: 'tangut', ...(unitId ? { tangutUnitId: unitId } : {}) });
+  const openTangutLesson = (unitId?: string, step?: TangutStepKey) =>
+    pushNav({
+      view: 'tangut',
+      ...(unitId ? { tangutUnitId: unitId } : {}),
+      ...(step ? { tangutStep: step } : { tangutStep: undefined }),
+    });
   const openTangutStudio = () => pushNav({ view: 'tangut_studio' });
   const openZhPhonSyllabus = () => pushNav({ view: 'zh_phon_syllabus' });
-  const openZhPhonLesson = (unitId?: string) =>
-    pushNav({ view: 'zh_phon', ...(unitId ? { zhPhonUnitId: unitId } : {}) });
+  const openZhPhonLesson = (unitId?: string, step?: ZhPhonStepKey) =>
+    pushNav({
+      view: 'zh_phon',
+      ...(unitId ? { zhPhonUnitId: unitId } : {}),
+      ...(step ? { zhPhonStep: step } : { zhPhonStep: undefined }),
+    });
   const openZhPhonStudio = () => pushNav({ view: 'zh_phon_studio' });
   const openAnkiDeck = (pillar: AnkiPillarId, unitId?: string) =>
     pushNav({ view: 'anki_deck', ankiPillar: pillar, ankiUnitId: unitId });
@@ -1012,12 +1114,22 @@ export default function App() {
             />
           ) : (
             <TibetanWorkbenchView
-              key={`${tibetanSection}-${tibetanTrack}-${tibetanUnitId}`}
+              key={`${tibetanSection}-${tibetanTrack}-${tibetanUnitId}-${tibetanStep || 'auto'}`}
               scope="classical"
               initialTrack={tibetanSection === 'verbinator' ? 'verbinator' : tibetanTrack}
               initialUnitId={tibetanUnitId}
+              initialStep={tibetanStep}
               completedUnits={completedUnits}
               onToggleComplete={toggleUnitCompleted}
+              onUnitChange={(uid, tr, st) =>
+                setHistoryState((prev) => {
+                  const stack = [...prev.stack];
+                  const cur = stack[prev.index];
+                  if (!cur) return prev;
+                  stack[prev.index] = { ...cur, tibetanUnitId: uid, tibetanTrack: tr, tibetanStep: st };
+                  return { ...prev, stack };
+                })
+              }
               onBackToSyllabus={openTibetanSyllabus}
               onOpenScriptStudio={() => openTibetan('studio')}
               onOpenReader={openReader}
@@ -1038,12 +1150,22 @@ export default function App() {
 
         {view === 'tibetan_old' && (
           <TibetanWorkbenchView
-            key={`old-${oldTibetanUnitId}`}
+            key={`old-${oldTibetanUnitId}-${oldTibetanStep || 'auto'}`}
             scope="old"
             initialTrack="tibetan_old"
             initialUnitId={oldTibetanUnitId}
+            initialStep={oldTibetanStep}
             completedUnits={completedUnits}
             onToggleComplete={toggleUnitCompleted}
+            onUnitChange={(uid, _tr, st) =>
+              setHistoryState((prev) => {
+                const stack = [...prev.stack];
+                const cur = stack[prev.index];
+                if (!cur) return prev;
+                stack[prev.index] = { ...cur, oldTibetanUnitId: uid, oldTibetanStep: st };
+                return { ...prev, stack };
+              })
+            }
             onBackToSyllabus={openOldTibetanSyllabus}
             onOpenScriptStudio={() => openTibetan('studio')}
             onOpenReader={openReader}
@@ -1071,12 +1193,22 @@ export default function App() {
 
         {view === 'tibetan_spoken' && (
           <TibetanWorkbenchView
-            key={`spoken-${spokenUnitId}`}
+            key={`spoken-${spokenUnitId}-${spokenStep || 'auto'}`}
             scope="spoken"
             initialTrack="tibetan_lhasa"
             initialUnitId={spokenUnitId}
+            initialStep={spokenStep}
             completedUnits={completedUnits}
             onToggleComplete={toggleUnitCompleted}
+            onUnitChange={(uid, _tr, st) =>
+              setHistoryState((prev) => {
+                const stack = [...prev.stack];
+                const cur = stack[prev.index];
+                if (!cur) return prev;
+                stack[prev.index] = { ...cur, spokenUnitId: uid, spokenStep: st };
+                return { ...prev, stack };
+              })
+            }
             onBackToSyllabus={openSpokenSyllabus}
             onOpenScriptStudio={() => openTibetan('studio')}
             onOpenSpokenStudio={openSpokenStudio}
@@ -1097,10 +1229,20 @@ export default function App() {
 
         {view === 'tangut' && (
           <TangutWorkbenchView
-            key={`tangut-${tangutUnitId}`}
+            key={`tangut-${tangutUnitId}-${tangutStep || 'auto'}`}
             initialUnitId={tangutUnitId}
+            initialStep={tangutStep}
             completedUnits={completedUnits}
             onToggleComplete={toggleUnitCompleted}
+            onSelectUnit={(uid) =>
+              setHistoryState((prev) => {
+                const stack = [...prev.stack];
+                const cur = stack[prev.index];
+                if (!cur) return prev;
+                stack[prev.index] = { ...cur, tangutUnitId: uid };
+                return { ...prev, stack };
+              })
+            }
             onBackToSyllabus={openTangutSyllabus}
             onOpenStudio={openTangutStudio}
             onOpenReader={openReader}
@@ -1127,10 +1269,20 @@ export default function App() {
 
         {view === 'zh_phon' && (
           <ZhPhonWorkbenchView
-            key={`zh-phon-${zhPhonUnitId}`}
+            key={`zh-phon-${zhPhonUnitId}-${zhPhonStep || 'auto'}`}
             initialUnitId={zhPhonUnitId}
+            initialStep={zhPhonStep}
             completedUnits={completedUnits}
             onToggleComplete={toggleUnitCompleted}
+            onSelectUnit={(uid) =>
+              setHistoryState((prev) => {
+                const stack = [...prev.stack];
+                const cur = stack[prev.index];
+                if (!cur) return prev;
+                stack[prev.index] = { ...cur, zhPhonUnitId: uid };
+                return { ...prev, stack };
+              })
+            }
             onBackToSyllabus={openZhPhonSyllabus}
             onOpenStudio={openZhPhonStudio}
           />
