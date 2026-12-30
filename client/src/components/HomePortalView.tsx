@@ -10,6 +10,7 @@ import {
   Database,
   Download,
   Feather,
+  FileSpreadsheet,
   GitBranch,
   Globe,
   Languages,
@@ -46,6 +47,7 @@ export type AppView =
   | 'reader'
   | 'resources'
   | 'anki_deck'
+  | 'quick_ref'
   | 'tibetan_verb_drill'
   | 'sa_syllabus'
   | 'devanagari'
@@ -178,6 +180,7 @@ export function HomePortalView({
   onOpenZhPhonLesson,
   onOpenZhPhonStudio,
   onOpenAnkiDeck,
+  onOpenQuickRef,
   onOpenTibetanVerbDrill,
   onOpenReader,
   onOpenResources,
@@ -207,6 +210,7 @@ export function HomePortalView({
   onOpenZhPhonLesson: (unitId?: string, step?: ZhPhonStepKey) => void;
   onOpenZhPhonStudio: () => void;
   onOpenAnkiDeck: (pillar: AnkiPillarId, unitId?: string) => void;
+  onOpenQuickRef: (pillar: AnkiPillarId, tab?: 'grammar' | 'vocab') => void;
   onOpenTibetanVerbDrill: () => void;
   onOpenReader: (docId?: string) => void;
   onOpenResources: () => void;
@@ -499,6 +503,20 @@ export function HomePortalView({
                 onClick={() => onOpenAnkiDeck('sanskrit')}
               />
 
+              <button
+                type="button"
+                onClick={() => onOpenQuickRef('sanskrit')}
+                className="soft-cta w-full px-4 py-2 text-[12.5px] font-medium inline-flex items-center justify-between gap-2 cursor-pointer"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <FileSpreadsheet className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--accent)' }} />
+                  <span>梵語整體語法・詞彙速查表</span>
+                </span>
+                <span className="text-[11px] font-mono" style={{ color: 'var(--text-muted)' }}>
+                  5總表·3,614詞
+                </span>
+              </button>
+
               <div className="flex items-center justify-center gap-4 text-[12.5px] pt-0.5">
                 <button
                   type="button"
@@ -597,6 +615,20 @@ export function HomePortalView({
                 accentColor="var(--tibetan)"
                 onClick={() => onOpenAnkiDeck('classical_tibetan')}
               />
+
+              <button
+                type="button"
+                onClick={() => onOpenQuickRef('classical_tibetan')}
+                className="soft-cta w-full px-4 py-2 text-[12.5px] font-medium inline-flex items-center justify-between gap-2 cursor-pointer"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <FileSpreadsheet className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--tibetan)' }} />
+                  <span>古典藏語整體語法・詞彙速查表</span>
+                </span>
+                <span className="text-[11px] font-mono" style={{ color: 'var(--text-muted)' }}>
+                  4總表·3,083詞
+                </span>
+              </button>
 
               <button
                 type="button"
@@ -720,6 +752,20 @@ export function HomePortalView({
                 onClick={() => onOpenAnkiDeck('old_tibetan')}
               />
 
+              <button
+                type="button"
+                onClick={() => onOpenQuickRef('old_tibetan')}
+                className="soft-cta w-full px-4 py-2 text-[12.5px] font-medium inline-flex items-center justify-between gap-2 cursor-pointer"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <FileSpreadsheet className="w-3.5 h-3.5 shrink-0" style={{ color: '#a78bfa' }} />
+                  <span>古藏語整體語法・詞彙速查表</span>
+                </span>
+                <span className="text-[11px] font-mono" style={{ color: 'var(--text-muted)' }}>
+                  20章·683詞
+                </span>
+              </button>
+
               <div className="flex flex-wrap items-center justify-center gap-3 text-[12.5px] pt-0.5">
                 <button
                   type="button"
@@ -820,6 +866,20 @@ export function HomePortalView({
                 accentColor="var(--emerald)"
                 onClick={() => onOpenAnkiDeck('spoken_tibetan')}
               />
+
+              <button
+                type="button"
+                onClick={() => onOpenQuickRef('spoken_tibetan')}
+                className="soft-cta w-full px-4 py-2 text-[12.5px] font-medium inline-flex items-center justify-between gap-2 cursor-pointer"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <FileSpreadsheet className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--emerald)' }} />
+                  <span>拉薩口語整體語法・詞彙速查表</span>
+                </span>
+                <span className="text-[11px] font-mono" style={{ color: 'var(--text-muted)' }}>
+                  聲調/據素/敬語·823詞
+                </span>
+              </button>
 
               <div className="flex flex-wrap items-center justify-center gap-3 text-[12.5px] pt-0.5">
                 <button
@@ -945,6 +1005,20 @@ export function HomePortalView({
                 onClick={() => onOpenAnkiDeck('tangut')}
               />
 
+              <button
+                type="button"
+                onClick={() => onOpenQuickRef('tangut')}
+                className="soft-cta w-full px-4 py-2 text-[12.5px] font-medium inline-flex items-center justify-between gap-2 cursor-pointer"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <FileSpreadsheet className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--tangut)' }} />
+                  <span>西夏語整體語法・詞彙速查表</span>
+                </span>
+                <span className="text-[11px] font-mono" style={{ color: 'var(--text-muted)' }}>
+                  14槽位/格/音韻·491詞
+                </span>
+              </button>
+
               <div className="flex flex-wrap items-center justify-center gap-3 text-[12.5px] pt-0.5">
                 <button
                   type="button"
@@ -1055,6 +1129,20 @@ export function HomePortalView({
                 accentColor="var(--phonology)"
                 onClick={() => onOpenAnkiDeck('zh_phon')}
               />
+
+              <button
+                type="button"
+                onClick={() => onOpenQuickRef('zh_phon')}
+                className="soft-cta w-full px-4 py-2 text-[12.5px] font-medium inline-flex items-center justify-between gap-2 cursor-pointer"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <FileSpreadsheet className="w-3.5 h-3.5 shrink-0" style={{ color: 'var(--phonology)' }} />
+                  <span>漢語音韻整體定律・術語速查表</span>
+                </span>
+                <span className="text-[11px] font-mono" style={{ color: 'var(--text-muted)' }}>
+                  37聲母/9律/上古·454條
+                </span>
+              </button>
 
               <div className="flex flex-wrap items-center justify-center gap-3 text-[12.5px] pt-0.5">
                 <button
