@@ -32,7 +32,7 @@ export const PILLAR_QUICK_REF_SPECS: Record<AnkiPillarId, PillarQuickRefSpec> = 
     id: 'sanskrit',
     titleZh: '梵語整體語法・詞彙速查表',
     scriptTitle: 'संस्कृतम्',
-    subtitleZh: '涵蓋發音部位、連音三級、名詞八格、動詞十類與分詞、六大複合詞及全 16 單元 3,614 條核心詞彙',
+    subtitleZh: '涵蓋發音部位、連音三級、名詞八格、動詞十類與分詞、六大複合詞、Stenzler 捲舌化三律與二十前綴及全 16 單元 4,265 條核心詞彙',
     accentVar: 'var(--accent)',
     scriptKind: 'sanskrit',
     unitIds: [
@@ -171,6 +171,31 @@ export const PILLAR_QUICK_REF_SPECS: Record<AnkiPillarId, PillarQuickRefSpec> = 
         ],
         tipZh: '句法速判：同主語連貫動作用絕對式（-tvā/-ya）；異主語背景時間用「絕對處格」（如 rāme vanaṃ gate「當羅摩去了森林時」）；「不顧某人反對」用「絕對屬格」（rudataḥ putrasya「不顧兒子哭泣」）。',
       },
+      {
+        id: 'sa-cerebralisation-affixes',
+        badge: '06 捲舌化三律與前綴後綴',
+        titleZh: 'Stenzler §§45–47 詞內捲舌化三律、二十動詞前綴（Upasarga）與高頻構詞後綴',
+        summaryZh: '據《Cerebralisations-Gesetz》與《SKT_GRAMMAR_COMPLETE》總表精編，查檢詞內 n→ṇ / s→ṣ 音變及常見構詞成分。',
+        tables: [
+          {
+            headers: ['條目（Stenzler 捲舌化三律）', '音變規則', '觸發與阻斷條件', '原圖經典範例'],
+            rows: [
+              ['§45 ṇatva', 'न् (n) → ण् (ṇ)', '前有 ṛ / ṝ / r / ṣ，中間僅隔元音、喉音、唇音、y/v/h/ṃ（遇腭・捲舌・齒音即阻斷），且後接元音或 n/m/y/v', 'akṣan → akṣṇā；brahman → brahmaṇā；rāma → rāmeṇa（反例：ratha → rathena）'],
+              ['§46 ṣatva (RUKI)', 'स् (s) → ष् (ṣ)', '前有 k / r / l 或非 a/ā 之元音（可隔 ṃ/ḥ），且後不接 ṛ/r；若 s 先變 r（§34a）或屬 puṃs/hiṃs 則例外', 'vāk+su → vākṣu；haviṣā / havīṃṣi / haviḥṣu（反例：tisraḥ，但 tisṛṣu；havirbhiḥ；puṃsā / hiṃsā）'],
+              ['§47 齒音順同化', 't/th/d/dh/n → ṭ/ṭh/ḍ/ḍh/ṇ', '齒音緊接於任何捲舌音（含 ṣ）之後，即順同化為對應捲舌音', 'īḍ + te → īṭṭe（他讚頌）；iṣ + ta → iṣṭa（所欲的）；dṛś + ta → dṛṣṭa'],
+            ],
+          },
+          {
+            headers: ['類別（20 前綴與構詞後綴）', '詞綴組', '核心語義與構詞功能'],
+            rows: [
+              ['動詞前綴（上）', 'ati- · adhi- · anu- · antar- · apa- · (a)pi- · abhi- · ava- · ā- · ud-', '超越 · 之上/統攝 · 隨順 · 中間 · 遠離 · 覆蓋/向 · 迎向/現觀 · 向下 · 朝向/反轉（如 gam 去 → āgam 來）· 向上/出離'],
+              ['動詞前綴（下）', 'upa- · ni- · nis- · parā- · pari- · pra- · prati- · vi- · sam-', '趨近 · 向下/入 · 出/無 · 退離 · 周遍/環繞 · 向前/極 · 返回/對抗 · 分離/殊勝 · 聚合/圓滿'],
+              ['抽象／動名詞後綴', '-tva (n.) · -tā (f.) · -ya (n.) · -ti (f.) · -ana (n.)', '抽象名詞（śūnyatā 空性、buddhatva 佛性）；陰性動作名詞（gati 趣、mati 慧）；中性動作名詞（darśana 見）'],
+              ['施事／領有／工具', '-tṛ/-aka · -in/-mant/-vant/-vin/-ika · -maya · -tra', '施事者（kartṛ 作者、nāyaka 導師）；表「具有…」（bhagavant 世尊、yogin 瑜伽行者）；表「由…構成」（manomaya 意成）；工具（śāstra 論）'],
+            ],
+          },
+        ],
+      },
     ],
   },
 
@@ -178,7 +203,7 @@ export const PILLAR_QUICK_REF_SPECS: Record<AnkiPillarId, PillarQuickRefSpec> = 
     id: 'classical_tibetan',
     titleZh: '古典藏語整體語法・詞彙速查表',
     scriptTitle: 'བོད་ཡིག་གསར་བཅད།',
-    subtitleZh: '涵蓋正字拼合、八大格助詞同化、連動詞與句末助詞、動詞四時詞幹與自他語態、梵藏對譯規則及全 10 單元 3,083 條詞彙',
+    subtitleZh: '涵蓋正字拼合、八大格助詞同化、連動詞與句末助詞、動詞四時詞幹與自他語態、梵藏對譯規則及全 10 單元 3,371 條詞彙',
     accentVar: 'var(--tibetan)',
     scriptKind: 'tibetan',
     unitIds: [
@@ -380,7 +405,7 @@ export const PILLAR_QUICK_REF_SPECS: Record<AnkiPillarId, PillarQuickRefSpec> = 
     id: 'spoken_tibetan',
     titleZh: '拉薩口語整體語法・詞彙速查表',
     scriptTitle: 'ཁ་སྐད།',
-    subtitleZh: '統整 Samuels 15 單元、Tournadre 41 課、Gawne & Hill 據素與周季文拉薩音：聲調、四維據素、時體助動詞、四級敬語及 823 條口語詞彙',
+    subtitleZh: '統整 Samuels 15 單元、Tournadre 41 課、拉薩口語讀本 17 課、Gawne & Hill 14 章據素與周季文 19 課：聲調、四維據素、時體助動詞、四級敬語及 1,115 條口語詞彙',
     accentVar: 'var(--emerald)',
     scriptKind: 'tibetan',
     unitIds: Array.from({ length: 15 }, (_, i) => `bo-lh-u${String(i + 1).padStart(2, '0')}`),

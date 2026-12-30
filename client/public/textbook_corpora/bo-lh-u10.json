@@ -656,6 +656,22 @@
       "authorCommentaryLabel": "《拉薩口語讀本》原著語法註解",
       "authorCommentaryZh": "《拉薩口語讀本》§10.2 總結 དང 的多重語法功能：除連接並列名詞（A 與 B）外，尚可引介共同行動的對象（A དང་མཉམ་དུ「與 A 一起」）、比較基準（A དང་འདྲ་པོ「像 A 一樣」）及祈使句尾緩和語氣。",
       "analysisZh": "留意「交朋友」為動賓搭配 གྲོགས་པོ་སྒྲིག（結交朋友），第一人稱意願配 གི་ཡིན。"
+    },
+    {
+      "id": "bolh10-gh-ex10b",
+      "grammarBlockIndex": 0,
+      "source": "GawneHill2017",
+      "sourceRef": "Gawne & Hill (2017) Ch.10 Yliniemi §10.2 Ex.(6)–(7) p.304 (PDF p.311)",
+      "lessonGroup": "Gawne & Hill Ch.10",
+      "itemNumber": "Ch.10 Ex.(6)–(7)",
+      "readerPage": 311,
+      "script": "ངའི་ཕོ་ཚོ་ཐམས་ཅད་ལས་འཛིགས་དྲགས་ཨིན། vs. འཛམ་གླིང་འདིའི་གནས་སྟངས་ཡ་མཚན་དྲགས་སྦད།",
+      "translit": "Denjongke: ɲèː pʰotso tʰamtɕɛ=lɛ dzikʈaʔ ĩ́ː vs. dzamliŋ diː nɛ́ːtãː jàmtsʰiʈʰaʔ bɛʔ",
+      "translationZh": "我的兒子比誰都出色（強烈主觀確信與切身歸屬用 ཨིན）。vs. 這世間的狀況真是奇妙（客觀／一般斷言用 སྦད）。",
+      "rawGloss": "\\num (GH.C10.2)\n\\ex Yliniemi (2017) Ch.10：錫金藏語個人繫詞 ཨིན 之主觀確信語用與 སྦད 之對比（p.311）\n\\gla ངའི་ ཕོ་ཚོ་ ཐམས་ཅད་ལས་ འཛིགས་དྲགས་ ཨིན།\n\\glb ɲèː pʰotso tʰamtɕɛ=lɛ dzikʈaʔ ĩ́ː\n\\glc 1SG.GEN 兒子 全部-ABL 優秀 COP.EQU.PER\n\\ft 我的兒子比所有人都優秀（以個人判斷繫詞 ཨིན 表達親密歸屬與深信不疑）。",
+      "authorCommentaryLabel": "Gawne & Hill (2017) 原著評析",
+      "authorCommentaryZh": "Yliniemi 指出，錫金藏語（Denjongke）除了存在繫詞 `jø̀ʔ (ཡོད)` 與目擊 `duʔ (འདུག)` 的對立外，判斷繫詞 `ĩ́ː (ཨིན)` 特別能表達說話人基於切身關係或強烈主觀認同的「個人判斷」（如母親誇讚自己的孩子，或宣告行善為功德），而對外界一般現象的評價則選用中性 `bɛʔ (སྦད)`。",
+      "analysisZh": "這與拉薩話用 `ཡིན` 表主觀堅定承諾或親近領屬、用 `རེད` 表客觀常理（`ཡོད་རེད / གི་ཡོད་རེད`）的語用邊界如出一轍。"
     }
   ],
   "readings": [
@@ -747,6 +763,24 @@
       "walkthroughZh": "本段結合《拉薩口語讀本》第 10 課的伴隨格 `དང་མཉམ་དུ`、二十位合成數詞 `ཉི་ཤུ་རྩ་ལྔ`（25）以及本單元市集議價高頻構式 `གོང་ཆེ་དྲགས་འདུག`（價格太貴了，動詞／形容詞＋`དྲགས` 表「過分、太……」），呈現真實拉薩八廓街採買語流。",
       "authorCommentaryLabel": "《拉薩口語讀本》原著語法註解",
       "authorCommentaryZh": "《拉薩口語讀本》第 10 課要求熟記 20–90 各十位對應的合成數詞連詞（20 རྩ、30 སོ、40 ཞེ、50 ང་、60 རེ、70 དོན、80 གྱ、90 གོ），這是聽懂藏語報價與日期的必備基本功。"
+    },
+    {
+      "id": "bolh10-tou-rd-l22",
+      "source": "Tournadre",
+      "sourceRef": "Tournadre《Manual of Standard Tibetan》L22 §22.1 Dialogue & Text p.248",
+      "lessonGroup": "Tournadre L22",
+      "readerPage": 248,
+      "titleZh": "Tournadre 第 22 課對話與寓言：八廓街買帽點餐 ＆〈草原英雄：甲蟲與犛牛〉",
+      "linkedTopics": [
+        "優越比較結構 ལས",
+        "列舉連詞 བྱས",
+        "市集買帽與餐館結帳",
+        "民間寓言敘事語體"
+      ],
+      "rawGloss": "\\num (T22.D1)\n\\ex Tournadre L22 §22.1a–b：八廓街問價點餐對話與〈草原英雄〉寓言（p.248–261）\n\\gla མི་ཤེལ། ཞྭ་མོ་ དཀར་པོ་འདི་ གོང་ ག་ཚོད་ རེད། ཚོང་པ། སྒོར་མོ་ ཉི་ཤུ། བློ་བཟང་། དེ་རིང་ རྩིས་ རྒྱག་དགོས་རེད། ཁ་ལག་ ག་ཚོད་ བྱས་སོང་།\n\\glb mi.shel: zhwa.mo dkar.po-'di gong ga.tshod red tshong.pa: sgor.mo nyi.shu blo.bzang: de.ring rtsis rgyag-dgos.red kha.lag ga.tshod byas-song\n\\glc 米歇爾: 帽子 白-這 價格 多少 COP.FACT 攤販: 元 二十 洛桑: 今天 帳目 結-應當 飯菜 多少 算-PFV\n\\gla འབུ་སྡོམ། རྩྭ་ཐང་འདིར་ ང་ལས་ སྟོབས་ཆེ་བ་ གཅིག་ ཡོད་དམ། གྲོག་མ། ཁྱོད་ལས་ སྟོབས་ཆེ་བ་ གཡག་ ཟེར་མཁན་གཅིག་ ཡོད།\n\\glb 'bu: rtswa.thang-'dir nga-las stobs.che-ba gcig yod-dam grog.ma: khyod-las stobs.che-ba g.yag zer-mkhan-gcig yod\n\\glc 甲蟲: 草原-這.LOC 1SG-COMP 力氣大-CMPR 一個 EX-Q 螞蟻: 2SG-COMP 力氣大-CMPR 犛牛 叫做-者-一 EX\n\\ft 米歇爾：「這頂白帽子多少錢？」攤販：「二十塊。」洛桑：「我們得結帳了，飯菜一共多少錢？」（寓言）草原甲蟲問：「這草原上有比我力氣更大的嗎？」螞蟻說：「有隻叫犛牛的比你力氣大。」（結果甲蟲遭犛牛踩破殼還嘴硬說自己散發聖香！）",
+      "walkthroughZh": "本課收錄雙文本：① §22.1a 實用市集對話：問價（`གོང་ག་ཚོད་རེད`）、點餐（饃饃 `མོག་མོག`、酸蘿蔔 `ལ་ཕུག་སྐྱུར་མོ`、甜茶）與買單結帳（`རྩིས་རྒྱག`）；② §22.1b 傳統幽默寓言〈草原英雄（`རྩྭ་ཐང་གི་དཔའ་བོ`）〉，反覆演練比較格 `ལས`＋比較級 `ཆེ་བ`（`ང་ལས་སྟོབས་ཆེ་བ`）與敘事體 `པ་རེད`。",
+      "authorCommentaryLabel": "Tournadre & Dorje 原著會話賞析",
+      "authorCommentaryZh": "Tournadre L22 將「八廓街購物點菜」與傳統藏族民間寓言並陳，既練就實戰議價結帳，又引入「比較格 `ལས`」與口語列舉連詞 `བྱས`（p.253）。"
     }
   ],
   "exercises": [
@@ -1865,6 +1899,30 @@
       "explanationZh": "依 SOV 語序排列：主語 ང་ ＋ 伴隨短語 གྲོགས་པོ་དང་མཉམ་དུ ＋ 地點 ཁྲོམ་ལ ＋ 未來自主謂語 འགྲོ་གི་ཡིན།。",
       "answerScript": "ང་གྲོགས་པོ་དང་མཉམ་དུ་ཁྲོམ་ལ་འགྲོ་གི་ཡིན།",
       "answerTranslit": "nga grogs po dang mnyam du khrom la 'gro gi yin /"
+    },
+    {
+      "id": "bolh10-gh-er10b",
+      "source": "GawneHill2017",
+      "sourceRef": "Gawne & Hill (2017) Ch.10 Yliniemi §10.2 Ex.(6)–(8) p.304 (PDF p.311)",
+      "lessonGroup": "Gawne & Hill Ch.10",
+      "itemNumber": "Ch.10 個人繫詞語用範圍辨析",
+      "readerPage": 311,
+      "kind": "mcq",
+      "linkedTopicZh": "個人判斷繫詞 ཨིན 用於第三人稱領屬與評價",
+      "promptZh": "依 Yliniemi（Ch.10 Ex.6, 8），錫金藏語說「我的故鄉在西涅（`ɲèː pʰayː síɲɛ=lo ĩ́ː`）」與「我的兒子最優秀（`ɲèː pʰotso ... ĩ́ː`）」時，句首主語皆非第一人稱代詞「我」，為何仍選用個人判斷繫詞 `ĩ́ː (ཨིན)`？",
+      "stimulusScript": "ངའི་ཕ་ཡུལ་སི་ཉེ་ལོ་ཨིན།",
+      "stimulusTranslit": "ɲèː pʰayː síɲɛ=lo ĩ́ː",
+      "answer": "因主語屬於說話人切身領域（我的故鄉、我的兒子），說話人對其擁有直接個人認知權威",
+      "options": [
+        "因主語屬於說話人切身領域（我的故鄉、我的兒子），說話人對其擁有直接個人認知權威",
+        "因句中出現地點格 `=lo` 強制觸發 `ĩ́ː`",
+        "因 Denjongke 語中 `ĩ́ː` 只能搭配第三人稱名詞",
+        "因這是書面文言的錯誤混用"
+      ],
+      "rawGloss": "\\num (GH.C10.E2)\n\\ex Yliniemi (2017) Ch.10：錫金藏語「我的故鄉」使用個人繫詞 ཨིན（p.311）\n\\gla ངའི་ ཕ་ཡུལ་ སི་ཉེ་ལོ་ ཨིན།\n\\glb ɲèː pʰayː síɲɛ=lo ĩ́ː\n\\glc 1SG.GEN 故鄉 西涅-LOC COP.EQU.PER\n\\ft 我的故鄉是西涅。",
+      "authorCommentaryLabel": "Gawne & Hill (2017) 原著評析",
+      "authorCommentaryZh": "Yliniemi 以此論證 Denjongke 的 `ĩ́ː` 與拉薩話的 `ཡིན` 一樣，管轄範圍是以說話人為中心的「個人認知領域（personal sphere）」，包含家庭成員、故鄉與私有財物。",
+      "explanationZh": "拉薩話說「我的故鄉是拉薩（ངའི་ཕ་ཡུལ་ལྷ་ས་ཡིན།）」亦完全遵循同一原則。"
     }
   ],
   "vocab": [
@@ -2467,6 +2525,198 @@
       "glossZh": "直立的（秤桿平衡足秤）",
       "glossEn": "upright",
       "readerPage": 269
+    },
+    {
+      "id": "bolh10-lhr-v1",
+      "source": "LhasaReader",
+      "lessonGroup": "拉薩口語讀本第10課",
+      "script": "སྙིང་ཉེ་བའི་གྲོགས་པོ",
+      "translit": "snying nye ba'i grogs po",
+      "pos": "名詞短語",
+      "glossZh": "知心朋友、摯友",
+      "glossEn": "bosom friend",
+      "notesZh": "《拉薩口語讀本》第 10 課標題核心詞 p.185",
+      "readerPage": 185
+    },
+    {
+      "id": "bolh10-lhr-v2",
+      "source": "LhasaReader",
+      "lessonGroup": "拉薩口語讀本第10課",
+      "script": "ཚོང་ར",
+      "translit": "tshong ra",
+      "pos": "名詞",
+      "glossZh": "市場、市集",
+      "glossEn": "market, bazaar",
+      "notesZh": "《拉薩口語讀本》第 10 課購物場景詞",
+      "readerPage": 186
+    },
+    {
+      "id": "bolh10-lhr-v3",
+      "source": "LhasaReader",
+      "lessonGroup": "拉薩口語讀本第10課",
+      "script": "གོང་ཚད",
+      "translit": "gong tshad",
+      "pos": "名詞",
+      "glossZh": "價格、價錢",
+      "glossEn": "price",
+      "notesZh": "《拉薩口語讀本》第 10 課問價核心詞",
+      "readerPage": 187
+    },
+    {
+      "id": "bolh10-lhr-v4",
+      "source": "LhasaReader",
+      "lessonGroup": "拉薩口語讀本第10課",
+      "script": "དང་པོ",
+      "translit": "dang po",
+      "pos": "序數詞",
+      "glossZh": "第一（序數詞標誌 པོ/པ）",
+      "glossEn": "first",
+      "notesZh": "《拉薩口語讀本》第 10 課 §10.3–10.4 序數詞 p.189",
+      "readerPage": 189
+    },
+    {
+      "id": "bolh10-lhr-v5",
+      "source": "LhasaReader",
+      "lessonGroup": "拉薩口語讀本第10課",
+      "script": "སྟོང་ཕྲག",
+      "translit": "stong phrag",
+      "pos": "數詞",
+      "glossZh": "千（合成數詞計數位）",
+      "glossEn": "thousand",
+      "notesZh": "《拉薩口語讀本》第 10 課 §10.3 數詞 p.189",
+      "readerPage": 189
+    },
+    {
+      "id": "bolh10-lhr-v6",
+      "source": "LhasaReader",
+      "lessonGroup": "拉薩口語讀本第10課",
+      "script": "ཁྲི",
+      "translit": "khri",
+      "pos": "數詞",
+      "glossZh": "萬",
+      "glossEn": "ten thousand",
+      "notesZh": "《拉薩口語讀本》第 10 課 §10.3 數詞 p.189",
+      "readerPage": 189
+    },
+    {
+      "id": "bolh10-lhr-v7",
+      "source": "LhasaReader",
+      "lessonGroup": "拉薩口語讀本第10課",
+      "script": "གི་ཡོད་རེད",
+      "translit": "gi yod red",
+      "pos": "助動詞",
+      "glossZh": "一般習慣／客觀常態未完成體",
+      "glossEn": "habitual / gnomic imperfective",
+      "notesZh": "《拉薩口語讀本》第 10 課 §10.1 動词语尾 p.187",
+      "readerPage": 187
+    },
+    {
+      "id": "bolh10-lhr-v8",
+      "source": "LhasaReader",
+      "lessonGroup": "拉薩口語讀本第10課",
+      "script": "རྩ་བ་ནས",
+      "translit": "rtsa ba nas",
+      "pos": "副詞",
+      "glossZh": "根本、從來（常與否定詞連用）",
+      "glossEn": "at all, fundamentally",
+      "notesZh": "《拉薩口語讀本》第 10 課常用副詞",
+      "readerPage": 188
+    },
+    {
+      "id": "bolh10-tou-v-l22a",
+      "source": "Tournadre",
+      "lessonGroup": "Tournadre L22",
+      "script": "འཆམ་འཆམ",
+      "translit": "chamcam / 'cham 'cham",
+      "pos": "n.",
+      "glossZh": "散步、溜達",
+      "glossEn": "stroll, walk",
+      "notesZh": "Tournadre L22 詞表 p.250",
+      "readerPage": 250
+    },
+    {
+      "id": "bolh10-tou-v-l22b",
+      "source": "Tournadre",
+      "lessonGroup": "Tournadre L22",
+      "script": "གནས་སྐོར་བ",
+      "translit": "nakorwa / gnas skor ba",
+      "pos": "n.",
+      "glossZh": "朝聖者、轉經人",
+      "glossEn": "pilgrim",
+      "notesZh": "Tournadre L22 詞表 p.250",
+      "readerPage": 250
+    },
+    {
+      "id": "bolh10-tou-v-l22c",
+      "source": "Tournadre",
+      "lessonGroup": "Tournadre L22",
+      "script": "གོང",
+      "translit": "khong / gong",
+      "pos": "n.",
+      "glossZh": "價格、價錢",
+      "glossEn": "price",
+      "notesZh": "Tournadre L22 詞表 p.250",
+      "readerPage": 250
+    },
+    {
+      "id": "bolh10-tou-v-l22d",
+      "source": "Tournadre",
+      "lessonGroup": "Tournadre L22",
+      "script": "དཔའ་བོ",
+      "translit": "pawo / dpa' bo",
+      "pos": "n.",
+      "glossZh": "英雄、勇士",
+      "glossEn": "hero",
+      "notesZh": "Tournadre L22 〈草原英雄〉詞表 p.250",
+      "readerPage": 250
+    },
+    {
+      "id": "bolh10-tou-v-l36a",
+      "source": "Tournadre",
+      "lessonGroup": "Tournadre L36",
+      "script": "རྩིས་རྒྱག",
+      "translit": "tsi' kya' / rtsis rgyag",
+      "pos": "v. [vol., E]",
+      "glossZh": "算帳、結帳",
+      "glossEn": "to settle accounts, calculate",
+      "notesZh": "Tournadre L36/L22 商務算帳動詞",
+      "readerPage": 339
+    },
+    {
+      "id": "bolh10-tou-v-l36b",
+      "source": "Tournadre",
+      "lessonGroup": "Tournadre L36",
+      "script": "ཁེ་པོ",
+      "translit": "khepo / khe po",
+      "pos": "adj.",
+      "glossZh": "便宜（對比 གོང་ཆེན་པོ 貴）",
+      "glossEn": "cheap, inexpensive",
+      "notesZh": "Tournadre L36 購物詞彙",
+      "readerPage": 339
+    },
+    {
+      "id": "bolh10-tou-v-l36c",
+      "source": "Tournadre",
+      "lessonGroup": "Tournadre L36",
+      "script": "ཚོང་པ",
+      "translit": "tshongpa / tshong pa",
+      "pos": "n.",
+      "glossZh": "商人、攤販",
+      "glossEn": "merchant, trader",
+      "notesZh": "Tournadre L36 商業詞彙",
+      "readerPage": 339
+    },
+    {
+      "id": "bolh10-tou-v-l36d",
+      "source": "Tournadre",
+      "lessonGroup": "Tournadre L36",
+      "script": "ཉིན་ལྟར",
+      "translit": "nyintar / nyin ltar",
+      "pos": "adv.",
+      "glossZh": "每天、天天",
+      "glossEn": "every day",
+      "notesZh": "Tournadre L22/L36 習慣體時間副詞",
+      "readerPage": 250
     }
   ]
 }

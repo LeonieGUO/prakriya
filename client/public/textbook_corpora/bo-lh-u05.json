@@ -656,6 +656,22 @@
       "authorCommentaryLabel": "《拉薩口語讀本》原著語法註解",
       "authorCommentaryZh": "《拉薩口語讀本》§5.4 指出：拉薩口語將「目的動作（現未幹）＋གར（-ga'）＋趨向動詞 འགྲོ/ཕྱིན/ཡོང」連用，簡潔表達「去／來幹……」，是日常會話極高頻連動結構。",
       "analysisZh": "留意 གར 專接自主動詞現在／未來幹（如 འཚོལ 找、གཡར 借、ཟ 吃），後接的趨向動詞才承擔時體與示證標記（-གི་ཡིན / -གི་འདུག）。"
+    },
+    {
+      "id": "bolh5-gh-ex10a",
+      "grammarBlockIndex": 0,
+      "source": "GawneHill2017",
+      "sourceRef": "Gawne & Hill (2017) Ch.10 Yliniemi §10.2 Ex.(1), (3)–(4) p.303–304 (PDF p.310–311)",
+      "lessonGroup": "Gawne & Hill Ch.10",
+      "itemNumber": "Ch.10 Ex.(1), (3)–(4)",
+      "readerPage": 310,
+      "script": "འདི་ངའི་ཨིན། vs. རྨི་ལམ་ལབ་མཁན་རྨི་ལམ་རང་སྦད།（錫金藏語 ཨིན vs. སྦད）",
+      "translit": "Denjongke: di ɲèː ĩ́ː vs. ɲílam làp-kʰɛ̃ː ɲílam-rãː bɛʔ",
+      "translationZh": "這是我的（個人歸屬判斷 ཨིན）。vs. 所謂夢境就只是夢境而已（中性判斷 སྦད，對應拉薩 རེད）。",
+      "rawGloss": "\\num (GH.C10.1)\n\\ex Yliniemi (2017) Ch.10：錫金藏語（Denjongke）個人判斷繫詞 ཨིན 與中性判斷繫詞 སྦད（p.310–311）\n\\gla འདི་ ངའི་ ཨིན། རྨི་ལམ་ ལབ་མཁན་ རྨི་ལམ་རང་ སྦད།\n\\glb di ɲèː ĩ́ː(in) ɲílam làp-kʰɛ̃ː ɲílam-rãː bɛʔ(sbad)\n\\glc 這 1SG.GEN COP.EQU.PER 夢 稱作-NMLZ 夢-EMPH COP.EQU.NE\n\\ft 這是我的；所謂的夢就只是夢而已（Denjongke 以 སྦད 承擔拉薩話 རེད 的功能）。",
+      "authorCommentaryLabel": "Gawne & Hill (2017) 原著評析",
+      "authorCommentaryZh": "Juha Yliniemi 在第 10 章詳述錫金藏語（Denjongke / Sikkimese Bhutia）的繫詞系統：個人判斷繫詞 `ĩ́ː`（寫作 ཨིན，同源於拉薩 ཡིན）與中性判斷繫詞 `bɛʔ`（寫作 སྦད，語法槽位對應拉薩 རེད）構成二元核心，且 `ĩ́ː` 不限於第一人稱主語，凡與說話人有切身關聯（如 `མོ་ངའི་མོ་བུད་ཨིན།` 她是我妻子）皆須用 `ĩ́ː`。",
+      "analysisZh": "這與拉薩話「第一人稱領屬對象仍可用自我中心 ཡིན」完全呼應，唯南部藏語中性判斷繫詞不採 རེད 而採 སྦད（bɛʔ）。"
     }
   ],
   "readings": [
@@ -1844,6 +1860,30 @@
       "explanationZh": "賓語／對象「向我」用 ང་ལ，動詞 བཤད 後直接加 རོགས་གནང 即得體而自然。",
       "answerScript": "ང་ལ་བཤད་རོགས་གནང་།",
       "answerTranslit": "nga la bshad rogs gnang /"
+    },
+    {
+      "id": "bolh5-gh-er10a",
+      "source": "GawneHill2017",
+      "sourceRef": "Gawne & Hill (2017) Ch.10 Yliniemi §10.2 Ex.(1)–(4) p.303–304 (PDF p.310–311)",
+      "lessonGroup": "Gawne & Hill Ch.10",
+      "itemNumber": "Ch.10 錫金藏語判斷繫詞對應",
+      "readerPage": 310,
+      "kind": "mcq",
+      "linkedTopicZh": "錫金藏語（Denjongke）ཨིན / སྦད 與拉薩話 ཡིན / རེད 對照",
+      "promptZh": "依 Yliniemi（Gawne & Hill 2017, Ch.10），錫金藏語（Denjongke）中承擔拉薩話客觀事實判斷繫詞 `རེད` 職能的繫詞是哪一個？",
+      "stimulusScript": "Denjongke: ཨིན (ĩ́ː) vs. ___ (bɛʔ)",
+      "stimulusTranslit": "in vs. sbad",
+      "answer": "སྦད (bɛʔ)，與個人判斷繫詞 ཨིན (ĩ́ː) 形成判斷繫詞二元對立",
+      "options": [
+        "སྦད (bɛʔ)，與個人判斷繫詞 ཨིན (ĩ́ː) 形成判斷繫詞二元對立",
+        "སོང (soŋ)，用於所有名詞謂語句",
+        "ཡོད (jø̀ʔ)，取代所有判斷句",
+        "錫金藏語完全不分個人與中性判斷繫詞"
+      ],
+      "rawGloss": "\\num (GH.C10.E1)\n\\ex Yliniemi (2017) Ch.10：錫金藏語個人繫詞 ཨིན 與中性繫詞 སྦད（p.311）\n\\gla མོ་ ངའི་ མོ་བུད་ ཨིན།\n\\glb mù ɲèː mòbyʔ ĩ́ː\n\\glc 3SG.F 1SG.GEN 妻子 COP.EQU.PER\n\\ft 她是我的妻子（Denjongke 涉及說話人親密領屬亦取個人判斷繫詞 ཨིན）。",
+      "authorCommentaryLabel": "Gawne & Hill (2017) 原著評析",
+      "authorCommentaryZh": "Yliniemi 說明 Denjongke 判斷繫詞二分為 `ĩ́ː`（個人判斷）與 `bɛʔ`（中性判斷），構成全書南部藏語分支最鮮明的形態特徵之一。",
+      "explanationZh": "雖然 `bɛʔ (སྦད)` 與拉薩 `red (རེད)` 詞源不同，但兩者在語法系統中扮演平行對等的非個人判斷繫詞角色。"
     }
   ],
   "vocab": [
@@ -2552,6 +2592,102 @@
       "glossZh": "小心、留神（敬語）",
       "glossEn": "to be careful (H)",
       "readerPage": 235
+    },
+    {
+      "id": "bolh5-lhr-v1",
+      "source": "LhasaReader",
+      "lessonGroup": "拉薩口語讀本第5課",
+      "script": "བསྐྱར་སྦྱོང",
+      "translit": "bskyar sbyong",
+      "pos": "名詞／動詞",
+      "glossZh": "複習",
+      "glossEn": "review, revision",
+      "notesZh": "《拉薩口語讀本》第 5 課〈我在學習〉生詞 p.81",
+      "readerPage": 81
+    },
+    {
+      "id": "bolh5-lhr-v2",
+      "source": "LhasaReader",
+      "lessonGroup": "拉薩口語讀本第5課",
+      "script": "གཟའ་ཉི་མ",
+      "translit": "gza' nyi ma",
+      "pos": "名詞",
+      "glossZh": "星期日",
+      "glossEn": "Sunday",
+      "notesZh": "《拉薩口語讀本》第 5 課生詞 p.81",
+      "readerPage": 81
+    },
+    {
+      "id": "bolh5-lhr-v3",
+      "source": "LhasaReader",
+      "lessonGroup": "拉薩口語讀本第5課",
+      "script": "ཡིན་ནའང",
+      "translit": "yin na'ang",
+      "pos": "連詞",
+      "glossZh": "雖然是、可是（口語讀 yinnää）",
+      "glossEn": "although, even though",
+      "notesZh": "《拉薩口語讀本》第 5 課課文核心詞 p.82",
+      "readerPage": 82
+    },
+    {
+      "id": "bolh5-lhr-v4",
+      "source": "LhasaReader",
+      "lessonGroup": "拉薩口語讀本第5課",
+      "script": "གལ་མི་འདུག",
+      "translit": "gal mi 'dug",
+      "pos": "慣用語",
+      "glossZh": "沒關係、不要緊",
+      "glossEn": "it doesn't matter",
+      "notesZh": "《拉薩口語讀本》第 5 課常用口語應答 p.83",
+      "readerPage": 83
+    },
+    {
+      "id": "bolh5-lhr-v5",
+      "source": "LhasaReader",
+      "lessonGroup": "拉薩口語讀本第5課",
+      "script": "ཁག་པོ",
+      "translit": "khag po",
+      "pos": "形容詞",
+      "glossZh": "困難的、難",
+      "glossEn": "difficult",
+      "notesZh": "《拉薩口語讀本》第 5 課形容詞 p.83",
+      "readerPage": 83
+    },
+    {
+      "id": "bolh5-lhr-v6",
+      "source": "LhasaReader",
+      "lessonGroup": "拉薩口語讀本第5課",
+      "script": "གཡར་གར་འགྲོ",
+      "translit": "g.yar gar 'gro",
+      "pos": "動詞短語",
+      "glossZh": "去借（目的連動 གར）",
+      "glossEn": "to go to borrow",
+      "notesZh": "《拉薩口語讀本》第 5 課 §5.4 目的連詞 p.89",
+      "readerPage": 89
+    },
+    {
+      "id": "bolh5-lhr-v7",
+      "source": "LhasaReader",
+      "lessonGroup": "拉薩口語讀本第5課",
+      "script": "འགྲོ་དོ",
+      "translit": "'gro do",
+      "pos": "語氣短語",
+      "glossZh": "咱們走吧！（共同號召語氣詞 དོ）",
+      "glossEn": "let's go!",
+      "notesZh": "《拉薩口語讀本》第 5 課 §5.5 語氣詞 དོ p.89",
+      "readerPage": 89
+    },
+    {
+      "id": "bolh5-lhr-v8",
+      "source": "LhasaReader",
+      "lessonGroup": "拉薩口語讀本第5課",
+      "script": "དཔེ་མཛོད་ཁང",
+      "translit": "dpe mdzod khang",
+      "pos": "名詞",
+      "glossZh": "圖書館",
+      "glossEn": "library",
+      "notesZh": "《拉薩口語讀本》第 5 課校園場景詞 p.85",
+      "readerPage": 85
     }
   ]
 }

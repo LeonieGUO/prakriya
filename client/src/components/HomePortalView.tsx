@@ -513,7 +513,7 @@ export function HomePortalView({
                   <span>梵語整體語法・詞彙速查表</span>
                 </span>
                 <span className="text-[11px] font-mono" style={{ color: 'var(--text-muted)' }}>
-                  5總表·3,614詞
+                  6總表·4,265詞
                 </span>
               </button>
 
@@ -626,7 +626,7 @@ export function HomePortalView({
                   <span>古典藏語整體語法・詞彙速查表</span>
                 </span>
                 <span className="text-[11px] font-mono" style={{ color: 'var(--text-muted)' }}>
-                  4總表·3,083詞
+                  4總表·3,371詞
                 </span>
               </button>
 
@@ -877,7 +877,7 @@ export function HomePortalView({
                   <span>拉薩口語整體語法・詞彙速查表</span>
                 </span>
                 <span className="text-[11px] font-mono" style={{ color: 'var(--text-muted)' }}>
-                  聲調/據素/敬語·823詞
+                  聲調/據素/敬語·1,115詞
                 </span>
               </button>
 
