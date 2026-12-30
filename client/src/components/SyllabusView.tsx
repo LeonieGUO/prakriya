@@ -10,6 +10,7 @@ import {
   Database,
   Download,
   Feather,
+  FileSpreadsheet,
   GitBranch,
   Layers,
   Table2,
@@ -133,6 +134,7 @@ export function SanskritSyllabusView({
   onOpenLexicon,
   onOpenTables,
   onOpenAnkiDeck,
+  onOpenQuickRef,
 }: {
   completedUnits: string[];
   onToggleComplete: (unitId: string) => void;
@@ -142,6 +144,7 @@ export function SanskritSyllabusView({
   onOpenLexicon: (unitId?: string) => void;
   onOpenTables: (subTab?: ReferenceTabKey) => void;
   onOpenAnkiDeck?: (pillar: AnkiPillarId, unitId?: string) => void;
+  onOpenQuickRef?: (pillar: AnkiPillarId, tab?: 'grammar' | 'vocab') => void;
 }) {
   const [showTools, setShowTools] = useState(false);
   const [clearedBootcamp, setClearedBootcamp] = useState<string[]>(readClearedBootcampStages);
@@ -248,6 +251,16 @@ export function SanskritSyllabusView({
               >
                 <Layers className="w-3.5 h-3.5" style={{ color: 'var(--accent)' }} />
                 <span>單詞卡抽卡測驗 (Anki)</span>
+              </button>
+            )}
+            {onOpenQuickRef && (
+              <button
+                type="button"
+                onClick={() => onOpenQuickRef('sanskrit', 'grammar')}
+                className="soft-cta px-4 py-2 text-[12.5px] font-medium inline-flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <FileSpreadsheet className="w-3.5 h-3.5" style={{ color: 'var(--accent)' }} />
+                <span>整體語法・詞彙速查表</span>
               </button>
             )}
           </div>
@@ -546,6 +559,7 @@ export function TibetanSyllabusView({
   onOpenTibetan,
   onOpenAnkiDeck,
   onOpenTibetanVerbDrill,
+  onOpenQuickRef,
 }: {
   completedUnits: string[];
   onToggleComplete: (unitId: string) => void;
@@ -558,6 +572,7 @@ export function TibetanSyllabusView({
   ) => void;
   onOpenAnkiDeck?: (pillar: AnkiPillarId, unitId?: string) => void;
   onOpenTibetanVerbDrill?: () => void;
+  onOpenQuickRef?: (pillar: AnkiPillarId, tab?: 'grammar' | 'vocab') => void;
 }) {
   const [lp, setLp] = useState<LearningProgressState>(readLearningProgress);
   useEffect(() => {
@@ -646,6 +661,16 @@ export function TibetanSyllabusView({
                 >
                   <Feather className="w-3.5 h-3.5" style={{ color: 'var(--tibetan)' }} />
                   <span>動詞全維度抽卡器 (7 維)</span>
+                </button>
+              )}
+              {onOpenQuickRef && (
+                <button
+                  type="button"
+                  onClick={() => onOpenQuickRef('classical_tibetan', 'grammar')}
+                  className="soft-cta px-4 py-2 text-[12.5px] font-medium inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  <FileSpreadsheet className="w-3.5 h-3.5" style={{ color: 'var(--tibetan)' }} />
+                  <span>整體語法・詞彙速查表</span>
                 </button>
               )}
             </div>
@@ -869,6 +894,7 @@ export function OldTibetanSyllabusView({
   onOpenScriptStudio,
   onOpenReader,
   onOpenAnkiDeck,
+  onOpenQuickRef,
 }: {
   completedUnits: string[];
   onToggleComplete: (unitId: string) => void;
@@ -877,6 +903,7 @@ export function OldTibetanSyllabusView({
   onOpenScriptStudio: () => void;
   onOpenReader: (docId?: string, page?: number) => void;
   onOpenAnkiDeck?: (pillar: AnkiPillarId, unitId?: string) => void;
+  onOpenQuickRef?: (pillar: AnkiPillarId, tab?: 'grammar' | 'vocab') => void;
 }) {
   const [lp, setLp] = useState<LearningProgressState>(readLearningProgress);
   useEffect(() => {
@@ -980,6 +1007,16 @@ export function OldTibetanSyllabusView({
                 >
                   <Layers className="w-3.5 h-3.5" style={{ color: '#a78bfa' }} />
                   <span>單詞卡抽卡測驗 (Anki)</span>
+                </button>
+              )}
+              {onOpenQuickRef && (
+                <button
+                  type="button"
+                  onClick={() => onOpenQuickRef('old_tibetan', 'grammar')}
+                  className="soft-cta px-4 py-2 text-[12.5px] font-medium inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  <FileSpreadsheet className="w-3.5 h-3.5" style={{ color: '#a78bfa' }} />
+                  <span>整體語法・詞彙速查表</span>
                 </button>
               )}
             </div>
@@ -1166,6 +1203,7 @@ export function SpokenTibetanSyllabusView({
   onOpenSpokenStudio,
   onOpenScriptStudio,
   onOpenAnkiDeck,
+  onOpenQuickRef,
 }: {
   completedUnits: string[];
   onToggleComplete: (unitId: string) => void;
@@ -1174,6 +1212,7 @@ export function SpokenTibetanSyllabusView({
   onOpenSpokenStudio: () => void;
   onOpenScriptStudio: () => void;
   onOpenAnkiDeck?: (pillar: AnkiPillarId, unitId?: string) => void;
+  onOpenQuickRef?: (pillar: AnkiPillarId, tab?: 'grammar' | 'vocab') => void;
 }) {
   const [lp, setLp] = useState<LearningProgressState>(readLearningProgress);
   useEffect(() => {
@@ -1265,6 +1304,16 @@ export function SpokenTibetanSyllabusView({
                 >
                   <Layers className="w-3.5 h-3.5" style={{ color: 'var(--emerald)' }} />
                   <span>單詞卡抽卡測驗 (Anki)</span>
+                </button>
+              )}
+              {onOpenQuickRef && (
+                <button
+                  type="button"
+                  onClick={() => onOpenQuickRef('spoken_tibetan', 'grammar')}
+                  className="soft-cta px-4 py-2 text-[12.5px] font-medium inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  <FileSpreadsheet className="w-3.5 h-3.5" style={{ color: 'var(--emerald)' }} />
+                  <span>整體語法・詞彙速查表</span>
                 </button>
               )}
             </div>
@@ -1452,6 +1501,7 @@ export function TangutSyllabusView({
   onOpenTangutLesson,
   onOpenTangutStudio,
   onOpenAnkiDeck,
+  onOpenQuickRef,
 }: {
   completedUnits: string[];
   onToggleComplete: (unitId: string) => void;
@@ -1459,6 +1509,7 @@ export function TangutSyllabusView({
   onOpenTangutLesson: (unitId?: string, step?: TangutStepKey) => void;
   onOpenTangutStudio: () => void;
   onOpenAnkiDeck?: (pillar: AnkiPillarId, unitId?: string) => void;
+  onOpenQuickRef?: (pillar: AnkiPillarId, tab?: 'grammar' | 'vocab') => void;
 }) {
   const [lp, setLp] = useState<LearningProgressState>(readLearningProgress);
   useEffect(() => {
@@ -1554,6 +1605,16 @@ export function TangutSyllabusView({
                 >
                   <Layers className="w-3.5 h-3.5" style={{ color: 'var(--tangut)' }} />
                   <span>單詞卡抽卡測驗 (Anki)</span>
+                </button>
+              )}
+              {onOpenQuickRef && (
+                <button
+                  type="button"
+                  onClick={() => onOpenQuickRef('tangut', 'grammar')}
+                  className="soft-cta px-4 py-2 text-[12.5px] font-medium inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  <FileSpreadsheet className="w-3.5 h-3.5" style={{ color: 'var(--tangut)' }} />
+                  <span>整體語法・詞彙速查表</span>
                 </button>
               )}
             </div>
@@ -1717,6 +1778,7 @@ export function ZhPhonSyllabusView({
   onOpenZhPhonLesson,
   onOpenZhPhonStudio,
   onOpenAnkiDeck,
+  onOpenQuickRef,
 }: {
   completedUnits: string[];
   onToggleComplete: (unitId: string) => void;
@@ -1724,6 +1786,7 @@ export function ZhPhonSyllabusView({
   onOpenZhPhonLesson: (unitId?: string, step?: ZhPhonStepKey) => void;
   onOpenZhPhonStudio: () => void;
   onOpenAnkiDeck?: (pillar: AnkiPillarId, unitId?: string) => void;
+  onOpenQuickRef?: (pillar: AnkiPillarId, tab?: 'grammar' | 'vocab') => void;
 }) {
   const [lp, setLp] = useState<LearningProgressState>(readLearningProgress);
   useEffect(() => {
@@ -1831,6 +1894,16 @@ export function ZhPhonSyllabusView({
                 >
                   <Layers className="w-3.5 h-3.5" style={{ color: 'var(--phonology)' }} />
                   <span>單詞卡抽卡測驗 (Anki)</span>
+                </button>
+              )}
+              {onOpenQuickRef && (
+                <button
+                  type="button"
+                  onClick={() => onOpenQuickRef('zh_phon', 'grammar')}
+                  className="soft-cta px-4 py-2 text-[12.5px] font-medium inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  <FileSpreadsheet className="w-3.5 h-3.5" style={{ color: 'var(--phonology)' }} />
+                  <span>整體語法・術語速查表</span>
                 </button>
               )}
             </div>

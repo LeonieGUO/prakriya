@@ -8,6 +8,7 @@ import {
   Compass,
   Database,
   Feather,
+  FileSpreadsheet,
   Home,
   Layers,
   ListOrdered,
@@ -25,6 +26,7 @@ import { DevanagariLabView, type DevanagariSubTab } from './components/Devanagar
 import { HomePortalView, type AppView, type LessonTabKey } from './components/HomePortalView';
 import { LessonWorkbenchView } from './components/LessonWorkbenchView';
 import { MasterLexiconView } from './components/MasterLexiconView';
+import { PillarQuickReferenceView } from './components/PillarQuickReferenceView';
 import { ResourceDirectoryView } from './components/ResourceDirectoryView';
 import { RoadmapAndChartsView, type ReferenceTabKey } from './components/RoadmapAndChartsView';
 import {
@@ -80,6 +82,8 @@ interface NavSnapshot {
   zhPhonStep?: ZhPhonStepKey;
   ankiPillar: AnkiPillarId;
   ankiUnitId?: string;
+  quickRefPillar: AnkiPillarId;
+  quickRefTab: 'grammar' | 'vocab';
   readerDocId?: string;
   readerPage?: number;
 }
@@ -118,6 +122,8 @@ function buildInitialNav(): NavSnapshot {
     zhPhonStep: zhp?.lastStep as ZhPhonStepKey | undefined,
     ankiPillar: 'sanskrit',
     ankiUnitId: undefined,
+    quickRefPillar: 'sanskrit',
+    quickRefTab: 'grammar',
     readerDocId: undefined,
     readerPage: undefined,
   };
@@ -174,6 +180,8 @@ function isSameNav(a: NavSnapshot, b: NavSnapshot): boolean {
     a.zhPhonStep === b.zhPhonStep &&
     a.ankiPillar === b.ankiPillar &&
     a.ankiUnitId === b.ankiUnitId &&
+    a.quickRefPillar === b.quickRefPillar &&
+    a.quickRefTab === b.quickRefTab &&
     a.readerDocId === b.readerDocId &&
     a.readerPage === b.readerPage
   );
@@ -494,6 +502,8 @@ export default function App() {
   const openZhPhonStudio = () => pushNav({ view: 'zh_phon_studio' });
   const openAnkiDeck = (pillar: AnkiPillarId, unitId?: string) =>
     pushNav({ view: 'anki_deck', ankiPillar: pillar, ankiUnitId: unitId });
+  const openQuickRef = (pillar: AnkiPillarId, tab: 'grammar' | 'vocab' = 'grammar') =>
+    pushNav({ view: 'quick_ref', quickRefPillar: pillar, quickRefTab: tab });
   const openTibetanVerbDrill = () => pushNav({ view: 'tibetan_verb_drill' });
   const openPillarCourse = (pillar: AnkiPillarId, unitId?: string) => {
     if (pillar === 'sanskrit') {
@@ -548,16 +558,16 @@ export default function App() {
       ? 'home'
       : view === 'reader'
         ? 'reader'
-        : view === 'anki_deck'
-          ? ankiPillar === 'zh_phon'
+        : view === 'anki_deck' || view === 'quick_ref'
+          ? (view === 'quick_ref' ? current.quickRefPillar : ankiPillar) === 'zh_phon'
             ? 'chinese_phonology'
-            : ankiPillar === 'tangut'
+            : (view === 'quick_ref' ? current.quickRefPillar : ankiPillar) === 'tangut'
               ? 'tangut'
-              : ankiPillar === 'spoken_tibetan'
+              : (view === 'quick_ref' ? current.quickRefPillar : ankiPillar) === 'spoken_tibetan'
                 ? 'tibetan_spoken'
-                : ankiPillar === 'old_tibetan'
+                : (view === 'quick_ref' ? current.quickRefPillar : ankiPillar) === 'old_tibetan'
                   ? 'tibetan_old'
-                  : ankiPillar === 'classical_tibetan'
+                  : (view === 'quick_ref' ? current.quickRefPillar : ankiPillar) === 'classical_tibetan'
                     ? 'tibetan_classical'
                     : 'sanskrit'
           : view === 'zh_phon_syllabus' || view === 'zh_phon' || view === 'zh_phon_studio'
@@ -596,7 +606,7 @@ export default function App() {
           { id: 'txg', label: '西夏語', icon: Layers, active: false, onClick: openTangutSyllabus },
           { id: 'zh_phon', label: '漢語音韻', icon: Table2, active: false, onClick: openZhPhonSyllabus },
           { id: 'resources', label: '資源導航', icon: Compass, active: view === 'resources', isTool: true, onClick: openResources },
-          { id: 'reader', label: '閱讀器', icon: BookOpenText, active: view === 'reader', isTool: true, onClick: () => openReader() },
+          { id: 'reader', label: '雲端教材知識庫', icon: BookOpenText, active: view === 'reader', isTool: true, onClick: () => openReader() },
         ]
       : activeSpace === 'chinese_phonology'
         ? [
@@ -604,6 +614,7 @@ export default function App() {
             { id: 'zh_phon_syllabus', label: '音韻路線 (12課)', icon: ListOrdered, active: view === 'zh_phon_syllabus', onClick: openZhPhonSyllabus },
             { id: 'zh_phon_lessons', label: '1–12 音韻課堂', icon: BookOpen, active: view === 'zh_phon', onClick: () => openZhPhonLesson(zhPhonUnitId) },
             { id: 'zh_phon_studio', label: '音變推演器與 206 韻表', icon: Table2, active: view === 'zh_phon_studio', onClick: openZhPhonStudio },
+            { id: 'zh_phon_qref', label: '速查表', icon: FileSpreadsheet, active: view === 'quick_ref' && current.quickRefPillar === 'zh_phon', isTool: true, onClick: () => openQuickRef('zh_phon') },
             { id: 'reader', label: '雲端教材知識庫', icon: BookOpenText, active: false, isTool: true, onClick: () => openReader() },
           ]
       : activeSpace === 'tangut'
@@ -612,6 +623,7 @@ export default function App() {
             { id: 'txg_syllabus', label: '西夏語路線 (12章)', icon: ListOrdered, active: view === 'txg_syllabus', onClick: openTangutSyllabus },
             { id: 'txg_lessons', label: '1–12 西夏語課堂', icon: BookOpen, active: view === 'tangut', onClick: () => openTangutLesson(tangutUnitId) },
             { id: 'txg_studio', label: '14槽位模板與動詞工坊', icon: Layers, active: view === 'tangut_studio', onClick: openTangutStudio },
+            { id: 'txg_qref', label: '速查表', icon: FileSpreadsheet, active: view === 'quick_ref' && current.quickRefPillar === 'tangut', isTool: true, onClick: () => openQuickRef('tangut') },
             { id: 'reader', label: '雲端教材知識庫', icon: BookOpenText, active: false, isTool: true, onClick: () => openReader() },
           ]
       : activeSpace === 'sanskrit'
@@ -620,6 +632,7 @@ export default function App() {
             { id: 'sa_syllabus', label: '學習總覽', icon: ListOrdered, active: view === 'sa_syllabus', onClick: openSanskritSyllabus },
             { id: 'devanagari', label: '① 字母入門 (7)', icon: Volume2, active: view === 'devanagari', onClick: () => openDevanagari('bootcamp') },
             { id: 'lessons', label: '② 正課 (1–16)', icon: BookOpen, active: view === 'lessons', onClick: () => openSanskritLesson(lessonUnitId, 'overview') },
+            { id: 'sa_qref', label: '速查表', icon: FileSpreadsheet, active: view === 'quick_ref' && current.quickRefPillar === 'sanskrit', isTool: true, onClick: () => openQuickRef('sanskrit') },
             { id: 'lexicon', label: '詞彙閃卡', icon: BookMarked, active: view === 'lexicon', isTool: true, onClick: () => openLexicon(lexiconUnitFilter) },
             { id: 'tables', label: '語法查詢', icon: Table2, active: view === 'tables', isTool: true, onClick: () => openTables('paradigms') },
             { id: 'reader', label: '雲端教材知識庫', icon: BookOpenText, active: false, isTool: true, onClick: () => openReader() },
@@ -648,6 +661,14 @@ export default function App() {
                       : tibetanTrack,
                     tibetanUnitId,
                   ),
+              },
+              {
+                id: 'bo_qref',
+                label: '速查表',
+                icon: FileSpreadsheet,
+                active: view === 'quick_ref' && current.quickRefPillar === 'classical_tibetan',
+                isTool: true,
+                onClick: () => openQuickRef('classical_tibetan'),
               },
               {
                 id: 'bo_verbinator',
@@ -687,6 +708,14 @@ export default function App() {
                   onClick: () => openOldTibetanLesson(oldTibetanUnitId),
                 },
                 {
+                  id: 'bo_ot_qref',
+                  label: '速查表',
+                  icon: FileSpreadsheet,
+                  active: view === 'quick_ref' && current.quickRefPillar === 'old_tibetan',
+                  isTool: true,
+                  onClick: () => openQuickRef('old_tibetan'),
+                },
+                {
                   id: 'bo_ot_studio',
                   label: '敦煌與六體書法',
                   icon: Feather,
@@ -719,6 +748,14 @@ export default function App() {
                 icon: BookMarked,
                 active: view === 'bo_spoken_studio',
                 onClick: openSpokenStudio,
+              },
+              {
+                id: 'bo_spoken_qref',
+                label: '速查表',
+                icon: FileSpreadsheet,
+                active: view === 'quick_ref' && current.quickRefPillar === 'spoken_tibetan',
+                isTool: true,
+                onClick: () => openQuickRef('spoken_tibetan'),
               },
               {
                 id: 'bo_studio_ref',
@@ -978,9 +1015,20 @@ export default function App() {
             onOpenZhPhonLesson={openZhPhonLesson}
             onOpenZhPhonStudio={openZhPhonStudio}
             onOpenAnkiDeck={openAnkiDeck}
+            onOpenQuickRef={openQuickRef}
             onOpenTibetanVerbDrill={openTibetanVerbDrill}
             onOpenReader={openReader}
             onOpenResources={openResources}
+          />
+        )}
+
+        {view === 'quick_ref' && (
+          <PillarQuickReferenceView
+            pillar={current.quickRefPillar}
+            initialTab={current.quickRefTab}
+            onSwitchPillar={(nextPillar) => openQuickRef(nextPillar, current.quickRefTab)}
+            onOpenUnit={openPillarCourse}
+            onOpenAnkiDeck={openAnkiDeck}
           />
         )}
 
@@ -1029,6 +1077,7 @@ export default function App() {
             onOpenLexicon={openLexicon}
             onOpenTables={openTables}
             onOpenAnkiDeck={openAnkiDeck}
+            onOpenQuickRef={openQuickRef}
           />
         )}
 
@@ -1096,6 +1145,7 @@ export default function App() {
             onBackHome={goHome}
             onOpenTibetan={openTibetan}
             onOpenAnkiDeck={openAnkiDeck}
+            onOpenQuickRef={openQuickRef}
             onOpenTibetanVerbDrill={openTibetanVerbDrill}
           />
         )}
@@ -1145,6 +1195,7 @@ export default function App() {
             onOpenScriptStudio={() => openTibetan('studio')}
             onOpenReader={openReader}
             onOpenAnkiDeck={openAnkiDeck}
+            onOpenQuickRef={openQuickRef}
           />
         )}
 
@@ -1181,6 +1232,7 @@ export default function App() {
             onOpenSpokenStudio={openSpokenStudio}
             onOpenScriptStudio={() => openTibetan('studio')}
             onOpenAnkiDeck={openAnkiDeck}
+            onOpenQuickRef={openQuickRef}
           />
         )}
 
@@ -1224,6 +1276,7 @@ export default function App() {
             onOpenTangutLesson={openTangutLesson}
             onOpenTangutStudio={openTangutStudio}
             onOpenAnkiDeck={openAnkiDeck}
+            onOpenQuickRef={openQuickRef}
           />
         )}
 
@@ -1264,6 +1317,7 @@ export default function App() {
             onOpenZhPhonLesson={openZhPhonLesson}
             onOpenZhPhonStudio={openZhPhonStudio}
             onOpenAnkiDeck={openAnkiDeck}
+            onOpenQuickRef={openQuickRef}
           />
         )}
 
