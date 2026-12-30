@@ -656,6 +656,22 @@
       "authorCommentaryLabel": "《拉薩口語讀本》原著語法註解",
       "authorCommentaryZh": "《拉薩口語讀本》第 12 課以著名民間寓言〈披著羊皮的狼〉為課文，將讓步條件 ནའང（雖然……）、動詞輕動詞搭配 མགོ་སྐོར་གཏོང（欺騙）及能力助動詞 ཐུབ 融為一體。",
       "analysisZh": "留意三種「能」的分工：ཐུབ 表客觀能力／辦得到，ཤེས 表學會技能，ཆོག 表獲准許可；此處「未能騙成」屬辦不到，故用 མ་ཐུབ。"
+    },
+    {
+      "id": "bolh12-gh-ex11b",
+      "grammarBlockIndex": 0,
+      "source": "GawneHill2017",
+      "sourceRef": "Gawne & Hill (2017) Ch.11 Hyslop & Tshering §11.3 Ex.(6)–(7) p.357 (PDF p.364)",
+      "lessonGroup": "Gawne & Hill Ch.11",
+      "itemNumber": "Ch.11 Ex.(6)–(7)",
+      "readerPage": 364,
+      "script": "ཁོ་ན་ཏི་རུ་ཡོད། vs. ཁོ་ན་ཏི་རུ་འདུག（宗喀語既知存在 yö vs. 意外新發現 mirative dû）",
+      "translit": "Dzongkha: khô=na tiru yö vs. khô=na tiru dû",
+      "translationZh": "他有錢（我早知道／和他很熟，用 yö）。vs. 他有錢呢！（我剛才驚訝發現，用意外新知 mirative dû）。",
+      "rawGloss": "\\num (GH.C11.2)\n\\ex Hyslop & Tshering (2017) Ch.11：宗喀語存在繫詞 yö（既知）與 dû（意外新發現 mirative）（p.364）\n\\gla ཁོ་ན་ ཏི་རུ་ ཡོད། ཁོ་ན་ ཏི་རུ་ འདུག\n\\glb khô=na tiru yö khô=na tiru dû\n\\glc 3SG.OBL-LOC 錢 EX.KNOWN 3SG.OBL-LOC 錢 EX.MIR\n\\ft 他有錢（我本來就知道）vs. 咦，他有錢！（剛才意外發現）。",
+      "authorCommentaryLabel": "Gawne & Hill (2017) 原著評析",
+      "authorCommentaryZh": "Hyslop & Tshering 指出：宗喀語的 `yö`（ཡོད）可用於第三人稱（只要說話人早已熟悉或曾親見確認），而 `dû`（འདུག）核心語義偏向「意外新知（mirativity）——剛發現而尚未納入既有認知」，不同於拉薩話將 `འདུག` 鎖定於直接感官目擊。",
+      "analysisZh": "結合本單元（bo-lh-u12）的認識情態與推測語氣，可見藏語族各語言在「證據來源（evidentiality）」與「知識新舊／意外度（mirativity）」兩條軸線上各有側重。"
     }
   ],
   "readings": [
@@ -746,6 +762,60 @@
       "walkthroughZh": "本篇取材自《拉薩口語讀本》第 12 課課文〈披著羊皮的狼〉（PDF p.216–220），以敘事事實過去時 `-པ་རེད` 講述完整寓言情節：首句示範群體格標記 `སྤྱང་ཀི་ཞིག་གིས`（作格附於整個名詞短語末端 ཞིག 之後）、先時副動詞 `གྱོན་ནས`（披上之後）與處所短語 `ལུག་ཁྱུའི་ནང་ལ`（羊群裡面）；次句以轉折 `ཡིན་ནའང` 與副詞 `མགྱོགས་པོ`（很快地）收束。",
       "authorCommentaryLabel": "《拉薩口語讀本》原著語法註解",
       "authorCommentaryZh": "《拉薩口語讀本》自第 12 課起引入拉薩民間故事與寓言體，訓練學生從短對話過渡到連貫敘事體的副動詞銜接與事實過去時 `-པ་རེད`。"
+    },
+    {
+      "id": "bolh12-tou-rd-l26",
+      "source": "Tournadre",
+      "sourceRef": "Tournadre《Manual of Standard Tibetan》L26 §26.1 Dialogue p.272",
+      "lessonGroup": "Tournadre L26",
+      "readerPage": 272,
+      "titleZh": "Tournadre 第 26 課對話：山南朝聖（Pilgrimage in Lhoka）",
+      "linkedTopics": [
+        "關係從句名物化策略",
+        "意欲情態動詞 འདོད",
+        "山南桑耶寺與雍布拉康史地",
+        "藏地宗教文化詞彙"
+      ],
+      "rawGloss": "\\num (T26.D1)\n\\ex Tournadre L26 §26.1 課文對話：洛桑與兩位美國友人談赴山南朝聖桑耶寺與雍布拉康（p.272–286）\n\\gla བློ་བཟང་། ཁྱེད་རང་ བོད་ལ་ ཕེབས་འདོད་ ཡོད་པས། ཇིམ། ང་ བོད་ལ་ འགྲོ་འདོད་ ཞེ་དྲགས་ ཡོད།\n\\glb blo.bzang: khyed.rang bod-la phebs-'dod yod-pas jim: nga bod-la 'gro-'dod zhe.drags yod\n\\glc 洛桑: 2SG.HON 西藏-LOC 去.HON-想 EX.EGO-Q 吉姆: 1SG 西藏-LOC 去-想 非常 EX.EGO\n\\gla བློ་བཟང་། བོད་ཀྱི་ མཁར་ ཐོག་མ་ ཡུམ་བུ་བླ་སྒང་ ཡོད་རེད། བོད་ཀྱི་ དགོན་པ་ རྙིང་ཤོས་ བསམ་ཡས་ཀྱང་ ལྷོ་ཁར་ ཡོད་རེད།\n\\glb blo.bzang: bod-kyi mkhar thog.ma yum.bu.bla.sgang yod.red bod-kyi dgon.pa rnying-shos bsam.yas-kyang lho.khar yod.red\n\\glc 洛桑: 西藏-GEN 城堡 最初 雍布拉康 EX.FACT 西藏-GEN 寺院 古老-SUP 桑耶寺-也 山南.LOC EX.FACT\n\\ft 洛桑：「你們想去西藏嗎？」吉姆：「我很想去！」艾瑞克：「我也想去，但辦許可證很難。」洛桑：「要是能去西藏，一定要去山南朝聖——那兒有西藏最古老的城堡雍布拉康、最古老的寺院桑耶寺，還有瓊結藏王墓、日沃德欽寺與敏珠林寺。」",
+      "walkthroughZh": "逐句拆解：① 意願情態動詞 `V+འདོད་ཡོད`（想去：`འགྲོ་འདོད་ཡོད` / 敬語 `ཕེབས་འདོད་ཡོད་པས`）；② 關係從句名物化 `གནས་སྐོར་ལ་འགྲོ་ས`（去朝聖的地方）、`བསྐྲུན་ནས་ལོ་ག་ཚོད་ཕྱིན་པ་རེད`（建成距今多少年了）；③ 舉例表達 `དཔེར་ན / ལ་ཆ་བཞག་ན`（就……而言）。",
+      "authorCommentaryLabel": "Tournadre & Dorje 原著會話賞析",
+      "authorCommentaryZh": "Tournadre L26 以「山南雅礱河谷文明搖籃」為文化脈絡，系統總結藏語以名物化詞綴（`མཁན / ས / ཡག / པ`）取代印歐語關係代詞的從句構法（§26.3.1）。"
+    },
+    {
+      "id": "bolh12-tou-rd-l29",
+      "source": "Tournadre",
+      "sourceRef": "Tournadre《Manual of Standard Tibetan》L29 §29.1 Dialogue p.295",
+      "lessonGroup": "Tournadre L29",
+      "readerPage": 295,
+      "titleZh": "Tournadre 第 29 課對話：車子拋錨了（續）——向牧女問路借宿",
+      "linkedTopics": [
+        "現在副動詞 V+ནས",
+        "伴隨動作 V+གིན་V+གིན",
+        "懷疑推測 ཨ་ཡོད / ཨ་ཡིན / ཨ་ཡོང",
+        "牧區方言問候語"
+      ],
+      "rawGloss": "\\num (T29.D1)\n\\ex Tournadre L29 §29.1 課文對話：多吉與洛桑向牧女打聽帳篷借宿處（p.295–312）\n\\gla རྡོ་རྗེ། ཕར་ཙམ་ འབྲོག་པ་ ཨ་ཡོད། བློ་བཟང་། ཡོད་དང་ཡོད། ཕ་གིར་ ལུག་རྫི་གཅིག་ འདུག སྐད་ཆ་དྲིས་དང་།\n\\glb rdo.rje: phar.tsam 'brog.pa a-yod blo.bzang: yod.dang.yod pha.gir lug.rdzi-gcig 'dug skad.cha.dris-dang\n\\glc 多吉: 附近 牧民 恐怕沒有.DUB 洛桑: 當然有 那邊 牧羊女-一 EX.SENS 問話.IMP-PRT\n\\gla ལུག་རྫི། རི་འདིའི་ རྒྱབ་ལ་ འབྲོག་པའི་ དུད་ཚང་ ཁ་ཤས་ ཡོད་རེད། མགྱོགས་པོ་ ཕྱིན་ན་ སྐར་མ་ཉི་ཤུ་ལས་ འགོར་གྱི་མ་རེད།\n\\glb lug.rdzi: ri-'di'i rgyab-la 'brog.pa'i dud.tshang kha.shas yod.red mgyogs.po phyin-na skar.ma.nyi.shu-las 'gor-gyi.ma.red\n\\glc 牧女: 山-這.GEN 後面-LOC 牧民.GEN 帳篷人家 幾戶 EX.FACT 快 走.PST-COND 二十分鐘-EXCL 花時間-FUT.NEG\n\\ft 多吉：「這附近恐怕沒牧民吧？」洛桑：「當然有！那邊有個牧羊女，去問問她。」牧女：「這山後面有幾戶牧民帳篷，去借宿他們會留你們住的。走快點二十分鐘都用不了。」",
+      "walkthroughZh": "逐句拆解：① 懷疑助詞 `ཨ་ཡོད`（恐怕沒有吧，由疑問詞 `ཨ / ཨེ`＋`ཡོད` 構成）配爽快反駁 `ཡོད་དང་ཡོད`（怎麼會沒有！）；② 時間花費排除句 `སྐར་མ་ཉི་ཤུ་ལས་འགོར་གྱི་མ་རེད`（不會超過二十分鐘）；③ 伴隨副動詞 `གོམ་པ་བརྒྱབ་ནས་ཡོང་པ་ཡིན`（步行而來）與 `V+གིན་V+གིན`（一邊……一邊……）。",
+      "authorCommentaryLabel": "Tournadre & Dorje 原著會話賞析",
+      "authorCommentaryZh": "Tournadre L29 還特別點出牧女問候的牧區口音變體，並將懷疑推測 `ཨ་ཡོད / ཨ་ཡིན / ཨ་ཡོང` 與副動詞 `ནས / གིན` 完美嵌入草原投宿對話。"
+    },
+    {
+      "id": "bolh12-tou-rd-l40",
+      "source": "Tournadre",
+      "sourceRef": "Tournadre《Manual of Standard Tibetan》L40 §40.1 Text p.359",
+      "lessonGroup": "Tournadre L40",
+      "readerPage": 359,
+      "titleZh": "Tournadre 第 40 課文化閱讀：西藏三大夏季慶典（薩嘎達瓦、世界煨桑節、六月四轉法輪節）",
+      "linkedTopics": [
+        "持續體助動詞 V+(ནས)+བསྡད",
+        "佛教節慶專有詞彙",
+        "拉薩龍王潭民俗活動",
+        "藏曆傳統儀軌語篇"
+      ],
+      "rawGloss": "\\num (T40.T1)\n\\ex Tournadre L40 §40.1 文化閱讀：薩嘎達瓦節、世界煨桑節與六月四日轉法輪節（p.359–380）\n\\gla ཟླ་བ་བཞི་པའི་ ཚེས་བཅོ་ལྔ་ སྟོན་པ་ སངས་རྒྱས་ མངོན་པར་རྫོགས་པའི་ དུས་ཆེན་ རེད།\n\\glb zla.ba.bzhi.pa'i tshes.bco.lnga ston.pa sangs.rgyas mngon.par.rdzogs-pa'i dus.chen red\n\\glc 四月.GEN 十五日 導師(佛陀) 成佛 圓滿正覺-NMLZ.GEN 大節日 COP.FACT\n\\gla བོད་པ་ མང་པོས་ དཀར་སྐྱོང་ བྱེད་ཀྱི་ཡོད་རེད། དགོང་མོ་ ཀླུ་ཁང་ གླིང་ཀའི་ནང་ལ་ སྒྲ་སྙན་ བཏང་ནས་ ཞབས་བྲོ་རྒྱག་གི་ཡོད་རེད།\n\\glb bod.pa mang.po-s dkar.skyong byed-kyi.yod.red dgong.mo klu.khang gling.ka'i.nang-la sgra.snyan btang-nas zhabs.bro.rgyag-gi.yod.red\n\\glc 藏人 許多-ERG 吃素戒肉 做-HAB.FACT 傍晚 龍王潭 園林裡面-LOC 扎念琴 彈奏-SEQ 跳舞-HAB.FACT\n\\ft 藏曆四月十五薩嘎達瓦節是佛陀成道大節，許多藏民持齋食素、轉林廓並在布達拉宮後的龍王潭彈扎念琴、划牛皮船；五月十五世界煨桑節（འཛམ་གླིང་སྤྱི་བསངས）煨桑搭帳飲酒唱戲；六月初四則慶祝佛陀初轉四聖諦法輪。",
+      "walkthroughZh": "本課三段並列介紹夏季三大佛教民俗節慶，語法核心聚焦 §40.3.1 的持續體次要動詞 `བསྡད`（`V(過)+(ནས)+བསྡད+AUX`）：接 `པ་ཡིན/སོང/པ་རེད` 表一段時間的持續動作，接 `ཡོད/ཡོད་རེད/བཞག` 表至今仍在進行或結果依然維持（如 `རྡོ་རྗེ་ནང་ལ་ལོག་ཡོང་དུས་ཉི་མ་དེབ་བལྟས་བསྡད་བཞག` 多吉回家時尼瑪還在看書）。",
+      "authorCommentaryLabel": "Tournadre & Dorje 原著文本賞析",
+      "authorCommentaryZh": "Tournadre L40 以流暢的現代標準藏語說明文介紹拉薩三大夏季盛典，既濃縮了 `དཀར་སྐྱོང`（持素）、`བསངས་གཏོང`（煨桑）、`ཆོས་འཁོར་བསྐོར`（轉法輪）等文化詞彙，亦鞏固體貌精微差異。"
     }
   ],
   "exercises": [
@@ -1730,6 +1800,30 @@
         "ཐུབ 專門表示學會讀寫、游泳等後天技能的「會」",
         "ཐུབ 是 ཤེས 的最高級敬語形式"
       ]
+    },
+    {
+      "id": "bolh12-gh-er11b",
+      "source": "GawneHill2017",
+      "sourceRef": "Gawne & Hill (2017) Ch.11 Hyslop & Tshering §11.3 Ex.(6)–(7) p.357 (PDF p.364)",
+      "lessonGroup": "Gawne & Hill Ch.11",
+      "itemNumber": "Ch.11 宗喀語 mirative dû 辨析",
+      "readerPage": 364,
+      "kind": "mcq",
+      "linkedTopicZh": "宗喀語意外新知 dû 與拉薩話目擊 འདུག 語義差別",
+      "promptZh": "依 Hyslop & Tshering（Ch.11 Ex.6–7），宗喀語說 `khô=na tiru dû`（他有錢！）時，`dû` 傳達的核心語義色彩為何？",
+      "stimulusScript": "khô=na tiru yö vs. khô=na tiru dû",
+      "stimulusTranslit": "Dzongkha yö vs. dû",
+      "answer": "意外新發現（mirative）：說話人剛才才發現這件事，帶有出乎意料或新近獲知的語氣",
+      "options": [
+        "意外新發現（mirative）：說話人剛才才發現這件事，帶有出乎意料或新近獲知的語氣",
+        "純粹客觀通則，等於拉薩話 `ཡོད་རེད`",
+        "聽別人轉述的傳聞語氣",
+        "推測尚未發生的未來事件"
+      ],
+      "rawGloss": "\\num (GH.C11.E2)\n\\ex Hyslop & Tshering (2017) Ch.11：宗喀語意外新知 dû（p.364）\n\\gla ཁོ་ན་ ཏི་རུ་ འདུག\n\\glb khô=na tiru dû\n\\glc 3SG.OBL-LOC 錢 EX.MIR\n\\ft 他居然有錢！（說話人剛發現的新奇信息）。",
+      "authorCommentaryLabel": "Gawne & Hill (2017) 原著評析",
+      "authorCommentaryZh": "Ch.11 比較了宗喀語 `yö / dû` 與拉薩話 `yod / ʼdug`：同源詞 `འདུག` 在拉薩話語法化為直接感官示證，而在宗喀語則更凸顯「新發現／意外驚奇（mirative）」維度。",
+      "explanationZh": "這提醒我們同源助動詞在不同藏語分支中可沿著「感官目擊 ↔ 新知意外」連續統產生語義偏移。"
     }
   ],
   "vocab": [
@@ -2315,6 +2409,222 @@
       "glossZh": "別無選擇、不得不……",
       "glossEn": "to have no choice but to",
       "readerPage": 319
+    },
+    {
+      "id": "bolh12-lhr-v1",
+      "source": "LhasaReader",
+      "lessonGroup": "拉薩口語讀本第12課",
+      "script": "སྤྱང་ཀི",
+      "translit": "spyang ki",
+      "pos": "名詞",
+      "glossZh": "狼",
+      "glossEn": "wolf",
+      "notesZh": "《拉薩口語讀本》第 12 課〈披著羊皮的狼〉標題詞 p.219",
+      "readerPage": 219
+    },
+    {
+      "id": "bolh12-lhr-v2",
+      "source": "LhasaReader",
+      "lessonGroup": "拉薩口語讀本第12課",
+      "script": "ལུག་ལྤགས",
+      "translit": "lug lpags",
+      "pos": "名詞",
+      "glossZh": "羊皮",
+      "glossEn": "sheepskin",
+      "notesZh": "《拉薩口語讀本》第 12 課標題詞 p.219",
+      "readerPage": 219
+    },
+    {
+      "id": "bolh12-lhr-v3",
+      "source": "LhasaReader",
+      "lessonGroup": "拉薩口語讀本第12課",
+      "script": "ཆ་གཅིག",
+      "translit": "cha gcig",
+      "pos": "量詞短語",
+      "glossZh": "一雙、一對",
+      "glossEn": "a pair of",
+      "notesZh": "《拉薩口語讀本》第 12 課 §12.1 量詞 p.222",
+      "readerPage": 222
+    },
+    {
+      "id": "bolh12-lhr-v4",
+      "source": "LhasaReader",
+      "lessonGroup": "拉薩口語讀本第12課",
+      "script": "རྡོག་པོ",
+      "translit": "rdog po",
+      "pos": "量詞",
+      "glossZh": "顆、粒、塊（圓形物體量詞）",
+      "glossEn": "piece, grain (CLF)",
+      "notesZh": "《拉薩口語讀本》第 12 課 §12.1 量詞 p.222",
+      "readerPage": 222
+    },
+    {
+      "id": "bolh12-lhr-v5",
+      "source": "LhasaReader",
+      "lessonGroup": "拉薩口語讀本第12課",
+      "script": "མ་ཟད",
+      "translit": "ma zad",
+      "pos": "連詞",
+      "glossZh": "不但……而且（遞進連詞）",
+      "glossEn": "not only ... but also",
+      "notesZh": "《拉薩口語讀本》第 12 課 §12.5 連詞 p.229",
+      "readerPage": 229
+    },
+    {
+      "id": "bolh12-lhr-v6",
+      "source": "LhasaReader",
+      "lessonGroup": "拉薩口語讀本第12課",
+      "script": "མ་གཏོགས",
+      "translit": "ma gtogs",
+      "pos": "連詞",
+      "glossZh": "不僅不／除了……以外",
+      "glossEn": "except, apart from",
+      "notesZh": "《拉薩口語讀本》第 12 課連詞複習 p.229",
+      "readerPage": 229
+    },
+    {
+      "id": "bolh12-lhr-v7",
+      "source": "LhasaReader",
+      "lessonGroup": "拉薩口語讀本第12課",
+      "script": "རྩ་བ་ནས་མ",
+      "translit": "rtsa ba nas ma",
+      "pos": "副詞短語",
+      "glossZh": "根本不（沒）、壓根兒不",
+      "glossEn": "not at all",
+      "notesZh": "《拉薩口語讀本》第 12 課 §12.6 副詞 p.230",
+      "readerPage": 230
+    },
+    {
+      "id": "bolh12-lhr-v8",
+      "source": "LhasaReader",
+      "lessonGroup": "拉薩口語讀本第12課",
+      "script": "ཏོག་ཙམ་ཏོག་ཙམ",
+      "translit": "tog tsam tog tsam",
+      "pos": "副詞",
+      "glossZh": "一點一點地、略微（重疊式）",
+      "glossEn": "little by little",
+      "notesZh": "《拉薩口語讀本》第 12 課重疊結構 p.227",
+      "readerPage": 227
+    },
+    {
+      "id": "bolh12-tou-v-l26a",
+      "source": "Tournadre",
+      "lessonGroup": "Tournadre L26",
+      "script": "ཆོག་མཆན",
+      "translit": "chokcan / chog mchan",
+      "pos": "n.",
+      "glossZh": "許可證、批文",
+      "glossEn": "permit, permission",
+      "notesZh": "Tournadre L26 詞表 p.273",
+      "readerPage": 273
+    },
+    {
+      "id": "bolh12-tou-v-l26b",
+      "source": "Tournadre",
+      "lessonGroup": "Tournadre L26",
+      "script": "ཡུམ་བུ་བླ་སྒང",
+      "translit": "yumpulakang / yum bu bla sgang",
+      "pos": "proper n.",
+      "glossZh": "雍布拉康（西藏第一座古堡）",
+      "glossEn": "Yumbulagang Castle",
+      "notesZh": "Tournadre L26 詞表 p.273",
+      "readerPage": 273
+    },
+    {
+      "id": "bolh12-tou-v-l26c",
+      "source": "Tournadre",
+      "lessonGroup": "Tournadre L26",
+      "script": "བསམ་ཡས",
+      "translit": "samya' / bsam yas",
+      "pos": "proper n.",
+      "glossZh": "桑耶寺（西藏首座佛寺）",
+      "glossEn": "Samye Monastery",
+      "notesZh": "Tournadre L26 詞表 p.273",
+      "readerPage": 273
+    },
+    {
+      "id": "bolh12-tou-v-l26d",
+      "source": "Tournadre",
+      "lessonGroup": "Tournadre L26",
+      "script": "འདོད",
+      "translit": "tö' / 'dod",
+      "pos": "v. mod.",
+      "glossZh": "想、希望、意願",
+      "glossEn": "to want, desire",
+      "notesZh": "Tournadre L26 §26.3.2 情態動詞 p.273",
+      "readerPage": 273
+    },
+    {
+      "id": "bolh12-tou-v-l29a",
+      "source": "Tournadre",
+      "lessonGroup": "Tournadre L29",
+      "script": "ལུག་རྫི",
+      "translit": "luktsi / lug rdzi",
+      "pos": "n.",
+      "glossZh": "牧羊人、牧羊女",
+      "glossEn": "shepherd, shepherdess",
+      "notesZh": "Tournadre L29 詞表 p.296",
+      "readerPage": 296
+    },
+    {
+      "id": "bolh12-tou-v-l29b",
+      "source": "Tournadre",
+      "lessonGroup": "Tournadre L29",
+      "script": "དུད་ཚང",
+      "translit": "thütsang / dud tshang",
+      "pos": "n.",
+      "glossZh": "戶、帳篷人家（字面「炊煙戶」）",
+      "glossEn": "household, hearth",
+      "notesZh": "Tournadre L29 詞表 p.296",
+      "readerPage": 296
+    },
+    {
+      "id": "bolh12-tou-v-l29c",
+      "source": "Tournadre",
+      "lessonGroup": "Tournadre L29",
+      "script": "གོམ་པ་རྒྱག",
+      "translit": "kompa kya' / gom pa rgyag",
+      "pos": "v. [vol., E]",
+      "glossZh": "步行、邁步走",
+      "glossEn": "to walk, step",
+      "notesZh": "Tournadre L29 詞表 p.296",
+      "readerPage": 296
+    },
+    {
+      "id": "bolh12-tou-v-l40a",
+      "source": "Tournadre",
+      "lessonGroup": "Tournadre L40",
+      "script": "ས་ག་ཟླ་བ",
+      "translit": "saka tawa / sa ga zla ba",
+      "pos": "n.",
+      "glossZh": "薩嘎達瓦（藏曆四月成道節）",
+      "glossEn": "Saka Dawa (4th lunar month)",
+      "notesZh": "Tournadre L40 詞表 p.360",
+      "readerPage": 360
+    },
+    {
+      "id": "bolh12-tou-v-l40b",
+      "source": "Tournadre",
+      "lessonGroup": "Tournadre L40",
+      "script": "སྒྲ་སྙན",
+      "translit": "trapnyan / sgra snyan",
+      "pos": "n.",
+      "glossZh": "扎念琴（藏式六弦琵琶）",
+      "glossEn": "Tibetan lute (dranyen)",
+      "notesZh": "Tournadre L40 詞表 p.360",
+      "readerPage": 360
+    },
+    {
+      "id": "bolh12-tou-v-l40c",
+      "source": "Tournadre",
+      "lessonGroup": "Tournadre L40",
+      "script": "དཀར་སྐྱོང་བྱེད",
+      "translit": "karkyong che' / dkar skyong byed",
+      "pos": "v. [vol., E]",
+      "glossZh": "持素、戒葷食素",
+      "glossEn": "to abstain from meat",
+      "notesZh": "Tournadre L40 詞表 p.361",
+      "readerPage": 361
     }
   ]
 }

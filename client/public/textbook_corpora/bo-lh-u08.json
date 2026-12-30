@@ -704,6 +704,22 @@
       "authorCommentaryLabel": "《拉薩口語讀本》原著語法註解",
       "authorCommentaryZh": "《拉薩口語讀本》§5.2 特設一條寶貴規則：「གི་ཡོད 有時也可用於他稱主語，但這種動作必須直接趨向於第一人稱（如教我、給我寄信、幫我做事）」。",
       "analysisZh": "這與現代示證學的「自我中心領域（egophoric domain）」完全吻合：只要說話人是該持續動作的直接受益／承受對象，即可使用自我中心 གི་ཡོད。"
+    },
+    {
+      "id": "bolh8-gh-ex9b",
+      "grammarBlockIndex": 0,
+      "source": "GawneHill2017",
+      "sourceRef": "Gawne & Hill (2017) Ch.9 Zemp §9.3–9.4 Ex.(114), (116) p.267, 284 (PDF p.274, 291)",
+      "lessonGroup": "Gawne & Hill Ch.9",
+      "itemNumber": "Ch.9 Ex.(114) & (116)",
+      "readerPage": 291,
+      "script": "ང་ཁོའི་ཨ་ཏ་ཡིན། · འདི་སྨན་པོ་རྒྱལ་ལ་ཡིན་ཡ་རང་ལ།（普里格單一判斷繫詞 in vs. 存在繫詞 duk/jot）",
+      "translit": "Purik: ŋa kʰo-e ata in / · di sman-po rgjala in jaraŋ-a /",
+      "translationZh": "我是他的父親。· 這副藥對您有好處。（普里格判斷繫詞只有單一事實式 in，並無 རེད 對立項）",
+      "rawGloss": "\\num (GH.C9.2)\n\\ex Zemp (2017) Ch.9：普里格藏語單一事實判斷繫詞 in（WT yin）缺乏 red 對立（p.291）\n\\gla ང་ ཁོའི་ ཨ་ཏ་ ཡིན། འདི་ སྨན་པོ་ རྒྱལ་ལ་ ཡིན་ ཡ་རང་ལ།\n\\glb ŋa kʰo-e ata in(yin) di sman-po rgjala in(yin) jaraŋ-a\n\\glc 1SG 3SG-GEN 父親 COP.EQ 這 藥-DEF 有益/好 COP.EQ 2SG.HON-DAT\n\\ft 我是他的父親；這藥對您好（判斷句不區分 yin/red，示證對立集中於存在繫詞 duk vs. jot 與推斷 -suk）。",
+      "authorCommentaryLabel": "Gawne & Hill (2017) 原著評析",
+      "authorCommentaryZh": "Zemp 透過普里格語提出關鍵的歷時洞察：普里格語存在繫詞已分化出「目擊 `duk`（འདུག）」與「事實 `jot`（ཡོད）」以及推斷後綴 `-suk`，但判斷繫詞只有單一的 `in`（ཡིན），並無 `red` 與之抗衡，因此 `in` 保留了古藏語原本中性的「純粹事實判斷」功能，印證了「存在動詞先示證化、判斷繫詞後分化」的演變路徑。",
+      "analysisZh": "這解釋了為何拉薩話存在繫詞三元對立（ཡོད/འདུག/ཡོད་རེད）比判斷繫詞更細膩，也說明歷史上 ཡིན 原本是不分人稱的通用判斷動詞。"
     }
   ],
   "readings": [
@@ -2004,6 +2020,30 @@
         "བརྗེད་ཀྱི་ཡིན（表示自己計畫要忘記）",
         "བརྗེད་དོ（招呼大家一起忘記）"
       ]
+    },
+    {
+      "id": "bolh8-gh-er9b",
+      "source": "GawneHill2017",
+      "sourceRef": "Gawne & Hill (2017) Ch.9 Zemp §9.3–9.4 p.267, 284 (PDF p.274, 291)",
+      "lessonGroup": "Gawne & Hill Ch.9",
+      "itemNumber": "Ch.9 普里格繫詞歷時演變",
+      "readerPage": 291,
+      "kind": "mcq",
+      "linkedTopicZh": "存在繫詞先行示證化（duk vs. jot）與判斷繫詞單一性（in）",
+      "promptZh": "根據 Zemp（Ch.9），為什麼普里格藏語的存在繫詞 `jot (ཡོད)` 帶有明確的「事實（factual）」對比義，而判斷繫詞 `in (ཡིན)` 卻僅保留平淡中性的判斷功能？",
+      "stimulusScript": "Purik: jot ↔ duk (存在二分) vs. in (判斷單一)",
+      "stimulusTranslit": "jot vs. duk; in",
+      "answer": "因存在繫詞出現了目擊對立項 `duk (འདུག)`，迫使 `jot` 語義收束為「事實」；而判斷繫詞沒有 `red` 與之對立，故 `in` 保持中性",
+      "options": [
+        "因存在繫詞出現了目擊對立項 `duk (འདུག)`，迫使 `jot` 語義收束為「事實」；而判斷繫詞沒有 `red` 與之對立，故 `in` 保持中性",
+        "因 `in` 原本是借自波斯語的動詞",
+        "因普里格語沒有名詞謂語句",
+        "因 `duk` 只用於否定句而不用於肯定句"
+      ],
+      "rawGloss": "\\num (GH.C9.E2)\n\\ex Zemp (2017) Ch.9：普里格單一判斷繫詞 in 例句（p.291）\n\\gla དེ་འདྲ་ ཅི་ ཡིན།\n\\glb dj-u tʃi in(yin)\n\\glc 這-DEF 什麼 COP.EQ\n\\ft 這是什麼？（對照拉薩話 འདི་ག་རེ་རེད།，普里格語直接用 in）。",
+      "authorCommentaryLabel": "Gawne & Hill (2017) 原著評析",
+      "authorCommentaryZh": "Zemp 稱這種因新對立項加入而促成舊詞語義特化的過程為「epistemicization（認識化）」，完美解釋了現代衛藏 ཡིན/རེད 與 ཡོད/འདུག 形成的不對稱歷史步驟。",
+      "explanationZh": "在語言系統中，語義對立由「結構對立軸」所界定：當拉薩話後來引入 རེད 與 ཡིན 對立，ཡིན 才進一步收窄為「自我中心」。"
     }
   ],
   "vocab": [
@@ -2546,6 +2586,174 @@
       "glossEn": "village",
       "notesZh": "相對城鎮 `གྲོང་ཁྱེར`。",
       "readerPage": 207
+    },
+    {
+      "id": "bolh8-lhr-v1",
+      "source": "LhasaReader",
+      "lessonGroup": "拉薩口語讀本第8課",
+      "script": "མཐུན་སྒྲིལ",
+      "translit": "mthun sgril",
+      "pos": "名詞／動詞",
+      "glossZh": "團結",
+      "glossEn": "unity, solidarity",
+      "notesZh": "《拉薩口語讀本》第 8 課〈團結起來力量大〉標題詞 p.141",
+      "readerPage": 141
+    },
+    {
+      "id": "bolh8-lhr-v2",
+      "source": "LhasaReader",
+      "lessonGroup": "拉薩口語讀本第8課",
+      "script": "སྟོབས་ཤུགས",
+      "translit": "stobs shugs",
+      "pos": "名詞",
+      "glossZh": "力量、實力",
+      "glossEn": "strength, power",
+      "notesZh": "《拉薩口語讀本》第 8 課標題核心詞 p.141",
+      "readerPage": 141
+    },
+    {
+      "id": "bolh8-lhr-v3",
+      "source": "LhasaReader",
+      "lessonGroup": "拉薩口語讀本第8課",
+      "script": "གང་ཡིན་ཟེར་ན",
+      "translit": "gang yin zer na",
+      "pos": "連詞",
+      "glossZh": "因為（書面／正式因果連詞）",
+      "glossEn": "because",
+      "notesZh": "《拉薩口語讀本》第 8 課 §8.2–8.3 連詞 p.144",
+      "readerPage": 144
+    },
+    {
+      "id": "bolh8-lhr-v4",
+      "source": "LhasaReader",
+      "lessonGroup": "拉薩口語讀本第8課",
+      "script": "ཙང",
+      "translit": "tsang",
+      "pos": "連詞",
+      "glossZh": "因為……所以（拉薩口語高頻因果連詞）",
+      "glossEn": "because (colloq.)",
+      "notesZh": "《拉薩口語讀本》第 8 課因果連詞 p.145",
+      "readerPage": 145
+    },
+    {
+      "id": "bolh8-lhr-v5",
+      "source": "LhasaReader",
+      "lessonGroup": "拉薩口語讀本第8課",
+      "script": "ད་ལྟ",
+      "translit": "da lta",
+      "pos": "時間副詞",
+      "glossZh": "現在、目前",
+      "glossEn": "now",
+      "notesZh": "《拉薩口語讀本》第 8 課副詞 p.145",
+      "readerPage": 145
+    },
+    {
+      "id": "bolh8-lhr-v6",
+      "source": "LhasaReader",
+      "lessonGroup": "拉薩口語讀本第8課",
+      "script": "མགྱོགས་པོ",
+      "translit": "mgyogs po",
+      "pos": "形容詞／副詞",
+      "glossZh": "快、迅速",
+      "glossEn": "fast, quick",
+      "notesZh": "《拉薩口語讀本》第 8 課副詞 p.145",
+      "readerPage": 145
+    },
+    {
+      "id": "bolh8-lhr-v7",
+      "source": "LhasaReader",
+      "lessonGroup": "拉薩口語讀本第8課",
+      "script": "པ་ཡིན",
+      "translit": "pa yin",
+      "pos": "助動詞",
+      "glossZh": "過去完成（第一人稱自主）",
+      "glossEn": "past egophoric",
+      "notesZh": "《拉薩口語讀本》第 8 課 §8.1 動词语尾 p.142",
+      "readerPage": 142
+    },
+    {
+      "id": "bolh8-lhr-v8",
+      "source": "LhasaReader",
+      "lessonGroup": "拉薩口語讀本第8課",
+      "script": "པ་རེད",
+      "translit": "pa red",
+      "pos": "助動詞",
+      "glossZh": "過去完成（第三人稱事實）",
+      "glossEn": "past factual",
+      "notesZh": "《拉薩口語讀本》第 8 課 §8.1 動词语尾 p.142",
+      "readerPage": 142
+    },
+    {
+      "id": "bolh8-tou-v-l24a",
+      "source": "Tournadre",
+      "lessonGroup": "Tournadre L24",
+      "script": "ཆུ་ཚོད",
+      "translit": "chutshö' / chu tshod",
+      "pos": "n.",
+      "glossZh": "鐘錶、小時、幾點鐘",
+      "glossEn": "clock, watch, hour",
+      "notesZh": "Tournadre L24 時間詞彙",
+      "readerPage": 261
+    },
+    {
+      "id": "bolh8-tou-v-l24b",
+      "source": "Tournadre",
+      "lessonGroup": "Tournadre L24",
+      "script": "སྐར་མ",
+      "translit": "karma / skar ma",
+      "pos": "n.",
+      "glossZh": "分鐘；星星",
+      "glossEn": "minute; star",
+      "notesZh": "Tournadre L24 時間詞彙",
+      "readerPage": 261
+    },
+    {
+      "id": "bolh8-tou-v-l24c",
+      "source": "Tournadre",
+      "lessonGroup": "Tournadre L24",
+      "script": "ཞོགས་པ",
+      "translit": "shokpa / zhogs pa",
+      "pos": "n.",
+      "glossZh": "早晨、上午",
+      "glossEn": "morning",
+      "notesZh": "Tournadre L24 時段詞彙",
+      "readerPage": 261
+    },
+    {
+      "id": "bolh8-tou-v-l24d",
+      "source": "Tournadre",
+      "lessonGroup": "Tournadre L24",
+      "script": "ཉིན་གུང",
+      "translit": "nyinkung / nyin gung",
+      "pos": "n.",
+      "glossZh": "中午、正午",
+      "glossEn": "noon, midday",
+      "notesZh": "Tournadre L24 時段詞彙",
+      "readerPage": 261
+    },
+    {
+      "id": "bolh8-tou-v-l24e",
+      "source": "Tournadre",
+      "lessonGroup": "Tournadre L24",
+      "script": "ཕྱི་དྲོ",
+      "translit": "chitro / phyi dro",
+      "pos": "n.",
+      "glossZh": "下午",
+      "glossEn": "afternoon",
+      "notesZh": "Tournadre L24 時段詞彙",
+      "readerPage": 261
+    },
+    {
+      "id": "bolh8-tou-v-l24f",
+      "source": "Tournadre",
+      "lessonGroup": "Tournadre L24",
+      "script": "དགོང་མོ",
+      "translit": "kongmo / dgong mo",
+      "pos": "n.",
+      "glossZh": "晚上、傍晚",
+      "glossEn": "evening",
+      "notesZh": "Tournadre L24 時段詞彙",
+      "readerPage": 261
     }
   ]
 }
