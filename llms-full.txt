@@ -21,7 +21,7 @@ Consequently, serious researchers and learners entering Tangut studies cannot st
 
 ---
 
-## 2. Detailed Breakdown of the Six Learning Pillars (v2.24.0)
+## 2. Detailed Breakdown of the Six Learning Pillars (v2.25.0)
 
 1. **Sanskrit (`संस्कृतम्` · 23 Steps = 7-Step Script Bootcamp + 16 Core Units · 4,265 Vocabulary Entries)**
    - Audio & Script: 46 native pronunciation recordings + 152 offline Classical Sanskrit neural clips + 722 lexicon headword clips (`0.5x–1.25x`), interactive midsagittal vocal-tract SVG, 471 Devanāgarī IPA flashcards, offline multi-script transliterator (Devanāgarī, IAST, ISO-15919, HK, SLP1, ITRANS, Siddham, Brāhmī, Grantha, Śāradā, Newa, Tibetan mantra).
@@ -29,7 +29,7 @@ Consequently, serious researchers and learners entering Tangut studies cannot st
    - Lexicon: 1,750 lemmas with multi-scheme search + 115 Sanskrit–Tibetan *Mahāvyutpatti* cross-links.
 
 2. **Classical Literary Tibetan (`བོད་ཡིག་གསར་བཅད།` · Script Studio + 10 Units · 3,371 Vocabulary Entries)**
-   - 8 Classical Literary & Buddhist Tibetan units + 2 Sanskrit–Tibetan Comparative Translation Philology units (*Mahāvyutpatti* & *sGra sbyor bam po gnyis pa*).
+   - 8 Classical Literary & Buddhist Tibetan units (23 structured textbook sections + 11 inline tables covering exact 5-prefix/3-superscript/4-subscript/10-suffix/2-post-suffix orthography, 4-step root-letter algorithm, complete 10-particle allomorphic attachment rules including `cig/zhig/shig`, `slar bsdu`, `ʼbyed sdud`, `gi/kyi/gyi`, 7-form `la don`, `pa/ba`, `ste/te/de`, `cing/zhing/shing`, `kyang/yang/ʼang`, `ces/zhes`, and `da drag` residue) + 2 Sanskrit–Tibetan Comparative Translation Philology units (*Mahāvyutpatti* & *sGra sbyor bam po gnyis pa*).
    - 6 bundled Qomolangma Tibetan Unicode fonts (*Uchen*, *Ume Betsu*, *Ume Tshugs ring*, *Khyug yig*, *Drutsa*, *Dunhuang*), 30-letter 6-script matrix, *bskungs yig* contractions, Historical-to-Modern Reading Decoder.
    - Verb Center: 748 inflected verbs, 1,383 Classical Tibetan verbs, and a dedicated **7-Dimension Verb Flashcard & Drill Studio** (Present, Perfective, Future, Imperative, Meaning, Autonomous/Heteronomous, Transitive/Intransitive).
    - Lexicon: 1,638 core words, 3,177 graded disyllabic words in 6 scripts, 660 cognate word families, 247 automated↔causative voice pairs.
