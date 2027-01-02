@@ -6,15 +6,19 @@ import {
   CheckCircle2,
   ChevronDown,
   ChevronRight,
+  ChevronUp,
   Circle,
   Compass,
   FileText,
   GraduationCap,
   Layers,
+  ListOrdered,
   Table2,
   Volume2,
 } from 'lucide-react';
 import roadmapData from '../data/curriculum_roadmap.json';
+import { SOURCE_CATALOG } from '../data/textbook_excerpts';
+import { TextbookProse } from './TextbookProse';
 import {
   PARADIGM_TABLES,
   RICH_SANSKRIT_UNITS,
@@ -104,6 +108,7 @@ export function LessonWorkbenchView({
   });
   const [drillAnswers, setDrillAnswers] = useState<Record<string, string>>({});
   const [openSpeijer, setOpenSpeijer] = useState<Record<number, boolean>>({});
+  const [showFullExampleCorpus, setShowFullExampleCorpus] = useState(false);
   const [selectedCell, setSelectedCell] = useState<{ label: string; dev: string; iast: string; stem?: string; ending?: string } | null>(null);
 
   useEffect(() => {
@@ -147,6 +152,25 @@ export function LessonWorkbenchView({
   const matchedReadings = textbookBundle.readings;
   const matchedExercises = textbookBundle.exercises;
   const matchedVocab = textbookBundle.vocab || [];
+
+  const exerciseSourcesLabel = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const ex of matchedExercises) {
+      counts.set(ex.source, (counts.get(ex.source) || 0) + 1);
+    }
+    return Array.from(counts.entries())
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 2)
+      .map(([src]) => {
+        const meta = SOURCE_CATALOG[src];
+        return meta ? meta.shortName.split('《')[0].trim() : src;
+      })
+      .join(' · ');
+  }, [matchedExercises]);
+
+  useEffect(() => {
+    setShowFullExampleCorpus(false);
+  }, [unit.id]);
   const unitSandhi = useMemo(
     () => ALL_SANDHI_RULES.filter((r) => r.unitId === unit.id),
     [unit.id],
@@ -183,7 +207,7 @@ export function LessonWorkbenchView({
         ? [{ key: 'vocab' as LessonTabKey, label: '本課詞彙', icon: BookOpen, count: totalVocab }]
         : []),
       { key: 'readings', label: '原典精讀', icon: FileText, count: (richContent?.readings.length || 0) + matchedReadings.length },
-      { key: 'drills', label: '課後練習', icon: GraduationCap, count: (richContent?.drills.length || 0) + matchedExercises.length },
+      { key: 'drills', label: matchedExercises.length > 0 ? '原書練習與詳解' : '課後練習', icon: GraduationCap, count: (richContent?.drills.length || 0) + matchedExercises.length },
     ];
     return all;
   }, [unitSandhi.length, unitParadigms.length, unitVocab.length, matchedVocab.length, matchedExamples.length, richContent?.readings.length, richContent?.drills.length, matchedReadings.length, matchedExercises.length]);
@@ -328,6 +352,23 @@ export function LessonWorkbenchView({
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
+              {matchedExercises.length > 0 && currentTab.key !== 'drills' && (
+                <button
+                  type="button"
+                  onClick={() => switchStep('drills')}
+                  className="pressable px-3.5 py-1.5 rounded-full text-[12px] font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                  style={{
+                    backgroundColor: 'var(--accent-soft)',
+                    color: 'var(--accent)',
+                    border: '1px solid var(--border-accent)',
+                  }}
+                >
+                  <GraduationCap className="w-3.5 h-3.5" />
+                  <span>
+                    原書練習與詳解（{exerciseSourcesLabel ? `${exerciseSourcesLabel} · ` : ''}{matchedExercises.length} 題）→
+                  </span>
+                </button>
+              )}
               {(unit.id === 'sa-u01' || unit.id === 'sa-u02') && (
                 <button
                   type="button"
@@ -525,23 +566,50 @@ export function LessonWorkbenchView({
         {/* TAB 3: Core Grammar, Flow Diagrams & Interactive Paradigms */}
         {currentTab.key === 'grammar' && (
           <div className="space-y-4">
+            {richContent && richContent.grammarBlocks.length > 1 && (
+              <div
+                className="rounded-2xl px-4 py-3 space-y-2"
+                style={{ backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-hairline)' }}
+              >
+                <div className="text-[11.5px] font-semibold inline-flex items-center gap-1.5" style={{ color: 'var(--accent)' }}>
+                  <ListOrdered className="w-3.5 h-3.5" />
+                  <span>本課語法大綱（共 {richContent.grammarBlocks.length} 節 · 點擊直跳）</span>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {richContent.grammarBlocks.map((gb, i) => (
+                    <button
+                      key={i}
+                      type="button"
+                      onClick={() => document.getElementById(`sa-sec-${i}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+                      className="px-2.5 py-1 rounded-lg text-[12px] font-medium cursor-pointer"
+                      style={{
+                        backgroundColor: 'var(--bg-card)',
+                        color: 'var(--text-primary)',
+                        border: '1px solid var(--border-hairline)',
+                      }}
+                    >
+                      {gb.titleZh}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
             {richContent && (
               <>
                 {richContent.grammarBlocks.map((gb, i) => {
                   const blockExamples = matchedExamples.filter((ex) => ex.grammarBlockIndex === i);
                   return (
-                    <div key={i} className="paper-card rounded-xl p-5 sm:p-6 space-y-2.5">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
+                    <section id={`sa-sec-${i}`} key={i} className="paper-card rounded-2xl p-5 sm:p-6 space-y-3.5 scroll-mt-24">
+                      <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b" style={{ borderColor: 'var(--border-hairline)' }}>
                         <h3 className="text-[16px] font-semibold m-0">{gb.titleZh}</h3>
-                        <span className="font-mono text-[11px] px-2 py-0.5 rounded" style={{ backgroundColor: 'var(--bg-subtle)', color: 'var(--text-muted)' }}>
+                        <span className="font-mono text-[11px] px-2.5 py-0.5 rounded-full" style={{ backgroundColor: 'var(--bg-subtle)', color: 'var(--text-muted)' }}>
                           {gb.badge}
                         </span>
                       </div>
-                      <p className="text-[14px] leading-7 whitespace-pre-line m-0" style={{ color: 'var(--text-secondary)' }}>
-                        <InlineRichText text={gb.bodyZh} />
-                      </p>
+                      <TextbookProse text={gb.bodyZh} />
                       {gb.formula && (
-                        <div className="flex flex-wrap gap-2 pt-1.5">
+                        <div className="flex flex-wrap gap-2 pt-1">
                           {gb.formula.map((f, fi) => (
                             <span
                               key={fi}
@@ -560,7 +628,7 @@ export function LessonWorkbenchView({
                           onOpenReader={onOpenReader}
                         />
                       )}
-                    </div>
+                    </section>
                   );
                 })}
 
@@ -681,15 +749,53 @@ export function LessonWorkbenchView({
               </div>
             ))}
 
-            {matchedExamples.length > 0 && (
-              <TextbookExamplesSection
-                unitId={unit.id}
-                examples={matchedExamples}
-                scriptMode={scriptMode}
-                scriptKind="sanskrit"
-                onOpenReader={onOpenReader}
-              />
-            )}
+            {matchedExamples.length > 0 && (() => {
+              const inlineCount = (richContent?.grammarBlocks || []).reduce(
+                (acc, _, idx) => acc + matchedExamples.filter((ex) => ex.grammarBlockIndex === idx).length,
+                0,
+              );
+              return inlineCount > 0 && !showFullExampleCorpus ? (
+                <div
+                  className="rounded-2xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-3"
+                  style={{ backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-hairline)' }}
+                >
+                  <div className="text-[13px]" style={{ color: 'var(--text-secondary)' }}>
+                    本課原書例句已配對嵌入上方各語法節；如需瀏覽全部 <strong style={{ color: 'var(--text-primary)' }}>{matchedExamples.length} 條例句</strong>或按教材檢索，可展開完整例句庫。
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setShowFullExampleCorpus(true)}
+                    className="soft-cta px-3.5 py-1.5 text-[12px] font-medium inline-flex items-center gap-1.5 cursor-pointer shrink-0"
+                  >
+                    <span>展開完整例句庫（{matchedExamples.length} 句）</span>
+                    <ChevronDown className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              ) : (
+                <div className="space-y-2">
+                  {inlineCount > 0 && (
+                    <div className="flex justify-end">
+                      <button
+                        type="button"
+                        onClick={() => setShowFullExampleCorpus(false)}
+                        className="text-[12px] inline-flex items-center gap-1 bg-transparent border-0 p-0 cursor-pointer"
+                        style={{ color: 'var(--text-muted)' }}
+                      >
+                        <span>收合完整例句庫</span>
+                        <ChevronUp className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  )}
+                  <TextbookExamplesSection
+                    unitId={unit.id}
+                    examples={matchedExamples}
+                    scriptMode={scriptMode}
+                    scriptKind="sanskrit"
+                    onOpenReader={onOpenReader}
+                  />
+                </div>
+              );
+            })()}
           </div>
         )}
 
@@ -898,12 +1004,22 @@ export function LessonWorkbenchView({
           </div>
         )}
 
-        {/* TAB 6: Interactive Drills & Optional Speijer Reference */}
+        {/* TAB 6: Textbook Exercises & Answer Key FIRST, followed by Quick Drills & Speijer */}
         {currentTab.key === 'drills' && (
-          <div className="space-y-5">
+          <div className="space-y-6">
+            {matchedExercises.length > 0 && (
+              <TextbookExercisesSection
+                unitId={unit.id}
+                exercises={matchedExercises}
+                scriptMode={scriptMode}
+                scriptKind="sanskrit"
+                onOpenReader={onOpenReader}
+              />
+            )}
+
             {richContent?.drills && richContent.drills.length > 0 && (
-              <div className="space-y-3">
-                <h2 className="text-[16px] font-semibold m-0">課後練習</h2>
+              <div className="space-y-3 pt-2 border-t" style={{ borderColor: 'var(--border-hairline)' }}>
+                <h2 className="text-[15.5px] font-semibold m-0">本課快速自測選擇題（{richContent.drills.length} 題）</h2>
                 {richContent.drills.map((d, di) => {
                   const picked = drillAnswers[d.id];
                   const isCorrect = picked === d.answer;
@@ -961,16 +1077,6 @@ export function LessonWorkbenchView({
                   );
                 })}
               </div>
-            )}
-
-            {matchedExercises.length > 0 && (
-              <TextbookExercisesSection
-                unitId={unit.id}
-                exercises={matchedExercises}
-                scriptMode={scriptMode}
-                scriptKind="sanskrit"
-                onOpenReader={onOpenReader}
-              />
             )}
 
             {/* Optional Collapsible Speijer Syntax Reference (Collapsed by default for clean focus) */}

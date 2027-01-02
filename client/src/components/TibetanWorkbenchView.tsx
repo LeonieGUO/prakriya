@@ -5,15 +5,24 @@ import {
   BookMarked,
   BookOpen,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   Circle,
   Database,
   Feather,
   GraduationCap,
   Layers,
+  ListOrdered,
   Sparkles,
 } from 'lucide-react';
 import roadmapData from '../data/curriculum_roadmap.json';
-import { TIBETAN_UNITS_CONTENT } from '../data/tibetan_lessons_content';
+import {
+  TIBETAN_UNITS_CONTENT,
+  type TibetanLessonGrammarBlock,
+  type TibetanLessonTable,
+} from '../data/tibetan_lessons_content';
+import { SOURCE_CATALOG } from '../data/textbook_excerpts';
+import type { MatchedKnowledgeExample, MatchedTextbookExercise } from '../data/textbook_matched_types';
 import { TIBETAN_FONTS, type TibetanFontKey } from '../data/tibetan_script_studio';
 import { SPOKEN_DIALOGUES, SPOKEN_VOCAB_ITEMS } from '../data/spoken_tibetan_studio';
 import verbinatorData from '../data/tibetan_verbinator.json';
@@ -21,6 +30,7 @@ import { GlossBlock } from './GlossBlock';
 import { InlineRichText } from './InlineRichText';
 import { SourceMappingPanel } from './SourceMappingPanel';
 import { SpokenDialogueCard, SpokenVocabAndFlashcards } from './SpokenTibetanStudioView';
+import { TextbookProse } from './TextbookProse';
 import { UnitLhasaAudioPanel } from './LhasaAudioCompanion';
 import { TibetanVerbCenter } from './TibetanVerbCenter';
 import { useUnitTextbookCorpus } from '../utils/textbookCorpusLoader';
@@ -77,6 +87,134 @@ const TRACK_TABS: Array<{ id: TibetanSubMode; label: string; color: string; isTo
 ];
 
 const CLASSICAL_ORDER: TibetanSubMode[] = ['tibetan_classical', 'sa_bo_bridge'];
+
+/**
+ * Routes each corpus example to the single best-matching grammar block so every §-section
+ * displays ONLY its own topic-matched examples without cross-section duplication.
+ */
+function routeExamplesToBlocks(
+  blocks: TibetanLessonGrammarBlock[],
+  examples: MatchedKnowledgeExample[],
+): MatchedKnowledgeExample[][] {
+  const buckets: MatchedKnowledgeExample[][] = blocks.map(() => []);
+  if (blocks.length === 0 || examples.length === 0) return buckets;
+
+  const hasKeywordRouting = blocks.some((b) => Array.isArray(b.exampleKeywords) && b.exampleKeywords.length > 0);
+  if (!hasKeywordRouting) {
+    for (const ex of examples) {
+      const idx = ex.grammarBlockIndex;
+      if (typeof idx === 'number' && idx >= 0 && idx < blocks.length) {
+        buckets[idx].push(ex);
+      }
+    }
+    return buckets;
+  }
+
+  for (const ex of examples) {
+    const haystack = `${ex.sourceRef || ''} ${ex.lessonGroup || ''} ${ex.script || ''} ${ex.translit || ''} ${ex.translationZh || ''} ${ex.analysisZh || ''}`.toLowerCase();
+    let bestIdx = -1;
+    let bestScore = 0;
+
+    blocks.forEach((b, bi) => {
+      if (!b.exampleKeywords || b.exampleKeywords.length === 0) return;
+      let score = 0;
+      for (const kw of b.exampleKeywords) {
+        if (kw && haystack.includes(kw.toLowerCase())) {
+          score += kw.length >= 4 ? 3 : 2;
+        }
+      }
+      if (score > bestScore) {
+        bestScore = score;
+        bestIdx = bi;
+      }
+    });
+
+    if (bestIdx === -1) {
+      // Fallback: match by corpusBlockIndex or direct index
+      const byCorpus = blocks.findIndex((b) => b.corpusBlockIndex === ex.grammarBlockIndex);
+      if (byCorpus >= 0) bestIdx = byCorpus;
+      else if (typeof ex.grammarBlockIndex === 'number' && ex.grammarBlockIndex >= 0 && ex.grammarBlockIndex < blocks.length) {
+        bestIdx = ex.grammarBlockIndex;
+      } else {
+        bestIdx = 0;
+      }
+    }
+    buckets[bestIdx].push(ex);
+  }
+
+  return buckets;
+}
+
+function summarizeExerciseSources(exercises: MatchedTextbookExercise[]): string {
+  const counts = new Map<string, number>();
+  for (const ex of exercises) {
+    counts.set(ex.source, (counts.get(ex.source) || 0) + 1);
+  }
+  return Array.from(counts.entries())
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 2)
+    .map(([src]) => {
+      const meta = SOURCE_CATALOG[src];
+      return meta ? meta.shortName.split('《')[0].trim() : src;
+    })
+    .join(' · ');
+}
+
+function renderGrammarTable(tbl: TibetanLessonTable, fontCssClass: string, key: string | number) {
+  return (
+    <div
+      key={key}
+      className="rounded-xl p-4 space-y-2.5 overflow-x-auto"
+      style={{ backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-hairline)' }}
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h3 className="text-[14px] font-semibold m-0" style={{ color: 'var(--text-primary)' }}>
+          {tbl.titleZh}
+        </h3>
+        <span className="font-mono text-[11px]" style={{ color: 'var(--text-muted)' }}>
+          {tbl.sourceRef}
+        </span>
+      </div>
+      <table className="w-full border-collapse min-w-[540px] text-[13px]">
+        <thead>
+          <tr className="border-b text-[11.5px]" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-muted)' }}>
+            {tbl.headers.map((h) => (
+              <th key={h} className="text-left py-2 px-2.5 font-semibold">
+                {h}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {tbl.rows.map((row, ri) => (
+            <tr
+              key={ri}
+              className="border-b last:border-b-0"
+              style={{
+                borderColor: 'var(--border-hairline)',
+                backgroundColor: ri % 2 === 1 ? 'rgba(255,255,255,0.015)' : 'transparent',
+              }}
+            >
+              {row.map((cell, ci) => (
+                <td
+                  key={ci}
+                  className={`py-2 px-2.5 align-top ${/[\u0F00-\u0FFF]/.test(cell) ? fontCssClass : 'script-safe'}`}
+                  style={{
+                    fontSize: /[\u0F00-\u0FFF]/.test(cell) ? '15.5px' : '13px',
+                    color: ci === 0 ? 'var(--text-primary)' : 'var(--text-secondary)',
+                    fontWeight: ci === 0 ? 500 : 400,
+                  }}
+                >
+                  {cell}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
 
 export function TibetanWorkbenchView({
   initialTrack = 'tibetan_classical',
@@ -135,6 +273,7 @@ export function TibetanWorkbenchView({
     return scope === 'old' || initialTrack === 'tibetan_old' ? 'dunhuang' : 'uchen';
   });
   const [drillAnswers, setDrillAnswers] = useState<Record<string, string>>({});
+  const [showFullExampleCorpus, setShowFullExampleCorpus] = useState(false);
   const completedSet = useMemo(() => new Set(completedUnits), [completedUnits]);
 
   const visibleTrackTabs = useMemo(() => {
@@ -196,6 +335,19 @@ export function TibetanWorkbenchView({
   const matchedExercises = textbookBundle.exercises;
   const matchedVocab = textbookBundle.vocab || [];
 
+  const routedExamplesByBlock = useMemo(
+    () => routeExamplesToBlocks(unitContent?.grammarBlocks || [], matchedExamples),
+    [unitContent?.grammarBlocks, matchedExamples],
+  );
+  const exerciseSourcesLabel = useMemo(
+    () => summarizeExerciseSources(matchedExercises),
+    [matchedExercises],
+  );
+
+  useEffect(() => {
+    setShowFullExampleCorpus(false);
+  }, [activeUnit?.id]);
+
   const hasSpokenDialogue = useMemo(
     () => Boolean(activeUnit && SPOKEN_DIALOGUES.some((d) => d.unitId === activeUnit.id)),
     [activeUnit],
@@ -222,7 +374,7 @@ export function TibetanWorkbenchView({
       arr.push({ key: 'readings', label: scope === 'spoken' ? '教材例讀' : '原典精讀', count: totalReadings });
     }
     if (totalDrills > 0) {
-      arr.push({ key: 'drills', label: '課後練習', count: totalDrills });
+      arr.push({ key: 'drills', label: matchedExercises.length > 0 ? '原書練習與詳解' : '課後練習', count: totalDrills });
     }
     return arr;
   }, [unitContent, matchedExamples.length, matchedReadings.length, matchedExercises.length, matchedVocab.length, scope, hasSpokenDialogue, spokenVocabCount]);
@@ -523,6 +675,23 @@ export function TibetanWorkbenchView({
                   {activeTrackData?.titleZh.split('（')[0]} · 第 {String(activeUnit.unitNumber).padStart(2, '0')} 課
                 </span>
                 <div className="flex flex-wrap items-center gap-2">
+                  {matchedExercises.length > 0 && currentStep?.key !== 'drills' && (
+                    <button
+                      type="button"
+                      onClick={() => switchStep('drills')}
+                      className="pressable px-3.5 py-1.5 rounded-full text-[12px] font-semibold inline-flex items-center gap-1.5 cursor-pointer"
+                      style={{
+                        backgroundColor: 'var(--accent-soft)',
+                        color: 'var(--accent)',
+                        border: '1px solid var(--border-accent)',
+                      }}
+                    >
+                      <GraduationCap className="w-3.5 h-3.5" />
+                      <span>
+                        原書練習與詳解（{exerciseSourcesLabel ? `${exerciseSourcesLabel} · ` : ''}{matchedExercises.length} 題）→
+                      </span>
+                    </button>
+                  )}
                   {activeUnit.id === 'bo-cl-u03' && (
                     <button
                       type="button"
@@ -616,31 +785,71 @@ export function TibetanWorkbenchView({
               )}
             </div>
 
-            {/* STEP 1: Grammar Blocks & Reference Tables */}
+            {/* STEP 1: Grammar Blocks & Reference Tables (Textbook Chapter Layout) */}
             {currentStep?.key === 'grammar' && (
               <div className="space-y-4">
+                {/* Chapter Section Outline TOC for instant visual orientation */}
+                {unitContent && unitContent.grammarBlocks.length > 1 && (
+                  <div
+                    className="rounded-2xl px-4 py-3 space-y-2"
+                    style={{ backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-hairline)' }}
+                  >
+                    <div className="text-[11.5px] font-semibold inline-flex items-center gap-1.5" style={{ color: accentVar }}>
+                      <ListOrdered className="w-3.5 h-3.5" />
+                      <span>本課語法大綱（共 {unitContent.grammarBlocks.length} 節 · 點擊直跳對應專題與列表）</span>
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {unitContent.grammarBlocks.map((gb, i) => {
+                        const secExCount = routedExamplesByBlock[i]?.length || 0;
+                        const secTblCount = gb.tables?.length || 0;
+                        return (
+                          <button
+                            key={i}
+                            type="button"
+                            onClick={() => document.getElementById(`tib-sec-${i}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+                            className="px-2.5 py-1 rounded-lg text-[12px] font-medium cursor-pointer transition-colors"
+                            style={{
+                              backgroundColor: 'var(--bg-card)',
+                              color: 'var(--text-primary)',
+                              border: '1px solid var(--border-hairline)',
+                            }}
+                          >
+                            <span>{gb.titleZh}</span>
+                            {(secTblCount > 0 || secExCount > 0) && (
+                              <span className="ml-1.5 text-[10.5px] font-mono" style={{ color: 'var(--text-muted)' }}>
+                                {secTblCount > 0 ? `${secTblCount}表` : ''}{secTblCount > 0 && secExCount > 0 ? '·' : ''}{secExCount > 0 ? `${secExCount}例` : ''}
+                              </span>
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+
                 {unitContent?.grammarBlocks.map((gb, i) => {
-                  const blockExamples = matchedExamples.filter((ex) => ex.grammarBlockIndex === i);
+                  const blockExamples = routedExamplesByBlock[i] || [];
                   return (
-                    <div
+                    <section
+                      id={`tib-sec-${i}`}
                       key={i}
-                      className="rounded-2xl p-5 space-y-3"
+                      className="rounded-2xl p-5 sm:p-6 space-y-4 scroll-mt-24"
                       style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-hairline)' }}
                     >
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <h2 className="text-[15.5px] font-semibold m-0 inline-flex items-center gap-2">
-                          <Layers className="w-4 h-4" style={{ color: accentVar }} />
+                      <div className="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b" style={{ borderColor: 'var(--border-hairline)' }}>
+                        <h2 className="text-[16px] font-semibold m-0 inline-flex items-center gap-2" style={{ color: 'var(--text-primary)' }}>
+                          <Layers className="w-4 h-4 shrink-0" style={{ color: accentVar }} />
                           <span>{gb.titleZh}</span>
                         </h2>
-                        <span className="font-mono text-[11px] px-2 py-0.5 rounded" style={{ backgroundColor: 'var(--bg-subtle)', color: 'var(--text-muted)' }}>
+                        <span className="font-mono text-[11px] px-2.5 py-0.5 rounded-full" style={{ backgroundColor: 'var(--bg-subtle)', color: 'var(--text-muted)' }}>
                           {gb.badge}
                         </span>
                       </div>
-                      <p className="text-[13.5px] leading-relaxed whitespace-pre-line m-0" style={{ color: 'var(--text-secondary)' }}>
-                        <InlineRichText text={gb.bodyZh} />
-                      </p>
+
+                      <TextbookProse text={gb.bodyZh} accentColor={accentVar} />
+
                       {gb.pills && (
-                        <div className="flex flex-wrap gap-1.5 pt-1">
+                        <div className="flex flex-wrap gap-1.5">
                           {gb.pills.map((p, pi) => (
                             <span
                               key={pi}
@@ -652,6 +861,15 @@ export function TibetanWorkbenchView({
                           ))}
                         </div>
                       )}
+
+                      {/* Inline Section Tables placed directly inside the exact grammar point */}
+                      {gb.tables && gb.tables.length > 0 && (
+                        <div className="space-y-3 pt-1">
+                          {gb.tables.map((tbl, ti) => renderGrammarTable(tbl, fontSpec.cssClass, `${i}-tbl-${ti}`))}
+                        </div>
+                      )}
+
+                      {/* Exact Topic-Matched Textbook Examples for this section */}
                       {blockExamples.length > 0 && (
                         <InlineKnowledgeExamples
                           examples={blockExamples}
@@ -660,63 +878,71 @@ export function TibetanWorkbenchView({
                           onOpenReader={onOpenReader}
                         />
                       )}
-                    </div>
+                    </section>
                   );
                 })}
 
-                {unitContent?.tables?.map((tbl, ti) => (
-                  <div
-                    key={ti}
-                    className="rounded-2xl p-5 space-y-3 overflow-x-auto"
-                    style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-hairline)' }}
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <h3 className="text-[15px] font-semibold m-0">{tbl.titleZh}</h3>
-                      <span className="font-mono text-[11px]" style={{ color: 'var(--text-muted)' }}>
-                        {tbl.sourceRef}
-                      </span>
-                    </div>
-                    <table className="w-full border-collapse min-w-[580px] text-[13px]">
-                      <thead>
-                        <tr className="border-b text-[11.5px]" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-muted)' }}>
-                          {tbl.headers.map((h) => (
-                            <th key={h} className="text-left p-2.5">
-                              {h}
-                            </th>
-                          ))}
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {tbl.rows.map((row, ri) => (
-                          <tr key={ri} className="border-b" style={{ borderColor: 'var(--border-hairline)' }}>
-                            {row.map((cell, ci) => (
-                              <td
-                                key={ci}
-                                className={`p-2.5 ${/[\u0F00-\u0FFF]/.test(cell) ? fontSpec.cssClass : 'script-safe'}`}
-                                style={{
-                                  fontSize: /[\u0F00-\u0FFF]/.test(cell) ? '15.5px' : '13px',
-                                  color: ci === 0 ? 'var(--text-primary)' : 'var(--text-secondary)',
-                                }}
-                              >
-                                {cell}
-                              </td>
-                            ))}
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
+                {unitContent?.tables && unitContent.tables.length > 0 && (
+                  <div className="space-y-4">
+                    {unitContent.tables.map((tbl, ti) => (
+                      <div
+                        key={ti}
+                        className="rounded-2xl p-5 space-y-3 overflow-x-auto"
+                        style={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-hairline)' }}
+                      >
+                        {renderGrammarTable(tbl, fontSpec.cssClass, `unit-tbl-${ti}`)}
+                      </div>
+                    ))}
                   </div>
-                ))}
-                {matchedExamples.length > 0 && (
-                  <TextbookExamplesSection
-                    unitId={activeUnit.id}
-                    examples={matchedExamples}
-                    isTibetan
-                    scriptKind="tibetan"
-                    tibetanClass={fontSpec.cssClass}
-                    onOpenReader={onOpenReader}
-                  />
                 )}
+
+                {/* Collapsible Full-Corpus Example Browser (prevents double-dumping 50+ examples on the grammar page) */}
+                {matchedExamples.length > 0 && (() => {
+                  const inlineAssigned = routedExamplesByBlock.reduce((acc, arr) => acc + arr.length, 0);
+                  const shouldCollapse = inlineAssigned > 0 && !showFullExampleCorpus;
+                  return shouldCollapse ? (
+                    <div
+                      className="rounded-2xl px-5 py-3.5 flex flex-wrap items-center justify-between gap-3"
+                      style={{ backgroundColor: 'var(--bg-subtle)', border: '1px solid var(--border-hairline)' }}
+                    >
+                      <div className="text-[13px]" style={{ color: 'var(--text-secondary)' }}>
+                        本課全部 <strong style={{ color: 'var(--text-primary)' }}>{matchedExamples.length} 條原書例句</strong>已按專題歸入上方各節；如需按教材課次全局檢索或開啟雙語速覽表，可展開完整例句庫。
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setShowFullExampleCorpus(true)}
+                        className="soft-cta px-3.5 py-1.5 text-[12px] font-medium inline-flex items-center gap-1.5 cursor-pointer shrink-0"
+                      >
+                        <span>展開完整例句庫（{matchedExamples.length} 句）</span>
+                        <ChevronDown className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="space-y-2">
+                      {inlineAssigned > 0 && (
+                        <div className="flex justify-end">
+                          <button
+                            type="button"
+                            onClick={() => setShowFullExampleCorpus(false)}
+                            className="text-[12px] inline-flex items-center gap-1 bg-transparent border-0 p-0 cursor-pointer"
+                            style={{ color: 'var(--text-muted)' }}
+                          >
+                            <span>收合完整例句庫</span>
+                            <ChevronUp className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      )}
+                      <TextbookExamplesSection
+                        unitId={activeUnit.id}
+                        examples={matchedExamples}
+                        isTibetan
+                        scriptKind="tibetan"
+                        tibetanClass={fontSpec.cssClass}
+                        onOpenReader={onOpenReader}
+                      />
+                    </div>
+                  );
+                })()}
 
                 {activeUnit.sourceMappings && activeUnit.sourceMappings.length > 0 && (
                   <SourceMappingPanel
@@ -810,14 +1036,24 @@ export function TibetanWorkbenchView({
               </div>
             )}
 
-            {/* FINAL STEP: Auto-Graded Drills + Objectives Check */}
+            {/* FINAL STEP: Textbook Exercises & Answer Key FIRST, followed by Quick Self-Check Drills */}
             {currentStep?.key === 'drills' && (
-              <div className="space-y-4">
+              <div className="space-y-6">
+                {matchedExercises.length > 0 && (
+                  <TextbookExercisesSection
+                    unitId={activeUnit.id}
+                    exercises={matchedExercises}
+                    isTibetan
+                    tibetanClass={fontSpec.cssClass}
+                    onOpenReader={onOpenReader}
+                  />
+                )}
+
                 {unitContent?.drills && unitContent.drills.length > 0 && (
-                  <div className="space-y-3">
+                  <div className="space-y-3 pt-2 border-t" style={{ borderColor: 'var(--border-hairline)' }}>
                     <h2 className="text-[15.5px] font-semibold m-0 inline-flex items-center gap-2">
                       <GraduationCap className="w-4 h-4" style={{ color: accentVar }} />
-                      <span>本課隨堂測驗</span>
+                      <span>本課快速自測選擇題（{unitContent.drills.length} 題）</span>
                     </h2>
                     {unitContent.drills.map((d, di) => {
                       const picked = drillAnswers[d.id];
@@ -877,16 +1113,6 @@ export function TibetanWorkbenchView({
                       );
                     })}
                   </div>
-                )}
-
-                {matchedExercises.length > 0 && (
-                  <TextbookExercisesSection
-                    unitId={activeUnit.id}
-                    exercises={matchedExercises}
-                    isTibetan
-                    tibetanClass={fontSpec.cssClass}
-                    onOpenReader={onOpenReader}
-                  />
                 )}
 
                 {/* Objectives Check Card */}

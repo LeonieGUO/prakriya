@@ -21,7 +21,7 @@ Consequently, serious researchers and learners entering Tangut studies cannot st
 
 ---
 
-## 2. Detailed Breakdown of the Six Learning Pillars (v2.23.0)
+## 2. Detailed Breakdown of the Six Learning Pillars (v2.24.0)
 
 1. **Sanskrit (`संस्कृतम्` · 23 Steps = 7-Step Script Bootcamp + 16 Core Units · 4,265 Vocabulary Entries)**
    - Audio & Script: 46 native pronunciation recordings + 152 offline Classical Sanskrit neural clips + 722 lexicon headword clips (`0.5x–1.25x`), interactive midsagittal vocal-tract SVG, 471 Devanāgarī IPA flashcards, offline multi-script transliterator (Devanāgarī, IAST, ISO-15919, HK, SLP1, ITRANS, Siddham, Brāhmī, Grantha, Śāradā, Newa, Tibetan mantra).
@@ -39,7 +39,7 @@ Consequently, serious researchers and learners entering Tangut studies cannot st
    - Archaic orthography (*da drag*, inverted *gi gu*), morphological notation (`:`, `+`, `=`, `~`, `_`), Early Old Tibetan phonology, non-syllabic derivation (`s-`, `ɣ-`, `s—s`), four-stem verb inflection, ten-case NP syntax, clause chaining, and annotated *Old Tibetan Annals* (`PT 1288`, `IOL Tib J 750`, `Or.8212/187`, `Dx 12851v`) readings.
 
 4. **Spoken Lhasa Tibetan (`ཁ་སྐད།` · 15 Units · 1,115 Vocabulary Entries)**
-   - Five-textbook systematic grammar (Samuels U1–15, Tournadre L1–41 & App. 1/3/6, Gawne & Hill Ch. 1–14, Zhou Jiwen L1–19, *Lhasa Colloquial Reader* L1–17): 45 modular grammar explanations, 22 paradigm tables, 15 Leipzig-glossed grammar readings, and 46 diagnostic drills covering Lhasa tones & floating nasals, copular/existential/past/imperfective/future evidentiality (*yin / red / yod / ʼdug / yod red / pa yin / song / byung / bzhag*), Anticipation Rule, endopathic sensory predicates, verb valency case frames, 6 imperative markers, probability modals, 7 nominalizers, 4-tier *zhe sa* honorifics, 109 spoken/honorific flashcards, 15 Samuels + 41 *Manual of Standard Tibetan* dialogues (with 88 official Shambhala SoundCloud audio tracks), and 26 spoken-vs-literary register traps.
+   - Five-textbook systematic grammar (Samuels U1–15, Tournadre L1–41 & App. 1/3/6, Gawne & Hill Ch. 1–14, Zhou Jiwen L1–19, *Lhasa Colloquial Reader* L1–17): 48 focused textbook sections, 30 inline visual tables placed directly inside each grammar topic, 15 Leipzig-glossed grammar readings, and 46 quick drills covering Lhasa tones & floating nasals, 1–1000+ numeral construction tables, copular/existential/past/imperfective/future evidentiality (*yin / red / yod / ʼdug / yod red / pa yin / song / byung / bzhag*), Anticipation Rule, endopathic sensory predicates, verb valency case frames, 6 imperative markers, probability modals, 7 nominalizers, 4-tier *zhe sa* honorifics, 109 spoken/honorific flashcards, 15 Samuels + 41 *Manual of Standard Tibetan* dialogues (with 88 official Shambhala SoundCloud audio tracks), and 26 spoken-vs-literary register traps.
 
 5. **Tangut (`𗼇𗟲` · 12 Units in 3 Parts · 491 Vocabulary Entries)**
    - Part I: Historiography (1038–1502 CE), West Gyalrongic affiliation, `《文海》` 8-term component formulae, Four-Corner / Unicode lookup.

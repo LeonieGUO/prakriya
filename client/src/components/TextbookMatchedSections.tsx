@@ -161,6 +161,7 @@ export function InlineKnowledgeExamples({
   const kind = resolveScriptKind(scriptKind, isTibetan);
   const [sourceFilter, setSourceFilter] = useState<string>('all');
   const [collapsed, setCollapsed] = useState(false);
+  const [showAll, setShowAll] = useState(false);
   const [openGloss, setOpenGloss] = useState<Record<string, boolean>>({});
 
   const sources = useMemo(
@@ -170,13 +171,16 @@ export function InlineKnowledgeExamples({
 
   useEffect(() => {
     setSourceFilter('all');
+    setShowAll(false);
     setOpenGloss({});
   }, [examples]);
 
   if (examples.length === 0) return null;
 
-  const visible =
+  const filtered =
     sourceFilter === 'all' ? examples : examples.filter((e) => e.source === sourceFilter);
+  const INLINE_CAP = 6;
+  const visible = showAll ? filtered : filtered.slice(0, INLINE_CAP);
 
   return (
     <div
@@ -328,6 +332,22 @@ export function InlineKnowledgeExamples({
               </div>
             );
           })}
+          {!showAll && filtered.length > INLINE_CAP && (
+            <div className="pt-2.5">
+              <button
+                type="button"
+                onClick={() => setShowAll(true)}
+                className="text-[12px] font-medium px-3 py-1 rounded-full cursor-pointer"
+                style={{
+                  backgroundColor: 'var(--bg-subtle)',
+                  color: 'var(--accent)',
+                  border: '1px solid var(--border-hairline)',
+                }}
+              >
+                展開本節其餘 {filtered.length - INLINE_CAP} 條配套例句（共 {filtered.length} 例）
+              </button>
+            </div>
+          )}
         </div>
       )}
     </div>
@@ -1140,13 +1160,15 @@ export function TextbookExercisesSection({
   onOpenReader?: (docId: string, page?: number) => void;
 }) {
   const kind = resolveScriptKind(scriptKind, isTibetan);
-  const [studyMode, setStudyMode] = useState<'focus' | 'sheet'>('focus');
+  const [studyMode, setStudyMode] = useState<'focus' | 'sheet'>('sheet');
   const [sourceFilter, setSourceFilter] = useState<string>('all');
   const [lessonFilter, setLessonFilter] = useState<string>('all');
   const [onlyUnmastered, setOnlyUnmastered] = useState(false);
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
-  const [revealAllSheet, setRevealAllSheet] = useState(false);
+  const [revealAllSheet, setRevealAllSheet] = useState(true);
+  const [sheetGlossOpen, setSheetGlossOpen] = useState<Record<string, boolean>>({});
+  const [sheetLimit, setSheetLimit] = useState(30);
   const [showScratchpad, setShowScratchpad] = useState(false);
   const [mcqPicked, setMcqPicked] = useState<Record<string, string>>({});
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
@@ -1159,7 +1181,9 @@ export function TextbookExercisesSection({
     setOnlyUnmastered(false);
     setQuery('');
     setActiveIndex(0);
-    setRevealAllSheet(false);
+    setRevealAllSheet(true);
+    setSheetGlossOpen({});
+    setSheetLimit(30);
   }, [unitId]);
 
   const toggleMastered = useCallback((id: string) => {
@@ -1321,21 +1345,21 @@ export function TextbookExercisesSection({
         <div className="apple-segmented inline-flex items-center gap-0.5">
           <button
             type="button"
-            onClick={() => setStudyMode('focus')}
-            data-active={studyMode === 'focus'}
-            className="apple-segmented-item px-3 py-1 text-[12px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
-          >
-            <Zap className="w-3.5 h-3.5" />
-            <span>逐題專注演練</span>
-          </button>
-          <button
-            type="button"
             onClick={() => setStudyMode('sheet')}
             data-active={studyMode === 'sheet'}
             className="apple-segmented-item px-3 py-1 text-[12px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
           >
             <LayoutList className="w-3.5 h-3.5" />
-            <span>講義清單總覽</span>
+            <span>分課原題與詳解（推薦）</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setStudyMode('focus')}
+            data-active={studyMode === 'focus'}
+            className="apple-segmented-item px-3 py-1 text-[12px] font-medium inline-flex items-center gap-1.5 cursor-pointer"
+          >
+            <Zap className="w-3.5 h-3.5" />
+            <span>逐題遮答演練</span>
           </button>
         </div>
       </div>
@@ -1418,7 +1442,10 @@ export function TextbookExercisesSection({
             {studyMode === 'sheet' && (
               <button
                 type="button"
-                onClick={() => setRevealAllSheet((v) => !v)}
+                onClick={() => {
+                  setRevealAllSheet((v) => !v);
+                  setRevealed({});
+                }}
                 className="px-2.5 py-1 rounded-full text-[11.5px] font-medium inline-flex items-center gap-1 cursor-pointer"
                 style={{
                   backgroundColor: revealAllSheet ? 'var(--accent-soft)' : 'var(--bg-card)',
@@ -1427,7 +1454,7 @@ export function TextbookExercisesSection({
                 }}
               >
                 {revealAllSheet ? <EyeOff className="w-3 h-3" /> : <Eye className="w-3 h-3" />}
-                <span>{revealAllSheet ? '收合全部解答' : '展開全部解答與詳解'}</span>
+                <span>{revealAllSheet ? '遮住解答自測' : '展開全部解答與詳解'}</span>
               </button>
             )}
           </div>
@@ -1767,87 +1794,236 @@ export function TextbookExercisesSection({
           })()}
         </div>
       ) : (
-        /* ==================== MODE 2: COMPACT ANNOTATED STUDY SHEET ==================== */
-        <div className="paper-card rounded-[20px] overflow-hidden divide-y" style={{ borderColor: 'var(--border-hairline)' }}>
-          {visible.map((ex, idx) => {
-            const isMcq = ex.kind === 'mcq' && Array.isArray(ex.options) && ex.options.length > 0;
-            const isOpen = revealAllSheet || Boolean(revealed[ex.id]);
-            const isMastered = Boolean(mastered[ex.id]);
-            return (
-              <div key={ex.id} className="px-5 py-3.5 space-y-2.5" style={{ borderColor: 'var(--border-hairline)' }}>
-                <div className="flex items-start justify-between gap-3">
-                  <button
-                    type="button"
-                    onClick={() => setRevealed((p) => ({ ...p, [ex.id]: !isOpen }))}
-                    className="flex items-baseline gap-3 text-left bg-transparent border-0 p-0 cursor-pointer flex-1 min-w-0"
-                  >
-                    <span
-                      className="font-mono text-[11.5px] tabular-nums shrink-0"
-                      style={{ color: isMastered ? 'var(--emerald)' : 'var(--text-muted)' }}
-                    >
-                      {isMastered ? '✓' : ex.itemNumber ? String(ex.itemNumber).padStart(2, '0') : String(idx + 1).padStart(2, '0')}
-                    </span>
-                    <div className="min-w-0 space-y-0.5 flex-1">
-                      {ex.stimulusScript ? (
-                        <div className={getScriptCssClass(kind, tibetanClass, 'sm')} style={{ color: 'var(--text-primary)' }}>
-                          {ex.stimulusScript}
-                        </div>
-                      ) : (
-                        <div className="text-[14px] font-medium" style={{ color: 'var(--text-primary)' }}>
-                          <InlineRichText text={ex.promptZh} />
-                        </div>
-                      )}
-                      {ex.stimulusTranslit && (
-                        <div className="iast-text text-[12px]" style={{ color: 'var(--accent)' }}>
-                          {ex.stimulusTranslit}
-                        </div>
-                      )}
-                      {ex.stimulusScript && (
-                        <div className="text-[12px]" style={{ color: 'var(--text-muted)' }}>
-                          <InlineRichText text={ex.promptZh} />
-                        </div>
-                      )}
-                    </div>
-                  </button>
+        /* ==================== MODE 2: TEXTBOOK-GROUPED ANNOTATED EXERCISE SHEET ==================== */
+        (() => {
+          const effectiveLimit = lessonFilter !== 'all' ? visible.length : sheetLimit;
+          const sliced = visible.slice(0, effectiveLimit);
+          const groups: Array<{ groupLabel: string; source: string; items: MatchedTextbookExercise[] }> = [];
+          const gMap = new Map<string, { groupLabel: string; source: string; items: MatchedTextbookExercise[] }>();
+          for (const ex of sliced) {
+            const lbl = ex.lessonGroup || getSourceShortLabel(ex.source);
+            const key = `${ex.source}::${lbl}`;
+            let g = gMap.get(key);
+            if (!g) {
+              g = { groupLabel: lbl, source: ex.source, items: [] };
+              gMap.set(key, g);
+              groups.push(g);
+            }
+            g.items.push(ex);
+          }
 
-                  <div className="flex items-center gap-2 shrink-0">
-                    <span className="hidden sm:inline text-[11px] font-mono" style={{ color: 'var(--text-muted)' }}>
-                      {ex.lessonGroup || getSourceShortLabel(ex.source)}
+          return (
+            <div className="space-y-4">
+              {groups.map((grp) => (
+                <div key={`${grp.source}-${grp.groupLabel}`} className="paper-card rounded-[20px] overflow-hidden">
+                  {/* Textbook Chapter Header Banner */}
+                  <div
+                    className="px-5 py-3 flex flex-wrap items-center justify-between gap-2 border-b"
+                    style={{ backgroundColor: 'var(--bg-subtle)', borderColor: 'var(--border-hairline)' }}
+                  >
+                    <div className="flex items-center gap-2">
+                      <BookOpen className="w-4 h-4" style={{ color: 'var(--accent)' }} />
+                      <span className="text-[14px] font-semibold" style={{ color: 'var(--text-primary)' }}>
+                        {grp.groupLabel}
+                      </span>
+                      <span className="text-[12px]" style={{ color: 'var(--text-muted)' }}>
+                        · {getSourceShortLabel(grp.source)} 原書課後練習與詳解
+                      </span>
+                    </div>
+                    <span className="text-[11.5px] font-mono tabular-nums" style={{ color: 'var(--text-muted)' }}>
+                      {grp.items.length} 題
                     </span>
-                    <button
-                      type="button"
-                      onClick={() => toggleMastered(ex.id)}
-                      className="p-1 rounded-md cursor-pointer bg-transparent border-0"
-                      style={{ color: isMastered ? 'var(--emerald)' : 'var(--text-muted)' }}
-                      title={isMastered ? '已掌握' : '標記已掌握'}
-                    >
-                      <CheckCircle2 className="w-4 h-4" />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setRevealed((p) => ({ ...p, [ex.id]: !isOpen }))}
-                      className="px-2.5 py-1 rounded-full text-[11.5px] font-medium inline-flex items-center gap-1 cursor-pointer"
-                      style={{
-                        backgroundColor: isOpen ? 'var(--accent-soft)' : 'var(--bg-subtle)',
-                        color: isOpen ? 'var(--accent)' : 'var(--text-secondary)',
-                        border: `1px solid ${isOpen ? 'var(--border-accent)' : 'var(--border-hairline)'}`,
-                      }}
-                    >
-                      <span>{isOpen ? '收合' : '詳解'}</span>
-                      {isOpen ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
-                    </button>
+                  </div>
+
+                  <div className="divide-y" style={{ borderColor: 'var(--border-hairline)' }}>
+                    {grp.items.map((ex, idx) => {
+                      const docId = resolveReaderDocId(ex.source, ex.readerDocId);
+                      const isOpen = revealAllSheet ? !revealed[ex.id] : Boolean(revealed[ex.id]);
+                      const isMastered = Boolean(mastered[ex.id]);
+                      const isGlossOpen = Boolean(sheetGlossOpen[ex.id]);
+                      return (
+                        <div key={ex.id} className="px-5 py-4 space-y-2.5" style={{ borderColor: 'var(--border-hairline)' }}>
+                          <div className="flex items-start justify-between gap-3">
+                            <div className="flex items-baseline gap-3 flex-1 min-w-0">
+                              <span
+                                className="font-mono text-[11.5px] font-semibold tabular-nums shrink-0 px-1.5 py-0.5 rounded"
+                                style={{
+                                  backgroundColor: isMastered ? 'var(--success-soft)' : 'var(--bg-subtle)',
+                                  color: isMastered ? 'var(--emerald)' : 'var(--accent)',
+                                }}
+                              >
+                                {ex.itemNumber ? `#${ex.itemNumber}` : `#${String(idx + 1).padStart(2, '0')}`}
+                              </span>
+                              <div className="min-w-0 space-y-1 flex-1">
+                                {ex.stimulusScript ? (
+                                  <div className={getScriptCssClass(kind, tibetanClass, 'md')} style={{ color: 'var(--text-primary)' }}>
+                                    {ex.stimulusScript}
+                                  </div>
+                                ) : (
+                                  <div className="text-[14px] font-medium" style={{ color: 'var(--text-primary)' }}>
+                                    <InlineRichText text={ex.promptZh} />
+                                  </div>
+                                )}
+                                {ex.stimulusTranslit && (
+                                  <div className="iast-text text-[13px]" style={{ color: 'var(--accent)' }}>
+                                    {ex.stimulusTranslit}
+                                  </div>
+                                )}
+                                {ex.stimulusScript && (
+                                  <div className="text-[12.5px]" style={{ color: 'var(--text-muted)' }}>
+                                    <InlineRichText text={ex.promptZh} />
+                                    {ex.linkedTopicZh && (
+                                      <span className="ml-2 font-mono text-[11px] opacity-80">· {ex.linkedTopicZh}</span>
+                                    )}
+                                  </div>
+                                )}
+                              </div>
+                            </div>
+
+                            <div className="flex items-center gap-2 shrink-0">
+                              {onOpenReader && docId && ex.readerPage && (
+                                <button
+                                  type="button"
+                                  onClick={() => onOpenReader(docId, ex.readerPage)}
+                                  className="text-[11px] font-mono bg-transparent border-0 p-0 cursor-pointer hover:underline"
+                                  style={{ color: 'var(--text-muted)' }}
+                                >
+                                  p.{ex.readerPage} ↗
+                                </button>
+                              )}
+                              <button
+                                type="button"
+                                onClick={() => toggleMastered(ex.id)}
+                                className="p-1 rounded-md cursor-pointer bg-transparent border-0"
+                                style={{ color: isMastered ? 'var(--emerald)' : 'var(--text-muted)' }}
+                                title={isMastered ? '已掌握' : '標記已掌握'}
+                              >
+                                <CheckCircle2 className="w-4 h-4" />
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => setRevealed((p) => ({ ...p, [ex.id]: !p[ex.id] }))}
+                                className="px-2.5 py-1 rounded-full text-[11.5px] font-medium inline-flex items-center gap-1 cursor-pointer"
+                                style={{
+                                  backgroundColor: isOpen ? 'var(--accent-soft)' : 'var(--bg-subtle)',
+                                  color: isOpen ? 'var(--accent)' : 'var(--text-secondary)',
+                                  border: `1px solid ${isOpen ? 'var(--border-accent)' : 'var(--border-hairline)'}`,
+                                }}
+                              >
+                                <span>{isOpen ? '收合解答' : '看解答與講解'}</span>
+                                {isOpen ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
+                              </button>
+                            </div>
+                          </div>
+
+                          {isOpen && (
+                            <div className="pl-7 space-y-2">
+                              {/* Direct Model Answer */}
+                              <div
+                                className="rounded-xl px-3.5 py-2.5 space-y-1"
+                                style={{ backgroundColor: 'var(--success-soft)', border: '1px solid var(--success-border)' }}
+                              >
+                                <div className="flex flex-wrap items-baseline gap-2">
+                                  <span className="text-[11px] font-semibold uppercase tracking-wide shrink-0" style={{ color: 'var(--emerald)' }}>
+                                    參考解答
+                                  </span>
+                                  {ex.answerScript && (
+                                    <span className={getScriptCssClass(kind, tibetanClass, 'sm')} style={{ color: 'var(--text-primary)' }}>
+                                      {ex.answerScript}
+                                    </span>
+                                  )}
+                                  {ex.answerTranslit && (
+                                    <span className="iast-text text-[12.5px]" style={{ color: 'var(--accent)' }}>
+                                      {ex.answerTranslit}
+                                    </span>
+                                  )}
+                                </div>
+                                <div className="text-[13.5px] font-medium leading-relaxed" style={{ color: 'var(--text-primary)' }}>
+                                  {ex.answer}
+                                </div>
+                              </div>
+
+                              {/* Author Commentary + Explanation directly visible */}
+                              {ex.authorCommentaryZh && (
+                                <div
+                                  className="rounded-xl px-3.5 py-2 text-[12.5px] leading-relaxed"
+                                  style={{
+                                    backgroundColor: 'var(--accent-soft)',
+                                    color: 'var(--text-primary)',
+                                    borderLeft: '2.5px solid var(--accent)',
+                                  }}
+                                >
+                                  <strong style={{ color: 'var(--accent)' }}>
+                                    {ex.authorCommentaryLabel || getDefaultCommentaryLabel(ex.source)}：
+                                  </strong>
+                                  <InlineRichText text={ex.authorCommentaryZh} />
+                                </div>
+                              )}
+                              {ex.explanationZh && (
+                                <div
+                                  className="rounded-xl px-3.5 py-2 text-[12.5px] leading-relaxed"
+                                  style={{ backgroundColor: 'var(--bg-subtle)', color: 'var(--text-secondary)' }}
+                                >
+                                  <strong style={{ color: 'var(--text-primary)' }}>語法講解：</strong>
+                                  <InlineRichText text={ex.explanationZh} />
+                                </div>
+                              )}
+
+                              {/* Optional 1-click Leipzig Gloss drawer so sheet stays clean and scannable */}
+                              {ex.rawGloss && (
+                                <div>
+                                  <button
+                                    type="button"
+                                    onClick={() => setSheetGlossOpen((p) => ({ ...p, [ex.id]: !p[ex.id] }))}
+                                    className="text-[11.5px] font-medium inline-flex items-center gap-1 bg-transparent border-0 p-0 cursor-pointer"
+                                    style={{ color: 'var(--accent)' }}
+                                  >
+                                    <Sparkles className="w-3 h-3" />
+                                    <span>{isGlossOpen ? '收合萊比錫逐詞標注' : '展開萊比錫逐詞標注 (Leipzig Gloss)'}</span>
+                                    {isGlossOpen ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
+                                  </button>
+                                  {isGlossOpen && (
+                                    <div className="pt-2">
+                                      <GlossBlock
+                                        raw={ex.rawGloss}
+                                        scriptMode={kind === 'sanskrit' ? scriptMode : 'both'}
+                                        tibetanClass={tibetanClass}
+                                      />
+                                    </div>
+                                  )}
+                                </div>
+                              )}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
+              ))}
 
-                {isOpen && (
-                  <div className="pl-6">
-                    {renderSolutionBody(ex, isMcq)}
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
+              {visible.length > effectiveLimit && (
+                <div className="flex items-center justify-center gap-3 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => setSheetLimit((n) => n + 40)}
+                    className="soft-cta px-4 py-2 text-[12.5px] font-medium cursor-pointer"
+                  >
+                    載入更多原書習題（尚餘 {visible.length - effectiveLimit} 題）
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSheetLimit(visible.length)}
+                    className="ghost-btn px-4 py-2 text-[12.5px] cursor-pointer"
+                    style={{ border: '1px solid var(--border-hairline)' }}
+                  >
+                    全部顯示 ({visible.length} 題)
+                  </button>
+                </div>
+              )}
+            </div>
+          );
+        })()
       )}
     </section>
   );
