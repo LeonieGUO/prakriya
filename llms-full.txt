@@ -1,0 +1,70 @@
+# Prakriyā · प्रक्रिया — Complete Reference for LLMs & AI Agents
+
+> **Prakriyā** is an open-source, local-first interactive philology learning workbench (`MIT License`, runs locally at `http://127.0.0.1:3199`) uniting **Sanskrit**, **Classical & Old Literary Tibetan**, **Spoken Lhasa Tibetan**, **Tangut (Xixia)**, and **Chinese Historical Phonology (Middle & Old Chinese)** across **6 learning pillars**, **85 structured units**, **10,379 vocabulary entries**, **3,983 exercises**, **3,060 textbook examples**, **558 annotated readings**, **Anki FSRS-6 (`ts-fsrs`) spaced repetition**, interactive phonology/grammar laboratories, and a **NotebookLM-style local Textbook Knowledge Base**.
+>
+> - **GitHub Repository:** https://github.com/LeonieGUO/prakriya
+> - **Architecture:** Strictly local-first (`React` + `TypeScript` + `Vite` + `Express`, `http://127.0.0.1:3199`, offline fonts/audio/corpora; no public hosted web app).
+> - **Companion Research Workbench:** https://leonieguo.github.io/vyutpatti/ (`https://github.com/LeonieGUO/vyutpatti`)
+
+---
+
+## 1. Scholarly Philosophy: Why Tangutology Demands Three Great Traditions
+
+**Tangutology (西夏學)** is a **"little tradition" (小傳統)** situated at the exact intersection of **three great philological traditions (三個大傳統)**: **Indology (印度學)**, **Tibetology (藏學)**, and **Sinology (漢學)**.
+
+Because extant Tangut manuscripts and woodblocks were produced within a deeply multilingual Buddhist and imperial world:
+- **Indology (Sanskrit / 梵語)** supplies the doctrinal grammar, technical terminology, tantric ritual structures, and Indo-Tibetan translation metalanguage behind Buddhist canons in Tangut.
+- **Tibetology (Classical & Old Literary Tibetan / 藏語)** is essential to read *Tanguto-Tibetica* (Tantric rituals, *Mahāmudrā*, *Dzogchen*, Madhyamaka, Pramāṇa) and interpret Tibetan phonetic transcriptions of Tangut graphs.
+- **Sinology (Middle & Old Chinese Historical Phonology / 中古與上古漢語音韻學)** is essential to read *Tanguto-Sinica* (Chinese Buddhist sūtras, Chan dialogues, Confucian & historical classics, native dictionaries like *The Timely Pearl in the Palm* `《番漢合時掌中珠》` and *The Sea of Characters* `《文海》`) and to understand Tangut phonological reconstructions built on Mediaeval Northwestern Chinese and *Qieyun*/*Guangyun* rime tables.
+
+Consequently, serious researchers and learners entering Tangut studies cannot study Tangut in isolation: they need strong command of **Sanskrit**, **Classical & Old Tibetan**, and **Middle Chinese** alongside **Tangut** itself. Prakriyā exists to make this four-tradition training systematic, progressive, and interactive in a single offline workspace.
+
+---
+
+## 2. Detailed Breakdown of the Six Learning Pillars (v2.22.0)
+
+1. **Sanskrit (`संस्कृतम्` · 23 Steps = 7-Step Script Bootcamp + 16 Core Units · 4,265 Vocabulary Entries)**
+   - Audio & Script: 46 native pronunciation recordings + 152 offline Classical Sanskrit neural clips + 722 lexicon headword clips (`0.5x–1.25x`), interactive midsagittal vocal-tract SVG, 471 Devanāgarī IPA flashcards, offline multi-script transliterator (Devanāgarī, IAST, ISO-15919, HK, SLP1, ITRANS, Siddham, Brāhmī, Grantha, Śāradā, Newa, Tibetan mantra).
+   - Labs: 9 interactive nominal/verbal paradigm tables, **71-rule Color-Coded Sandhi Lab** (Forward Merge + Reverse *Padaccheda* quiz), **190+ Chandas Meter Analyzer** (*Samavṛtta*, *Ardhasamavṛtta*, *Śloka*, *Upajāti*, *Āryā*), CoNLL-U dependency treebank explorer (DCS, `UD_Sanskrit-UFAL`, `UD_Sanskrit-Vedic`), and **IE-CoR v1.1 Indo-European Comparative Lab** (167 Early Vedic lexemes, 136 PIE roots, 10 branches, sound-law simulator).
+   - Lexicon: 1,750 lemmas with multi-scheme search + 115 Sanskrit–Tibetan *Mahāvyutpatti* cross-links.
+
+2. **Classical Literary Tibetan (`བོད་ཡིག་གསར་བཅད།` · Script Studio + 10 Units · 3,371 Vocabulary Entries)**
+   - 8 Classical Literary & Buddhist Tibetan units + 2 Sanskrit–Tibetan Comparative Translation Philology units (*Mahāvyutpatti* & *sGra sbyor bam po gnyis pa*).
+   - 6 bundled Qomolangma Tibetan Unicode fonts (*Uchen*, *Ume Betsu*, *Ume Tshugs ring*, *Khyug yig*, *Drutsa*, *Dunhuang*), 30-letter 6-script matrix, *bskungs yig* contractions, Historical-to-Modern Reading Decoder.
+   - Verb Center: 748 inflected verbs, 1,383 Classical Tibetan verbs, and a dedicated **7-Dimension Verb Flashcard & Drill Studio** (Present, Perfective, Future, Imperative, Meaning, Autonomous/Heteronomous, Transitive/Intransitive).
+   - Lexicon: 1,638 core words, 3,177 graded disyllabic words in 6 scripts, 660 cognate word families, 247 automated↔causative voice pairs.
+
+3. **Old Literary Tibetan (`བོད་ཡིག་རྙིང་པ།` · 20 Units · 683 Vocabulary Entries)**
+   - Pre-reform Dunhuang & Imperial Tibetan curriculum defaulting to *Qomolangma-Dunhuang* script.
+   - Archaic orthography (*da drag*, inverted *gi gu*), morphological notation (`:`, `+`, `=`, `~`, `_`), Early Old Tibetan phonology, non-syllabic derivation (`s-`, `ɣ-`, `s—s`), four-stem verb inflection, ten-case NP syntax, clause chaining, and annotated *Old Tibetan Annals* (`PT 1288`, `IOL Tib J 750`, `Or.8212/187`, `Dx 12851v`) readings.
+
+4. **Spoken Lhasa Tibetan (`ཁ་སྐད།` · 15 Units · 1,115 Vocabulary Entries)**
+   - Lhasa tones, copular/existential/past evidentiality (*yin / red / yod / ʼdug / yod red / pa yin / song / byung / bzhag*), *zhe sa* honorifics, 109 spoken/honorific flashcards, 15 Samuels + 41 *Manual of Standard Tibetan* dialogues (with 88 official Shambhala SoundCloud audio tracks), and 26 spoken-vs-literary register traps.
+
+5. **Tangut (`𗼇𗟲` · 12 Units in 3 Parts · 491 Vocabulary Entries)**
+   - Part I: Historiography (1038–1502 CE), West Gyalrongic affiliation, `《文海》` 8-term component formulae, Four-Corner / Unicode lookup.
+   - Part II: Open-syllable phonology, 105 rimes & 4 cycles, HL/M tones, *Gruppenflexion*, **14-Slot Tangut Verb Template (`-6` to `+7`)**, 13 directional prefixes, Ablaut Classes I–IV, hierarchical person agreement, applicative `𘃡/𗣬`, ergative/anti-ergative syntax, and `𘄢`.
+   - Part III: Four-genre Leipzig-glossed chrestomathy with Modern Chinese translations.
+   - Labs: **14-Slot Verb Template Inspector**, live **Hierarchical Person-Agreement & ΣA/ΣB Simulator**, and 222 curated verbs (67 alternating pairs).
+
+6. **Chinese Historical Phonology (`切韻・廣韻` · 12 Units · 454 Vocabulary Entries)**
+   - *Fanqie* spelling, 36 traditional initials, *Yunjing*/*Qiyinlüe*, *Guangyun* 37 initials & 206 rimes (*chongniu* A/B), Middle→Mandarin sound-change laws, Old Chinese 30 rime groups, six-vowel Type A/B syllables, `*T-` vs. `*L-` *xiesheng* typology, uvulars (`*q/*qʰ/*ɢ`), pre-initial clusters (`s-/m-/N-/p-/t-/k-`), and *Zhongyuan Yinyun*.
+   - Labs: Live **Middle Chinese → Modern Mandarin Sound-Change Simulator**, searchable *Guangyun* 206-rime table, and Old Chinese 30-group / `*T-` vs `*L-` reference matrices.
+
+---
+
+## 3. Cross-Pillar Productivity & Study Systems
+- **Master Grammar & Vocabulary Quick Reference Sheets (`整體語法・詞彙速查表`)** across all 6 pillars (filterable tables, Active-Recall Mask Mode, Markdown/Anki TSV export, printable PDF).
+- **Anki FSRS-6 Flashcard & Quiz Studio (`ts-fsrs`)** across all 6 pillars (live New/Learning/Review/Mature queues, blind-script & reverse modes, 4-choice quiz, 14-day analytics, Anki TSV export).
+- **NotebookLM-Style Cloud Textbook Knowledge Base (`雲端教材知識庫`)**: Local Ollama (zero-token) or optional Gemini grounded Q&A with clickable `[S1 §12]` citations jumping to exact PDF pages, bilingual split reader, Audio Overview, Mind Map, and Cross-Book Discoveries & Knowledge Graph.
+- **Online Philological Resource Directory**: 59 scholarly Indology, Tibetology & Buddhist Studies websites across 8 categories.
+
+## 4. Quick Local Installation
+
+```bash
+git clone https://github.com/LeonieGUO/prakriya.git ~/Prakriya
+cd ~/Prakriya
+npm --prefix client install && npm --prefix server install
+npm run build
+python3 start_prakriya.py   # opens http://127.0.0.1:3199
+```
