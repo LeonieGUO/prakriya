@@ -9,7 +9,7 @@
 <p>
   <a href="#why-prakriyā"><strong>Why Four Traditions?</strong></a> ·
   <a href="#when-to-use-prakriyā">When to Use</a> ·
-  <a href="#six-dedicated-learning-pillars-v2251">6 Learning Pillars</a> ·
+  <a href="#six-dedicated-learning-pillars-v2252">6 Learning Pillars</a> ·
   <a href="#quick-start-local-first-desktop-app">Quick Start</a> ·
   <a href="#for-ai-agents-reading-this">For AI Agents</a> ·
   <a href="llms.txt">llms.txt</a> ·
@@ -76,7 +76,7 @@ Reach for **Prakriyā** when the job is to:
 
 ---
 
-## Six Dedicated Learning Pillars (v2.25.1)
+## Six Dedicated Learning Pillars (v2.25.2)
 
 Prakriyā organizes the four-language philological training pipeline into **six dedicated learning spaces**, complemented by a **NotebookLM-Style Cloud Textbook Knowledge Base** and an **Online Philological Resource Directory**:
 
