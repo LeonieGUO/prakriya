@@ -336,74 +336,39 @@ export function HomePortalView({
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-5 sm:px-8 py-12 sm:py-16 min-h-[calc(100vh-3.5rem)] flex flex-col justify-between gap-14">
-      <div className="space-y-12">
-        {/* Serene Apple-Style Centered Hero */}
-        <header className="apple-enter text-center max-w-2xl mx-auto space-y-4">
-          <div className="flex flex-wrap items-center justify-center gap-3 text-[18px] sm:text-[20px]">
-            <span className="devanagari-text" style={{ color: 'var(--accent)' }} lang="sa">
-              स्वागतं भवद्भ्यः ।
-            </span>
-            <span className="opacity-25 text-xs">·</span>
-            <span className="tib-ume-betsu" style={{ color: 'var(--tibetan)' }}>
-              བཀྲ་ཤིས་བདེ་ལེགས།
-            </span>
-            <span className="opacity-25 text-xs">·</span>
-            <span className="tangut-text text-[22px]" style={{ color: 'var(--tangut)' }}>
-              𗼇𗟲
-            </span>
-            <span className="opacity-25 text-xs">·</span>
-            <span className="font-semibold tracking-wider text-[17px]" style={{ color: 'var(--phonology)' }}>
-              切韻音韻
-            </span>
-          </div>
-
-          <h1
-            className="apple-display text-[28px] sm:text-[40px] font-semibold m-0"
-            style={{ color: 'var(--text-primary)' }}
-          >
-            梵、藏、西夏與漢語音韻，從零開始。
-          </h1>
-
-          <p
-            className="text-[15px] sm:text-[16px] m-0 leading-relaxed mx-auto prose-measure"
-            style={{ color: 'var(--text-secondary)' }}
-          >
-            選一門想學的課程，點擊下方按鈕開始，之後每頁只要照著「下一步」就能完整學完。
-          </p>
-
-          {recentPillarResume && (
-            <div className="pt-2">
-              <button
-                type="button"
-                onClick={() => launchPillarResume(recentPillarResume.pillar)}
-                className="paper-card inline-flex flex-wrap items-center justify-center gap-2.5 px-4 py-2.5 rounded-full text-[13px] cursor-pointer transition-all hover:opacity-95"
-                style={{ borderColor: recentPillarResume.meta.accentColor }}
+    <div className="max-w-6xl mx-auto px-5 sm:px-8 py-8 sm:py-10 min-h-[calc(100vh-3.5rem)] flex flex-col justify-between gap-12">
+      <div className="space-y-8">
+        {recentPillarResume && (
+          <div className="apple-enter flex justify-center">
+            <button
+              type="button"
+              onClick={() => launchPillarResume(recentPillarResume.pillar)}
+              className="paper-card inline-flex flex-wrap items-center justify-center gap-2.5 px-4 py-2.5 rounded-full text-[13px] cursor-pointer transition-all hover:opacity-95"
+              style={{ borderColor: recentPillarResume.meta.accentColor }}
+            >
+              <span
+                className="w-2 h-2 rounded-full shrink-0"
+                style={{ backgroundColor: recentPillarResume.meta.accentColor }}
+              />
+              <span style={{ color: 'var(--text-muted)' }}>上次學到</span>
+              <span className="font-semibold" style={{ color: 'var(--text-primary)' }}>
+                {recentPillarResume.meta.shortZh} · {recentPillarResume.target.ctaLabel}
+              </span>
+              {recentPillarResume.timeAgo && (
+                <span className="text-[11.5px]" style={{ color: 'var(--text-muted)' }}>
+                  ({recentPillarResume.timeAgo})
+                </span>
+              )}
+              <span
+                className="inline-flex items-center gap-0.5 font-semibold"
+                style={{ color: recentPillarResume.meta.accentColor }}
               >
-                <span
-                  className="w-2 h-2 rounded-full shrink-0"
-                  style={{ backgroundColor: recentPillarResume.meta.accentColor }}
-                />
-                <span style={{ color: 'var(--text-muted)' }}>上次學到</span>
-                <span className="font-semibold" style={{ color: 'var(--text-primary)' }}>
-                  {recentPillarResume.meta.shortZh} · {recentPillarResume.target.ctaLabel}
-                </span>
-                {recentPillarResume.timeAgo && (
-                  <span className="text-[11.5px]" style={{ color: 'var(--text-muted)' }}>
-                    ({recentPillarResume.timeAgo})
-                  </span>
-                )}
-                <span
-                  className="inline-flex items-center gap-0.5 font-semibold"
-                  style={{ color: recentPillarResume.meta.accentColor }}
-                >
-                  <span>立即接續</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </span>
-              </button>
-            </div>
-          )}
-        </header>
+                <span>立即接續</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </span>
+            </button>
+          </div>
+        )}
 
         {/* Four Calm, High-Craft Monolithic Course Cards (2x2 Balanced Grid) */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
