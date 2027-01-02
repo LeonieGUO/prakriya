@@ -9,7 +9,7 @@
 <p>
   <a href="#why-prakriyā"><strong>Why Four Traditions?</strong></a> ·
   <a href="#when-to-use-prakriyā">When to Use</a> ·
-  <a href="#six-dedicated-learning-pillars-v2220">6 Learning Pillars</a> ·
+  <a href="#six-dedicated-learning-pillars-v2230">6 Learning Pillars</a> ·
   <a href="#quick-start-local-first-desktop-app">Quick Start</a> ·
   <a href="#for-ai-agents-reading-this">For AI Agents</a> ·
   <a href="llms.txt">llms.txt</a> ·
@@ -76,7 +76,7 @@ Reach for **Prakriyā** when the job is to:
 
 ---
 
-## Six Dedicated Learning Pillars (v2.22.0)
+## Six Dedicated Learning Pillars (v2.23.0)
 
 Prakriyā organizes the four-language philological training pipeline into **six dedicated learning spaces**, complemented by a **NotebookLM-Style Cloud Textbook Knowledge Base** and an **Online Philological Resource Directory**:
 
@@ -125,7 +125,7 @@ Prakriyā organizes the four-language philological training pipeline into **six 
 - **20-Unit Pre-Reform Dunhuang & Imperial Tibetan Curriculum**: Separated cleanly from Classical Tibetan with *Qomolangma-Dunhuang* typography across 5 modules covering *Old Tibetan Annals* textual structure & morphological annotation (`:`, `+`, `=`, `~`, `_`), archaic orthography, Early Old Tibetan phonology, non-syllabic derivation (`s-`, `ɣ-`, `s—s`), four-stem verb inflection, ten-case NP syntax, valency-changing constructions, clause chaining, honorification pragmatics, and imperial lexicology.
 
 ### 4. Spoken Lhasa Tibetan (`ཁ་སྐད།`)
-- **15-Unit Sequential Colloquial Curriculum**: Covers Lhasa pronunciation & tones, copular/existential/past evidentials (*yin / red / yod / ʼdug / yod red / pa yin / song / byung / bzhag*), modals, conditionals, reported speech (*zer / za / lo*), honorifics (*zhe sa*), and spoken (*kha skad*) vs. classical literary (*yig skad*) diglossia.
+- **15-Unit Five-Textbook Systematic Colloquial Curriculum (45 Grammar Modules · 22 Paradigm Tables · 15 Leipzig-Glossed Readings · 46 Diagnostic Drills)**: Synthesizes Samuels' *Colloquial Tibetan* (U1–15), Tournadre & Dorje's *Manual of Standard Tibetan* (L1–41 & Appendices 1, 3, 6), Gawne & Hill's *Evidential Systems of Tibetan Languages* (Ch. 1–14), Zhou Jiwen's *Lhasa Phonetics* (L1–19), and the *Lhasa Colloquial Reader* (L1–17) across every unit — covering 7-position syllable phonology & floating nasals, four-textbook transcription conversion, copular/existential/past/imperfective/future evidentiality (*yin / red / yod / ʼdug / yod red / pa yin / song / byung / bzhag*), Anticipation Rule, endopathic sensory predicates, verb valency case frames (`A / E+A / E+D / E+D+A`), six imperative markers, probability modals (`sa red / pa ʼdra / a yod`), seven spoken nominalizers (`mkhan / sa / yag / pa / rgyu / stangs / srol`), four-tier *zhe sa* honorifics & humilifics, directional adverbs (`yar / mar / phar / tshur`), and spoken (*kha skad*) vs. classical literary (*yig skad*) diglossia.
 - **Spoken Studio & Companion Audio**: **109 curated spoken & honorific flip flashcards**, **15 unit-matched Samuels situational dialogues** (hide-Chinese / hide-Tibetan toggles + CD1/CD2 track index & local MP3 shadowing player for `data/lhasa_audio/samuels/`), **all 41 *Manual of Standard Tibetan* lesson dialogues** paired with **88 official Shambhala Publications SoundCloud studio recordings** (10 Intro phonology tracks + 78 Normal & Slow-speed dialogue tracks), and **26 spoken-vs-literary register traps**.
 
 ### 5. Tangut (`𗼇𗟲`)
