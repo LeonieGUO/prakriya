@@ -15,14 +15,22 @@ export interface TibetanLessonTable {
   rows: string[][];
 }
 
+export interface TibetanLessonGrammarBlock {
+  titleZh: string;
+  badge: string;
+  bodyZh: string;
+  pills?: string[];
+  /** Optional paradigm/reference table(s) embedded directly inside this exact grammar topic */
+  tables?: TibetanLessonTable[];
+  /** Optional keywords/patterns used to route ONLY topic-relevant corpus examples into this section */
+  exampleKeywords?: string[];
+  /** Optional explicit fallback corpus grammarBlockIndex if the section maps to a specific corpus bucket */
+  corpusBlockIndex?: number;
+}
+
 export interface TibetanLessonContent {
   unitId: string;
-  grammarBlocks: Array<{
-    titleZh: string;
-    badge: string;
-    bodyZh: string;
-    pills?: string[];
-  }>;
+  grammarBlocks: TibetanLessonGrammarBlock[];
   tables?: TibetanLessonTable[];
   readings?: Array<{
     id: string;

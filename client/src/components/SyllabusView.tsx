@@ -449,13 +449,31 @@ export function SanskritSyllabusView({
                         </div>
                       </div>
 
-                      <span
-                        className="inline-flex items-center gap-1 text-[12.5px] font-medium shrink-0"
-                        style={{ color: isRecommended ? 'var(--accent)' : isDone ? 'var(--emerald)' : 'var(--text-muted)' }}
-                      >
-                        <span>{isRecommended ? '立即開始' : isDone ? '複習' : '進入'}</span>
-                        <ChevronRight className="w-4 h-4 opacity-60" />
-                      </span>
+                      <div className="flex items-center gap-2 shrink-0">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onOpenSanskritLesson(u.id, 'drills');
+                          }}
+                          className="px-2.5 py-1 rounded-full text-[11.5px] font-medium cursor-pointer transition-colors"
+                          style={{
+                            backgroundColor: 'var(--bg-subtle)',
+                            color: 'var(--accent)',
+                            border: '1px solid var(--border-accent)',
+                          }}
+                          title="直接開啟 Maurer / Goldman 等原書課後練習與詳解"
+                        >
+                          Maurer/Goldman 習題
+                        </button>
+                        <span
+                          className="inline-flex items-center gap-1 text-[12.5px] font-medium"
+                          style={{ color: isRecommended ? 'var(--accent)' : isDone ? 'var(--emerald)' : 'var(--text-muted)' }}
+                        >
+                          <span>{isRecommended ? '立即開始' : isDone ? '複習' : '進入'}</span>
+                          <ChevronRight className="w-4 h-4 opacity-60" />
+                        </span>
+                      </div>
                     </div>
                   );
                 })}
@@ -829,27 +847,45 @@ export function TibetanSyllabusView({
                         </div>
                       </div>
 
-                      {isRecommended ? (
+                      <div className="flex items-center gap-2 shrink-0">
                         <button
                           type="button"
                           onClick={(e) => {
                             e.stopPropagation();
-                            onOpenTibetan('lessons', trackId, u.id);
+                            onOpenTibetan('lessons', trackId, u.id, 'drills');
                           }}
-                          className="primary-cta px-4 py-1.5 text-[12.5px] font-medium inline-flex items-center gap-1 shrink-0 cursor-pointer"
+                          className="px-2.5 py-1 rounded-full text-[11.5px] font-medium cursor-pointer transition-colors"
+                          style={{
+                            backgroundColor: 'var(--bg-subtle)',
+                            color: 'var(--tibetan)',
+                            border: '1px solid var(--border-hairline)',
+                          }}
+                          title="直接開啟 Hahn / Bialek 等原書課後練習與詳解"
                         >
-                          <span>{visitedCount > 0 ? '接續學習' : '開始學習'}</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
+                          Hahn/Bialek 習題
                         </button>
-                      ) : (
-                        <span
-                          className="inline-flex items-center gap-1 text-[12.5px] shrink-0"
-                          style={{ color: isDone ? 'var(--emerald)' : 'var(--text-muted)' }}
-                        >
-                          <span>{isDone ? '複習' : '進入'}</span>
-                          <ChevronRight className="w-4 h-4 opacity-60" />
-                        </span>
-                      )}
+                        {isRecommended ? (
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onOpenTibetan('lessons', trackId, u.id);
+                            }}
+                            className="primary-cta px-4 py-1.5 text-[12.5px] font-medium inline-flex items-center gap-1 shrink-0 cursor-pointer"
+                          >
+                            <span>{visitedCount > 0 ? '接續學習' : '開始學習'}</span>
+                            <ArrowRight className="w-3.5 h-3.5" />
+                          </button>
+                        ) : (
+                          <span
+                            className="inline-flex items-center gap-1 text-[12.5px] shrink-0"
+                            style={{ color: isDone ? 'var(--emerald)' : 'var(--text-muted)' }}
+                          >
+                            <span>{isDone ? '複習' : '進入'}</span>
+                            <ChevronRight className="w-4 h-4 opacity-60" />
+                          </span>
+                        )}
+                      </div>
                     </div>
                   );
                 })}
@@ -1434,27 +1470,45 @@ export function SpokenTibetanSyllabusView({
                         </div>
                       </div>
 
-                      {isRecommended ? (
+                      <div className="flex items-center gap-2 shrink-0">
                         <button
                           type="button"
                           onClick={(e) => {
                             e.stopPropagation();
-                            onOpenSpokenLesson(u.id);
+                            onOpenSpokenLesson(u.id, 'drills');
                           }}
-                          className="primary-cta px-4 py-1.5 text-[12.5px] font-medium inline-flex items-center gap-1 shrink-0 cursor-pointer"
+                          className="px-2.5 py-1 rounded-full text-[11.5px] font-medium cursor-pointer transition-colors"
+                          style={{
+                            backgroundColor: 'var(--bg-subtle)',
+                            color: 'var(--emerald)',
+                            border: '1px solid var(--success-border)',
+                          }}
+                          title="直接開啟 Samuels / Tournadre 原書課後練習與詳解"
                         >
-                          <span>{visitedCount > 0 ? '接續學習' : '開始學習'}</span>
-                          <ArrowRight className="w-3.5 h-3.5" />
+                          原書習題與詳解
                         </button>
-                      ) : (
-                        <span
-                          className="inline-flex items-center gap-1 text-[12.5px] shrink-0"
-                          style={{ color: isDone ? 'var(--emerald)' : 'var(--text-muted)' }}
-                        >
-                          <span>{isDone ? '複習' : '進入'}</span>
-                          <ChevronRight className="w-4 h-4 opacity-60" />
-                        </span>
-                      )}
+                        {isRecommended ? (
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onOpenSpokenLesson(u.id);
+                            }}
+                            className="primary-cta px-4 py-1.5 text-[12.5px] font-medium inline-flex items-center gap-1 shrink-0 cursor-pointer"
+                          >
+                            <span>{visitedCount > 0 ? '接續學習' : '開始學習'}</span>
+                            <ArrowRight className="w-3.5 h-3.5" />
+                          </button>
+                        ) : (
+                          <span
+                            className="inline-flex items-center gap-1 text-[12.5px] shrink-0"
+                            style={{ color: isDone ? 'var(--emerald)' : 'var(--text-muted)' }}
+                          >
+                            <span>{isDone ? '複習' : '進入'}</span>
+                            <ChevronRight className="w-4 h-4 opacity-60" />
+                          </span>
+                        )}
+                      </div>
                     </div>
                   );
                 })}
