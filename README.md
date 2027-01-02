@@ -1,6 +1,6 @@
 <div align="center">
 
-<h1>Prakriyā · प्रक्रिया</h1>
+<h1>Prakriyā </h1>
 
 <p>
   <strong>Local-First Philological Training Workbench for Sanskrit, Classical &amp; Old Tibetan, Spoken Lhasa Tibetan, Tangut (Xixia) &amp; Chinese Historical Phonology</strong><br />
