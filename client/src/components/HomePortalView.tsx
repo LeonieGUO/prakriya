@@ -336,7 +336,7 @@ export function HomePortalView({
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-5 sm:px-8 py-8 sm:py-10 min-h-[calc(100vh-3.5rem)] flex flex-col justify-between gap-12">
+    <div className="max-w-7xl mx-auto px-5 sm:px-8 py-8 sm:py-10 min-h-[calc(100vh-3.5rem)] flex flex-col justify-between gap-12">
       <div className="space-y-8">
         {recentPillarResume && (
           <div className="apple-enter flex justify-center">
@@ -370,10 +370,10 @@ export function HomePortalView({
           </div>
         )}
 
-        {/* Four Calm, High-Craft Monolithic Course Cards (2x2 Balanced Grid) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+        {/* Six Calm, High-Craft Monolithic Course Cards (3x2 Balanced Grid) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
           {/* ===================== CARD 1: SANSKRIT ===================== */}
-          <section className="apple-pillar-card apple-stagger-1 rounded-[24px] p-7 sm:p-8 flex flex-col justify-between gap-7">
+          <section className="apple-pillar-card apple-stagger-1 rounded-[24px] p-6 flex flex-col justify-between gap-6">
             <div className="space-y-6">
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
@@ -497,7 +497,7 @@ export function HomePortalView({
           </section>
 
           {/* ===================== CARD 2: CLASSICAL LITERARY TIBETAN ===================== */}
-          <section className="apple-pillar-card apple-stagger-2 rounded-[24px] p-7 sm:p-8 flex flex-col justify-between gap-7">
+          <section className="apple-pillar-card apple-stagger-2 rounded-[24px] p-6 flex flex-col justify-between gap-6">
             <div className="space-y-6">
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
@@ -640,7 +640,7 @@ export function HomePortalView({
           </section>
 
           {/* ===================== CARD 3: OLD LITERARY TIBETAN (BIALEK 2026) ===================== */}
-          <section className="apple-pillar-card apple-stagger-2 rounded-[24px] p-7 sm:p-8 flex flex-col justify-between gap-7">
+          <section className="apple-pillar-card apple-stagger-2 rounded-[24px] p-6 flex flex-col justify-between gap-6">
             <div className="space-y-6">
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
@@ -755,7 +755,7 @@ export function HomePortalView({
           </section>
 
           {/* ===================== CARD 3: SPOKEN LHASA TIBETAN ===================== */}
-          <section className="apple-pillar-card apple-stagger-3 rounded-[24px] p-7 sm:p-8 flex flex-col justify-between gap-7">
+          <section className="apple-pillar-card apple-stagger-3 rounded-[24px] p-6 flex flex-col justify-between gap-6">
             <div className="space-y-6">
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
@@ -883,7 +883,7 @@ export function HomePortalView({
           </section>
 
           {/* ===================== CARD 5: TANGUT (西夏語) ===================== */}
-          <section className="apple-pillar-card apple-stagger-3 rounded-[24px] p-7 sm:p-8 flex flex-col justify-between gap-7">
+          <section className="apple-pillar-card apple-stagger-3 rounded-[24px] p-6 flex flex-col justify-between gap-6">
             <div className="space-y-6">
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
@@ -1008,7 +1008,7 @@ export function HomePortalView({
           </section>
 
           {/* ===================== CARD 6: CHINESE HISTORICAL PHONOLOGY (漢語音韻學) ===================== */}
-          <section className="apple-pillar-card apple-stagger-3 rounded-[24px] p-7 sm:p-8 flex flex-col justify-between gap-7">
+          <section className="apple-pillar-card apple-stagger-3 rounded-[24px] p-6 flex flex-col justify-between gap-6">
             <div className="space-y-6">
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between gap-2">
